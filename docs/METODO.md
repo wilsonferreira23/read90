@@ -156,6 +156,8 @@ As antecipadas são menos frequentes que as que elas atrasam, e a régua da leit
 
 **Escada até o treino 89.** Vocabulário com e sem ela, dia 90: +2,7 e +2,8 na escrita. Não somou nem tirou.
 
-**Refazer até acertar.** Refazer o texto inteiro caía 0,7 a 0,9 na escrita do dia 30. Consertar só o pedaço errado, no máximo duas vezes, empatou em 90 dias (0,0 ± 0,9) e ficou.
+**Versão final (2.11).** Escrita: +2,1 ± 1,0 no dia 30, +1,1 ± 1,4 no 90 e +1,0 ± 1,2 trinta dias depois. Leitura: −0,4 ± 0,3, −0,3 ± 0,2 e −0,2 ± 0,2. Sobe no começo e empata no fim.
+
+**Refazer até acertar.** Refazer o texto inteiro ficou 0,7 abaixo na escrita do dia 30, com margem de 1,1: não prova queda, mas também não ajudou. Consertar só o pedaço errado, no máximo duas vezes, empatou em 90 dias (0,0 ± 0,9) e ficou.
 
 **Aula sobre o próprio erro (2.10).** Derrubou a escrita e ficou de fora.

@@ -22,7 +22,18 @@ Além da auditoria: ao errar, a pessoa conserta só o pedaço errado, até duas 
 
 ## Comparação com a 2.9
 
-@@TABELA@@
+| Média de 16 jornadas | 2.9 | 2.11 | Diferença (margem de 95%) |
+|---|---|---|---|
+| Frases que passam, dia 30 | 15,7 | 17,8 | **+2,1 ± 1,0** |
+| Frases que passam, dia 90 | 25,8 | 26,9 | +1,1 ± 1,4 |
+| Frases que passam, 30 dias depois | 19,7 | 20,7 | +1,0 ± 1,2 |
+| Palavras entendidas ao ler, dia 30 | 80,2 | 79,8 | −0,4 ± 0,3 |
+| Palavras entendidas ao ler, dia 90 | 89,5 | 89,2 | −0,3 ± 0,2 |
+| Palavras entendidas ao ler, 30 dias depois | 86,0 | 85,8 | −0,2 ± 0,2 |
+| Maior treino, em minutos | 108,4 | 105,9 | |
+| Treino médio, em minutos | 92,1 | 92,4 | |
+
+Pela regra do benchmark, a escrita subiu no dia 30 e empatou depois, e a leitura empatou. A perda na leitura é pequena, mas aparece nos três pontos.
 
 Oito alunos simulados, duas vezes cada, 90 treinos. Isto mede o método contra um modelo de memória. Não mede pessoas. As tentativas anteriores e o que cada uma deu estão em [METODO.md](METODO.md).
 
