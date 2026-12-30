@@ -1,0 +1,315 @@
+{
+ "promptVersion": "read90-prompts.5",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "entries": [
+  {
+   "key": "L17",
+   "split": "development",
+   "expected": true,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6263
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L20",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    10829
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L14",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    7473
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L16",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    5572
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L02",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    5279
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L15",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    6646
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L07",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    7928
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L19",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    7549
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L01",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    5113
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L12",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4832
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L08",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5467
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L11",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4777
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L21",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4640
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L22",
+   "split": "development",
+   "expected": true,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    8542
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L06",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4750
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L04",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5760
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L13",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    7093
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L23",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5940
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L10",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    9944
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L24",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    8335
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L05",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    10107
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L09",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    8068
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L18",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    8447
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "L03",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    7312
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:L20",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    10250
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:L08",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    8189
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:L01",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4815
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:L13",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    7825
+   ],
+   "timeouts": 0
+  }
+ ]
+}

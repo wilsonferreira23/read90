@@ -1,0 +1,998 @@
+{
+ "promptVersion": "read90-prompts.5",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "entries": [
+  {
+   "key": "C32a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    6316
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C24a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4285
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C29a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4310
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C39b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6785
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C26b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5525
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C15b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6808
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C16a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4584
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C13a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4637
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C01b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5076
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C40b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5705
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C06a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4576
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C34b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5786
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C02a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4615
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C14a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4465
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C39a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    6341
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C07b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5847
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C33a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4601
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C30b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5003
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C05a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4471
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C21a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4478
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C13b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5410
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C40a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4429
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C31a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4700
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C37a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4406
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C18a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4960
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C20a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4442
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C23b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    7737
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C27b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5052
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C14b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5366
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C19b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5098
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C24b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6351
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C34a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4577
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C15a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4418
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C37b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6514
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C29b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5234
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C11b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5015
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C38a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4333
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C12b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6617
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C36a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4695
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C05b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    8798
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C25b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5301
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C25a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4255
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C12a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4395
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C19a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4614
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C33b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6679
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C27a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4498
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C36b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    8656
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C07a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4386
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C06b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5236
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C30a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4533
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C04a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4361
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C09a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4863
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C04b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5136
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C28a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4581
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C10a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4624
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C22a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4360
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C08b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6616
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C16b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5159
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C18b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    7769
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C32b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6465
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C09b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    8789
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C17b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5526
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C28b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5223
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C08a",
+   "split": "heldout",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4560
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C03a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4645
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C01a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4950
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C03b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6312
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C02b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6100
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C20b",
+   "split": "heldout",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    8347
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C22b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6450
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C31b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5945
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C38b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5218
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C10b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6157
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C23a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4486
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C17a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4372
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C26a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4639
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C35b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5287
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C35a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4507
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C11a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4481
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "C21b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6801
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C37b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6876
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C17a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4503
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C09a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4500
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C33a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4817
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C01a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    9215
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C29b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6965
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C05b",
+   "split": "development",
+   "expected": false,
+   "decision": "inconclusive",
+   "code": null,
+   "durations": [
+    10551,
+    15667
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C21b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    5477
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C13b",
+   "split": "development",
+   "expected": false,
+   "decision": "reject",
+   "code": null,
+   "durations": [
+    6899
+   ],
+   "timeouts": 0
+  },
+  {
+   "key": "R:C25a",
+   "split": "development",
+   "expected": true,
+   "decision": "accept",
+   "code": null,
+   "durations": [
+    4423
+   ],
+   "timeouts": 0
+  }
+ ]
+}

@@ -29,7 +29,8 @@ Atualizado em 2026-12-30.
 - [x] 2.3.1 (áudio com a voz do Mac, pausa, listas): `npm test` 371 de 371, E2E do app com janela invisível 29 de 29, pacote conferido por `scripts/conferir-pacote.sh` (dmg 8eef2122…). A voz Samantha falou dentro do app, em janela invisível e sem volume. O teste do pacote com janela visível não foi repetido. O teste visual "professor: Hoje aprovado intacto" oscila por 3 pixels de suavização, também na 2.3.0.
 - [x] 2.11.0 (correções da auditoria P1 a P6): 441 de 441 testes sem tela, 132 de 132 de tela, pacote conferido (dmg ada9533d…), comparação com a 2.9 em [AUDITORIA-2.11.md](AUDITORIA-2.11.md). Está no botão Atualizar desde 2026-12-30; backup em `Read90-backup/2026-12-30-antes-da-2.11`.
 - [ ] 2.11.0 aplicada pelo proprietário no botão Atualizar.
-- [ ] Integração com o Claude real (AC36, AC47, AC51), com autorização do proprietário.
+- [x] AC47: calibração completa com o Claude real em 2026-12-30, limiares atingidos (`calibracao.md`, `calibracao-livre.md`).
+- [ ] Integração com o Claude real pelo app aberto no Finder (AC36) e latência dos outros tipos de chamada (AC51).
 - [ ] Piloto de uso (AC54), separado do aceite técnico.
 
 ## Matriz de aceite

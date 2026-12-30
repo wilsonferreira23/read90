@@ -1,12 +1,12 @@
 # Correções da auditoria na 2.11.0 (2026-12-30)
 
-Referência: `35ac53d` (2.9.0). A 2.10, que não foi publicada, ficou na branch `2.10-guardada`. A calibração com o Claude real e o uso por uma pessoa **não** foram feitos: a implementação está concluída e a eficácia segue em avaliação. Nada aqui autoriza dizer 9/10.
+Referência: `35ac53d` (2.9.0). A 2.10, que não foi publicada, ficou na branch `2.10-guardada`. A calibração com o Claude real foi feita em 2026-12-30. O uso por uma pessoa **não**: a implementação está concluída e a eficácia segue em avaliação. Nada aqui autoriza dizer 9/10.
 
 ## Uma linha por frente
 
 | Frente | O que mudou | Onde | Prova | O que falta |
 |---|---|---|---|---|
-| P3 Mensagem incompleta | Parte obrigatória ausente reprova, mesmo com nota alta, e a tela diz o que faltou. Respostas antigas seguem a regra antiga | `src/domain/grading.ts`, `src/content/letters/` | `tests/domain/grading.test.ts`, `tests/main/session-omission.test.ts`: texto com nota 91 e pedido incompleto passava, agora é parcial | Conferir com o Claude real (AC47) |
+| P3 Mensagem incompleta | Parte obrigatória ausente reprova, mesmo com nota alta, e a tela diz o que faltou. Respostas antigas seguem a regra antiga | `src/domain/grading.ts`, `src/content/letters/` | `tests/domain/grading.test.ts`, `tests/main/session-omission.test.ts`: texto com nota 91 e pedido incompleto passava, agora é parcial | Na calibração, nenhuma das 12 mensagens incompletas ou contraditórias passou |
 | P4 Erros por 100 palavras | A taxa usa todos os erros, só em textos anotados por inteiro. O número antigo aparece à parte, como "ajustes exibidos" | `src/domain/`, `src/main/data/progress.ts`, `Progress.tsx` | `tests/main/data-export.test.ts`, visual P1 P4 | A anotação depende do Claude real |
 | P6 O que a pergunta prova | Cada pergunta é específica, geral, opcional ou ambígua. Só a específica conta para a habilidade | `src/content/evidence.ts`, `src/domain/evidence.ts`, migração 8 | `tests/main/session-evidence.test.ts` e as quatro jornadas | 5 perguntas ambíguas, que não contam |
 | P1 Ler e responder | Texto maior, três perguntas e resposta em inglês nos dias 30, 60 e 90 e no reteste, com resultado separado | `src/content/tasks.ts` | `tests/main/session-task.test.ts` | Leitura por alguém fluente |
@@ -48,7 +48,23 @@ Tudo rodado no código final (`e5a69c8`), com o Claude falso:
 
 O botão Atualizar é testado no disco interno. Com o app no SSD externo, ele não reabriu em 3 de 6 casos.
 
-**Não feito:** calibração com o Claude real (AC47) e piloto com uma pessoa.
+**Não feito:** piloto com uma pessoa.
+
+## Calibração com o Claude real
+
+119 chamadas, pela assinatura, com as instruções congeladas (`read90-prompts.5`).
+
+| Lote | Certas | Erradas aceitas | Certas reprovadas |
+|---|---|---|---|
+| Pares, desenvolvimento | 60 de 60 | 0 | 0 |
+| Pares, reservados | 20 de 20 | 0 | 0 |
+| Mensagens livres | 22 de 24 | 0 de 12 | 2 de 12 |
+
+Na repetição, 13 de 14 decisões foram iguais (9 de 10 nos pares, no limite do alvo). Uma ficou sem decisão: “acima de 50 dólares” contra “$50 or more”.
+
+As duas reprovadas (L17 e L22) deixaram de fora uma parte que o pedido cita, mas que o gabarito marca como opcional: o prato do jantar e o pedido de desculpas. O Claude dá nota baixa em cumprir o pedido, e o app reprova. O gabarito não foi alterado depois do resultado. A mesma divergência pode acontecer nas mensagens do app com parte opcional (35 de 174).
+
+**Limites:** exemplos inventados, 24 mensagens livres escritas por quem fez a correção, rótulos sem revisão de outra pessoa. Zero erro em 12 ainda é compatível com uma taxa real de até cerca de 22%. A taxa de erros por 100 palavras (P4) não foi medida aqui.
 
 ## Progresso e volta
 
@@ -58,6 +74,6 @@ O botão Atualizar é testado no disco interno. Com o app no SSD externo, ele n�
 
 ## Para chegar ao 9
 
-1. Rodar a calibração com o Claude real: `node scripts/calibrate.ts --consinto-consumo` e, para mensagens livres, `--livre --consinto-consumo`. Precisa de autorização.
+1. ~~Calibrar o corretor com o Claude real.~~ Feito.
 2. Alguém fluente revisar os textos novos e os rótulos dos dois lotes.
 3. Uso real: preencher `qa/piloto.csv` nos dias 30, 60 e 90.
