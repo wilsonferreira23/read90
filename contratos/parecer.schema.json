@@ -1,0 +1,172 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "1"
+      ]
+    },
+    "itemId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attemptId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "judged",
+        "inconclusive"
+      ]
+    },
+    "targetObserved": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "meaningPreserved": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "factResults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "met",
+              "missing",
+              "contradicted",
+              "uncertain"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "criticalError": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "levels": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "clarity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "grammar": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "vocabulary": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "register": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            }
+          },
+          "required": [
+            "task",
+            "clarity",
+            "grammar",
+            "vocabulary",
+            "register"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "issues": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "advicePt": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "code",
+          "quote",
+          "advicePt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "feedbackPt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suggestionEn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "itemId",
+    "attemptId",
+    "status",
+    "targetObserved",
+    "meaningPreserved",
+    "factResults",
+    "criticalError",
+    "levels",
+    "issues",
+    "feedbackPt",
+    "suggestionEn"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:read90:parecer:v1"
+}

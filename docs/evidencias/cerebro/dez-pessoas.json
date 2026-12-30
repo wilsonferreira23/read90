@@ -1,0 +1,157 @@
+{
+ "aviso": "Alunos sintéticos, uma semente. Não prevê o resultado de uma pessoa.",
+ "situacao": "parcial: 2 de 10",
+ "pendentes": [
+  "memoria-fraca-dedicado",
+  "talentoso-relaxado",
+  "sem-tempo",
+  "mais-velho",
+  "gamer",
+  "sumiu-duas-semanas",
+  "apressado",
+  "cansado-a-noite"
+ ],
+ "controleSemPalavras": {
+  "comRespostaEmBranco": "A, B e C: tudo em branco. D não aplicada.",
+  "comEscolhaObrigatoria": {
+   "A": "12/24",
+   "B": "14/24",
+   "C": "11/24",
+   "D": "11/24"
+  }
+ },
+ "pessoas": [
+  {
+   "pessoa": "medio",
+   "prova": "A",
+   "versaoConteudo": "read90-content.2.2.2",
+   "textoComumReconhecido_pct": 80.3,
+   "coberturaDaLista_pct": 87.3,
+   "leitura": {
+    "acertos": 23,
+    "de": 24,
+    "emBranco": 1,
+    "porTipo": {
+     "principal": "6/6",
+     "detalhe": "11/12",
+     "inferencia": "6/6"
+    },
+    "porTexto": [
+     "mensagem de WhatsApp: 3/4",
+     "e-mail: 4/4",
+     "avaliação: 4/4",
+     "instruções: 4/4",
+     "publicação em rede social ou fórum: 4/4",
+     "notícia: 4/4"
+    ],
+    "primeiraTentativaDescartada": 22
+   },
+   "escrita": {
+    "pontos": 6,
+    "de": 9,
+    "nativoEntende": 2,
+    "textos": [
+     {
+      "id": "Aw1",
+      "ingles": "dear, am cancel tomorrow because happen difficult. could date by another day?",
+      "pontos": {
+       "Não vai poder ir ao almoço de amanhã": true,
+       "O motivo": true,
+       "Outro dia para o almoço": true
+      },
+      "nativoEntende": true
+     },
+     {
+      "id": "Aw2",
+      "ingles": "dear shop. am buy are but short. could ask seven?",
+      "pontos": {
+       "O que comprou": false,
+       "O tamanho veio errado": true,
+       "Pedido de troca pelo tamanho certo": false
+      },
+      "nativoEntende": false
+     },
+     {
+      "id": "Aw3",
+      "ingles": "week am go beach. am swim and am cook cookie. am go by beach.",
+      "pontos": {
+       "Aonde foi": true,
+       "Com quem estava": false,
+       "Uma coisa que fez": true
+      },
+      "nativoEntende": true
+     }
+    ]
+   },
+   "palavrasApresentadas": 495,
+   "treinosEm90DiasDeCalendario": 85,
+   "textosExtrasLidos": 54
+  },
+  {
+   "pessoa": "dedicado",
+   "prova": "B",
+   "versaoConteudo": "read90-content.2.2.2",
+   "textoComumReconhecido_pct": 80.4,
+   "coberturaDaLista_pct": 87.4,
+   "leitura": {
+    "acertos": 22,
+    "de": 24,
+    "emBranco": 1,
+    "porTipo": {
+     "principal": "6/6",
+     "detalhe": "11/12",
+     "inferencia": "5/6"
+    },
+    "porTexto": [
+     "mensagem de WhatsApp: 3/4",
+     "e-mail: 4/4",
+     "avaliação: 4/4",
+     "instruções: 4/4",
+     "publicação em rede social ou fórum: 4/4",
+     "notícia: 3/4"
+    ],
+    "primeiraTentativaDescartada": 21
+   },
+   "escrita": {
+    "pontos": 7,
+    "de": 9,
+    "nativoEntende": 2,
+    "textos": [
+     {
+      "id": "Bw1",
+      "ingles": "you 'll come saturday at nine. go by way, if you go first by my house. please bring cookie and milk.",
+      "pontos": {
+       "A que horas chegar": true,
+       "Como ir até a casa": false,
+       "O que levar": true
+      },
+      "nativoEntende": true
+     },
+     {
+      "id": "Bw2",
+      "ingles": "i 'll come on friday. please, could you allow my room n't sound. do morning food all? thanks and answer please.",
+      "pontos": {
+       "A data da chegada": true,
+       "Pedido de um quarto silencioso": true,
+       "Pergunta sobre o café da manhã": false
+      },
+      "nativoEntende": false
+     },
+     {
+      "id": "Bw3",
+      "ingles": "soon i 'll go by town two week. i 'll go train, and i want play at beach. thanks please.",
+      "pontos": {
+       "Para onde vai": true,
+       "Como vai viajar": true,
+       "Uma coisa que quer fazer lá": true
+      },
+      "nativoEntende": true
+     }
+    ]
+   },
+   "palavrasApresentadas": 495,
+   "treinosEm90DiasDeCalendario": 90,
+   "textosExtrasLidos": 89
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": "1",
+  "itemId": "d17-write-01",
+  "attemptId": "a-01",
+  "status": "judged",
+  "targetObserved": false,
+  "meaningPreserved": true,
+  "factResults": [
+    {
+      "id": "f1",
+      "result": "met"
+    }
+  ],
+  "criticalError": null,
+  "levels": null,
+  "issues": [
+    {
+      "code": "TENSE_PAST",
+      "quote": "go",
+      "advicePt": "Use o passado de go."
+    }
+  ],
+  "feedbackPt": "A ideia está clara. A ação aconteceu ontem. Como fica go no passado?",
+  "suggestionEn": "I went to the office yesterday."
+}

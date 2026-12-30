@@ -1,0 +1,3376 @@
+{
+  "aviso": "Simulação sintética. Verifica o software, não a eficácia pedagógica. Nenhum dado é de um aluno real e nenhuma chamada foi feita ao Claude.",
+  "geradoEm": "2026-12-28T13:35:10.955Z",
+  "node": "v26.8.1",
+  "semente": 90,
+  "jornadas": [
+    {
+      "journey": "iniciante",
+      "report": {
+        "journey": "iniciante",
+        "label": "Iniciante com muita ajuda, Claude disponível",
+        "seed": 90,
+        "days": 90,
+        "from": "2026-01-05",
+        "to": "2026-05-23",
+        "seconds": 371,
+        "fingerprint": "c53cb281e7dc9db3",
+        "counts": {
+          "telas": 16120,
+          "pistas pedidas": 1361,
+          "itens gerados com texto de prova": 20,
+          "análises do professor": 90,
+          "retestes": 1,
+          "dias de calendário": 139,
+          "respostas": 2883,
+          "atividades geradas usadas": 6,
+          "pendentes no fim": 0,
+          "decisões de política": 166
+        },
+        "checks": [
+          {
+            "name": "ordinais",
+            "ok": true,
+            "measured": "90 ordinais únicos, do 1 ao 90",
+            "problems": []
+          },
+          {
+            "name": "fim do programa",
+            "ok": true,
+            "measured": "sem dia 91 em quatro datas seguintes; relatório acessível",
+            "problems": []
+          },
+          {
+            "name": "provas",
+            "ok": true,
+            "measured": "9 núcleos de 12 (6 de leitura e 6 de escrita)",
+            "problems": []
+          },
+          {
+            "name": "casos",
+            "ok": true,
+            "measured": "16 casos nos dias 1, 30, 60, 90",
+            "problems": []
+          },
+          {
+            "name": "teto por data",
+            "ok": true,
+            "measured": "maior data com 110 min ativos em 91 datas",
+            "problems": []
+          },
+          {
+            "name": "uma conclusão por data",
+            "ok": true,
+            "measured": "90 datas para 90 treinos",
+            "problems": []
+          },
+          {
+            "name": "manutenção",
+            "ok": true,
+            "measured": "0 revisões curtas, sem ordinal",
+            "problems": []
+          },
+          {
+            "name": "retomada",
+            "ok": true,
+            "measured": "0 interrupções; mesma sessão, questão e rascunho",
+            "problems": []
+          },
+          {
+            "name": "invariantes de estado",
+            "ok": true,
+            "measured": "2883 respostas, uma nota e uma evidência vigentes para cada",
+            "problems": []
+          },
+          {
+            "name": "erros internos",
+            "ok": true,
+            "measured": "nenhuma falha registrada pelo app",
+            "problems": []
+          },
+          {
+            "name": "fila até a cobertura",
+            "ok": true,
+            "measured": "2055 atividades de treino, nenhuma fila vazia",
+            "problems": []
+          },
+          {
+            "name": "revisões vencidas",
+            "ok": true,
+            "measured": "821 revisões; nenhum treino regular ignorou cartões vencidos",
+            "problems": []
+          },
+          {
+            "name": "reserva das provas",
+            "ok": true,
+            "measured": "2055 atividades comparadas com 402 frases reservadas",
+            "problems": []
+          },
+          {
+            "name": "vazamento em tela",
+            "ok": true,
+            "measured": "16120 telas sem gabarito, pista ou resultado de prova",
+            "problems": []
+          },
+          {
+            "name": "sem domínio artificial",
+            "ok": true,
+            "measured": "15 alvos com autonomia, todos com dois acertos próprios em famílias e datas diferentes",
+            "problems": []
+          },
+          {
+            "name": "partida a frio",
+            "ok": true,
+            "measured": "34 pares de comparação, nenhum antes do treino 8",
+            "problems": []
+          },
+          {
+            "name": "camada adaptativa",
+            "ok": true,
+            "measured": "166 decisões, zero falhas isoladas",
+            "problems": []
+          },
+          {
+            "name": "alvos pedidos",
+            "ok": true,
+            "measured": "224 de 224 em dois treinos ou mais",
+            "problems": []
+          },
+          {
+            "name": "palavras",
+            "ok": true,
+            "measured": "421 apresentadas e 380 consolidadas; 31 treinos sem palavra nova; 395 saídas por 14 dias; até 10 min; agenda refeita a partir das respostas",
+            "problems": []
+          },
+          {
+            "name": "leitura extra",
+            "ok": true,
+            "measured": "45 leituras depois do treino, 4 medições nos dias 2, 32, 62, 89",
+            "problems": []
+          },
+          {
+            "name": "professor",
+            "ok": true,
+            "measured": "90 análises prontas; habilidade inventada recusada; nenhum nome ou texto de prova enviado",
+            "problems": []
+          },
+          {
+            "name": "progresso recalculável",
+            "ok": true,
+            "measured": "2045 revisões e 226 cartões refeitos a partir das respostas",
+            "problems": []
+          }
+        ],
+        "steps": [
+          {
+            "day": 1,
+            "step": "getToday",
+            "n": 3,
+            "median": 0.5,
+            "p95": 2.5,
+            "max": 2.5,
+            "cpu": 0.8
+          },
+          {
+            "day": 1,
+            "step": "startOrResume",
+            "n": 1,
+            "median": 9,
+            "p95": 9,
+            "max": 9,
+            "cpu": 9.9
+          },
+          {
+            "day": 1,
+            "step": "submitAnswer",
+            "n": 31,
+            "median": 2.7,
+            "p95": 8.7,
+            "max": 12.2,
+            "cpu": 2.7
+          },
+          {
+            "day": 1,
+            "step": "answerWord",
+            "n": 24,
+            "median": 0.4,
+            "p95": 1,
+            "max": 2.6,
+            "cpu": 0.5
+          },
+          {
+            "day": 1,
+            "step": "nextItem",
+            "n": 24,
+            "median": 0.4,
+            "p95": 10,
+            "max": 11.6,
+            "cpu": 0.5
+          },
+          {
+            "day": 1,
+            "step": "requestHint",
+            "n": 8,
+            "median": 0.4,
+            "p95": 0.5,
+            "max": 0.5,
+            "cpu": 0.4
+          },
+          {
+            "day": 45,
+            "step": "getToday",
+            "n": 5,
+            "median": 38.1,
+            "p95": 116.9,
+            "max": 116.9,
+            "cpu": 37
+          },
+          {
+            "day": 45,
+            "step": "startOrResume",
+            "n": 2,
+            "median": 40.9,
+            "p95": 40.9,
+            "max": 40.9,
+            "cpu": 39.4
+          },
+          {
+            "day": 45,
+            "step": "submitAnswer",
+            "n": 29,
+            "median": 13,
+            "p95": 27.8,
+            "max": 109.6,
+            "cpu": 12.5
+          },
+          {
+            "day": 45,
+            "step": "answerWord",
+            "n": 59,
+            "median": 5.2,
+            "p95": 8,
+            "max": 10.6,
+            "cpu": 4.8
+          },
+          {
+            "day": 45,
+            "step": "nextItem",
+            "n": 76,
+            "median": 4.8,
+            "p95": 45.8,
+            "max": 74.2,
+            "cpu": 4.7
+          },
+          {
+            "day": 45,
+            "step": "requestHint",
+            "n": 12,
+            "median": 2.5,
+            "p95": 3,
+            "max": 3,
+            "cpu": 2.5
+          },
+          {
+            "day": 85,
+            "step": "getToday",
+            "n": 5,
+            "median": 115.1,
+            "p95": 170.3,
+            "max": 170.3,
+            "cpu": 95.9
+          },
+          {
+            "day": 85,
+            "step": "startOrResume",
+            "n": 2,
+            "median": 162.3,
+            "p95": 162.3,
+            "max": 162.3,
+            "cpu": 142.2
+          },
+          {
+            "day": 85,
+            "step": "answerWord",
+            "n": 62,
+            "median": 7.7,
+            "p95": 12.9,
+            "max": 128.3,
+            "cpu": 7.1
+          },
+          {
+            "day": 85,
+            "step": "nextItem",
+            "n": 86,
+            "median": 8.2,
+            "p95": 87.7,
+            "max": 1826.3,
+            "cpu": 7.1
+          },
+          {
+            "day": 85,
+            "step": "requestHint",
+            "n": 15,
+            "median": 4.1,
+            "p95": 8.1,
+            "max": 8.1,
+            "cpu": 4
+          },
+          {
+            "day": 85,
+            "step": "submitAnswer",
+            "n": 33,
+            "median": 28,
+            "p95": 38.5,
+            "max": 38.5,
+            "cpu": 25
+          }
+        ],
+        "offers": [
+          {
+            "day": 1,
+            "track": "diagnostic",
+            "session": 80.3,
+            "minutes": 15
+          },
+          {
+            "day": 2,
+            "track": "normal",
+            "session": 63.6,
+            "minutes": 15
+          },
+          {
+            "day": 3,
+            "track": "normal",
+            "session": 73.5,
+            "minutes": 15
+          },
+          {
+            "day": 4,
+            "track": "intensive",
+            "session": 90.8,
+            "minutes": 15
+          },
+          {
+            "day": 5,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 6,
+            "track": "intensive",
+            "session": 59.4,
+            "minutes": 15
+          },
+          {
+            "day": 7,
+            "track": "intermediate",
+            "session": 79.6,
+            "minutes": 15
+          },
+          {
+            "day": 8,
+            "track": "normal",
+            "session": 79.6,
+            "minutes": 15
+          },
+          {
+            "day": 9,
+            "track": "normal",
+            "session": 80.1,
+            "minutes": 15
+          },
+          {
+            "day": 10,
+            "track": "intensive",
+            "session": 96.9,
+            "minutes": 13
+          },
+          {
+            "day": 11,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 12,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 13,
+            "track": "intensive",
+            "session": 97.1,
+            "minutes": 12
+          },
+          {
+            "day": 14,
+            "track": "intermediate",
+            "session": 83.3,
+            "minutes": 15
+          },
+          {
+            "day": 15,
+            "track": "intensive",
+            "session": 95,
+            "minutes": 14
+          },
+          {
+            "day": 16,
+            "track": "intensive",
+            "session": 95.5,
+            "minutes": 14
+          },
+          {
+            "day": 17,
+            "track": "intensive",
+            "session": 95.3,
+            "minutes": 14
+          },
+          {
+            "day": 18,
+            "track": "intensive",
+            "session": 99.7,
+            "minutes": 10
+          },
+          {
+            "day": 19,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 13
+          },
+          {
+            "day": 20,
+            "track": "intensive",
+            "session": 97.3,
+            "minutes": 12
+          },
+          {
+            "day": 21,
+            "track": "intermediate",
+            "session": 84.5,
+            "minutes": 25
+          },
+          {
+            "day": 22,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 23,
+            "track": "intensive",
+            "session": 94.6,
+            "minutes": 15
+          },
+          {
+            "day": 24,
+            "track": "intensive",
+            "session": 95.2,
+            "minutes": 14
+          },
+          {
+            "day": 25,
+            "track": "intensive",
+            "session": 95.7,
+            "minutes": 14
+          },
+          {
+            "day": 26,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 14
+          },
+          {
+            "day": 27,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 28,
+            "track": "intensive",
+            "session": 98.4,
+            "minutes": 11
+          },
+          {
+            "day": 29,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 30,
+            "track": "milestone",
+            "session": 56.3,
+            "minutes": 30
+          },
+          {
+            "day": 31,
+            "track": "intensive",
+            "session": 96.4,
+            "minutes": 13
+          },
+          {
+            "day": 32,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 33,
+            "track": "intensive",
+            "session": 96.4,
+            "minutes": 13
+          },
+          {
+            "day": 34,
+            "track": "intensive",
+            "session": 94.5,
+            "minutes": 15
+          },
+          {
+            "day": 35,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 14
+          },
+          {
+            "day": 36,
+            "track": "intensive",
+            "session": 95,
+            "minutes": 15
+          },
+          {
+            "day": 37,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 38,
+            "track": "intensive",
+            "session": 82.6,
+            "minutes": 27
+          },
+          {
+            "day": 39,
+            "track": "normal",
+            "session": 75.8,
+            "minutes": 30
+          },
+          {
+            "day": 40,
+            "track": "normal",
+            "session": 84.6,
+            "minutes": 25
+          },
+          {
+            "day": 41,
+            "track": "intensive",
+            "session": 96.1,
+            "minutes": 13
+          },
+          {
+            "day": 42,
+            "track": "intensive",
+            "session": 98.1,
+            "minutes": 11
+          },
+          {
+            "day": 43,
+            "track": "intensive",
+            "session": 96.5,
+            "minutes": 13
+          },
+          {
+            "day": 44,
+            "track": "intensive",
+            "session": 98.8,
+            "minutes": 11
+          },
+          {
+            "day": 45,
+            "track": "intermediate",
+            "session": 82.8,
+            "minutes": 27
+          },
+          {
+            "day": 46,
+            "track": "intensive",
+            "session": 96.6,
+            "minutes": 13
+          },
+          {
+            "day": 47,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 48,
+            "track": "intensive",
+            "session": 96.5,
+            "minutes": 13
+          },
+          {
+            "day": 49,
+            "track": "intensive",
+            "session": 95.3,
+            "minutes": 14
+          },
+          {
+            "day": 50,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 51,
+            "track": "intensive",
+            "session": 96.5,
+            "minutes": 13
+          },
+          {
+            "day": 52,
+            "track": "intensive",
+            "session": 96.1,
+            "minutes": 13
+          },
+          {
+            "day": 53,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 54,
+            "track": "intensive",
+            "session": 56.9,
+            "minutes": 30
+          },
+          {
+            "day": 55,
+            "track": "normal",
+            "session": 76,
+            "minutes": 30
+          },
+          {
+            "day": 56,
+            "track": "normal",
+            "session": 83.4,
+            "minutes": 26
+          },
+          {
+            "day": 57,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 58,
+            "track": "intensive",
+            "session": 96.4,
+            "minutes": 13
+          },
+          {
+            "day": 59,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 60,
+            "track": "milestone",
+            "session": 56.6,
+            "minutes": 30
+          },
+          {
+            "day": 61,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 62,
+            "track": "intensive",
+            "session": 96.7,
+            "minutes": 13
+          },
+          {
+            "day": 63,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 64,
+            "track": "intensive",
+            "session": 99,
+            "minutes": 11
+          },
+          {
+            "day": 65,
+            "track": "intensive",
+            "session": 100.1,
+            "minutes": 9
+          },
+          {
+            "day": 66,
+            "track": "intensive",
+            "session": 67.2,
+            "minutes": 30
+          },
+          {
+            "day": 67,
+            "track": "normal",
+            "session": 77.4,
+            "minutes": 30
+          },
+          {
+            "day": 68,
+            "track": "normal",
+            "session": 81.4,
+            "minutes": 28
+          },
+          {
+            "day": 69,
+            "track": "intensive",
+            "session": 97.4,
+            "minutes": 12
+          },
+          {
+            "day": 70,
+            "track": "intensive",
+            "session": 98.2,
+            "minutes": 11
+          },
+          {
+            "day": 71,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 72,
+            "track": "intensive",
+            "session": 96.5,
+            "minutes": 13
+          },
+          {
+            "day": 73,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 74,
+            "track": "intensive",
+            "session": 94.6,
+            "minutes": 15
+          },
+          {
+            "day": 75,
+            "track": "intermediate",
+            "session": 83.3,
+            "minutes": 26
+          },
+          {
+            "day": 76,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 77,
+            "track": "intensive",
+            "session": 96.7,
+            "minutes": 13
+          },
+          {
+            "day": 78,
+            "track": "intensive",
+            "session": 97.7,
+            "minutes": 12
+          },
+          {
+            "day": 79,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 80,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 81,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 14
+          },
+          {
+            "day": 82,
+            "track": "intensive",
+            "session": 97.1,
+            "minutes": 12
+          },
+          {
+            "day": 83,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 84,
+            "track": "intensive",
+            "session": 96.8,
+            "minutes": 13
+          },
+          {
+            "day": 85,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 86,
+            "track": "intensive",
+            "session": 96.4,
+            "minutes": 13
+          },
+          {
+            "day": 87,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 88,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 89,
+            "track": "intensive",
+            "session": 97.2,
+            "minutes": 12
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "journey": "offline",
+      "report": {
+        "journey": "offline",
+        "label": "Acerta cedo, sem conexão do primeiro ao último dia",
+        "seed": 90,
+        "days": 90,
+        "from": "2026-02-02",
+        "to": "2026-05-21",
+        "seconds": 347,
+        "fingerprint": "2c876c5d79fb2c37",
+        "counts": {
+          "telas": 15927,
+          "dias de calendário": 109,
+          "respostas": 3267,
+          "atividades geradas usadas": 0,
+          "pendentes no fim": 82,
+          "decisões de política": 166
+        },
+        "checks": [
+          {
+            "name": "ordinais",
+            "ok": true,
+            "measured": "90 ordinais únicos, do 1 ao 90",
+            "problems": []
+          },
+          {
+            "name": "fim do programa",
+            "ok": true,
+            "measured": "sem dia 91 em quatro datas seguintes; relatório acessível",
+            "problems": []
+          },
+          {
+            "name": "provas",
+            "ok": true,
+            "measured": "9 núcleos de 12 (6 de leitura e 6 de escrita)",
+            "problems": []
+          },
+          {
+            "name": "casos",
+            "ok": true,
+            "measured": "16 casos nos dias 1, 30, 60, 90",
+            "problems": []
+          },
+          {
+            "name": "teto por data",
+            "ok": true,
+            "measured": "maior data com 110 min ativos em 90 datas",
+            "problems": []
+          },
+          {
+            "name": "uma conclusão por data",
+            "ok": true,
+            "measured": "90 datas para 90 treinos",
+            "problems": []
+          },
+          {
+            "name": "manutenção",
+            "ok": true,
+            "measured": "0 revisões curtas, sem ordinal",
+            "problems": []
+          },
+          {
+            "name": "retomada",
+            "ok": true,
+            "measured": "0 interrupções; mesma sessão, questão e rascunho",
+            "problems": []
+          },
+          {
+            "name": "invariantes de estado",
+            "ok": true,
+            "measured": "3267 respostas, uma nota e uma evidência vigentes para cada",
+            "problems": []
+          },
+          {
+            "name": "erros internos",
+            "ok": true,
+            "measured": "nenhuma falha registrada pelo app",
+            "problems": []
+          },
+          {
+            "name": "fila até a cobertura",
+            "ok": true,
+            "measured": "3039 atividades de treino, nenhuma fila vazia",
+            "problems": []
+          },
+          {
+            "name": "revisões vencidas",
+            "ok": true,
+            "measured": "441 revisões; nenhum treino regular ignorou cartões vencidos",
+            "problems": []
+          },
+          {
+            "name": "reserva das provas",
+            "ok": true,
+            "measured": "3039 atividades comparadas com 402 frases reservadas",
+            "problems": []
+          },
+          {
+            "name": "vazamento em tela",
+            "ok": true,
+            "measured": "15927 telas sem gabarito, pista ou resultado de prova",
+            "problems": []
+          },
+          {
+            "name": "sem domínio artificial",
+            "ok": true,
+            "measured": "217 alvos com autonomia, todos com dois acertos próprios em famílias e datas diferentes",
+            "problems": []
+          },
+          {
+            "name": "partida a frio",
+            "ok": true,
+            "measured": "118 pares de comparação, nenhum antes do treino 8",
+            "problems": []
+          },
+          {
+            "name": "camada adaptativa",
+            "ok": true,
+            "measured": "166 decisões, zero falhas isoladas",
+            "problems": []
+          },
+          {
+            "name": "alvos pedidos",
+            "ok": true,
+            "measured": "224 de 224 em dois treinos ou mais",
+            "problems": []
+          },
+          {
+            "name": "palavras",
+            "ok": true,
+            "measured": "909 apresentadas e 704 consolidadas; 4 treinos sem palavra nova; 0 saídas por 14 dias; até 10 min; agenda refeita a partir das respostas",
+            "problems": []
+          },
+          {
+            "name": "leitura extra",
+            "ok": true,
+            "measured": "89 leituras depois do treino, 4 medições nos dias 2, 32, 62, 89",
+            "problems": []
+          },
+          {
+            "name": "progresso recalculável",
+            "ok": true,
+            "measured": "2930 revisões e 226 cartões refeitos a partir das respostas",
+            "problems": []
+          },
+          {
+            "name": "sem conexão",
+            "ok": true,
+            "measured": "zero chamadas ao provedor",
+            "problems": []
+          }
+        ],
+        "steps": [
+          {
+            "day": 1,
+            "step": "getToday",
+            "n": 3,
+            "median": 0.4,
+            "p95": 2.5,
+            "max": 2.5,
+            "cpu": 0.6
+          },
+          {
+            "day": 1,
+            "step": "startOrResume",
+            "n": 1,
+            "median": 9.9,
+            "p95": 9.9,
+            "max": 9.9,
+            "cpu": 10.7
+          },
+          {
+            "day": 1,
+            "step": "submitAnswer",
+            "n": 34,
+            "median": 2.7,
+            "p95": 8.8,
+            "max": 10.9,
+            "cpu": 2.9
+          },
+          {
+            "day": 1,
+            "step": "answerWord",
+            "n": 24,
+            "median": 0.4,
+            "p95": 0.8,
+            "max": 1.2,
+            "cpu": 0.5
+          },
+          {
+            "day": 1,
+            "step": "nextItem",
+            "n": 27,
+            "median": 0.7,
+            "p95": 5.1,
+            "max": 11.4,
+            "cpu": 0.7
+          },
+          {
+            "day": 45,
+            "step": "getToday",
+            "n": 5,
+            "median": 29.9,
+            "p95": 92.9,
+            "max": 92.9,
+            "cpu": 28.3
+          },
+          {
+            "day": 45,
+            "step": "startOrResume",
+            "n": 2,
+            "median": 58,
+            "p95": 58,
+            "max": 58,
+            "cpu": 44
+          },
+          {
+            "day": 45,
+            "step": "submitAnswer",
+            "n": 36,
+            "median": 14.4,
+            "p95": 23.9,
+            "max": 74.1,
+            "cpu": 14
+          },
+          {
+            "day": 45,
+            "step": "answerWord",
+            "n": 59,
+            "median": 3.4,
+            "p95": 6.3,
+            "max": 10.1,
+            "cpu": 3.3
+          },
+          {
+            "day": 45,
+            "step": "nextItem",
+            "n": 83,
+            "median": 3.5,
+            "p95": 50.5,
+            "max": 69,
+            "cpu": 3.2
+          },
+          {
+            "day": 85,
+            "step": "getToday",
+            "n": 5,
+            "median": 67.9,
+            "p95": 119.3,
+            "max": 119.3,
+            "cpu": 61.1
+          },
+          {
+            "day": 85,
+            "step": "startOrResume",
+            "n": 2,
+            "median": 119.3,
+            "p95": 119.3,
+            "max": 119.3,
+            "cpu": 107.3
+          },
+          {
+            "day": 85,
+            "step": "answerWord",
+            "n": 62,
+            "median": 4.9,
+            "p95": 7.2,
+            "max": 10.3,
+            "cpu": 4.6
+          },
+          {
+            "day": 85,
+            "step": "nextItem",
+            "n": 92,
+            "median": 5.8,
+            "p95": 122,
+            "max": 1654.6,
+            "cpu": 5.1
+          },
+          {
+            "day": 85,
+            "step": "submitAnswer",
+            "n": 38,
+            "median": 36.5,
+            "p95": 48.8,
+            "max": 51.6,
+            "cpu": 29.7
+          }
+        ],
+        "offers": [
+          {
+            "day": 1,
+            "track": "diagnostic",
+            "session": 71.4,
+            "minutes": 15
+          },
+          {
+            "day": 2,
+            "track": "normal",
+            "session": 56.8,
+            "minutes": 15
+          },
+          {
+            "day": 3,
+            "track": "normal",
+            "session": 58.1,
+            "minutes": 15
+          },
+          {
+            "day": 4,
+            "track": "intensive",
+            "session": 74.5,
+            "minutes": 15
+          },
+          {
+            "day": 5,
+            "track": "intensive",
+            "session": 74.1,
+            "minutes": 15
+          },
+          {
+            "day": 6,
+            "track": "intensive",
+            "session": 73.1,
+            "minutes": 15
+          },
+          {
+            "day": 7,
+            "track": "intermediate",
+            "session": 81.9,
+            "minutes": 15
+          },
+          {
+            "day": 8,
+            "track": "intensive",
+            "session": 72.6,
+            "minutes": 15
+          },
+          {
+            "day": 9,
+            "track": "intensive",
+            "session": 73.3,
+            "minutes": 15
+          },
+          {
+            "day": 10,
+            "track": "intensive",
+            "session": 76.3,
+            "minutes": 15
+          },
+          {
+            "day": 11,
+            "track": "intensive",
+            "session": 73.3,
+            "minutes": 15
+          },
+          {
+            "day": 12,
+            "track": "intensive",
+            "session": 79.3,
+            "minutes": 15
+          },
+          {
+            "day": 13,
+            "track": "intensive",
+            "session": 76.2,
+            "minutes": 15
+          },
+          {
+            "day": 14,
+            "track": "intermediate",
+            "session": 83.1,
+            "minutes": 15
+          },
+          {
+            "day": 15,
+            "track": "intensive",
+            "session": 78.6,
+            "minutes": 30
+          },
+          {
+            "day": 16,
+            "track": "intensive",
+            "session": 77.3,
+            "minutes": 30
+          },
+          {
+            "day": 17,
+            "track": "intensive",
+            "session": 76.9,
+            "minutes": 30
+          },
+          {
+            "day": 18,
+            "track": "intensive",
+            "session": 77.2,
+            "minutes": 30
+          },
+          {
+            "day": 19,
+            "track": "intensive",
+            "session": 89,
+            "minutes": 20
+          },
+          {
+            "day": 20,
+            "track": "intensive",
+            "session": 83.9,
+            "minutes": 26
+          },
+          {
+            "day": 21,
+            "track": "intermediate",
+            "session": 81.2,
+            "minutes": 28
+          },
+          {
+            "day": 22,
+            "track": "intensive",
+            "session": 80.2,
+            "minutes": 29
+          },
+          {
+            "day": 23,
+            "track": "intensive",
+            "session": 85.5,
+            "minutes": 24
+          },
+          {
+            "day": 24,
+            "track": "intensive",
+            "session": 84.8,
+            "minutes": 25
+          },
+          {
+            "day": 25,
+            "track": "intensive",
+            "session": 78.7,
+            "minutes": 30
+          },
+          {
+            "day": 26,
+            "track": "intensive",
+            "session": 87.8,
+            "minutes": 22
+          },
+          {
+            "day": 27,
+            "track": "intensive",
+            "session": 81.8,
+            "minutes": 28
+          },
+          {
+            "day": 28,
+            "track": "intensive",
+            "session": 82.2,
+            "minutes": 27
+          },
+          {
+            "day": 29,
+            "track": "intensive",
+            "session": 76,
+            "minutes": 30
+          },
+          {
+            "day": 30,
+            "track": "milestone",
+            "session": 49,
+            "minutes": 30
+          },
+          {
+            "day": 31,
+            "track": "intensive",
+            "session": 95.5,
+            "minutes": 14
+          },
+          {
+            "day": 32,
+            "track": "intensive",
+            "session": 97,
+            "minutes": 13
+          },
+          {
+            "day": 33,
+            "track": "intensive",
+            "session": 96.4,
+            "minutes": 13
+          },
+          {
+            "day": 34,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 35,
+            "track": "intensive",
+            "session": 94.6,
+            "minutes": 15
+          },
+          {
+            "day": 36,
+            "track": "intensive",
+            "session": 95.2,
+            "minutes": 14
+          },
+          {
+            "day": 37,
+            "track": "intensive",
+            "session": 95.7,
+            "minutes": 14
+          },
+          {
+            "day": 38,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 39,
+            "track": "intensive",
+            "session": 92.9,
+            "minutes": 17
+          },
+          {
+            "day": 40,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 41,
+            "track": "intensive",
+            "session": 92.1,
+            "minutes": 17
+          },
+          {
+            "day": 42,
+            "track": "intensive",
+            "session": 90.2,
+            "minutes": 19
+          },
+          {
+            "day": 43,
+            "track": "intensive",
+            "session": 88.6,
+            "minutes": 21
+          },
+          {
+            "day": 44,
+            "track": "intensive",
+            "session": 90.5,
+            "minutes": 19
+          },
+          {
+            "day": 45,
+            "track": "intermediate",
+            "session": 82.7,
+            "minutes": 27
+          },
+          {
+            "day": 46,
+            "track": "intensive",
+            "session": 96.6,
+            "minutes": 13
+          },
+          {
+            "day": 47,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 48,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 14
+          },
+          {
+            "day": 49,
+            "track": "intensive",
+            "session": 93,
+            "minutes": 17
+          },
+          {
+            "day": 50,
+            "track": "intensive",
+            "session": 95.7,
+            "minutes": 14
+          },
+          {
+            "day": 51,
+            "track": "intensive",
+            "session": 95.5,
+            "minutes": 14
+          },
+          {
+            "day": 52,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 53,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 54,
+            "track": "intensive",
+            "session": 95.3,
+            "minutes": 14
+          },
+          {
+            "day": 55,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 56,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 57,
+            "track": "intensive",
+            "session": 95.2,
+            "minutes": 14
+          },
+          {
+            "day": 58,
+            "track": "intensive",
+            "session": 93.6,
+            "minutes": 16
+          },
+          {
+            "day": 59,
+            "track": "intensive",
+            "session": 94.5,
+            "minutes": 15
+          },
+          {
+            "day": 60,
+            "track": "milestone",
+            "session": 48.1,
+            "minutes": 30
+          },
+          {
+            "day": 61,
+            "track": "intensive",
+            "session": 94.4,
+            "minutes": 15
+          },
+          {
+            "day": 62,
+            "track": "intensive",
+            "session": 94.8,
+            "minutes": 15
+          },
+          {
+            "day": 63,
+            "track": "intensive",
+            "session": 96.1,
+            "minutes": 13
+          },
+          {
+            "day": 64,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 65,
+            "track": "intensive",
+            "session": 93.7,
+            "minutes": 16
+          },
+          {
+            "day": 66,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 67,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 68,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 69,
+            "track": "intensive",
+            "session": 93,
+            "minutes": 17
+          },
+          {
+            "day": 70,
+            "track": "intensive",
+            "session": 95.5,
+            "minutes": 14
+          },
+          {
+            "day": 71,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 72,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 73,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 74,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 75,
+            "track": "intermediate",
+            "session": 82.1,
+            "minutes": 27
+          },
+          {
+            "day": 76,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 14
+          },
+          {
+            "day": 77,
+            "track": "intensive",
+            "session": 95.5,
+            "minutes": 14
+          },
+          {
+            "day": 78,
+            "track": "intensive",
+            "session": 93.4,
+            "minutes": 16
+          },
+          {
+            "day": 79,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 14
+          },
+          {
+            "day": 80,
+            "track": "intensive",
+            "session": 95.7,
+            "minutes": 14
+          },
+          {
+            "day": 81,
+            "track": "intensive",
+            "session": 93.6,
+            "minutes": 16
+          },
+          {
+            "day": 82,
+            "track": "intensive",
+            "session": 94.8,
+            "minutes": 15
+          },
+          {
+            "day": 83,
+            "track": "intensive",
+            "session": 87.8,
+            "minutes": 22
+          },
+          {
+            "day": 84,
+            "track": "intensive",
+            "session": 92.9,
+            "minutes": 17
+          },
+          {
+            "day": 85,
+            "track": "intensive",
+            "session": 90.8,
+            "minutes": 19
+          },
+          {
+            "day": 86,
+            "track": "intensive",
+            "session": 92.5,
+            "minutes": 17
+          },
+          {
+            "day": 87,
+            "track": "intensive",
+            "session": 90.5,
+            "minutes": 19
+          },
+          {
+            "day": 88,
+            "track": "intensive",
+            "session": 83.6,
+            "minutes": 26
+          },
+          {
+            "day": 89,
+            "track": "intensive",
+            "session": 95.7,
+            "minutes": 14
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "journey": "interrupcoes",
+      "report": {
+        "journey": "interrupcoes",
+        "label": "Faltas, pausas, manutenção, suspensões e quedas",
+        "seed": 90,
+        "days": 90,
+        "from": "2026-01-07",
+        "to": "2026-08-23",
+        "seconds": 435,
+        "fingerprint": "906fd52ef34ab13f",
+        "counts": {
+          "telas": 18537,
+          "interrupção: saída": 10,
+          "saídas e reaberturas": 10,
+          "itens gerados com texto de prova": 23,
+          "análises do professor": 83,
+          "interrupção: pausa": 10,
+          "interrupção: sono": 10,
+          "interrupção: janela": 10,
+          "interrupção: ociosidade": 10,
+          "interrupção: amanhã": 10,
+          "interrupção: queda na correção": 9,
+          "quedas e reaberturas": 29,
+          "interrupção: queda após envio": 10,
+          "manutenções": 20,
+          "interrupção: queda": 10,
+          "treinos iniciados perto da meia-noite": 6,
+          "retomadas da conta": 2,
+          "dias de calendário": 229,
+          "respostas": 3412,
+          "atividades geradas usadas": 12,
+          "pendentes no fim": 0,
+          "decisões de política": 166
+        },
+        "checks": [
+          {
+            "name": "ordinais",
+            "ok": true,
+            "measured": "90 ordinais únicos, do 1 ao 90",
+            "problems": []
+          },
+          {
+            "name": "fim do programa",
+            "ok": true,
+            "measured": "sem dia 91 em quatro datas seguintes; relatório acessível",
+            "problems": []
+          },
+          {
+            "name": "provas",
+            "ok": true,
+            "measured": "9 núcleos de 12 (6 de leitura e 6 de escrita)",
+            "problems": []
+          },
+          {
+            "name": "casos",
+            "ok": true,
+            "measured": "16 casos nos dias 1, 30, 60, 90",
+            "problems": []
+          },
+          {
+            "name": "teto por data",
+            "ok": true,
+            "measured": "maior data com 110 min ativos em 125 datas",
+            "problems": []
+          },
+          {
+            "name": "uma conclusão por data",
+            "ok": true,
+            "measured": "90 datas para 90 treinos",
+            "problems": []
+          },
+          {
+            "name": "manutenção",
+            "ok": true,
+            "measured": "20 revisões curtas, sem ordinal",
+            "problems": []
+          },
+          {
+            "name": "retomada",
+            "ok": true,
+            "measured": "128 interrupções; mesma sessão, questão e rascunho",
+            "problems": []
+          },
+          {
+            "name": "invariantes de estado",
+            "ok": true,
+            "measured": "3412 respostas, uma nota e uma evidência vigentes para cada",
+            "problems": []
+          },
+          {
+            "name": "erros internos",
+            "ok": true,
+            "measured": "nenhuma falha registrada pelo app",
+            "problems": []
+          },
+          {
+            "name": "fila até a cobertura",
+            "ok": true,
+            "measured": "2561 atividades de treino, nenhuma fila vazia",
+            "problems": []
+          },
+          {
+            "name": "revisões vencidas",
+            "ok": true,
+            "measured": "950 revisões; nenhum treino regular ignorou cartões vencidos",
+            "problems": []
+          },
+          {
+            "name": "reserva das provas",
+            "ok": true,
+            "measured": "2561 atividades comparadas com 402 frases reservadas",
+            "problems": []
+          },
+          {
+            "name": "vazamento em tela",
+            "ok": true,
+            "measured": "18537 telas sem gabarito, pista ou resultado de prova",
+            "problems": []
+          },
+          {
+            "name": "sem domínio artificial",
+            "ok": true,
+            "measured": "105 alvos com autonomia, todos com dois acertos próprios em famílias e datas diferentes",
+            "problems": []
+          },
+          {
+            "name": "partida a frio",
+            "ok": true,
+            "measured": "88 pares de comparação, nenhum antes do treino 8",
+            "problems": []
+          },
+          {
+            "name": "camada adaptativa",
+            "ok": true,
+            "measured": "166 decisões, zero falhas isoladas",
+            "problems": []
+          },
+          {
+            "name": "alvos pedidos",
+            "ok": true,
+            "measured": "224 de 224 em dois treinos ou mais",
+            "problems": []
+          },
+          {
+            "name": "palavras",
+            "ok": true,
+            "measured": "575 apresentadas e 537 consolidadas; 27 treinos sem palavra nova; 166 saídas por 14 dias; até 10 min; agenda refeita a partir das respostas",
+            "problems": []
+          },
+          {
+            "name": "leitura extra",
+            "ok": true,
+            "measured": "34 leituras depois do treino, 4 medições nos dias 2, 32, 62, 89",
+            "problems": []
+          },
+          {
+            "name": "professor",
+            "ok": true,
+            "measured": "83 análises prontas; habilidade inventada recusada; nenhum nome ou texto de prova enviado",
+            "problems": []
+          },
+          {
+            "name": "progresso recalculável",
+            "ok": true,
+            "measured": "2468 revisões e 226 cartões refeitos a partir das respostas",
+            "problems": []
+          }
+        ],
+        "steps": [
+          {
+            "day": 1,
+            "step": "getToday",
+            "n": 4,
+            "median": 0.8,
+            "p95": 3.4,
+            "max": 3.4,
+            "cpu": 0.9
+          },
+          {
+            "day": 1,
+            "step": "startOrResume",
+            "n": 2,
+            "median": 8.8,
+            "p95": 8.8,
+            "max": 8.8,
+            "cpu": 9.5
+          },
+          {
+            "day": 1,
+            "step": "submitAnswer",
+            "n": 34,
+            "median": 2.9,
+            "p95": 9,
+            "max": 11.9,
+            "cpu": 3
+          },
+          {
+            "day": 1,
+            "step": "answerWord",
+            "n": 24,
+            "median": 0.4,
+            "p95": 1.1,
+            "max": 1.3,
+            "cpu": 0.6
+          },
+          {
+            "day": 1,
+            "step": "nextItem",
+            "n": 27,
+            "median": 0.6,
+            "p95": 9.6,
+            "max": 10.5,
+            "cpu": 0.8
+          },
+          {
+            "day": 45,
+            "step": "getToday",
+            "n": 14,
+            "median": 40.5,
+            "p95": 95.4,
+            "max": 95.4,
+            "cpu": 35.9
+          },
+          {
+            "day": 45,
+            "step": "startOrResume",
+            "n": 7,
+            "median": 15.1,
+            "p95": 55.2,
+            "max": 55.2,
+            "cpu": 14
+          },
+          {
+            "day": 45,
+            "step": "answerWord",
+            "n": 111,
+            "median": 3.5,
+            "p95": 6,
+            "max": 7.1,
+            "cpu": 3.4
+          },
+          {
+            "day": 45,
+            "step": "nextItem",
+            "n": 138,
+            "median": 3.9,
+            "p95": 68.1,
+            "max": 130.9,
+            "cpu": 3.8
+          },
+          {
+            "day": 45,
+            "step": "submitAnswer",
+            "n": 47,
+            "median": 10.9,
+            "p95": 19.2,
+            "max": 91.9,
+            "cpu": 4.8
+          },
+          {
+            "day": 85,
+            "step": "getToday",
+            "n": 6,
+            "median": 72.2,
+            "p95": 117.1,
+            "max": 117.1,
+            "cpu": 73.8
+          },
+          {
+            "day": 85,
+            "step": "startOrResume",
+            "n": 3,
+            "median": 4.1,
+            "p95": 115.5,
+            "max": 115.5,
+            "cpu": 4.1
+          },
+          {
+            "day": 85,
+            "step": "answerWord",
+            "n": 63,
+            "median": 4.2,
+            "p95": 4.8,
+            "max": 5.3,
+            "cpu": 4.2
+          },
+          {
+            "day": 85,
+            "step": "nextItem",
+            "n": 87,
+            "median": 4.4,
+            "p95": 87.1,
+            "max": 1372.4,
+            "cpu": 4.4
+          },
+          {
+            "day": 85,
+            "step": "submitAnswer",
+            "n": 37,
+            "median": 20.2,
+            "p95": 24.8,
+            "max": 25,
+            "cpu": 20.2
+          }
+        ],
+        "offers": [
+          {
+            "day": 1,
+            "track": "diagnostic",
+            "session": 75.7,
+            "minutes": 15
+          },
+          {
+            "day": 2,
+            "track": "normal",
+            "session": 67.3,
+            "minutes": 15
+          },
+          {
+            "day": 3,
+            "track": "normal",
+            "session": 73.7,
+            "minutes": 15
+          },
+          {
+            "day": 4,
+            "track": "intensive",
+            "session": 79.4,
+            "minutes": 15
+          },
+          {
+            "day": 5,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 6,
+            "track": "intensive",
+            "session": 95.5,
+            "minutes": 15
+          },
+          {
+            "day": 7,
+            "track": "intermediate",
+            "session": 82.4,
+            "minutes": 15
+          },
+          {
+            "day": 8,
+            "track": "intensive",
+            "session": 90.6,
+            "minutes": 15
+          },
+          {
+            "day": 9,
+            "track": "intensive",
+            "session": 96.8,
+            "minutes": 13
+          },
+          {
+            "day": 10,
+            "track": "intensive",
+            "session": 98.7,
+            "minutes": 11
+          },
+          {
+            "day": 11,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 12,
+            "track": "intensive",
+            "session": 98.4,
+            "minutes": 11
+          },
+          {
+            "day": 13,
+            "track": "intensive",
+            "session": 96.4,
+            "minutes": 15
+          },
+          {
+            "day": 14,
+            "track": "intermediate",
+            "session": 84.6,
+            "minutes": 15
+          },
+          {
+            "day": 15,
+            "track": "intensive",
+            "session": 98.9,
+            "minutes": 17
+          },
+          {
+            "day": 16,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 17,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 18,
+            "track": "intensive",
+            "session": 96.1,
+            "minutes": 13
+          },
+          {
+            "day": 19,
+            "track": "intensive",
+            "session": 98.7,
+            "minutes": 11
+          },
+          {
+            "day": 20,
+            "track": "intensive",
+            "session": 96.9,
+            "minutes": 13
+          },
+          {
+            "day": 21,
+            "track": "intermediate",
+            "session": 83.1,
+            "minutes": 26
+          },
+          {
+            "day": 22,
+            "track": "intensive",
+            "session": 96.4,
+            "minutes": 13
+          },
+          {
+            "day": 23,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 24,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 22
+          },
+          {
+            "day": 25,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 26,
+            "track": "intensive",
+            "session": 96.3,
+            "minutes": 30
+          },
+          {
+            "day": 27,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 28,
+            "track": "intensive",
+            "session": 95,
+            "minutes": 15
+          },
+          {
+            "day": 29,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 30,
+            "track": "milestone",
+            "session": 50.9,
+            "minutes": 30
+          },
+          {
+            "day": 31,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 14
+          },
+          {
+            "day": 32,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 33,
+            "track": "intensive",
+            "session": 96.1,
+            "minutes": 23
+          },
+          {
+            "day": 34,
+            "track": "intensive",
+            "session": 95.5,
+            "minutes": 14
+          },
+          {
+            "day": 35,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 36,
+            "track": "intensive",
+            "session": 99.1,
+            "minutes": 10
+          },
+          {
+            "day": 37,
+            "track": "intensive",
+            "session": 96.5,
+            "minutes": 13
+          },
+          {
+            "day": 38,
+            "track": "intensive",
+            "session": 96.6,
+            "minutes": 13
+          },
+          {
+            "day": 39,
+            "track": "intensive",
+            "session": 96.6,
+            "minutes": 23
+          },
+          {
+            "day": 40,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 41,
+            "track": "intensive",
+            "session": 94.4,
+            "minutes": 15
+          },
+          {
+            "day": 42,
+            "track": "intensive",
+            "session": 94.6,
+            "minutes": 25
+          },
+          {
+            "day": 43,
+            "track": "intensive",
+            "session": 96.1,
+            "minutes": 13
+          },
+          {
+            "day": 44,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 45,
+            "track": "intermediate",
+            "session": 81.3,
+            "minutes": 28
+          },
+          {
+            "day": 46,
+            "track": "intensive",
+            "session": 97.9,
+            "minutes": 12
+          },
+          {
+            "day": 47,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 48,
+            "track": "intensive",
+            "session": 96.5,
+            "minutes": 13
+          },
+          {
+            "day": 49,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 50,
+            "track": "intensive",
+            "session": 94.6,
+            "minutes": 15
+          },
+          {
+            "day": 51,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 25
+          },
+          {
+            "day": 52,
+            "track": "intensive",
+            "session": 98,
+            "minutes": 30
+          },
+          {
+            "day": 53,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 54,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 55,
+            "track": "intensive",
+            "session": 95.7,
+            "minutes": 14
+          },
+          {
+            "day": 56,
+            "track": "intensive",
+            "session": 95,
+            "minutes": 15
+          },
+          {
+            "day": 57,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 58,
+            "track": "intensive",
+            "session": 96.7,
+            "minutes": 13
+          },
+          {
+            "day": 59,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 60,
+            "track": "milestone",
+            "session": 52.2,
+            "minutes": 30
+          },
+          {
+            "day": 61,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 62,
+            "track": "intensive",
+            "session": 96.3,
+            "minutes": 13
+          },
+          {
+            "day": 63,
+            "track": "intensive",
+            "session": 98.5,
+            "minutes": 11
+          },
+          {
+            "day": 64,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 65,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 30
+          },
+          {
+            "day": 66,
+            "track": "intensive",
+            "session": 97.6,
+            "minutes": 12
+          },
+          {
+            "day": 67,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 13
+          },
+          {
+            "day": 68,
+            "track": "intensive",
+            "session": 96.9,
+            "minutes": 13
+          },
+          {
+            "day": 69,
+            "track": "intensive",
+            "session": 102.3,
+            "minutes": 17
+          },
+          {
+            "day": 70,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 71,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 72,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 73,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 74,
+            "track": "intensive",
+            "session": 96.3,
+            "minutes": 13
+          },
+          {
+            "day": 75,
+            "track": "intermediate",
+            "session": 83.3,
+            "minutes": 26
+          },
+          {
+            "day": 76,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 77,
+            "track": "intensive",
+            "session": 95.7,
+            "minutes": 14
+          },
+          {
+            "day": 78,
+            "track": "intensive",
+            "session": 100,
+            "minutes": 19
+          },
+          {
+            "day": 79,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 80,
+            "track": "intensive",
+            "session": 100.3,
+            "minutes": 9
+          },
+          {
+            "day": 81,
+            "track": "intensive",
+            "session": 99.1,
+            "minutes": 10
+          },
+          {
+            "day": 82,
+            "track": "intensive",
+            "session": 99.5,
+            "minutes": 10
+          },
+          {
+            "day": 83,
+            "track": "intensive",
+            "session": 95.5,
+            "minutes": 14
+          },
+          {
+            "day": 84,
+            "track": "intensive",
+            "session": 98.1,
+            "minutes": 11
+          },
+          {
+            "day": 85,
+            "track": "intensive",
+            "session": 97,
+            "minutes": 13
+          },
+          {
+            "day": 86,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 87,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 25
+          },
+          {
+            "day": 88,
+            "track": "intensive",
+            "session": 98.6,
+            "minutes": 11
+          },
+          {
+            "day": 89,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "journey": "tardio",
+      "report": {
+        "journey": "tardio",
+        "label": "Respostas abertas com parecer tardio e fora de ordem",
+        "seed": 90,
+        "days": 90,
+        "from": "2026-03-02",
+        "to": "2026-06-18",
+        "seconds": 443,
+        "fingerprint": "78d25c42fdc99136",
+        "counts": {
+          "telas": 16644,
+          "itens gerados com texto de prova": 2,
+          "pareceres com treino aberto": 15,
+          "entregas de pareceres": 9,
+          "pareceres tardios": 219,
+          "contestações": 8,
+          "dias de calendário": 109,
+          "respostas": 3361,
+          "atividades geradas usadas": 10,
+          "pendentes no fim": 0,
+          "decisões de política": 166
+        },
+        "checks": [
+          {
+            "name": "ordinais",
+            "ok": true,
+            "measured": "90 ordinais únicos, do 1 ao 90",
+            "problems": []
+          },
+          {
+            "name": "fim do programa",
+            "ok": true,
+            "measured": "sem dia 91 em quatro datas seguintes; relatório acessível",
+            "problems": []
+          },
+          {
+            "name": "provas",
+            "ok": true,
+            "measured": "9 núcleos de 12 (6 de leitura e 6 de escrita)",
+            "problems": []
+          },
+          {
+            "name": "casos",
+            "ok": true,
+            "measured": "16 casos nos dias 1, 30, 60, 90",
+            "problems": []
+          },
+          {
+            "name": "teto por data",
+            "ok": true,
+            "measured": "maior data com 110 min ativos em 90 datas",
+            "problems": []
+          },
+          {
+            "name": "uma conclusão por data",
+            "ok": true,
+            "measured": "90 datas para 90 treinos",
+            "problems": []
+          },
+          {
+            "name": "manutenção",
+            "ok": true,
+            "measured": "0 revisões curtas, sem ordinal",
+            "problems": []
+          },
+          {
+            "name": "retomada",
+            "ok": true,
+            "measured": "0 interrupções; mesma sessão, questão e rascunho",
+            "problems": []
+          },
+          {
+            "name": "invariantes de estado",
+            "ok": true,
+            "measured": "3361 respostas, uma nota e uma evidência vigentes para cada",
+            "problems": []
+          },
+          {
+            "name": "erros internos",
+            "ok": true,
+            "measured": "nenhuma falha registrada pelo app",
+            "problems": []
+          },
+          {
+            "name": "fila até a cobertura",
+            "ok": true,
+            "measured": "3102 atividades de treino, nenhuma fila vazia",
+            "problems": []
+          },
+          {
+            "name": "revisões vencidas",
+            "ok": true,
+            "measured": "1023 revisões; nenhum treino regular ignorou cartões vencidos",
+            "problems": []
+          },
+          {
+            "name": "reserva das provas",
+            "ok": true,
+            "measured": "3102 atividades comparadas com 402 frases reservadas",
+            "problems": []
+          },
+          {
+            "name": "vazamento em tela",
+            "ok": true,
+            "measured": "16644 telas sem gabarito, pista ou resultado de prova",
+            "problems": []
+          },
+          {
+            "name": "sem domínio artificial",
+            "ok": true,
+            "measured": "139 alvos com autonomia, todos com dois acertos próprios em famílias e datas diferentes",
+            "problems": []
+          },
+          {
+            "name": "partida a frio",
+            "ok": true,
+            "measured": "114 pares de comparação, nenhum antes do treino 8",
+            "problems": []
+          },
+          {
+            "name": "camada adaptativa",
+            "ok": true,
+            "measured": "166 decisões, zero falhas isoladas",
+            "problems": []
+          },
+          {
+            "name": "alvos pedidos",
+            "ok": true,
+            "measured": "224 de 224 em dois treinos ou mais",
+            "problems": []
+          },
+          {
+            "name": "palavras",
+            "ok": true,
+            "measured": "761 apresentadas e 630 consolidadas; 5 treinos sem palavra nova; 79 saídas por 14 dias; até 10 min; agenda refeita a partir das respostas",
+            "problems": []
+          },
+          {
+            "name": "leitura extra",
+            "ok": true,
+            "measured": "32 leituras depois do treino, 4 medições nos dias 2, 32, 62, 89",
+            "problems": []
+          },
+          {
+            "name": "progresso recalculável",
+            "ok": true,
+            "measured": "3069 revisões e 226 cartões refeitos a partir das respostas",
+            "problems": []
+          },
+          {
+            "name": "ordem invertida",
+            "ok": true,
+            "measured": "219 pareceres em 9 entregas, mesma situação final na ordem inversa",
+            "problems": []
+          }
+        ],
+        "steps": [
+          {
+            "day": 1,
+            "step": "getToday",
+            "n": 3,
+            "median": 0.5,
+            "p95": 2.4,
+            "max": 2.4,
+            "cpu": 0.7
+          },
+          {
+            "day": 1,
+            "step": "startOrResume",
+            "n": 1,
+            "median": 8.9,
+            "p95": 8.9,
+            "max": 8.9,
+            "cpu": 9.7
+          },
+          {
+            "day": 1,
+            "step": "submitAnswer",
+            "n": 33,
+            "median": 2.7,
+            "p95": 8.9,
+            "max": 10.9,
+            "cpu": 2.9
+          },
+          {
+            "day": 1,
+            "step": "answerWord",
+            "n": 24,
+            "median": 0.4,
+            "p95": 1,
+            "max": 1.3,
+            "cpu": 0.6
+          },
+          {
+            "day": 1,
+            "step": "nextItem",
+            "n": 24,
+            "median": 0.6,
+            "p95": 2.2,
+            "max": 10.4,
+            "cpu": 0.8
+          },
+          {
+            "day": 45,
+            "step": "getToday",
+            "n": 5,
+            "median": 43,
+            "p95": 105.9,
+            "max": 105.9,
+            "cpu": 34.2
+          },
+          {
+            "day": 45,
+            "step": "startOrResume",
+            "n": 2,
+            "median": 60.8,
+            "p95": 60.8,
+            "max": 60.8,
+            "cpu": 51.2
+          },
+          {
+            "day": 45,
+            "step": "submitAnswer",
+            "n": 34,
+            "median": 17,
+            "p95": 34.9,
+            "max": 95.5,
+            "cpu": 16.6
+          },
+          {
+            "day": 45,
+            "step": "answerWord",
+            "n": 59,
+            "median": 4.6,
+            "p95": 7,
+            "max": 24.8,
+            "cpu": 4.2
+          },
+          {
+            "day": 45,
+            "step": "nextItem",
+            "n": 78,
+            "median": 4.6,
+            "p95": 59.2,
+            "max": 83,
+            "cpu": 4.2
+          },
+          {
+            "day": 85,
+            "step": "getToday",
+            "n": 5,
+            "median": 71.8,
+            "p95": 130.3,
+            "max": 130.3,
+            "cpu": 72.3
+          },
+          {
+            "day": 85,
+            "step": "startOrResume",
+            "n": 2,
+            "median": 119.5,
+            "p95": 119.5,
+            "max": 119.5,
+            "cpu": 125.8
+          },
+          {
+            "day": 85,
+            "step": "answerWord",
+            "n": 62,
+            "median": 3.7,
+            "p95": 4.3,
+            "max": 4.4,
+            "cpu": 3.7
+          },
+          {
+            "day": 85,
+            "step": "nextItem",
+            "n": 86,
+            "median": 3.8,
+            "p95": 67.9,
+            "max": 1285.6,
+            "cpu": 3.8
+          },
+          {
+            "day": 85,
+            "step": "submitAnswer",
+            "n": 39,
+            "median": 23.5,
+            "p95": 30.1,
+            "max": 34.4,
+            "cpu": 24.2
+          }
+        ],
+        "offers": [
+          {
+            "day": 1,
+            "track": "diagnostic",
+            "session": 71.4,
+            "minutes": 15
+          },
+          {
+            "day": 2,
+            "track": "normal",
+            "session": 58.5,
+            "minutes": 15
+          },
+          {
+            "day": 3,
+            "track": "normal",
+            "session": 60.9,
+            "minutes": 15
+          },
+          {
+            "day": 4,
+            "track": "intensive",
+            "session": 73.2,
+            "minutes": 15
+          },
+          {
+            "day": 5,
+            "track": "intensive",
+            "session": 73.5,
+            "minutes": 15
+          },
+          {
+            "day": 6,
+            "track": "intensive",
+            "session": 75.3,
+            "minutes": 15
+          },
+          {
+            "day": 7,
+            "track": "intermediate",
+            "session": 82.5,
+            "minutes": 15
+          },
+          {
+            "day": 8,
+            "track": "intensive",
+            "session": 73.1,
+            "minutes": 15
+          },
+          {
+            "day": 9,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 10,
+            "track": "intensive",
+            "session": 89.3,
+            "minutes": 15
+          },
+          {
+            "day": 11,
+            "track": "intensive",
+            "session": 75.2,
+            "minutes": 15
+          },
+          {
+            "day": 12,
+            "track": "intensive",
+            "session": 90.5,
+            "minutes": 15
+          },
+          {
+            "day": 13,
+            "track": "intensive",
+            "session": 84.9,
+            "minutes": 15
+          },
+          {
+            "day": 14,
+            "track": "intermediate",
+            "session": 83.2,
+            "minutes": 15
+          },
+          {
+            "day": 15,
+            "track": "intensive",
+            "session": 96.5,
+            "minutes": 13
+          },
+          {
+            "day": 16,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 17,
+            "track": "intensive",
+            "session": 96.6,
+            "minutes": 13
+          },
+          {
+            "day": 18,
+            "track": "intensive",
+            "session": 86.3,
+            "minutes": 23
+          },
+          {
+            "day": 19,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 20,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 21,
+            "track": "intermediate",
+            "session": 83,
+            "minutes": 27
+          },
+          {
+            "day": 22,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 23,
+            "track": "intensive",
+            "session": 96.6,
+            "minutes": 13
+          },
+          {
+            "day": 24,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 25,
+            "track": "intensive",
+            "session": 94.8,
+            "minutes": 15
+          },
+          {
+            "day": 26,
+            "track": "intensive",
+            "session": 96.4,
+            "minutes": 13
+          },
+          {
+            "day": 27,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 28,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 29,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 30,
+            "track": "milestone",
+            "session": 49.8,
+            "minutes": 30
+          },
+          {
+            "day": 31,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 32,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 33,
+            "track": "intensive",
+            "session": 96.3,
+            "minutes": 13
+          },
+          {
+            "day": 34,
+            "track": "intensive",
+            "session": 95.2,
+            "minutes": 14
+          },
+          {
+            "day": 35,
+            "track": "intensive",
+            "session": 96.4,
+            "minutes": 13
+          },
+          {
+            "day": 36,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 37,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 38,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 39,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 40,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 41,
+            "track": "intensive",
+            "session": 94.8,
+            "minutes": 15
+          },
+          {
+            "day": 42,
+            "track": "intensive",
+            "session": 96.5,
+            "minutes": 13
+          },
+          {
+            "day": 43,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 44,
+            "track": "intensive",
+            "session": 95.4,
+            "minutes": 14
+          },
+          {
+            "day": 45,
+            "track": "intermediate",
+            "session": 82.8,
+            "minutes": 27
+          },
+          {
+            "day": 46,
+            "track": "intensive",
+            "session": 94.8,
+            "minutes": 15
+          },
+          {
+            "day": 47,
+            "track": "intensive",
+            "session": 95.2,
+            "minutes": 14
+          },
+          {
+            "day": 48,
+            "track": "intensive",
+            "session": 94.4,
+            "minutes": 15
+          },
+          {
+            "day": 49,
+            "track": "intensive",
+            "session": 95.5,
+            "minutes": 14
+          },
+          {
+            "day": 50,
+            "track": "intensive",
+            "session": 94.6,
+            "minutes": 15
+          },
+          {
+            "day": 51,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 52,
+            "track": "intensive",
+            "session": 95,
+            "minutes": 15
+          },
+          {
+            "day": 53,
+            "track": "intensive",
+            "session": 96.6,
+            "minutes": 13
+          },
+          {
+            "day": 54,
+            "track": "intensive",
+            "session": 94.4,
+            "minutes": 15
+          },
+          {
+            "day": 55,
+            "track": "intensive",
+            "session": 95.9,
+            "minutes": 14
+          },
+          {
+            "day": 56,
+            "track": "intensive",
+            "session": 95,
+            "minutes": 14
+          },
+          {
+            "day": 57,
+            "track": "intensive",
+            "session": 96.8,
+            "minutes": 13
+          },
+          {
+            "day": 58,
+            "track": "intensive",
+            "session": 95.7,
+            "minutes": 14
+          },
+          {
+            "day": 59,
+            "track": "intensive",
+            "session": 96.3,
+            "minutes": 13
+          },
+          {
+            "day": 60,
+            "track": "milestone",
+            "session": 48.7,
+            "minutes": 30
+          },
+          {
+            "day": 61,
+            "track": "intensive",
+            "session": 96.8,
+            "minutes": 13
+          },
+          {
+            "day": 62,
+            "track": "intensive",
+            "session": 95,
+            "minutes": 15
+          },
+          {
+            "day": 63,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 64,
+            "track": "intensive",
+            "session": 96.7,
+            "minutes": 13
+          },
+          {
+            "day": 65,
+            "track": "intensive",
+            "session": 94.9,
+            "minutes": 15
+          },
+          {
+            "day": 66,
+            "track": "intensive",
+            "session": 94.8,
+            "minutes": 15
+          },
+          {
+            "day": 67,
+            "track": "intensive",
+            "session": 94.6,
+            "minutes": 15
+          },
+          {
+            "day": 68,
+            "track": "intensive",
+            "session": 95.8,
+            "minutes": 14
+          },
+          {
+            "day": 69,
+            "track": "intensive",
+            "session": 96.8,
+            "minutes": 13
+          },
+          {
+            "day": 70,
+            "track": "intensive",
+            "session": 96.3,
+            "minutes": 13
+          },
+          {
+            "day": 71,
+            "track": "intensive",
+            "session": 96.7,
+            "minutes": 13
+          },
+          {
+            "day": 72,
+            "track": "intensive",
+            "session": 95.7,
+            "minutes": 14
+          },
+          {
+            "day": 73,
+            "track": "intensive",
+            "session": 94.8,
+            "minutes": 15
+          },
+          {
+            "day": 74,
+            "track": "intensive",
+            "session": 95.6,
+            "minutes": 14
+          },
+          {
+            "day": 75,
+            "track": "intermediate",
+            "session": 82.7,
+            "minutes": 27
+          },
+          {
+            "day": 76,
+            "track": "intensive",
+            "session": 97.2,
+            "minutes": 12
+          },
+          {
+            "day": 77,
+            "track": "intensive",
+            "session": 95.1,
+            "minutes": 14
+          },
+          {
+            "day": 78,
+            "track": "intensive",
+            "session": 96.1,
+            "minutes": 13
+          },
+          {
+            "day": 79,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 14
+          },
+          {
+            "day": 80,
+            "track": "intensive",
+            "session": 96.3,
+            "minutes": 13
+          },
+          {
+            "day": 81,
+            "track": "intensive",
+            "session": 96.1,
+            "minutes": 13
+          },
+          {
+            "day": 82,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 83,
+            "track": "intensive",
+            "session": 95,
+            "minutes": 14
+          },
+          {
+            "day": 84,
+            "track": "intensive",
+            "session": 95.2,
+            "minutes": 14
+          },
+          {
+            "day": 85,
+            "track": "intensive",
+            "session": 96.2,
+            "minutes": 13
+          },
+          {
+            "day": 86,
+            "track": "intensive",
+            "session": 96.5,
+            "minutes": 13
+          },
+          {
+            "day": 87,
+            "track": "intensive",
+            "session": 94.7,
+            "minutes": 15
+          },
+          {
+            "day": 88,
+            "track": "intensive",
+            "session": 96,
+            "minutes": 14
+          },
+          {
+            "day": 89,
+            "track": "intensive",
+            "session": 97,
+            "minutes": 13
+          }
+        ]
+      },
+      "error": null
+    }
+  ]
+}

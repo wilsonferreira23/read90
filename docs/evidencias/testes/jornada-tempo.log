@@ -1,0 +1,13 @@
+$ node --test tests/e2e/jornada-tempo.test.ts · 2.6.0 · 2026-12-29 00:45 (fim) · macOS 27.0.1
+
+✔ AC08 1º intervalo do treino intensivo: entra depois da resposta, fica fora do tempo ativo e só termina por ação do aluno (10844.392208ms)
+✔ AC08 2º intervalo do treino intensivo: entra depois da resposta, fica fora do tempo ativo e só termina por ação do aluno (11779.184291ms)
+✔ AC07 janela sem foco, minimizada e Mac em repouso: o tempo ausente não conta, o rascunho fica e nenhum item entra (42378.280125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68123.735459

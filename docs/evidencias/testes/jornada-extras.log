@@ -1,0 +1,19 @@
+$ node --test tests/e2e/jornada-extras.test.ts · 2.6.0 · 2026-12-29 00:45 (fim) · macOS 27.0.1
+
+✔ palavras: apresentar, escolher o sentido e escrever, com correção na tela e registro no banco (26660.1655ms)
+✔ situação no app real: a instrução de escrita é contada nas duas vozes (16387.50075ms)
+✔ nova tentativa no app real: a resposta aberta volta para completar, sem contar como colagem, e a lacuna volta vazia (9750.385625ms)
+✔ narração do exemplo no app real: grava as duas vozes do Mac, toca em ordem e para com o botão (14005.040125ms)
+✔ o que foi aprendido aparece: palavras novas no resumo e sublinhadas na leitura (9093.341292ms)
+✔ leitura diária: abre depois do treino, consulta palavra, guarda o lugar e termina sem perguntas (11133.494083ms)
+✔ medição de leitura: sem glossário, o texto some e as seis perguntas são corrigidas no fim (5362.094333ms)
+✔ professor: pede autorização própria, analisa depois do treino, mostra as anotações e as apaga (6749.190709ms)
+✔ jogo no app real: volta no mesmo jogo depois de fechar, joga até o fim, registra sem nota e o treino segue (11675.621167ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112780.194

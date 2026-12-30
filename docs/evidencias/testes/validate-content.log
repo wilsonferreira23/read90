@@ -1,0 +1,11 @@
+$ node scripts/validate-content.ts --audit · 2026-12-28 10:39 · macOS 27.0.1
+36511 itens distintos conferidos no esquema: 1498 escritos dia a dia, 171545 variações por molde, 324 de prova.
+89 dias de prática, de 18 a 51 minutos previstos por dia, antes de revisões, pares e extras.
+90 habilidades sem ciclo, 24 sentidos com cartão, 124 pares experimentais por semente, 9 fontes atribuídas.
+89 textos extras, sendo 4 medições de 260 a 263 palavras. 4841 formas em inglês com sentido no glossário.
+232 textos corridos, com 973 perguntas; com opções, 30%, 26%, 21% por mês.
+Leitura fácil: 7.749, 9.605, 14.916 palavras por mês.
+30 textos informais, de 95 a 331 palavras, do dia 25 ao 83.
+174 tarefas da mensagem do dia, com exemplos de 9 a 86 palavras, 87 dias respondendo a alguém, e 140 blocos prontos.
+Conteúdo válido.
+saída: 0

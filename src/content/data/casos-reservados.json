@@ -1,0 +1,402 @@
+[
+  {
+    "id": "CASE01",
+    "marker": 1,
+    "usage": "assessment",
+    "category": "agenda",
+    "readPublic": {
+      "passage": "The pickup is now at noon outside the library. If you can't come, email the driver.",
+      "question": "A que horas e onde buscar?"
+    },
+    "writePublic": {
+      "task": "Confirme local e horário e indique como avisar se precisar desistir."
+    },
+    "private": {
+      "criticalFacts": [
+        "O horário é meio-dia",
+        "O ponto é fora da biblioteca"
+      ],
+      "sampleAnswer": "I'll meet you outside the library at noon. If I can't come, I'll email the driver."
+    }
+  },
+  {
+    "id": "CASE02",
+    "marker": 1,
+    "usage": "assessment",
+    "category": "suporte",
+    "readPublic": {
+      "passage": "The app opens, but my saved lists are gone. I've already restarted it twice.",
+      "question": "O que sumiu e o que o usuário já tentou?"
+    },
+    "writePublic": {
+      "task": "Reconheça o problema e pergunte sobre a conta usada. Evite pedir novo reinício."
+    },
+    "private": {
+      "criticalFacts": [
+        "As listas salvas sumiram",
+        "O usuário já reiniciou duas vezes"
+      ],
+      "sampleAnswer": "I understand your saved lists are missing. Which account are you signed in to?"
+    }
+  },
+  {
+    "id": "CASE03",
+    "marker": 1,
+    "usage": "assessment",
+    "category": "instrucoes",
+    "readPublic": {
+      "passage": "Sign in before selecting Export. Guest accounts can preview files but cannot download them.",
+      "question": "Qual a primeira ação e o que um convidado pode fazer?"
+    },
+    "writePublic": {
+      "task": "Dê a primeira instrução e explique a exceção para convidados."
+    },
+    "private": {
+      "criticalFacts": [
+        "Entrar antes de exportar",
+        "Convidados só visualizam, sem download"
+      ],
+      "sampleAnswer": "Sign in first and select Export. Guests can preview files but can't download them."
+    }
+  },
+  {
+    "id": "CASE04",
+    "marker": 1,
+    "usage": "assessment",
+    "category": "decisao",
+    "readPublic": {
+      "passage": "Plan Oak costs $8 and offers email support. Plan Pine costs $12 and includes live chat. Only Pine offers chat.",
+      "question": "Que plano oferece chat e qual a diferença de preço?"
+    },
+    "writePublic": {
+      "task": "Selecione o plano para alguém que exige chat e explique o custo adicional."
+    },
+    "private": {
+      "criticalFacts": [
+        "Apenas Pine oferece chat",
+        "Pine custa quatro dólares a mais"
+      ],
+      "sampleAnswer": "Choose Pine for live chat. It costs four dollars more than Oak."
+    }
+  },
+  {
+    "id": "CASE05",
+    "marker": 30,
+    "usage": "assessment",
+    "category": "agenda",
+    "readPublic": {
+      "passage": "The repair team will come on Thursday afternoon instead of Wednesday morning. You can leave a key with Jo if you are out.",
+      "question": "Quando é a visita e como permitir a entrada se estiver fora?"
+    },
+    "writePublic": {
+      "task": "Diga que estará fora e confirme como dar acesso na nova data."
+    },
+    "private": {
+      "criticalFacts": [
+        "Nova visita na tarde de quinta",
+        "Pode deixar chave com Jo"
+      ],
+      "sampleAnswer": "I'll be out on Thursday afternoon. I'll leave a key with Jo."
+    }
+  },
+  {
+    "id": "CASE06",
+    "marker": 30,
+    "usage": "assessment",
+    "category": "suporte",
+    "readPublic": {
+      "passage": "My invoice opens in the browser, but the downloaded copy is blank. I tried on two different laptops.",
+      "question": "O que dá errado e o que ainda funciona?"
+    },
+    "writePublic": {
+      "task": "Explique qual alternativa ainda funciona e pergunte qual navegador foi usado."
+    },
+    "private": {
+      "criticalFacts": [
+        "O download sai em branco",
+        "A visualização no navegador funciona"
+      ],
+      "sampleAnswer": "You can still view the invoice in your browser. Which browser did you try?"
+    }
+  },
+  {
+    "id": "CASE07",
+    "marker": 30,
+    "usage": "assessment",
+    "category": "instrucoes",
+    "readPublic": {
+      "passage": "Connect the camera before opening the editor. For wireless cameras, pair the device first. No cable is needed in that case.",
+      "question": "Que ação vem antes do editor e o que muda para câmeras sem fio?"
+    },
+    "writePublic": {
+      "task": "Explique a ordem a quem usa câmera sem fio."
+    },
+    "private": {
+      "criticalFacts": [
+        "A conexão vem antes do editor",
+        "Sem fio exige pareamento e dispensa cabo"
+      ],
+      "sampleAnswer": "Pair your wireless camera first, then open the editor. You don't need a cable."
+    }
+  },
+  {
+    "id": "CASE08",
+    "marker": 30,
+    "usage": "assessment",
+    "category": "decisao",
+    "readPublic": {
+      "passage": "The city pass includes buses but not trains. The regional pass includes both, but is valid only after 9 am.",
+      "question": "Qual passe inclui trem e qual é a restrição de horário?"
+    },
+    "writePublic": {
+      "task": "Indique a opção para trem às onze e explique se serve também às oito."
+    },
+    "private": {
+      "criticalFacts": [
+        "Só o regional inclui trem",
+        "O regional vale apenas depois das nove"
+      ],
+      "sampleAnswer": "Use the regional pass for the 11 am train. It won't work at 8 am because it's valid only after 9."
+    }
+  },
+  {
+    "id": "CASE09",
+    "marker": 60,
+    "usage": "assessment",
+    "category": "agenda",
+    "readPublic": {
+      "passage": "Rehearsal has moved downstairs. The building opens at five, but the band won't start until six. Late arrivals should text Rae.",
+      "question": "Quando e onde começa o ensaio e quem avisar em caso de atraso?"
+    },
+    "writePublic": {
+      "task": "Confirme o horário do ensaio e o que fará se atrasar."
+    },
+    "private": {
+      "criticalFacts": [
+        "Ensaio no andar de baixo às seis",
+        "Quem atrasar manda mensagem a Rae"
+      ],
+      "sampleAnswer": "I'll be downstairs at six. I'll text Rae if I'm late."
+    }
+  },
+  {
+    "id": "CASE10",
+    "marker": 60,
+    "usage": "assessment",
+    "category": "suporte",
+    "readPublic": {
+      "passage": "I can upload photos on my phone. On the desktop, the progress bar stops halfway, even with small images.",
+      "question": "Em que aparelho funciona e o que acontece no outro?"
+    },
+    "writePublic": {
+      "task": "Sugira uma solução temporária observada e peça uma informação útil sobre o computador."
+    },
+    "private": {
+      "criticalFacts": [
+        "No telefone funciona",
+        "No computador para na metade"
+      ],
+      "sampleAnswer": "Please use your phone for now. Which operating system is running on your computer?"
+    }
+  },
+  {
+    "id": "CASE11",
+    "marker": 60,
+    "usage": "assessment",
+    "category": "instrucoes",
+    "readPublic": {
+      "passage": "Select a folder before enabling sync. Shared folders require the owner's approval. A green icon means the first sync is complete.",
+      "question": "Qual a ordem para ativar e qual a condição extra para pasta compartilhada?"
+    },
+    "writePublic": {
+      "task": "Oriente o dono de uma pasta compartilhada e explique o ícone verde."
+    },
+    "private": {
+      "criticalFacts": [
+        "Selecionar a pasta antes de ativar",
+        "Pasta compartilhada exige aprovação do dono"
+      ],
+      "sampleAnswer": "Select the folder and approve access before enabling sync. Green means the first sync is complete."
+    }
+  },
+  {
+    "id": "CASE12",
+    "marker": 60,
+    "usage": "assessment",
+    "category": "decisao",
+    "readPublic": {
+      "passage": "The studio rents by the hour. Room A has a piano but no recording gear. Room B includes recording gear but no piano. Both allow outside equipment.",
+      "question": "O que cada sala oferece e qual a regra de equipamentos externos?"
+    },
+    "writePublic": {
+      "task": "Você tem gravador portátil e precisa de piano. Escolha uma sala e diga o que levar."
+    },
+    "private": {
+      "criticalFacts": [
+        "A tem piano e B tem gravador",
+        "Ambas aceitam equipamento externo"
+      ],
+      "sampleAnswer": "I'd book A for the piano and bring my recorder. Outside equipment is allowed."
+    }
+  },
+  {
+    "id": "CASE13",
+    "marker": 90,
+    "usage": "assessment",
+    "category": "agenda",
+    "readPublic": {
+      "passage": "Your 8:15 coach has been canceled. Seats on the 9:40 service are being held until 7 pm today. Reply by then or request a refund online.",
+      "question": "Qual é o novo horário e qual o prazo para manter o lugar?"
+    },
+    "writePublic": {
+      "task": "Aceite a alternativa, identifique o horário novo e confirme como pedir reembolso se necessário."
+    },
+    "private": {
+      "criticalFacts": [
+        "A alternativa é o ônibus das 9h40",
+        "Responder até 19h de hoje para segurar a vaga"
+      ],
+      "sampleAnswer": "Please reserve my seat on the 9:40 coach. I understand I can request a refund online."
+    }
+  },
+  {
+    "id": "CASE14",
+    "marker": 90,
+    "usage": "assessment",
+    "category": "suporte",
+    "readPublic": {
+      "passage": "My colleague can edit the shared board. I can only view it, even after signing out and back in. We both joined yesterday.",
+      "question": "Quem não consegue editar e o que essa pessoa já tentou?"
+    },
+    "writePublic": {
+      "task": "Escreva resposta de suporte pedindo para conferir a permissão de edição. Não trate a causa como certa."
+    },
+    "private": {
+      "criticalFacts": [
+        "Só a pessoa que escreveu não consegue editar",
+        "Sair e entrar não resolveu"
+      ],
+      "sampleAnswer": "You can view the board but can't edit it. Could you check whether you have editor access? It might be a permissions issue."
+    }
+  },
+  {
+    "id": "CASE15",
+    "marker": 90,
+    "usage": "assessment",
+    "category": "instrucoes",
+    "readPublic": {
+      "passage": "Save a local copy before switching workspaces. Unsaved drafts stay on the current device. Drafts shared by a teammate can only be exported by their original author.",
+      "question": "O que é preciso fazer antes da troca e quem pode exportar um rascunho compartilhado?"
+    },
+    "writePublic": {
+      "task": "Explique a sequência antes da troca e o que fazer com o rascunho de um colega."
+    },
+    "private": {
+      "criticalFacts": [
+        "Salvar cópia local antes da troca",
+        "Só o autor exporta um rascunho compartilhado"
+      ],
+      "sampleAnswer": "Save a local copy before switching workspaces. Ask your teammate to export their own draft."
+    }
+  },
+  {
+    "id": "CASE16",
+    "marker": 90,
+    "usage": "assessment",
+    "category": "decisao",
+    "readPublic": {
+      "passage": "One vendor offers a fixed monthly fee with support on weekdays. The other charges per request and offers support every day. We haven't estimated request volume.",
+      "question": "Quem atende no fim de semana e que dado de uso ainda falta?"
+    },
+    "writePublic": {
+      "task": "Recomende a opção para um serviço aberto no domingo e explique por que o custo continua incerto."
+    },
+    "private": {
+      "criticalFacts": [
+        "O segundo cobre fins de semana",
+        "Não há volume previsto para comparar custo"
+      ],
+      "sampleAnswer": "I'd choose the second vendor for Sunday coverage. Without a request estimate, I can't tell which option costs less."
+    }
+  },
+  {
+    "id": "CASE17",
+    "marker": "followup+30",
+    "usage": "assessment",
+    "category": "agenda",
+    "readPublic": {
+      "passage": "The afternoon tour will leave from the east gate, not the main entrance. Reply before eleven to keep your seat. The guide accepts texts.",
+      "question": "Qual é o ponto de partida e qual o prazo de resposta?"
+    },
+    "writePublic": {
+      "task": "Confirme o ponto e indique como avisará o guia dentro do prazo."
+    },
+    "private": {
+      "criticalFacts": [
+        "Partida no portão leste",
+        "Responder antes das onze"
+      ],
+      "sampleAnswer": "I'll meet you at the east gate. I'll text the guide before eleven."
+    }
+  },
+  {
+    "id": "CASE18",
+    "marker": "followup+30",
+    "usage": "assessment",
+    "category": "suporte",
+    "readPublic": {
+      "passage": "The calendar shows all my meetings on my laptop, but only today's meetings appear on my tablet. Both use the same account.",
+      "question": "Que diferença existe entre as duas agendas?"
+    },
+    "writePublic": {
+      "task": "Indique onde ainda ver a agenda e peça verificação do filtro no tablet."
+    },
+    "private": {
+      "criticalFacts": [
+        "Reuniões completas no laptop",
+        "No tablet só aparecem as de hoje"
+      ],
+      "sampleAnswer": "You can use your laptop for the full calendar. Could you check the date filter on your tablet?"
+    }
+  },
+  {
+    "id": "CASE19",
+    "marker": "followup+30",
+    "usage": "assessment",
+    "category": "instrucoes",
+    "readPublic": {
+      "passage": "Choose a language before opening the captions menu. Live videos support automatic captions only. For recorded videos, you can upload a file.",
+      "question": "Que ação vem antes do menu e o que muda para uma transmissão ao vivo?"
+    },
+    "writePublic": {
+      "task": "Explique como começar e qual é o limite em transmissões ao vivo."
+    },
+    "private": {
+      "criticalFacts": [
+        "Escolher idioma antes do menu",
+        "Ao vivo só há legendas automáticas"
+      ],
+      "sampleAnswer": "Choose a language and open the captions menu. Live videos only support automatic captions."
+    }
+  },
+  {
+    "id": "CASE20",
+    "marker": "followup+30",
+    "usage": "assessment",
+    "category": "decisao",
+    "readPublic": {
+      "passage": "Venue A allows up to 80 guests and includes lighting. Venue B holds 120, but lighting is billed separately. Both offer free parking.",
+      "question": "Qual sala acomoda cem pessoas e o que é cobrado separadamente?"
+    },
+    "writePublic": {
+      "task": "Escolha para cem convidados e indique o custo que precisa confirmar."
+    },
+    "private": {
+      "criticalFacts": [
+        "A não comporta 100 pessoas",
+        "B comporta 100 com iluminação à parte"
+      ],
+      "sampleAnswer": "I'd choose B because it fits 100 guests. I'd ask how much the lighting costs."
+    }
+  }
+]

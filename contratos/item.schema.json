@@ -1,0 +1,204 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "1"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "day": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 90
+    },
+    "usage": {
+      "type": "string",
+      "enum": [
+        "practice",
+        "assessment"
+      ]
+    },
+    "familyId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skillId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modality": {
+      "type": "string",
+      "enum": [
+        "READ",
+        "WRITE"
+      ]
+    },
+    "difficulty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "read_fact",
+        "read_meaning",
+        "read_infer",
+        "cloze",
+        "reconstruct",
+        "transform",
+        "correct",
+        "translate",
+        "compose",
+        "summarize",
+        "transfer"
+      ]
+    },
+    "public": {
+      "type": "object",
+      "properties": {
+        "instructionPt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passageEn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stimulus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "responseLocale": {
+          "type": "string",
+          "enum": [
+            "pt-BR",
+            "en-US",
+            "value"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "instructionPt",
+        "passageEn",
+        "stimulus",
+        "responseLocale",
+        "options"
+      ],
+      "additionalProperties": false
+    },
+    "private": {
+      "type": "object",
+      "properties": {
+        "rubric": {
+          "type": "string",
+          "enum": [
+            "facts",
+            "writing",
+            "directed"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "meaningPt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "critical": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "meaningPt",
+              "critical"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "exhaustive": {
+          "type": "boolean"
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "criticalErrors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "rubric",
+        "target",
+        "examples",
+        "facts",
+        "exhaustive",
+        "hints",
+        "criticalErrors"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "day",
+    "usage",
+    "familyId",
+    "skillId",
+    "modality",
+    "difficulty",
+    "kind",
+    "public",
+    "private"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:read90:item:v1"
+}

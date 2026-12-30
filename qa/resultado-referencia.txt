@@ -1,0 +1,3 @@
+Conteúdo: 90 nós, 120 itens, 20 casos, 9 fontes. Textos verificados sem duplicação literal.
+50 verificações de regras OK. Sem rede, sem inferência, sem validação de eficácia.
+98 verificações de adaptação aprovadas. Cenários sintéticos, sem inferência ou medição do aluno.

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read90: em 90 dias, jogue o tradutor fora</title>
+<meta name="description" content="Leia e escreva em inglês com a sua própria cabeça em 90 dias. Garantido, ou seu dinheiro de volta. Para Mac.">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio"><img src="logo.svg" alt="">Read90</a>
+  <nav aria-label="Página">
+    <a href="#motor">Por dentro</a>
+    <a href="#garantia">Garantia</a>
+    <a class="btn small" href="#comprar">Quero começar</a>
+  </nav>
+</header>
+
+<main id="inicio">
+<div class="trip" id="trip"><div class="pin"><div class="track" id="track">
+  <svg class="pen" id="pen" aria-hidden="true"><path id="ink"/><circle id="nib" r="9"/></svg>
+
+  <section class="scene hero" data-line="0.63,0.40 0.78,0.50 0.92,0.30">
+    <svg class="knot" id="knot" viewBox="0 0 900 620" role="img" aria-label="Um nó de linha embolada"><path/></svg>
+    <p class="aside">O inglês na sua cabeça, hoje.</p>
+    <h1>Só 90 dias.<br>E você joga o tradutor fora.</h1>
+    <div class="cta">
+      <p>Mesmo com preguiça. Começando hoje, você termina em <strong class="fim">90 dias</strong>. Não leu nem escreveu em inglês? Devolvo cada centavo.</p>
+      <a class="btn" href="#comprar">Quero começar</a>
+      <a class="link" href="#garantia">Ler a garantia</a>
+    </div>
+  </section>
+
+  <section class="scene out" data-line="0.05,0.62 0.20,0.86 0.40,0.84 0.70,0.60 0.97,0.70">
+    <div class="say"><h2>O melhor da internet nunca foi traduzido.</h2>
+    <p class="lead">O jogo de graça que ninguém te avisou. O freela que paga em dólar. A fofoca no dia em que ela sai, e não três dias depois.</p>
+    <p class="lead">Quase metade dos sites do mundo está em inglês. E você vê assim.</p></div>
+    <div class="wall" id="wall" aria-hidden="true">
+      <div>
+        <article class="news"><h4>This game is free until Sunday</h4><p>You only need to log in and get it. Thousands of people already did. Don’t wait for the weekend, because the site gets slow.</p></article>
+        <article class="forum"><b>How I finally beat the last boss</b><p>Don’t attack first. Wait until he jumps, move left, and hit him twice. It took me three days to understand this.</p><small>214 people found this helpful</small></article>
+      </div>
+      <div>
+        <article class="job"><small>Remote, anywhere in the world</small><h4>Video editor</h4><p>We make short videos and we need help. You don’t need a degree. You need to write to us in English.</p><b>Paid in US dollars</b></article>
+        <article class="docs"><b># Build your first agent</b><p>1. Create a new folder<br>2. Write what the agent should do<br>3. Run it and read the answer</p></article>
+        <article class="chat"><p>Hey! I saw your video and I loved it. We’re starting a channel on Monday. Do you want to join us?</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene prove" data-line="0.05,0.62 0.30,0.60 0.66,0.62 0.95,0.60">
+    <div class="block">
+      <h2>“Ah, mas eu me viro.” Então prova.</h2>
+      <form class="paper" id="test" novalidate>
+        <label for="frase">Escreve em inglês, agora, sem tradutor: <strong>Ontem eu fui pra festa.</strong></label>
+        <input id="frase" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120">
+        <div class="verdict" id="verdict" role="status"></div>
+        <button class="btn small">Corrigir</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="scene demo gpt" data-line="0.05,0.66 0.24,0.84 0.52,0.93 0.93,0.86">
+    <div class="app" id="talk">
+      <p class="me">me ensina inglês</p>
+      <p class="bot">Claro! Por onde você quer começar?</p>
+      <p class="me">sei lá</p>
+      <p class="left">Você saiu da conversa. De novo.</p>
+      <div class="algo"><b>Sem algoritmo</b><p>Ele não te cobra amanhã o que você errou hoje.</p></div>
+    </div>
+    <div class="say"><h2>“Eu uso o ChatGPT.” E já aprendeu?</h2>
+    <p>Ele responde o que você pergunta. Só que você não sabe o que perguntar.</p>
+    <p>O Read90 tem um algoritmo que não espera você. Ele anota o que você errou, marca o dia de cobrar e monta o treino.</p></div>
+  </section>
+
+  <section class="scene lie" data-line="0.06,0.62 0.28,0.60 0.55,0.66 0.78,0.70 0.96,0.66">
+    <h2>Você não é burro pra inglês. Te ensinaram errado.</h2>
+    <ul class="struck" id="struck">
+      <li>Verb to be, todo ano</li><li>Videoaula de 40 minutos</li><li>Caçar vídeo no YouTube</li><li>Procurar o método perfeito</li>
+    </ul>
+    <p class="strong">Chega de procurar como estudar. Você lê e escreve. O algoritmo decide o que treinar, em que dia e de que jeito.</p>
+  </section>
+
+  <section class="scene demo lazy" data-line="0.05,0.72 0.24,0.86 0.52,0.93 0.93,0.90">
+    <div class="app" id="today">
+      <p class="now" id="now" role="status"><b>Hoje</b><span>Está tudo pronto.</span></p>
+      <div class="parts" id="parts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="btn" id="go" type="button">Começar</button>
+      <div class="algo" id="why" role="status"><b>Algoritmo</b><p>O treino de hoje já saiu do que você errou e acertou até ontem.</p></div>
+    </div>
+    <div class="say"><h2>Preguiça? Beleza. Abre e clica.</h2>
+    <p>Você não escolhe aula nem monta cronograma. O algoritmo já escolheu. Clica em Começar e vê o motivo de cada parte.</p>
+    <p>São até 2 horas por dia. Cansou? Pausa. Ele lembra onde você parou.</p></div>
+  </section>
+
+  <section class="scene demo flip" data-line="0.06,0.92 0.26,0.94 0.55,0.93 0.93,0.87">
+    <div class="app" id="write">
+      <p class="ask">O gringo quer o vídeo hoje. Pede mais dois dias.</p>
+      <p class="note" lang="en" id="typed" aria-label="Can you give me two more days? I want to send a better version.">Can you give me two more days? I want to send a better version.</p>
+      <div class="hints" id="hints"><p>Certo. Os dois erros saíram, e foi você que consertou.</p></div>
+      <div class="algo" id="fix"><b>Algoritmo</b><p>Você consertou. Mesmo assim ele cobra de novo, em outro dia e em outra conversa.</p></div>
+    </div>
+    <div class="say"><h2>Você erra. Ele não deixa passar.</h2>
+    <p>A IA sublinha o erro e dá a pista em português. Você conserta, e o algoritmo guarda o erro para cobrar depois. Sem professor olhando, sem turma rindo.</p>
+    <button class="link" id="again" type="button">Ver de novo</button></div>
+  </section>
+
+  <section class="scene demo" data-line="0.10,0.84 0.32,0.90 0.62,0.94 0.97,0.88">
+    <div class="app" id="read">
+      <h4 lang="en">The game that nobody played</h4>
+      <p class="text" lang="en">Three friends <button type="button" data-pt="fizeram, construíram">built</button> a game in a bedroom. For a year, <button type="button" data-pt="ninguém">nobody</button> played it. Then a famous streamer opened it <span class="one"><button type="button" data-pt="sem querer">by mistake</button>,</span> and two million people <span class="one"><button type="button" data-pt="assistiram">watched</button>.</span> A big company <button type="button" data-pt="ofereceu">offered</button> them a lot of money. They said no. “We <button type="button" data-pt="ainda">still</button> have bugs to <span class="one"><button type="button" data-pt="consertar">fix</button>.”</span></p>
+      <p class="mean" id="mean" role="status">Clique numa palavra sublinhada.</p>
+      <div class="algo" id="heard" role="status"><b>Algoritmo</b><p>Está de olho em quais palavras te travam.</p></div>
+    </div>
+    <div class="say"><h2>Travou? Clica. E continua lendo.</h2>
+    <p>Testa aqui. No app é assim, com história curta e notícia de verdade. Precisou de ajuda, ele não conta como aprendido. Volta nos próximos dias, até você não precisar mais clicar.</p></div>
+  </section>
+
+  <section class="scene grow" data-line="0.05,0.86 0.25,0.84 0.45,0.86 0.68,0.80 0.97,0.70">
+    <h2>Começa em legenda de foto. Termina em negociação.</h2>
+    <div class="sheet s1"><b>Dia 2</b><p class="note" lang="en">This is my mom, Ana. She’s a singer too!</p></div>
+    <div class="sheet s2"><b>Dia 45</b><p class="note" lang="en">It depends on the hotel project. If it starts in May, we should go with Boardly, because we’ll need weekly reports. If it doesn’t, Taskoon is enough.</p></div>
+    <div class="sheet s3"><b>Dia 75</b><p class="note" lang="en">I’m sorry to hear that you found out that way. That was my fault, because I was too sure of you. Would it be possible for you to cover the support line from May 4 to May 15? In return, I’ll take three of your Friday shifts in June. If you can’t do it, just say so, and I’ll talk to her again.</p></div>
+    <p class="fine">Respostas de exemplo do próprio treino, nesses dias.</p>
+  </section>
+
+  <section class="scene end" id="end" data-line="0.05,0.56 0.10,0.70 0.19,0.80">
+    <h2>Dia 90. A mesma internet. Agora do lado de dentro.</h2>
+    <div class="reply">
+      <article class="chat" lang="en"><p>Hey! I saw your video and I loved it. We’re starting a channel on Monday. Do you want to join us?</p></article>
+      <svg class="hand" id="hand" viewBox="6 50 572 158" role="img" aria-label="I’m in."><defs><clipPath id="wipe"><rect id="wiper" x="6" y="40" width="580" height="180"/></clipPath></defs><path clip-path="url(#wipe)" d="M40 105L39 106L38 113L38 118L39 118L37 123L37 126L36 130Q35 133 34 134Q35 135 35 137Q35 138 34 140L36 147L33 147L33 147L35 150L33 155L33 155L32 159Q33 159 33 159L32 163L34 167L32 169L33 176L32 178Q34 180 34 182Q34 183 33 185Q32 186 32 186Q32 186 34 188Q36 189 37 191L35 193L38 195Q37 203 32 203Q27 203 25 198L24 197Q21 193 21 191L17 187L19 185L18 183L18 179L18 177Q17 175 17 174Q17 173 18 172L17 170L17 164L18 163L17 151L19 142L18 132L19 131L18 130L19 126L19 125L18 125L19 120Q16 117 16 112L18 112L21 106L21 107L22 104L21 105L21 99L25 99L25 98L29 96Q34 97 37 98Q40 101 40 104ZM101 96L99 101L98 104L97 104L95 106L96 107Q95 107 94 108L91 111L88 114L86 117L83 120L83 120Q83 123 80 125L80 127L77 130Q75 132 72 132Q71 132 71 132Q70 132 69 132L69 125L69 123Q69 119 72 117L73 115L75 114L74 110L76 109L76 108Q77 107 77 106L77 104L78 103L78 102Q78 101 79 99Q80 98 80 97L80 97L80 96L82 92Q83 88 89 88Q92 88 95 89L96 89L99 90L100 93ZM282 176Q281 179 279 181Q278 183 277 184Q276 186 275 187L274 188Q273 189 272 189L271 191L269 191L268 193L267 193L266 195L265 196Q262 196 260 197Q257 198 254 198Q251 198 249 197Q245 197 245 196L243 196L242 195L241 193L239 191Q236 188 236 186Q235 184 233 178L231 175L231 173L230 167L230 165L229 159L230 154L229 152L227 157Q223 162 222 162Q221 163 220 163Q220 163 220 163L218 165Q218 166 218 166Q218 167 220 168Q219 168 218 170Q217 172 216 173L216 172L215 174Q213 176 212 180Q210 183 205 188L203 191Q202 191 202 191L202 191Q201 194 198 196L195 199L194 199L189 201Q183 200 182 195L181 193L180 191L180 188L179 183L179 181L177 179L178 173Q178 172 178 170Q178 168 178 168L178 166L178 166L177 163L179 160Q178 158 177 154L178 153L179 147L177 143L177 139L177 137Q177 137 175 134L174 134L171 138L169 140L164 146L164 148L160 152L159 154L158 156Q157 160 153 162L153 165Q152 166 150 168Q149 170 149 170Q148 171 147 172L145 175Q145 179 142 180L142 181Q141 183 139 184L139 184L138 187Q136 187 135 191L134 191Q134 195 131 196L128 199Q125 200 124 200Q119 200 117 192L116 187Q116 187 116 186Q116 185 117 183L116 180L116 176L116 173Q116 169 117 168Q117 164 117 163L117 160Q117 158 119 156L117 155Q117 153 117 153Q117 152 119 148L118 144L119 142L118 136L118 133L117 129L117 126L115 122Q119 115 124 115Q126 115 129 117L129 119Q132 120 132 124Q132 123 132 128L131 128L133 131L132 133L131 134L133 143L132 151L132 152L132 155Q133 156 133 157Q133 159 131 161Q131 163 130 165L131 171L131 174L131 173L132 171L135 166L136 166Q137 166 138 163L140 159Q140 158 143 155L144 151L146 148L147 145Q148 144 149 144L149 143Q150 142 153 139L155 138L155 136L156 136Q157 131 161 130L160 129L161 129Q161 129 161 128Q161 128 161 127L164 126L165 123L167 123Q167 122 168 121L172 118Q174 117 175 117Q178 117 182 119L184 121L185 122L186 124L189 128L189 131L190 133L190 136Q193 140 193 144L192 146L193 150L191 152L192 156L192 157L191 158Q191 160 191 161Q191 162 192 165L191 168L192 170L191 171Q192 174 193 180L192 181L199 174L201 170Q202 169 203 167L203 166Q204 163 206 162Q206 161 208 159L210 158Q210 154 214 152L215 149L217 147L219 145Q220 144 221 141L223 138L224 135L226 134L228 131L230 126Q230 126 230 126Q230 126 230 125L231 124L233 121Q236 120 237 120Q237 120 238 120L241 120L244 122L247 125L248 128L248 130L247 131L244 135L244 139Q245 140 245 143Q244 144 244 146L243 147Q243 148 243 150Q243 152 243 153L242 154L243 155L242 157Q243 157 243 160Q243 161 243 161Q243 162 243 163Q243 165 243 167L243 167Q243 167 246 175L246 177L249 180L250 182L251 183L252 184L253 184L255 185L256 185L256 185Q258 185 261 183Q262 181 265 179Q265 178 268 175L271 173L272 170Q274 169 276 169Q278 169 280 170Q282 172 282 176ZM378 65Q378 67 375 69L375 70Q371 74 368 75L365 78L363 81L359 82L357 85L353 87L348 91L345 88L346 83L348 80Q348 77 351 75L351 74L352 73L352 70L356 69L356 68L358 67Q359 63 361 61L362 61L363 60L365 55Q378 58 378 65ZM398 171Q398 175 397 177L396 177L395 180L392 181Q390 184 387 186L386 187L383 190L381 190Q379 194 375 194Q374 195 373 196Q370 198 367 199L366 199L364 201L360 201L357 203L349 197L345 189L345 180L344 177L347 160L347 159Q347 156 347 153Q347 151 348 146L349 141Q349 140 347 138L349 135L349 130L349 129Q349 128 348 125Q349 125 349 124Q349 124 349 123Q348 121 348 120Q348 115 354 115L356 116Q359 114 359 114Q363 114 365 119L365 120Q365 122 365 124Q365 126 365 127L364 137L365 140Q365 143 363 146L363 148L361 156Q360 161 360 164L360 169L359 171L359 173L358 178L359 182L362 184L364 184L365 183L366 183L369 182L371 180L372 179L373 179L374 178L374 177L375 178L377 176L379 176L379 175L379 175L380 173L382 172L386 170Q390 167 395 167L395 167Q398 169 398 171ZM537 168Q537 169 534 172L532 175L531 179L530 180L529 181Q526 182 525 186Q522 189 520 190Q519 191 518 191L517 193L515 194L510 196L503 197L501 197L498 197L497 196Q494 195 493 193Q491 193 490 189Q486 185 486 183L486 182L485 180L484 180L483 176L481 172L482 168L480 165L477 148Q476 144 476 142L476 141L475 140L473 142L466 150L463 154L462 157L460 160L458 161L458 162L455 169L454 171L452 171L450 173Q450 177 446 178L446 178Q444 183 442 184L440 187Q436 191 434 192Q434 194 432 195Q432 196 431 197Q430 200 425 201L423 202Q419 202 416 197L413 192L414 188L414 185L414 185L414 182L412 177L414 175L413 172L414 169L415 165L414 164L416 161L415 160L415 157L416 151Q415 149 415 148Q415 148 415 147Q415 147 415 146L414 145L415 138L415 136L415 133L415 128L418 122Q424 123 427 124Q429 126 429 130L429 132L431 135L430 139L431 147L429 151L430 155L430 158L428 160L430 164L428 166L428 168L429 171L428 175L427 177L427 178L428 180L432 177Q432 174 434 173Q434 171 435 170L435 169L437 167L438 166L438 164L441 162L442 160L444 159L451 150Q450 151 445 157L445 158L445 156L448 153L450 150L450 148L453 147L453 144L454 144L454 143L454 141L457 138Q457 138 457 137Q457 137 457 137Q457 133 461 133Q462 129 466 128L467 127L468 126Q469 124 473 123L475 120L480 120L482 123L484 124L484 125L486 125L486 130L490 132L488 136L490 141L490 146L492 154L492 161L494 165L495 171Q497 172 497 174L501 175L501 179L503 181L503 182L504 182L504 183L505 182Q505 182 506 182Q508 182 511 178L513 178L514 177Q514 175 516 174L518 175L518 174L519 173L519 172Q521 171 522 168L524 165L524 164L526 160L530 159L535 161L537 167Q537 167 537 167Q537 167 537 168ZM572 195L571 196L571 197L568 199L567 201L563 201L562 201Q561 202 559 202Q557 202 555 201Q554 200 553 200Q552 199 551 197L550 196L549 196L549 190Q549 187 554 185Q555 184 558 182L562 183L562 183L563 183L564 183L565 183Q567 183 568 185L570 188L572 190L572 193Z"/></svg>
+    </div>
+    <div class="wall" id="clear" aria-hidden="true"></div>
+  </section>
+</div></div></div>
+
+<section class="machine" id="motor">
+  <div class="stage" id="stage">
+    <div class="world" id="world" aria-hidden="true">
+      <svg><path id="wire"/><path id="run"/><circle id="spark" r="11"/></svg>
+      <div class="node you" data-do="erra uma frase"><b>Você</b><p class="line">Yesterday I go to the party.</p></div>
+      <div class="node ai" data-do="acha o erro"><b>IA</b><p class="line">Yesterday I <span class="go">go</span> to the party.</p><p class="why">“Yesterday” é ontem. “Go” é hoje.</p><p class="ask">Como fica “go” no passado?</p></div>
+      <div class="node score" data-do="anota"><b>Placar</b>
+        <p>Passado, escrevendo<i class="y"></i><i class="y"></i><i class="n"></i><i class="y"></i><i class="n new"></i></p>
+        <p>Passado, lendo<i class="y"></i><i class="y"></i><i class="y"></i><i class="n"></i><i class="y"></i></p>
+        <p>Perguntas<i class="y"></i><i class="n"></i><i class="y"></i><i class="y"></i><i class="y"></i></p>
+        <p>Plural<i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i></p>
+        <small><i class="y"></i> acertou <i class="n"></i> errou</small></div>
+      <div class="node memory" data-do="marca o dia de cobrar"><b>Memória</b><small>Chance de lembrar de “went”, sem revisar</small>
+        <div class="bars"><p style="--v:1"><span>100%</span><i></i>hoje</p><p class="call" style="--v:0.88"><span>88%</span><i></i>3 dias</p><p class="low" style="--v:0.67"><span>67%</span><i></i>30 dias</p><p class="low" style="--v:0.57"><span>57%</span><i></i>90 dias</p></div><small class="tag">No 3º dia ele te cobra.</small></div>
+      <div class="node way" data-do="escolhe como treinar"><b>Jeito</b>
+        <div><p>Traduzir a frase<span>12 de 20</span></p><i style="--v:0.6"></i></div>
+        <div class="best"><p>Montar a frase<span>16 de 20</span></p><i style="--v:0.8"></i></div>
+        <small>Com você, montar funciona mais.</small></div>
+      <div class="node plan" data-do="chegam prontos"><b>Próximos treinos</b>
+        <p><span>Amanhã</span>Passado, montando a frase</p>
+        <p><span>Em 3 dias</span>“Went”, antes de você esquecer</p>
+        <p><span>Em 17 dias</span>“Went” numa mensagem, sem ajuda</p></div>
+      <p class="count">Dia <span id="count">1</span></p>
+    </div>
+    <h2 class="beat on">Você erra. O algoritmo cuida do resto.</h2>
+    <ol>
+      <li class="beat"><h3>A IA acha o erro.</h3><p>Ela é o Claude. Mostra onde você errou, explica em português e te faz tentar de novo antes de mostrar a resposta.</p></li>
+      <li class="beat"><h3>O algoritmo anota.</h3><p>Cada acerto e cada erro entra no seu placar. São 114 habilidades, lendo e escrevendo. Ele sabe exatamente no que você é ruim.</p></li>
+      <li class="beat"><h3>Ele calcula quando você vai esquecer.</h3><p>A chance de você lembrar cai todo dia. Passou para baixo de 90%, ele te cobra. Acertou, ele espera mais. Errou, volta logo.</p></li>
+      <li class="beat"><h3>Ele testa o que funciona com você.</h3><p>São dois jeitos de treinar a mesma coisa. Dias depois, ele vê com qual você acertou mais. Esse ganha espaço.</p></li>
+      <li class="beat"><h3>E monta os seus próximos treinos.</h3><p>O que volta, em que dia e de que jeito. Você não escolhe nada. Só abre e faz.</p></li>
+      <li class="beat all"><h3>Aí roda tudo de novo. Todo dia, até o 90.</h3><p>Ele só dá uma coisa por aprendida quando você acerta duas vezes, sem ajuda, em dias diferentes.</p></li>
+    </ol>
+    <p class="fine" id="how">Placar, jeitos e treinos de exemplo. A chance de lembrar é a conta do próprio app, para uma palavra acertada hoje.</p>
+  </div>
+</section>
+
+<section class="studies"><div class="in">
+  <h2>Nada disso foi chute.</h2>
+  <ul>
+        <li><p>Puxar da memória ensina mais que reler. Uma semana depois, quem continuou se testando lembrou cerca de 80%. Quem parou de se testar, cerca de 35%.</p><a href="https://doi.org/10.1126/science.1152408" target="_blank" rel="noopener">Karpicke e Roediger, Science, 2008</a></li>
+        <li><p>Revisão no tempo de cada aluno rende mais. Numa turma de espanhol, ela foi 16,5% melhor que o jeito comum, um mês depois do fim do semestre.</p><a href="https://doi.org/10.1177/0956797613504302" target="_blank" rel="noopener">Lindsey e colegas, Psychological Science, 2014</a></li>
+        <li><p>Juntando vários estudos, a correção por escrito pode melhorar a gramática de quem escreve em outra língua.</p><a href="https://doi.org/10.1111/modl.12189" target="_blank" rel="noopener">Kang e Han, Modern Language Journal, 2015</a></li>
+        <li><p>Quanto mais palavras do texto você conhece, mais você entende. Por isso o texto do app cresce junto com você.</p><a href="https://scholarspace.manoa.hawaii.edu/items/eaead47e-853e-4797-ba6f-596df150c1d7" target="_blank" rel="noopener">Laufer e Ravenhorst-Kalovski, 2010</a></li>
+      </ul>
+  <p class="fine">Esses estudos não testaram o Read90. Eles são o motivo de ele funcionar assim. O dado sobre sites em inglês é da <a href="https://w3techs.com/technologies/cross/content_language/ranking" target="_blank" rel="noopener">W3Techs</a>, 2026.</p>
+</div></section>
+
+<section class="time"><div class="in">
+  <h2>São só 90 dias. E eles vão passar de qualquer jeito.</h2>
+  <p>É menos que um semestre de escola. Começa hoje e termina em <strong id="fim">90 dias</strong>. Deixa pro mês que vem e só termina em <strong id="depois">quatro meses</strong>. Deixa pra “quando der” e você já sabe.</p>
+  <div class="days" id="days" aria-hidden="true"></div>
+  <div class="ends"><span id="d1">Hoje</span><span id="d90">Treino 90</span></div>
+</div></section>
+
+<section class="promise" id="garantia"><div class="in">
+  <div class="paper">
+    <h2>Ou você lê e escreve em inglês, ou eu devolvo o seu dinheiro.</h2>
+    <p>Faz os 90 treinos. No dia 90, abre um site em inglês, desses que hoje você fecha. Lê. Depois responde alguém com as suas palavras.</p>
+    <p>Ainda precisou do tradutor pra isso? Me chama. Devolvo cada centavo.</p>
+  </div>
+  <div class="not">
+    <h3>Não compre se</h3>
+    <ul>
+      <li><b>Você quer falar inglês.</b> Aqui é ler e escrever. Só.</li>
+      <li><b>Você quer aprender sem abrir o app.</b> São até 2 horas por dia. A preguiça pode vir junto, mas tem que vir.</li>
+      <li><b>Você não tem um Mac com chip Apple e uma assinatura do Claude.</b> É ele que corrige os seus textos, e essa assinatura é paga à parte.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="offer" id="comprar"><div class="in">
+  <div>
+    <h2>Do lado de fora você já sabe como é.</h2>
+    <p>Deu errado, você recebe o dinheiro de volta. Deu certo, nunca mais espera alguém traduzir nada pra você.</p>
+    <ul>
+      <li>90 treinos prontos. Sem videoaula, sem caçar nada</li>
+      <li>Correção de tudo o que você escreve, com explicação em português</li>
+      <li>Joguinho no meio do treino e lo-fi tocando no fundo</li>
+      <li>Um chat para perguntar “que merda é artigo?” sem vergonha</li>
+    </ul>
+  </div>
+  <div class="buy">
+    <div class="price todo" id="price">Falta definir o preço</div>
+    <a class="btn" id="buy" href="#comprar">Quero começar</a>
+    <p class="end-date">Começando hoje, você termina em <strong class="fim">90 dias</strong>.</p>
+    <small>Se mudar de ideia nos primeiros 7 dias, também devolvo tudo, como manda a lei.</small>
+  </div>
+</div></section>
+</main>
+<footer><div class="in">Read90. Claude é uma marca da Anthropic, que não participa deste produto.</div></footer>
+<script src="pagina.js"></script>
+</body>
+</html>

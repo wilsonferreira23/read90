@@ -1,0 +1,27 @@
+{
+  "fixtureOnly": true,
+  "profile": "Wilson",
+  "ordinal": 17,
+  "completed": 16,
+  "focus": "Hoje você vai praticar verbos no passado.",
+  "blocks": [
+    {
+      "title": "Revisão",
+      "minutes": 15
+    },
+    {
+      "title": "Leitura e interpretação",
+      "minutes": 35
+    },
+    {
+      "title": "Escrita e correção",
+      "minutes": 45
+    }
+  ],
+  "breakMinutes": [
+    5,
+    5
+  ],
+  "expectedTotalMinutes": 105,
+  "expectedProgress": 0.18888888888888888
+}

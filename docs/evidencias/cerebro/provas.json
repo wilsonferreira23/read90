@@ -1,0 +1,1746 @@
+{
+ "provas": [
+  {
+   "id": "A",
+   "textos": [
+    {
+     "id": "A1",
+     "genero": "mensagem de WhatsApp",
+     "titulo": null,
+     "en": "Hey Megan! Quick heads up, I'm running late. My meeting went on forever and now I'm stuck on the train just outside the city. I should be there around 7:40, not 7. Could you pick up the cake from the bakery on your way? It's already paid for, just give them my name. And please don't tell Dad about the party, he still thinks we're only having dinner at your place. I'll bring the candles. See you soon!",
+     "perguntas": [
+      {
+       "id": "A1q1",
+       "tipo": "principal",
+       "pt": "Por que a pessoa escreveu para Megan?",
+       "opcoes": [
+        "Para mudar o lugar da festa e avisar os convidados",
+        "Para cancelar a ida ao jantar e pedir desculpas",
+        "Para avisar que vai se atrasar e pedir um favor",
+        "Para perguntar a que horas começa o jantar"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "A1q2",
+       "tipo": "detalhe",
+       "pt": "O que a mensagem diz sobre o bolo?",
+       "opcoes": [
+        "Ainda precisa ser encomendado",
+        "Vai ser pago na retirada",
+        "Já está pago",
+        "Vai ser entregue na casa de Megan"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "A1q3",
+       "tipo": "detalhe",
+       "pt": "O que a pessoa que escreveu vai levar?",
+       "opcoes": [
+        "As bebidas",
+        "O presente",
+        "O bolo",
+        "As velas"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "A1q4",
+       "tipo": "inferencia",
+       "pt": "O que dá para concluir sobre o pai?",
+       "opcoes": [
+        "Ele vai ter uma surpresa",
+        "Ele não quer comemorar a data",
+        "Ele está no mesmo trem",
+        "Ele vai passar na padaria"
+       ],
+       "certa": 0
+      }
+     ],
+     "cognatas": [],
+     "nomes": [
+      "Megan"
+     ]
+    },
+    {
+     "id": "A2",
+     "genero": "e-mail",
+     "titulo": "Update on your order",
+     "en": "Hi Daniel,\n\nThanks for shopping with Tandrello. We're sorry to let you know that the grey desk lamp in your order is out of stock, and we don't expect more until March. The rest of your order, the chair and the two shelves, left our warehouse this morning and should arrive by Thursday.\n\nYou have two options for the lamp. You can wait, and we'll ship it for free as soon as it comes in, or you can cancel it and get your money back within five business days. Just reply to this email by Friday and tell us what you'd rather do. If we don't hear from you, we'll cancel the lamp automatically.\n\nBest regards,\nPriya\nCustomer Support",
+     "perguntas": [
+      {
+       "id": "A2q1",
+       "tipo": "principal",
+       "pt": "Qual é o objetivo principal do e-mail?",
+       "opcoes": [
+        "Avisar que o pedido inteiro vai chegar atrasado",
+        "Avisar que falta um item e dar opções ao cliente",
+        "Confirmar que a devolução de um item foi aceita",
+        "Pedir que o cliente avalie os itens que recebeu"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "A2q2",
+       "tipo": "detalhe",
+       "pt": "Quando a cadeira e as prateleiras devem chegar?",
+       "opcoes": [
+        "Até sexta-feira",
+        "Até quinta-feira",
+        "Em cinco dias úteis",
+        "Em março"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "A2q3",
+       "tipo": "detalhe",
+       "pt": "O que acontece se Daniel decidir esperar a luminária?",
+       "opcoes": [
+        "Ele recebe uma de outra cor",
+        "Ele ganha desconto na cadeira",
+        "O envio dela sai de graça",
+        "O pedido todo é enviado junto"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "A2q4",
+       "tipo": "inferencia",
+       "pt": "Daniel esquece de responder ao e-mail. Como ele fica?",
+       "opcoes": [
+        "Sem nenhum dos itens do pedido",
+        "Com a luminária, que chega em março",
+        "Sem a luminária e sem o dinheiro dela",
+        "Sem a luminária, mas com o dinheiro dela de volta"
+       ],
+       "certa": 3
+      }
+     ],
+     "cognatas": [
+      "automatically",
+      "cancel",
+      "email",
+      "options",
+      "rest",
+      "support"
+     ],
+     "nomes": [
+      "Daniel",
+      "Tandrello",
+      "Priya"
+     ]
+    },
+    {
+     "id": "A3",
+     "genero": "avaliação",
+     "titulo": "Great location, noisy nights",
+     "en": "We stayed here for three nights in October. The room was small but spotless, and the woman at the front desk couldn't have been nicer. She even gave us a map and marked her favorite places to eat. The beach is a five-minute walk away, so we hardly used the car. The downside? Our room faced the street, and the bar across the road didn't close until 2 a.m. We barely slept the first night. When we complained, they moved us to a room at the back, and that fixed it. Breakfast isn't included, and at $18 each we skipped it. I'd come back, but I'd ask for a quiet room up front.",
+     "perguntas": [
+      {
+       "id": "A3q1",
+       "tipo": "principal",
+       "pt": "Qual é a opinião geral de quem escreveu sobre o hotel?",
+       "opcoes": [
+        "Não gostou, porque o quarto estava sujo",
+        "Não gostou, porque foi mal atendido na recepção",
+        "Gostou, apesar de um problema que foi resolvido",
+        "Gostou de tudo e não faz nenhuma ressalva"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "A3q2",
+       "tipo": "detalhe",
+       "pt": "De onde vinha o barulho?",
+       "opcoes": [
+        "De um bar do outro lado da rua",
+        "De uma obra nos fundos do hotel",
+        "Dos carros na avenida da praia",
+        "Dos hóspedes do quarto ao lado"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "A3q3",
+       "tipo": "detalhe",
+       "pt": "O que aconteceu com o café da manhã?",
+       "opcoes": [
+        "Eles pagaram e acharam caro",
+        "Estava incluído, mas era fraco",
+        "Eles perderam o horário todos os dias",
+        "Eles não tomaram, por causa do preço"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "A3q4",
+       "tipo": "inferencia",
+       "pt": "O que a pessoa faria diferente em uma próxima vez?",
+       "opcoes": [
+        "Alugaria um carro para os passeios",
+        "Pediria logo um quarto nos fundos",
+        "Escolheria um hotel mais perto da praia",
+        "Pagaria pelo café da manhã do hotel"
+       ],
+       "certa": 1
+      }
+     ],
+     "cognatas": [
+      "bar",
+      "car",
+      "favorite",
+      "included",
+      "map",
+      "minute",
+      "moved",
+      "used"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "A4",
+     "genero": "instruções",
+     "titulo": "How to reset your password",
+     "en": "If you've forgotten your password, you can set a new one in a few minutes.\n\n1. Open the app and tap \"Sign in\". Then tap \"Forgot password?\" under the box.\n2. Enter the email address you used when you signed up.\n3. Check your inbox for a message from us. The link works for 30 minutes only. After that, you'll have to ask for a new one.\n4. Choose a new password. It must have at least ten characters, and it can't be one you've used before.\n\nIf the message doesn't show up, look in your spam folder first. Still nothing? You may have signed up with a different address. For your safety, changing your password will sign you out on all your other devices.",
+     "perguntas": [
+      {
+       "id": "A4q1",
+       "tipo": "principal",
+       "pt": "O que esta página ensina?",
+       "opcoes": [
+        "A criar uma senha nova no lugar da esquecida",
+        "A escolher a senha de uma conta nova",
+        "A trocar a senha depois de uma invasão",
+        "A entrar no aplicativo sem usar senha"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "A4q2",
+       "tipo": "detalhe",
+       "pt": "Por quanto tempo o link da mensagem funciona?",
+       "opcoes": [
+        "Meia hora",
+        "Um dia inteiro",
+        "Uma hora",
+        "Dez minutos"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "A4q3",
+       "tipo": "detalhe",
+       "pt": "Qual é uma das regras para a senha nova?",
+       "opcoes": [
+        "Ela pode ter no máximo dez caracteres",
+        "Ela não pode repetir uma senha antiga",
+        "Ela precisa ter número e símbolo",
+        "Ela não pode conter o nome do usuário"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "A4q4",
+       "tipo": "inferencia",
+       "pt": "Alguém troca a senha no celular e estava conectado também no computador. O que acontece no computador?",
+       "opcoes": [
+        "Aparece um aviso para aprovar a troca",
+        "Será preciso confirmar o e-mail outra vez",
+        "A conta continua aberta normalmente",
+        "Será preciso entrar de novo"
+       ],
+       "certa": 3
+      }
+     ],
+     "cognatas": [
+      "app",
+      "characters",
+      "different",
+      "email",
+      "link",
+      "message",
+      "minutes",
+      "spam",
+      "used"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "A5",
+     "genero": "publicação em rede social ou fórum",
+     "titulo": "Should I say something about the wifi?",
+     "en": "So my neighbor knocked on my door last week and asked if she could use my wifi for a couple of days while hers was being fixed. Sure, no big deal. It's been ten days now, and everything is super slow at night because her kids are watching videos. I work from home, so it's starting to get on my nerves. The thing is, she's really sweet and she looks after my cat whenever I travel. I don't want to be rude, but I can't keep this up. Should I just change the password and say nothing, or bring it up with her first? What would you do?",
+     "perguntas": [
+      {
+       "id": "A5q1",
+       "tipo": "principal",
+       "pt": "Sobre o que a pessoa pede conselho?",
+       "opcoes": [
+        "Se deve dividir com a vizinha a conta do wifi",
+        "Como melhorar o sinal fraco do wifi de casa",
+        "Se deve cuidar do gato da vizinha nas viagens",
+        "Como agir com a vizinha que ainda usa seu wifi"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "A5q2",
+       "tipo": "detalhe",
+       "pt": "Qual era o combinado no início?",
+       "opcoes": [
+        "Emprestar o wifi por poucos dias",
+        "Emprestar o wifi só durante a noite",
+        "Dividir o wifi durante um mês",
+        "Liberar o wifi só para as crianças"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "A5q3",
+       "tipo": "detalhe",
+       "pt": "O que a vizinha faz por quem escreveu?",
+       "opcoes": [
+        "Recebe as encomendas",
+        "Rega as plantas",
+        "Cuida do gato",
+        "Empresta o carro"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "A5q4",
+       "tipo": "inferencia",
+       "pt": "Por que a pessoa ainda não resolveu a situação?",
+       "opcoes": [
+        "Tem receio de estragar uma boa relação",
+        "Não sabe como se troca a senha do wifi",
+        "Acredita que o conserto termina esta semana",
+        "Quer esperar a próxima viagem da vizinha"
+       ],
+       "certa": 0
+      }
+     ],
+     "cognatas": [
+      "nerves",
+      "super",
+      "use",
+      "videos",
+      "wifi"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "A6",
+     "genero": "notícia",
+     "titulo": "Town turns empty parking lot into a night market",
+     "en": "The small town of Wrenford has found a new use for an old parking lot. Every Friday evening since May, the space behind the closed shopping center has turned into a market where about forty local families sell food, clothes and handmade gifts.\n\nThe idea came from Teresa Holt, a retired teacher who was tired of seeing young people leave town on weekends. \"There was nothing to do here after six,\" she said. \"Now my grandchildren ask to come and stay with me.\"\n\nAt first, the town council turned down the plan because of worries about noise and trash. Holt and a group of neighbors went door to door, collected 2,000 signatures and agreed to clean up the area themselves. The council then gave them a three-month trial.\n\nThe trial has gone better than anyone expected. Around 1,500 people now show up each week, and two nearby cafés have started staying open late. Not everyone is happy, though. Some residents say it has become hard to find a place to park on Friday nights.\n\nThe council will vote next month on whether to make the market permanent. If it passes, the sellers will start paying a small fee to use the space.",
+     "perguntas": [
+      {
+       "id": "A6q1",
+       "tipo": "principal",
+       "pt": "Qual é o assunto principal da notícia?",
+       "opcoes": [
+        "Um shopping fechado que voltou a funcionar",
+        "Uma disputa entre moradores e donos de cafés",
+        "Um estacionamento novo para receber turistas",
+        "Uma feira noturna que ocupou um espaço parado"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "A6q2",
+       "tipo": "detalhe",
+       "pt": "Por que o plano foi recusado no começo?",
+       "opcoes": [
+        "Por falta de dinheiro da prefeitura",
+        "Por preocupação com barulho e lixo",
+        "Por medo de prejudicar os cafés da região",
+        "Por falta de assinaturas suficientes"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "A6q3",
+       "tipo": "detalhe",
+       "pt": "Do que alguns moradores reclamam agora?",
+       "opcoes": [
+        "Do lixo deixado nas ruas",
+        "Da dificuldade para estacionar",
+        "Do preço alto da comida",
+        "Do barulho até tarde"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "A6q4",
+       "tipo": "inferencia",
+       "pt": "O que dá para concluir sobre os vendedores hoje?",
+       "opcoes": [
+        "Vêm quase todos de outras cidades",
+        "Vão sair se a feira virar permanente",
+        "Ainda não pagam para usar o espaço",
+        "Pagam uma taxa por semana à prefeitura"
+       ],
+       "certa": 2
+      }
+     ],
+     "cognatas": [
+      "area",
+      "cafés",
+      "center",
+      "collected",
+      "families",
+      "group",
+      "idea",
+      "local",
+      "passes",
+      "permanent",
+      "plan",
+      "residents",
+      "shopping",
+      "use",
+      "vote"
+     ],
+     "nomes": [
+      "Wrenford",
+      "Teresa",
+      "Holt"
+     ]
+    }
+   ],
+   "escritas": [
+    {
+     "id": "Aw1",
+     "pt": "Você combinou de almoçar com uma amiga amanhã, mas surgiu um problema. Escreva uma mensagem para ela: diga que não vai poder ir, explique o motivo e sugira outro dia.",
+     "pontos": [
+      "Não vai poder ir ao almoço de amanhã",
+      "O motivo",
+      "Outro dia para o almoço"
+     ],
+     "palavras": "20 a 40"
+    },
+    {
+     "id": "Aw2",
+     "pt": "Você comprou um par de sapatos pela internet e veio o tamanho errado. Escreva para a loja: diga o que comprou, conte qual é o problema e peça a troca pelo tamanho certo.",
+     "pontos": [
+      "O que comprou",
+      "O tamanho veio errado",
+      "Pedido de troca pelo tamanho certo"
+     ],
+     "palavras": "20 a 40"
+    },
+    {
+     "id": "Aw3",
+     "pt": "Conte como foi o seu último fim de semana: diga aonde você foi, com quem estava e uma coisa que fez.",
+     "pontos": [
+      "Aonde foi",
+      "Com quem estava",
+      "Uma coisa que fez"
+     ],
+     "palavras": "20 a 40"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "textos": [
+    {
+     "id": "B1",
+     "genero": "mensagem de WhatsApp",
+     "titulo": null,
+     "en": "Hi Owen, are you up? I can't find my keys anywhere and I think I left them on your kitchen table last night. Don't worry, I got in, my roommate was home. But she's heading out at nine and I have to lock up after her. Any chance you could drop them off before work? I'd come over myself, but my car is still at the shop. I'll make you a coffee to go. Thanks, and sorry for the trouble!",
+     "perguntas": [
+      {
+       "id": "B1q1",
+       "tipo": "principal",
+       "pt": "Por que a pessoa escreveu para Owen?",
+       "opcoes": [
+        "Para avisar que perdeu as chaves da casa dele",
+        "Para pedir uma carona até a oficina de manhã",
+        "Para convidá-lo para tomar café antes do trabalho",
+        "Para pedir que ele leve as chaves que ficaram lá"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "B1q2",
+       "tipo": "detalhe",
+       "pt": "Onde a pessoa acha que as chaves estão?",
+       "opcoes": [
+        "Na mesa da cozinha de Owen",
+        "Com a colega de apartamento",
+        "Dentro do carro dela",
+        "No lugar onde ela trabalha"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "B1q3",
+       "tipo": "detalhe",
+       "pt": "Por que a pessoa não vai até a casa de Owen?",
+       "opcoes": [
+        "Está esperando uma visita",
+        "Está sem carro",
+        "Não lembra o endereço",
+        "Precisa sair para trabalhar"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "B1q4",
+       "tipo": "inferencia",
+       "pt": "Por que o horário das nove é importante?",
+       "opcoes": [
+        "Antes dele, a colega estará dormindo",
+        "É a hora em que Owen começa a trabalhar",
+        "É a hora em que a oficina entrega o carro",
+        "Depois dele, a casa não poderá ser trancada"
+       ],
+       "certa": 3
+      }
+     ],
+     "cognatas": [
+      "car"
+     ],
+     "nomes": [
+      "Owen"
+     ]
+    },
+    {
+     "id": "B2",
+     "genero": "e-mail",
+     "titulo": "Your appointment on Tuesday",
+     "en": "Dear Ms. Alvarez,\n\nWe're writing about your appointment with Dr. Lin on Tuesday, June 9, at 2:30 p.m. Unfortunately, Dr. Lin will be out of the office that week, so we have to move your visit.\n\nWe can offer you Monday, June 15, at 10 a.m., or Wednesday, June 17, at 4 p.m. If you'd rather not wait, Dr. Reed can see you at your original time.\n\nPlease call us or reply to this email by Thursday to let us know what works for you. There's no need to fill out the forms again, but please bring your new insurance card, since the one we have on file has run out.\n\nWe're sorry for the trouble.\n\nBest regards,\nKelly\nEastmere Dental Clinic",
+     "perguntas": [
+      {
+       "id": "B2q1",
+       "tipo": "principal",
+       "pt": "Qual é o objetivo principal do e-mail?",
+       "opcoes": [
+        "Apresentar um dentista novo da clínica",
+        "Avisar que a consulta precisa ser alterada",
+        "Cobrar uma consulta a que a paciente faltou",
+        "Confirmar a consulta marcada para terça-feira"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "B2q2",
+       "tipo": "detalhe",
+       "pt": "O que a paciente precisa levar?",
+       "opcoes": [
+        "Um documento com foto",
+        "Os exames anteriores",
+        "O cartão novo do convênio",
+        "Os formulários preenchidos"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "B2q3",
+       "tipo": "detalhe",
+       "pt": "Até quando ela deve responder?",
+       "opcoes": [
+        "Quinta-feira",
+        "Segunda-feira",
+        "Quarta-feira",
+        "Terça-feira"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "B2q4",
+       "tipo": "inferencia",
+       "pt": "A paciente quer manter o dia 9 de junho. O que isso significa?",
+       "opcoes": [
+        "Ela terá de chegar mais cedo",
+        "Ela será atendida por outro dentista",
+        "Ela terá de pagar a consulta à parte",
+        "Ela dependerá da desistência de alguém"
+       ],
+       "certa": 1
+      }
+     ],
+     "cognatas": [
+      "clinic",
+      "dental",
+      "dr",
+      "email",
+      "move",
+      "original",
+      "visit"
+     ],
+     "nomes": [
+      "Alvarez",
+      "Lin",
+      "Reed",
+      "Kelly",
+      "Eastmere"
+     ]
+    },
+    {
+     "id": "B3",
+     "genero": "avaliação",
+     "titulo": "Does the job, but read this first",
+     "en": "I bought this vacuum to replace an old one that finally gave up after twelve years. It's light, it picks up dog hair really well, and I can carry it up the stairs with one hand. The battery is my main complaint. The box says 45 minutes, but I get about 25, which isn't enough for my whole house. I ended up ordering a second battery, and that cost me another $40. Also, it's louder than I expected, and my dog runs away as soon as I turn it on. If you live in a small apartment, go for it. If you have a big house, keep looking.",
+     "perguntas": [
+      {
+       "id": "B3q1",
+       "tipo": "principal",
+       "pt": "Qual é a opinião geral sobre o aspirador?",
+       "opcoes": [
+        "É ruim, porque não recolhe pelos de animais",
+        "É ótimo, porque dura mais do que o prometido",
+        "É bom, mas pesado demais para levar na escada",
+        "É bom, mas serve melhor para lugares pequenos"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "B3q2",
+       "tipo": "detalhe",
+       "pt": "Quanto a bateria dura na prática?",
+       "opcoes": [
+        "Uns 12 minutos",
+        "Uns 25 minutos",
+        "Uns 45 minutos",
+        "Uns 40 minutos"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "B3q3",
+       "tipo": "detalhe",
+       "pt": "O que a pessoa acabou fazendo?",
+       "opcoes": [
+        "Devolveu o aparelho",
+        "Voltou a usar o antigo",
+        "Pediu um conserto à loja",
+        "Comprou outra bateria"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "B3q4",
+       "tipo": "inferencia",
+       "pt": "O que dá para concluir sobre a casa de quem escreveu?",
+       "opcoes": [
+        "Ela é grande demais para uma só carga da bateria",
+        "Ela é um apartamento pequeno, em um só andar",
+        "Ela fica em um prédio com vizinhos barulhentos",
+        "Ela passou doze anos sem um aspirador"
+       ],
+       "certa": 0
+      }
+     ],
+     "cognatas": [
+      "apartment",
+      "battery",
+      "minutes"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "B4",
+     "genero": "instruções",
+     "titulo": "How to clean your coffee maker",
+     "en": "Clean your coffee maker once a month. Before you start, turn it off, unplug it and let it cool down.\n\n1. Take out the filter and throw away the old coffee.\n2. Fill the tank with half water and half white vinegar.\n3. Plug the machine back in and press the \"Clean\" button. Halfway through, it will stop for 15 minutes. This is normal, so don't turn it off.\n4. When it's done, pour out the liquid and run two full tanks of clean water through the machine to get rid of the taste.\n\nWash the glass jar by hand. It may break in the dishwasher. If the red light stays on after cleaning, repeat the steps. If it's still on after that, get in touch with us.",
+     "perguntas": [
+      {
+       "id": "B4q1",
+       "tipo": "principal",
+       "pt": "O que estas instruções ensinam?",
+       "opcoes": [
+        "A preparar a cafeteira para o primeiro uso",
+        "A trocar o filtro da cafeteira",
+        "A fazer a limpeza mensal da cafeteira",
+        "A consertar a cafeteira que não liga"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "B4q2",
+       "tipo": "detalhe",
+       "pt": "A máquina para por 15 minutos no meio do processo. O que fazer?",
+       "opcoes": [
+        "Desligar e começar de novo",
+        "Colocar mais água no tanque",
+        "Apertar o botão outra vez",
+        "Esperar sem desligar"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "B4q3",
+       "tipo": "detalhe",
+       "pt": "O que as instruções dizem sobre a jarra de vidro?",
+       "opcoes": [
+        "Deve ser lavada só com água fria",
+        "Deve ser trocada todo ano",
+        "Deve ser lavada à mão",
+        "Pode ir à lava-louças"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "B4q4",
+       "tipo": "inferencia",
+       "pt": "O que pode acontecer se alguém pular o passo 4?",
+       "opcoes": [
+        "A luz vermelha pode ficar acesa",
+        "O próximo café pode ter gosto de vinagre",
+        "A máquina pode parar na metade",
+        "A jarra pode rachar por causa do calor"
+       ],
+       "certa": 1
+      }
+     ],
+     "cognatas": [
+      "filter",
+      "jar",
+      "liquid",
+      "minutes",
+      "normal",
+      "plug",
+      "repeat",
+      "tank",
+      "tanks",
+      "vinegar"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "B5",
+     "genero": "publicação em rede social ou fórum",
+     "titulo": "One month without a car",
+     "en": "Update for everyone who asked: I've gone one month without my car! I sold it in April because the repairs were costing more than my rent. The first week was awful. I missed the bus twice and got to work soaking wet. Then a coworker told me about a bike path behind the train station, and that changed everything. It takes me 25 minutes, which is about the same as driving in traffic. I've saved almost $300 and I'm sleeping better too. I do miss the car when I have to buy groceries, so I team up with my sister on Saturdays. Would I buy another one? Ask me again in winter.",
+     "perguntas": [
+      {
+       "id": "B5q1",
+       "tipo": "principal",
+       "pt": "Qual é o objetivo principal da publicação?",
+       "opcoes": [
+        "Pedir dicas para comprar um carro usado",
+        "Convencer os colegas a dividir caronas",
+        "Contar como tem sido a vida sem carro",
+        "Reclamar dos ônibus que atrasam na cidade"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "B5q2",
+       "tipo": "detalhe",
+       "pt": "Por que a pessoa vendeu o carro?",
+       "opcoes": [
+        "O trânsito estava insuportável",
+        "O aluguel dela tinha subido",
+        "O conserto saía caro demais",
+        "Ela queria fazer mais exercício"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "B5q3",
+       "tipo": "detalhe",
+       "pt": "Como a pessoa resolve as compras de mercado?",
+       "opcoes": [
+        "Pega carona com um colega",
+        "Pede entrega em casa",
+        "Faz várias viagens de bicicleta",
+        "Vai com a irmã aos sábados"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "B5q4",
+       "tipo": "inferencia",
+       "pt": "O que a pessoa dá a entender com a última frase?",
+       "opcoes": [
+        "Que pode mudar de ideia quando fizer frio",
+        "Que está cansada de ouvir essa pergunta",
+        "Que vai vender a bicicleta no inverno",
+        "Que já decidiu comprar um carro no inverno"
+       ],
+       "certa": 0
+      }
+     ],
+     "cognatas": [
+      "april",
+      "car",
+      "minutes",
+      "repairs"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "B6",
+     "genero": "notícia",
+     "titulo": "Library lends out more than books",
+     "en": "People in Tolbrook can now borrow a drill, a tent or even a sewing machine with their library card. The city library opened its \"library of things\" in January, and it already has more than 300 items on its shelves.\n\nThe project started when Marcus Bell, who runs the library, noticed that fewer people were coming in to borrow books. He asked visitors what they needed at home but couldn't afford to buy. \"Almost everyone said tools,\" he said. \"Most people use a drill once or twice a year, then it sits in a closet.\"\n\nMost of the items were given away by residents. Anyone with a card can take home two things at a time and keep them for a week. There's no charge, but people who bring something back late have to pay $2 a day.\n\nSo far, only four items have been lost or broken. Bell was also surprised by another result: the number of books people borrow has gone up by 20 percent since January.\n\nThe library now wants to set up a repair room where volunteers will teach people to fix their own things. It's still looking for someone who knows about electronics.",
+     "perguntas": [
+      {
+       "id": "B6q1",
+       "tipo": "principal",
+       "pt": "Qual é o assunto principal da notícia?",
+       "opcoes": [
+        "Uma biblioteca que passou a emprestar objetos",
+        "Uma biblioteca que passou a vender ferramentas",
+        "Um curso de consertos que atraiu muitos moradores",
+        "Uma campanha que arrecadou livros para a cidade"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "B6q2",
+       "tipo": "detalhe",
+       "pt": "Qual é a regra para levar as coisas para casa?",
+       "opcoes": [
+        "Quantas quiser, durante dois dias",
+        "Duas por vez, durante uma semana",
+        "Duas por mês, com uma taxa pequena",
+        "Uma por vez, durante duas semanas"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "B6q3",
+       "tipo": "detalhe",
+       "pt": "De onde veio a maior parte dos itens?",
+       "opcoes": [
+        "De doações dos moradores",
+        "De lojas da cidade",
+        "De compras da biblioteca",
+        "De outras bibliotecas"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "B6q4",
+       "tipo": "inferencia",
+       "pt": "Que efeito o projeto parece ter tido na biblioteca?",
+       "opcoes": [
+        "Tirou das estantes o espaço dos livros",
+        "Afastou os leitores mais antigos",
+        "Aumentou também o interesse pelos livros",
+        "Deu prejuízo com os itens quebrados"
+       ],
+       "certa": 2
+      }
+     ],
+     "cognatas": [
+      "closet",
+      "electronics",
+      "items",
+      "number",
+      "percent",
+      "project",
+      "repair",
+      "residents",
+      "result",
+      "surprised",
+      "use",
+      "visitors",
+      "volunteers"
+     ],
+     "nomes": [
+      "Tolbrook",
+      "Marcus",
+      "Bell"
+     ]
+    }
+   ],
+   "escritas": [
+    {
+     "id": "Bw1",
+     "pt": "Um amigo vai visitar a sua casa pela primeira vez no sábado. Escreva uma mensagem para ele: diga a que horas ele pode chegar, explique como ir até lá e peça que leve uma coisa.",
+     "pontos": [
+      "A que horas chegar",
+      "Como ir até a casa",
+      "O que levar"
+     ],
+     "palavras": "20 a 40"
+    },
+    {
+     "id": "Bw2",
+     "pt": "Você reservou um quarto de hotel. Escreva para o hotel: diga a data da sua chegada, peça um quarto silencioso e pergunte se o café da manhã está incluído.",
+     "pontos": [
+      "A data da chegada",
+      "Pedido de um quarto silencioso",
+      "Pergunta sobre o café da manhã"
+     ],
+     "palavras": "20 a 40"
+    },
+    {
+     "id": "Bw3",
+     "pt": "Conte os seus planos para as próximas férias: diga para onde vai, como vai viajar e uma coisa que quer fazer lá.",
+     "pontos": [
+      "Para onde vai",
+      "Como vai viajar",
+      "Uma coisa que quer fazer lá"
+     ],
+     "palavras": "20 a 40"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "textos": [
+    {
+     "id": "C1",
+     "genero": "mensagem de WhatsApp",
+     "titulo": null,
+     "en": "Hey Nina, change of plans for Sunday! It looks like it's going to rain all day, so let's forget the picnic. Tom said we can all go to his place instead and watch a movie. He's making pasta, so just bring something to drink. Oh, and wear warm socks, his heating broke down again, lol. Can you let Julia know? She isn't answering me, I think her phone is dead. We're meeting at four. Text me if you need a ride!",
+     "perguntas": [
+      {
+       "id": "C1q1",
+       "tipo": "principal",
+       "pt": "Por que a pessoa escreveu para Nina?",
+       "opcoes": [
+        "Para cancelar de vez o encontro de domingo",
+        "Para convidá-la para um piquenique no domingo",
+        "Para avisar que o programa de domingo mudou",
+        "Para pedir uma carona até a casa de Tom"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "C1q2",
+       "tipo": "detalhe",
+       "pt": "O que Nina deve levar?",
+       "opcoes": [
+        "A massa",
+        "Um filme",
+        "Uma sobremesa",
+        "Uma bebida"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "C1q3",
+       "tipo": "detalhe",
+       "pt": "O que a pessoa pede que Nina faça?",
+       "opcoes": [
+        "Busque Julia em casa",
+        "Ligue para Tom",
+        "Avise Julia",
+        "Escolha o filme"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "C1q4",
+       "tipo": "inferencia",
+       "pt": "O que dá para concluir sobre a casa de Tom?",
+       "opcoes": [
+        "Deve estar fria",
+        "Fica longe do centro",
+        "Deve estar sem luz",
+        "É pequena para o grupo"
+       ],
+       "certa": 0
+      }
+     ],
+     "cognatas": [
+      "phone",
+      "picnic",
+      "plans"
+     ],
+     "nomes": [
+      "Nina",
+      "Tom",
+      "Julia"
+     ]
+    },
+    {
+     "id": "C2",
+     "genero": "e-mail",
+     "titulo": "Office closed next Monday and Tuesday",
+     "en": "Hi everyone,\n\nAs some of you have heard, the third floor will be painted next week. The office will be closed on Monday and Tuesday, so please plan to work from home on both days. We'll be back on Wednesday as usual.\n\nBefore you leave on Friday, please clear off your desk and put your things in the box with your name on it. Take your laptop home with you. Anything left on the desks will be put away by the painters, and we can't promise you'll find it easily.\n\nThe client meeting on Tuesday is still on, but it'll be online. I'll send the link tomorrow. If you can't work from home, talk to me by Thursday and we'll figure something out.\n\nThanks,\nRenee",
+     "perguntas": [
+      {
+       "id": "C2q1",
+       "tipo": "principal",
+       "pt": "Qual é o objetivo principal do e-mail?",
+       "opcoes": [
+        "Explicar o que muda durante a pintura do escritório",
+        "Anunciar a mudança da equipe para o terceiro andar",
+        "Pedir ajuda para pintar e arrumar o escritório",
+        "Avisar que todos passarão a trabalhar sempre de casa"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "C2q2",
+       "tipo": "detalhe",
+       "pt": "O que vai acontecer com a reunião de terça-feira?",
+       "opcoes": [
+        "Será no escritório do cliente",
+        "Será feita pela internet",
+        "Foi adiada para quarta-feira",
+        "Foi cancelada"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "C2q3",
+       "tipo": "detalhe",
+       "pt": "O que cada um deve fazer na sexta-feira, antes de sair?",
+       "opcoes": [
+        "Guardar as coisas em uma caixa",
+        "Entregar as chaves a Renee",
+        "Cobrir a mesa com um plástico",
+        "Deixar o laptop em cima da mesa"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "C2q4",
+       "tipo": "inferencia",
+       "pt": "Uma pessoa da equipe está sem internet em casa. O que ela deve fazer?",
+       "opcoes": [
+        "Tirar folga nos dois dias",
+        "Compensar as horas na quarta-feira",
+        "Procurar Renee até quinta-feira",
+        "Trabalhar no escritório na terça-feira"
+       ],
+       "certa": 2
+      }
+     ],
+     "cognatas": [
+      "client",
+      "laptop",
+      "link",
+      "online",
+      "plan",
+      "usual"
+     ],
+     "nomes": [
+      "Renee"
+     ]
+    },
+    {
+     "id": "C3",
+     "genero": "avaliação",
+     "titulo": "Worth the wait, mostly",
+     "en": "We came here for my wife's birthday after a friend wouldn't stop talking about it. The place was packed. We'd booked a table for 8 p.m., but we didn't sit down until almost nine. Nobody said sorry, which bugged me. Then the food showed up, and I kind of forgot about it. The fish was the best I've had in years, and the chocolate cake was gone in two minutes. Portions are small, though, so don't turn up starving. The waiter was friendly, but he mixed up our drinks twice. We paid $130 for two, which is a lot for us. We'll go back for a special night, but not on a Saturday.",
+     "perguntas": [
+      {
+       "id": "C3q1",
+       "tipo": "principal",
+       "pt": "Qual é a opinião geral sobre o restaurante?",
+       "opcoes": [
+        "A simpatia do garçom compensa a comida fraca",
+        "Tudo foi perfeito, até o tamanho dos pratos",
+        "O jantar foi ruim e caro do começo ao fim",
+        "A comida compensa as falhas no serviço"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "C3q2",
+       "tipo": "detalhe",
+       "pt": "O que incomodou quem escreveu logo no começo?",
+       "opcoes": [
+        "A demora sem um pedido de desculpas",
+        "O sumiço da reserva feita antes",
+        "A grosseria do garçom com a esposa",
+        "O lugar da mesa, perto da porta"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "C3q3",
+       "tipo": "detalhe",
+       "pt": "Qual foi o erro do garçom?",
+       "opcoes": [
+        "Trouxe carne em vez de peixe",
+        "Trocou as bebidas",
+        "Cobrou um prato a mais",
+        "Esqueceu a sobremesa"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "C3q4",
+       "tipo": "inferencia",
+       "pt": "Por que a pessoa não voltaria em um sábado?",
+       "opcoes": [
+        "Porque acha que os preços sobem nesse dia",
+        "Porque prefere passar esse dia em casa",
+        "Porque o melhor peixe só sai durante a semana",
+        "Porque acha que o lugar fica cheio demais"
+       ],
+       "certa": 3
+      }
+     ],
+     "cognatas": [
+      "chocolate",
+      "minutes",
+      "portions",
+      "special"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "C4",
+     "genero": "instruções",
+     "titulo": "How to send a package from a locker",
+     "en": "You can send a package at any time of day from one of our lockers. You don't need a printer.\n\n1. Pay for your package in the app. You'll get a six-number code.\n2. Write the code on the box with a dark pen. Don't cover it with tape.\n3. Go to any locker and type in the code. A door will open.\n4. Put your package inside and push the door until you hear a click.\n\nIf the door doesn't shut, your package is too big. Take it out and tap \"Try a larger door\". You won't have to pay again.\n\nPackages dropped off before 5 p.m. go out the same day. After that, they leave the next morning. Keep your code until the package gets there.",
+     "perguntas": [
+      {
+       "id": "C4q1",
+       "tipo": "principal",
+       "pt": "O que esta página ensina?",
+       "opcoes": [
+        "A guardar objetos em um armário alugado",
+        "A enviar um pacote por um armário automático",
+        "A retirar uma compra em um armário automático",
+        "A devolver uma compra por um armário automático"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "C4q2",
+       "tipo": "detalhe",
+       "pt": "O que fazer com o código?",
+       "opcoes": [
+        "Escrever na caixa com caneta escura",
+        "Imprimir e colar na caixa",
+        "Colocar em um papel dentro do pacote",
+        "Mandar para quem vai receber o pacote"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "C4q3",
+       "tipo": "detalhe",
+       "pt": "O que fazer se a porta não fechar?",
+       "opcoes": [
+        "Pagar a diferença por uma porta maior",
+        "Pedir uma porta maior, sem pagar de novo",
+        "Levar o pacote a outro armário",
+        "Digitar o código mais uma vez"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "C4q4",
+       "tipo": "inferencia",
+       "pt": "Alguém deixa um pacote no armário na terça-feira às 19h. Quando ele sai?",
+       "opcoes": [
+        "Na própria terça-feira à noite",
+        "Na quinta-feira de manhã",
+        "Na quarta-feira depois das 17h",
+        "Na quarta-feira de manhã"
+       ],
+       "certa": 3
+      }
+     ],
+     "cognatas": [
+      "app",
+      "click",
+      "number"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "C5",
+     "genero": "publicação em rede social ou fórum",
+     "titulo": "Am I wrong for saying no to a wedding?",
+     "en": "My cousin is getting married in August, and she's picked a beach resort that's a six-hour flight away. Between the tickets, the hotel and the gift, I'd be spending about $2,000. I've just started paying off my student loan, so I told her I couldn't make it. I was polite about it and offered to take her out for dinner when she gets back. Now she won't talk to me, and my aunt says family should come first. My brother is on my side, but he's going because he booked his flight months ago. I feel bad, but I really can't afford it. Am I wrong here?",
+     "perguntas": [
+      {
+       "id": "C5q1",
+       "tipo": "principal",
+       "pt": "O que a pessoa quer saber?",
+       "opcoes": [
+        "Se deve pegar um empréstimo para ir a um casamento",
+        "Como escolher um presente de casamento barato",
+        "Se errou ao recusar o convite para um casamento",
+        "Como convencer a prima a casar mais perto"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "C5q2",
+       "tipo": "detalhe",
+       "pt": "O que a pessoa ofereceu à prima?",
+       "opcoes": [
+        "Um presente mais caro",
+        "Dinheiro para parte do hotel",
+        "Ajuda para organizar a festa",
+        "Um jantar depois da viagem"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "C5q3",
+       "tipo": "detalhe",
+       "pt": "Qual é a posição do irmão?",
+       "opcoes": [
+        "Apoia quem escreveu, mas vai viajar",
+        "Ainda não decidiu se vai viajar",
+        "Apoia quem escreveu e desistiu de ir",
+        "Dá razão à prima e vai viajar"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "C5q4",
+       "tipo": "inferencia",
+       "pt": "O que a tia parece pensar?",
+       "opcoes": [
+        "Que o casamento deveria ser adiado",
+        "Que a pessoa deveria ir, apesar do custo",
+        "Que a prima escolheu um lugar caro demais",
+        "Que o irmão deveria cancelar a passagem"
+       ],
+       "certa": 1
+      }
+     ],
+     "cognatas": [
+      "family",
+      "hotel",
+      "resort",
+      "student",
+      "tickets"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "C6",
+     "genero": "notícia",
+     "titulo": "School starts later, and students show up on time",
+     "en": "Teenagers at a high school in Calderport are getting more sleep, and their teachers say it shows. Last September, the school pushed its first class from 7:30 to 9 a.m. It was meant to be a one-year test.\n\nPrincipal Andrea Novak says she came up with the idea after walking into a morning class and finding five students asleep. \"I wasn't angry,\" she said. \"I was worried about them.\"\n\nThe school has looked at the results so far. Students are sleeping about 40 minutes more each night, and far fewer of them turn up late. Math grades have also gone up a little, although the school says it's too early to be sure why.\n\nThe change hasn't been easy for everybody. Some parents start work at eight and had to find someone to take their kids to school. To help them, the school now opens its library at seven and gives out free breakfast. Sports practice also ends later, so some players get home after dark.\n\nEven so, when the school asked families last month, seven out of ten wanted to keep the new hours. Two other schools in the area are thinking about doing the same next year.",
+     "perguntas": [
+      {
+       "id": "C6q1",
+       "tipo": "principal",
+       "pt": "Qual é o assunto principal da notícia?",
+       "opcoes": [
+        "A falta de professores em uma escola",
+        "Os efeitos de começar as aulas mais tarde",
+        "A criação de aulas de reforço à noite",
+        "Os efeitos de proibir o celular nas aulas"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "C6q2",
+       "tipo": "detalhe",
+       "pt": "O que deu a ideia à diretora?",
+       "opcoes": [
+        "Receber um pedido dos pais",
+        "Ler um estudo sobre o sono",
+        "Notar a queda das notas",
+        "Ver alunos dormindo na aula"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "C6q3",
+       "tipo": "detalhe",
+       "pt": "Como a escola ajudou os pais que trabalham cedo?",
+       "opcoes": [
+        "Deixou cada família escolher o horário",
+        "Criou um ônibus que passa às oito",
+        "Passou a abrir a biblioteca às sete",
+        "Mudou os treinos para a parte da manhã"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "C6q4",
+       "tipo": "inferencia",
+       "pt": "O que a notícia dá a entender sobre o futuro da mudança?",
+       "opcoes": [
+        "Ela depende das notas de matemática",
+        "Ela deve acabar por causa dos pais",
+        "Ela tem boa chance de continuar",
+        "Ela só vai valer para os atletas"
+       ],
+       "certa": 2
+      }
+     ],
+     "cognatas": [
+      "area",
+      "class",
+      "families",
+      "idea",
+      "minutes",
+      "results",
+      "september",
+      "sports",
+      "students",
+      "test"
+     ],
+     "nomes": [
+      "Calderport",
+      "Andrea",
+      "Novak"
+     ]
+    }
+   ],
+   "escritas": [
+    {
+     "id": "Cw1",
+     "pt": "Você vai viajar e precisa de alguém para cuidar do seu cachorro. Escreva uma mensagem para o seu vizinho: diga quando vai viajar, explique o que ele precisa fazer e diga quando você volta.",
+     "pontos": [
+      "Quando vai viajar",
+      "O que o vizinho precisa fazer",
+      "Quando volta"
+     ],
+     "palavras": "20 a 40"
+    },
+    {
+     "id": "Cw2",
+     "pt": "Você comprou um liquidificador e ele parou de funcionar. Escreva para a loja: diga quando comprou, conte o que aconteceu e peça o seu dinheiro de volta.",
+     "pontos": [
+      "Quando comprou",
+      "O aparelho parou de funcionar",
+      "Pedido do dinheiro de volta"
+     ],
+     "palavras": "20 a 40"
+    },
+    {
+     "id": "Cw3",
+     "pt": "Conte uma viagem ou um passeio que você fez: diga para onde foi, como estava o tempo e do que mais gostou.",
+     "pontos": [
+      "Para onde foi",
+      "Como estava o tempo",
+      "Do que mais gostou"
+     ],
+     "palavras": "20 a 40"
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "textos": [
+    {
+     "id": "D1",
+     "genero": "mensagem de WhatsApp",
+     "titulo": null,
+     "en": "Hi Sam! Thanks again for letting us stay at your place while you're away. Everything's fine, but the washing machine won't start. I've checked the plug and it's not that. Is there a trick to it? If not, no worries, I'll wash our stuff at my mom's. Also, a box came for you this morning. It's pretty heavy, so I left it by the front door. The plants look great, and I'm watering them every other day like you said. Enjoy the beach!",
+     "perguntas": [
+      {
+       "id": "D1q1",
+       "tipo": "principal",
+       "pt": "Qual é o motivo principal da mensagem?",
+       "opcoes": [
+        "Avisar que já foi embora da casa de Sam",
+        "Contar que quebrou uma coisa na casa",
+        "Perguntar em que dia Sam volta da viagem",
+        "Pedir ajuda com uma máquina que não liga"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "D1q2",
+       "tipo": "detalhe",
+       "pt": "O que aconteceu com a caixa?",
+       "opcoes": [
+        "Ficou perto da porta da frente",
+        "Ficou ao lado da máquina",
+        "Foi devolvida ao entregador",
+        "Foi levada para a casa da mãe"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "D1q3",
+       "tipo": "detalhe",
+       "pt": "Com que frequência as plantas são regadas?",
+       "opcoes": [
+        "Duas vezes por dia",
+        "Dia sim, dia não",
+        "Todos os dias",
+        "Uma vez por semana"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "D1q4",
+       "tipo": "inferencia",
+       "pt": "O que dá para concluir sobre Sam?",
+       "opcoes": [
+        "Sabia que a máquina estava quebrada",
+        "Pediu que a caixa fosse aberta",
+        "Tinha dado instruções sobre as plantas",
+        "Volta para casa no dia seguinte"
+       ],
+       "certa": 2
+      }
+     ],
+     "cognatas": [
+      "plants",
+      "plug"
+     ],
+     "nomes": [
+      "Sam"
+     ]
+    },
+    {
+     "id": "D2",
+     "genero": "e-mail",
+     "titulo": "Changes to your monthly plan",
+     "en": "Hello Victor,\n\nWe're getting in touch to let you know that the price of your Quillavo plan is going up. Starting on May 1, you'll pay $14 a month instead of $11. This is the first time we've raised our prices in three years.\n\nHere's what you'll get: you'll be able to watch on four screens at once, up from two, and download shows to your phone.\n\nYou don't have to do anything if you're happy to stay. If you'd like to save money, you can switch to a yearly plan before May 1 and keep the old price for twelve more months. You can also cancel at any time in your account settings, and we won't charge you a fee.\n\nThanks for being with us,\nThe Quillavo Team",
+     "perguntas": [
+      {
+       "id": "D2q1",
+       "tipo": "principal",
+       "pt": "Qual é o objetivo principal do e-mail?",
+       "opcoes": [
+        "Avisar que o plano vai ficar mais caro",
+        "Cobrar uma mensalidade em atraso",
+        "Oferecer um período de teste grátis",
+        "Confirmar que o plano foi cancelado"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "D2q2",
+       "tipo": "detalhe",
+       "pt": "O que o cliente passa a poder fazer?",
+       "opcoes": [
+        "Assistir a tudo sem anúncios",
+        "Assistir a jogos e shows ao vivo",
+        "Assistir em quatro telas ao mesmo tempo",
+        "Assistir a filmes ainda no cinema"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "D2q3",
+       "tipo": "detalhe",
+       "pt": "O que o e-mail diz sobre cancelar?",
+       "opcoes": [
+        "Custa uma mensalidade",
+        "Não tem custo",
+        "Só é possível até 1º de maio",
+        "Exige falar com um atendente"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "D2q4",
+       "tipo": "inferencia",
+       "pt": "Victor muda para o plano anual em abril. O que acontece?",
+       "opcoes": [
+        "Ele paga uma taxa pela troca de plano",
+        "Ele paga o preço novo, com um desconto",
+        "Ele ganha um mês grátis no fim do ano",
+        "Ele mantém o preço antigo por mais um ano"
+       ],
+       "certa": 3
+      }
+     ],
+     "cognatas": [
+      "cancel",
+      "download",
+      "phone",
+      "plan"
+     ],
+     "nomes": [
+      "Victor",
+      "Quillavo"
+     ]
+    },
+    {
+     "id": "D3",
+     "genero": "avaliação",
+     "titulo": "Comfortable, but don't go running with them",
+     "en": "I've had these headphones for about six weeks, and I wear them every day on the train. The sound is great for the price, and they block out most of the noise around me. They're so light that I sometimes forget they're on. My problem is with running. They slip off as soon as I start to sweat, so I've gone back to my old pair for the gym. The app is a bit of a mess too, and it took me three tries to connect to my phone. Customer service got back to me the same day and walked me through it, which was a nice surprise. For work or travel, I'd buy them again.",
+     "perguntas": [
+      {
+       "id": "D3q1",
+       "tipo": "principal",
+       "pt": "Qual é a opinião geral sobre os fones?",
+       "opcoes": [
+        "São ótimos, principalmente na academia",
+        "São ruins, porque deixam passar o barulho",
+        "São bons, mas não para fazer exercício",
+        "São bons, mas caros para o que oferecem"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "D3q2",
+       "tipo": "detalhe",
+       "pt": "O que acontece quando a pessoa corre com eles?",
+       "opcoes": [
+        "Eles perdem a conexão",
+        "Eles machucam as orelhas",
+        "Eles escorregam com o suor",
+        "Eles ficam sem bateria"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "D3q3",
+       "tipo": "detalhe",
+       "pt": "O que o atendimento ao cliente fez?",
+       "opcoes": [
+        "Respondeu no mesmo dia",
+        "Demorou seis semanas",
+        "Mandou um par novo",
+        "Devolveu o dinheiro"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "D3q4",
+       "tipo": "inferencia",
+       "pt": "O que o comentário sobre o atendimento dá a entender?",
+       "opcoes": [
+        "A pessoa achou a resposta confusa",
+        "A pessoa preferia ter falado por telefone",
+        "A pessoa já tinha reclamado outras vezes",
+        "A pessoa esperava um serviço pior"
+       ],
+       "certa": 3
+      }
+     ],
+     "cognatas": [
+      "app",
+      "block",
+      "connect",
+      "phone",
+      "problem",
+      "service",
+      "surprise"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "D4",
+     "genero": "instruções",
+     "titulo": "How to return something you bought online",
+     "en": "Changed your mind? You have 30 days from the day your order arrives to send it back.\n\n1. Go to \"My orders\" and pick the item you want to return.\n2. Tell us why you're sending it back. If it came broken, add a photo.\n3. Choose how to return it. You can drop it off at one of our stores for free, or we can pick it up at your home for $5.\n4. Put the item in its original box and leave the tags on. We can't take back clothes that have been worn or washed.\n\nYou'll get your money back three to five days after the item gets to us. If you lost your receipt, don't worry, your order number is all we need.",
+     "perguntas": [
+      {
+       "id": "D4q1",
+       "tipo": "principal",
+       "pt": "O que esta página ensina?",
+       "opcoes": [
+        "A devolver uma compra feita pela internet",
+        "A devolver uma compra feita em uma das lojas",
+        "A trocar uma roupa por outro tamanho",
+        "A reclamar de um pedido que não chegou"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "D4q2",
+       "tipo": "detalhe",
+       "pt": "Qual é a forma gratuita de fazer isso?",
+       "opcoes": [
+        "Mandar o produto pelo correio",
+        "Pedir que busquem o produto em casa",
+        "Deixar o produto em uma das lojas",
+        "Entregar o produto a um motorista"
+       ],
+       "certa": 2
+      },
+      {
+       "id": "D4q3",
+       "tipo": "detalhe",
+       "pt": "O que acontece se a pessoa perdeu o recibo?",
+       "opcoes": [
+        "É preciso mandar uma foto do produto",
+        "É preciso pedir outro recibo à loja",
+        "A devolução deixa de ser aceita",
+        "Basta informar o número do pedido"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "D4q4",
+       "tipo": "inferencia",
+       "pt": "Uma pessoa pagou 5 dólares para devolver um produto. O que dá para concluir?",
+       "opcoes": [
+        "O produto estava sem a caixa original",
+        "Alguém foi buscar o produto na casa dela",
+        "O produto era uma roupa já usada",
+        "O prazo de 30 dias já tinha acabado"
+       ],
+       "certa": 1
+      }
+     ],
+     "cognatas": [
+      "item",
+      "number",
+      "original",
+      "photo",
+      "tags"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "D5",
+     "genero": "publicação em rede social ou fórum",
+     "titulo": "It's never too late",
+     "en": "I'm 52 and I've just started swimming lessons. I've been scared of water since I was a kid, when I fell off a boat on a family trip. My daughter signed me up without telling me, and I almost didn't go. On the first day I held on to the side of the pool the whole time. Yesterday, eight weeks later, I made it all the way across on my own. It wasn't pretty, and I swallowed half the pool, but I cried happy tears when I got out. The teacher is younger than my son and more patient than anyone I know. If you've been putting something off because you think you're too old, go do it.",
+     "perguntas": [
+      {
+       "id": "D5q1",
+       "tipo": "principal",
+       "pt": "Qual é o objetivo principal da publicação?",
+       "opcoes": [
+        "Divulgar as aulas de natação do filho",
+        "Alertar os pais sobre o perigo das piscinas",
+        "Pedir dicas para perder o medo de água",
+        "Animar quem está adiando alguma coisa"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "D5q2",
+       "tipo": "detalhe",
+       "pt": "De onde veio o medo de água?",
+       "opcoes": [
+        "De uma queda de um barco",
+        "De uma história contada em família",
+        "De um acidente do irmão na praia",
+        "De um susto em uma piscina"
+       ],
+       "certa": 0
+      },
+      {
+       "id": "D5q3",
+       "tipo": "detalhe",
+       "pt": "Quem fez a inscrição nas aulas?",
+       "opcoes": [
+        "A própria pessoa",
+        "A filha",
+        "O filho",
+        "O professor"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "D5q4",
+       "tipo": "inferencia",
+       "pt": "Como foi a travessia da piscina ontem?",
+       "opcoes": [
+        "Interrompida na metade pelo medo",
+        "Fácil, depois de tantas semanas",
+        "Desajeitada, mas motivo de orgulho",
+        "Completa, com a ajuda do professor"
+       ],
+       "certa": 2
+      }
+     ],
+     "cognatas": [
+      "family",
+      "patient"
+     ],
+     "nomes": []
+    },
+    {
+     "id": "D6",
+     "genero": "notícia",
+     "titulo": "Bakery leaves its door open and trusts its customers",
+     "en": "For three hours every night, nobody works at Paula Brandt's bakery in Dunmere, but the door stays open. Customers walk in, take the bread they want and leave the money in a wooden box by the window.\n\nBrandt started doing this last winter, when one of her two workers moved away and she couldn't find anyone to take over the evening shift. She was about to cut her opening hours. Then her father reminded her that farmers in the area had sold eggs that way for years.\n\n\"My friends thought I'd lost my mind,\" she says. \"I thought I'd give it a week.\"\n\nAlmost a year later, she's still at it. When she adds up the money each morning, it usually matches what's missing from the shelves. Some nights there's even extra. The only real trouble came in March, when someone walked off with the box. Since then, it's been fixed to the wall, and customers can also pay by phone.\n\nThe bread sold at night was baked that morning, so it costs half the usual price. Brandt used to throw out about thirty loaves a week. Now she throws out almost none. A flower shop down the street is planning to try the same thing this spring.",
+     "perguntas": [
+      {
+       "id": "D6q1",
+       "tipo": "principal",
+       "pt": "Qual é o assunto principal da notícia?",
+       "opcoes": [
+        "Uma padaria que fechou por falta de funcionários",
+        "Uma padaria que vende à noite sem funcionários",
+        "Uma padaria que sofreu uma série de roubos",
+        "Uma padaria que dá de graça o pão que sobra"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "D6q2",
+       "tipo": "detalhe",
+       "pt": "Por que a dona começou a fazer isso?",
+       "opcoes": [
+        "Queria vender ovos dos produtores da região",
+        "Ficou sem alguém para o turno da noite",
+        "Perdeu clientes para uma loja da mesma rua",
+        "Precisava juntar dinheiro para uma obra"
+       ],
+       "certa": 1
+      },
+      {
+       "id": "D6q3",
+       "tipo": "detalhe",
+       "pt": "O que mudou depois de março?",
+       "opcoes": [
+        "Uma câmera foi instalada na entrada",
+        "A porta passou a fechar mais cedo",
+        "O dinheiro vivo deixou de ser aceito",
+        "A caixa ficou presa à parede"
+       ],
+       "certa": 3
+      },
+      {
+       "id": "D6q4",
+       "tipo": "inferencia",
+       "pt": "O que dá para concluir sobre os clientes da noite?",
+       "opcoes": [
+        "Quase todos pagam o que levam",
+        "Muitos levam pão sem pagar",
+        "Poucos sabem que o pão é da manhã",
+        "A maioria prefere pagar pelo celular"
+       ],
+       "certa": 0
+      }
+     ],
+     "cognatas": [
+      "area",
+      "extra",
+      "fixed",
+      "phone",
+      "usual",
+      "usually"
+     ],
+     "nomes": [
+      "Paula",
+      "Brandt",
+      "Dunmere"
+     ]
+    }
+   ],
+   "escritas": [
+    {
+     "id": "Dw1",
+     "pt": "Você vai comemorar o seu aniversário e quer convidar um colega. Escreva uma mensagem para ele: diga o dia e a hora, explique onde vai ser e conte o que vai ter para comer.",
+     "pontos": [
+      "O dia e a hora",
+      "Onde vai ser",
+      "O que vai ter para comer"
+     ],
+     "palavras": "20 a 40"
+    },
+    {
+     "id": "Dw2",
+     "pt": "A internet da sua casa não está funcionando. Escreva para a empresa: diga desde quando ela não funciona, conte o que você já tentou fazer e peça a visita de um técnico.",
+     "pontos": [
+      "Desde quando não funciona",
+      "O que já tentou fazer",
+      "Pedido da visita de um técnico"
+     ],
+     "palavras": "20 a 40"
+    },
+    {
+     "id": "Dw3",
+     "pt": "Conte uma coisa nova que você pretende aprender ou começar no ano que vem: diga o que é, quando vai começar e por que quer fazer isso.",
+     "pontos": [
+      "O que vai aprender ou começar",
+      "Quando vai começar",
+      "Por que quer fazer isso"
+     ],
+     "palavras": "20 a 40"
+    }
+   ]
+  }
+ ]
+}

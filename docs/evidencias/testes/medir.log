@@ -1,0 +1,121 @@
+$ node scripts/medir.ts --final · 2026-12-28 12:02 · macOS 27.0.1 · pacote 2.3.0
+Semeando perfil novo e perfil com 85 treinos…
+{
+  "criterio": "PRD §16, AC41",
+  "medidoEm": "2026-12-28T15:02:00.514Z",
+  "definitivo": true,
+  "alvo": "pacote",
+  "pacote": {
+    "app": "release/mac-arm64/Read90.app",
+    "versao": "2.3.0",
+    "asarSha256": "5afcb745a8f2ad084a5d8b3a679ed34ae94a8018404235c08988c2f292d28a1d",
+    "geradoEm": "2026-12-28T14:56:09.794Z"
+  },
+  "maquina": {
+    "modelo": "Mac14,2",
+    "chip": "Apple M2",
+    "nucleos": 8,
+    "memoriaGB": 16,
+    "sistema": "macOS 27.0.1 (26A434)",
+    "kernel": "Darwin 27.0.0 arm64",
+    "energia": "Now drawing from 'AC Power'"
+  },
+  "condicoes": {
+    "antes": {
+      "carga": [
+        2.93,
+        2.92,
+        3.96
+      ],
+      "outrosElectrons": 0
+    },
+    "depois": {
+      "carga": [
+        3.61,
+        3.17,
+        3.82
+      ],
+      "outrosElectrons": 0
+    },
+    "modo": "local, sem chamadas ao Claude"
+  },
+  "abertura": {
+    "treinosNoHistorico": 85,
+    "medida": "do início do processo até o botão de começar visível, com a conexão de depuração incluída",
+    "limiteMs": 3000,
+    "dentroDoLimite": "20 de 20",
+    "atende": true,
+    "n": 20,
+    "p50": 589.6,
+    "p95": 687.6,
+    "max": 687.9,
+    "descartadas": [
+      {
+        "ms": 706,
+        "motivo": "primeira abertura deste pacote na medição: inclui a verificação do macOS e o cache frio"
+      }
+    ]
+  },
+  "troca": {
+    "medida": "do clique em Continuar ao segundo quadro depois da próxima tela, medido dentro da página; \"responder\" é o mesmo para Verificar, até a correção local",
+    "limiteP95Ms": 300,
+    "atende": true,
+    "perfis": {
+      "novo": {
+        "treinosNoHistorico": 1,
+        "banco": {
+          "presentations": 58,
+          "evidence": 58,
+          "review_events": 36,
+          "vocab_events": 24,
+          "bytes": 770048
+        },
+        "dadosEm": "/Volumes/ADATA SC735/Codex-temp/2026-12-27/read90/tmp/read90-medir-G0N2uv",
+        "troca": {
+          "atende": true,
+          "n": 100,
+          "p50": 33.7,
+          "p95": 35.6,
+          "max": 47.9
+        },
+        "responder": {
+          "n": 76,
+          "p50": 28.3,
+          "p95": 39.3,
+          "max": 44
+        }
+      },
+      "historico": {
+        "treinosNoHistorico": 85,
+        "banco": {
+          "presentations": 4302,
+          "evidence": 4387,
+          "review_events": 4123,
+          "vocab_events": 3419,
+          "bytes": 30568448
+        },
+        "dadosEm": "/Volumes/ADATA SC735/Codex-temp/2026-12-27/read90/tmp/read90-medir-WPThjL",
+        "troca": {
+          "atende": true,
+          "n": 100,
+          "p50": 22.5,
+          "p95": 48.7,
+          "max": 76
+        },
+        "responder": {
+          "n": 5,
+          "p50": 42.8,
+          "p95": 158.3,
+          "max": 158.3
+        }
+      }
+    }
+  },
+  "naoAferido": [
+    "abertura logo depois de ligar o Mac",
+    "abertura pelo Finder",
+    "troca com correção ou geração pelo Claude em andamento",
+    "outro modelo de Mac"
+  ]
+}
+saída: 0

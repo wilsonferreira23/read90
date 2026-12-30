@@ -1,0 +1,13 @@
+$ node --test tests/e2e/jornada-conta.test.ts · 2.6.0 · 2026-12-29 00:45 (fim) · macOS 27.0.1
+
+✔ AC25 sem conta: o treino abre, o texto fica pendente com aviso claro e recebe uma só nota quando a conta é ligada (6165.019083ms)
+✔ AC29 sem consentimento, sem login, com chave de API ou rota alternativa: nenhuma inferência, motivo na tela e nada da conta no disco (25054.23525ms)
+✔ AC72 desligar a comparação e restaurar o backup preservam cartões, rascunho, sorteios e histórico (13338.726834ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48350.767917

@@ -1,0 +1,15 @@
+$ node --test tests/e2e/app.test.ts · 2.6.0 · 2026-12-29 00:45 (fim) · macOS 27.0.1
+
+✔ AC05 AC55 abre no dia 1; duplo clique cria uma sessão, uma apresentação e uma tentativa (1698.331958ms)
+✔ AC06 AC07 SIGKILL depois do checkpoint: recupera texto, item, pista e saldo, sem contar a ausência (19168.522458ms)
+✔ AC06 encerrar logo depois de digitar grava o rascunho antes de sair (1384.619ms)
+✔ AC05 segunda instância sai e restaura a janela existente (1871.988417ms)
+✔ AC49 janela isolada: sem Node, sem rede, sem navegação, ponte mínima e tamanho do PRD (1396.679291ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27840.457708

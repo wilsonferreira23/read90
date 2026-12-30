@@ -1,0 +1,2262 @@
+[
+  {
+    "marker": 1,
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P001-B1-1",
+        "familyId": "P001-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The school desk opens at nine. The gate opens at eight.",
+          "instruction": "A que horas abre a recepção?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "9"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B1-2",
+        "familyId": "P001-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "My ticket is at home. Please wait outside.",
+          "instruction": "Onde está o ingresso e o que devo fazer?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Em casa",
+            "Aguardar do lado de fora"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B1-3",
+        "familyId": "P001-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I work here.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I do not work here.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B1-4",
+        "familyId": "P001-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Bia e mora em Natal."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Bia. I live in Natal.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B2-1",
+        "familyId": "P001-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The class moved from Room 2 to Room 8. The start time is the same.",
+          "instruction": "Qual é a nova sala?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "8"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B2-2",
+        "familyId": "P001-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The last train has left. We can share a ride or wait for the morning bus.",
+          "instruction": "Por que a viagem mudou e que opção existe além de esperar?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "O último trem já saiu",
+            "Dividir uma corrida"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B2-3",
+        "familyId": "P001-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I visit the museum.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I visited the museum yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B2-4",
+        "familyId": "P001-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O pacote chegou aberto. Peça uma troca."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The package arrived open. Could you replace it?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B3-1",
+        "familyId": "P001-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "Only blue tags include lunch. Red tags cover drinks and snacks. Maya has a red tag.",
+          "instruction": "Quantas refeições de almoço a etiqueta de Maya inclui?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "0"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B3-2",
+        "familyId": "P001-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "Editing is available to all members. Guests may read a draft only if its author shares a link. Lee is a guest with that link.",
+          "instruction": "O que Lee pode e não pode fazer com o rascunho?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Pode ler pelo link",
+            "Não pode editar"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B3-3",
+        "familyId": "P001-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "The park closes. We will meet at home.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If the park closes, we will meet at home.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P001-B3-4",
+        "familyId": "P001-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. A opção A custa menos. B chega hoje. Escolha para uma entrega urgente e indique a desvantagem."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'd choose B because it arrives today, even though A costs less.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  },
+  {
+    "marker": 7,
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P007-B1-1",
+        "familyId": "P007-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The show ends at ten. The doors open at seven.",
+          "instruction": "A que horas termina o show?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "10"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B1-2",
+        "familyId": "P007-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "My coat is on the chair. Please bring it upstairs.",
+          "instruction": "Onde está o casaco e para onde levá-lo?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Na cadeira",
+            "Para o andar de cima"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B1-3",
+        "familyId": "P007-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I like rice.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I don't like rice.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B1-4",
+        "familyId": "P007-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Eva e tem um gato."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Eva. I have a cat.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B2-1",
+        "familyId": "P007-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "Our bus now leaves from gate 12, not gate 9. Keep the same ticket.",
+          "instruction": "Qual é o portão atual?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "12"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B2-2",
+        "familyId": "P007-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The printer ran out of paper. Use the one upstairs or send the file by email.",
+          "instruction": "Qual o problema e como entregar sem imprimir?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Acabou o papel",
+            "Enviar por e-mail"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B2-3",
+        "familyId": "P007-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I clean my room.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I cleaned my room yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B2-4",
+        "familyId": "P007-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. A tela chegou rachada. Peça reembolso."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The screen arrived cracked. Could I get a refund?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B3-1",
+        "familyId": "P007-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "A bus pass covers three full rides. A fourth ride requires a new pass.",
+          "instruction": "Quantas viagens completas um passe cobre?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "3"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B3-2",
+        "familyId": "P007-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "On weekdays, any guest can borrow a bike. On weekends a booking is required. Jo arrives on Sunday without one.",
+          "instruction": "O que impede Jo de pegar uma bicicleta agora e como resolver?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Domingo exige reserva e ela não tem",
+            "Fazer reserva ou voltar em dia útil"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B3-3",
+        "familyId": "P007-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "The lights fail. We will cancel the concert.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If the lights fail, we will cancel the concert.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P007-B3-4",
+        "familyId": "P007-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O hotel A é mais silencioso. B fica perto do palco. Escolha para quem quer dormir e indique a perda."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'd pick A for the quiet, but it's farther from the stage.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  },
+  {
+    "marker": 14,
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P014-B1-1",
+        "familyId": "P014-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "Two boxes are empty. Five boxes contain books.",
+          "instruction": "Quantas caixas contêm livros?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "5"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B1-2",
+        "familyId": "P014-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "My keys are under the table. Leave them by the door.",
+          "instruction": "Onde estão as chaves e onde deixá-las?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Embaixo da mesa",
+            "Perto da porta"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B1-3",
+        "familyId": "P014-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I drive a truck.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I don't drive a truck.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B1-4",
+        "familyId": "P014-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Paulo e gosta de música."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Paulo. I like music.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B2-1",
+        "familyId": "P014-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The workshop will now begin at 4 pm instead of 2 pm. The date hasn't changed.",
+          "instruction": "Qual o novo horário no formato de 24 horas?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "16:00"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B2-2",
+        "familyId": "P014-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The shop is being painted. Collect orders at the warehouse or request home delivery.",
+          "instruction": "Por que a loja está indisponível e como receber sem sair?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Está sendo pintada",
+            "Pedir entrega em casa"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B2-3",
+        "familyId": "P014-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I watch the game.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I watched the game yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B2-4",
+        "familyId": "P014-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O convite veio sem data. Peça a data."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The invitation came without a date. Could you confirm it?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B3-1",
+        "familyId": "P014-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The plan allows five exports per day. The dashboard shows two remaining. Failed exports do not count.",
+          "instruction": "Quantas exportações ainda estão disponíveis no painel?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "2"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B3-2",
+        "familyId": "P014-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "You may change a seat online until check-in. After that, staff can switch seats only at the desk. Noor has already checked in.",
+          "instruction": "O que Noor precisa fazer e por que o site não serve?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Ir ao balcão",
+            "Já fez check-in"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B3-3",
+        "familyId": "P014-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "The shop opens late. We will come back tomorrow.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If the shop opens late, we'll come back tomorrow.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P014-B3-4",
+        "familyId": "P014-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. A bicicleta A é mais leve. B é mais barata. Escolha para carregar na escada e mencione o custo."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'd pick A because it's lighter to carry upstairs, but it costs more.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  },
+  {
+    "marker": 21,
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P021-B1-1",
+        "familyId": "P021-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "There are four bikes and six helmets at the entrance.",
+          "instruction": "Quantos capacetes há?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "6"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B1-2",
+        "familyId": "P021-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The spare battery is in the drawer. Put it in the camera.",
+          "instruction": "Onde está a bateria reserva e onde colocá-la?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Na gaveta",
+            "Na câmera"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B1-3",
+        "familyId": "P021-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I have a car.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I don't have a car.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B1-4",
+        "familyId": "P021-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Júlia e estuda arte."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Júlia. I study art.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B2-1",
+        "familyId": "P021-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The rent was $900. Starting in June it will be $950. Water is included.",
+          "instruction": "Qual o valor em dólares em julho?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "950"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B2-2",
+        "familyId": "P021-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The kitchen is closed for repairs. You can collect a cold lunch or ask for a voucher.",
+          "instruction": "Por que a cozinha fechou e qual alternativa ao almoço frio?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Reparos",
+            "Pedir um vale"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B2-3",
+        "familyId": "P021-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I start a project.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I started a project yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B2-4",
+        "familyId": "P021-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O arquivo veio vazio. Peça novo envio."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The file was empty. Could you send it again?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B3-1",
+        "familyId": "P021-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "Entry is free for children under six. An adult ticket costs $8. One adult brings a five-year-old.",
+          "instruction": "Quantos dólares o grupo paga?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "8"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B3-2",
+        "familyId": "P021-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "Anyone can join the waiting list, but a spot is held only after payment. Ari has joined the list and hasn't paid.",
+          "instruction": "O que Ari conseguiu e o que ainda falta para garantir a vaga?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Entrou na lista",
+            "Pagar para garantir a vaga"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B3-3",
+        "familyId": "P021-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "The price drops. I will buy the ticket.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If the price drops, I will buy the ticket.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P021-B3-4",
+        "familyId": "P021-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. A rota A tem menos trânsito. B tem pedágio menor. Escolha para gastar menos com pedágio e cite o risco."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'd pick B for the lower toll, but we might face more traffic.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  },
+  {
+    "marker": 30,
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P030-B1-1",
+        "familyId": "P030-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The small table seats two. The large one seats eight.",
+          "instruction": "Quantos lugares tem a mesa maior?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "8"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B1-2",
+        "familyId": "P030-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "My letter is on the shelf. Please take it to the front desk.",
+          "instruction": "Onde está a carta e para onde levá-la?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Na prateleira",
+            "Para a recepção"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B1-3",
+        "familyId": "P030-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I need help.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I don't need help.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B1-4",
+        "familyId": "P030-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Ian e trabalha à noite."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Ian. I work at night.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B2-1",
+        "familyId": "P030-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The clinic has changed its mailing address from Box 14 to Box 21. Its phone number is unchanged.",
+          "instruction": "Qual é o número da caixa postal atual?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "21"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B2-2",
+        "familyId": "P030-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The pool is full. You can wait inside or come back after lunch.",
+          "instruction": "Por que não dá para entrar agora e quando é sugerido voltar?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Piscina lotada",
+            "Depois do almoço"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B2-3",
+        "familyId": "P030-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I help my neighbor.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I helped my neighbor yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B2-4",
+        "familyId": "P030-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O produto veio na cor errada. Peça o azul."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The item came in the wrong color. Could you send the blue one?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B3-1",
+        "familyId": "P030-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The cabin includes three towels. Each additional towel costs $2. Only one extra towel was requested.",
+          "instruction": "Quantos dólares custa a toalha extra solicitada?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "2"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B3-2",
+        "familyId": "P030-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "All speakers may attend the dinner. To bring a guest they must register that person by Friday. Liv registered herself only.",
+          "instruction": "O que Liv já pode fazer e o que precisa fazer para levar alguém?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Ir ao jantar",
+            "Inscrever a outra pessoa até sexta"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B3-3",
+        "familyId": "P030-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "The server stops. We will call the team.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If the server stops, we will call the team.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P030-B3-4",
+        "familyId": "P030-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O curso A oferece tutoria. B é mais curto. Escolha para quem precisa de apoio e cite a desvantagem."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "A offers tutoring, so I'd choose it despite the longer schedule.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  },
+  {
+    "marker": 45,
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P045-B1-1",
+        "familyId": "P045-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The blue folder contains seven images. The red one contains three.",
+          "instruction": "Quantas imagens estão na pasta azul?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "7"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B1-2",
+        "familyId": "P045-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "My charger is by the sofa. Please put it in my bag.",
+          "instruction": "Onde está o carregador e onde guardá-lo?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Perto do sofá",
+            "Na bolsa de quem pediu"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B1-3",
+        "familyId": "P045-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I play guitar.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I don't play guitar.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B1-4",
+        "familyId": "P045-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Lu e mora em Manaus."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Lu. I live in Manaus.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B2-1",
+        "familyId": "P045-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The meeting was set for the 12th. It has been moved to the 15th of the same month.",
+          "instruction": "Em que dia do mês será a reunião?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "15"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B2-2",
+        "familyId": "P045-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "Our oven broke. You can order a salad now or return for pizza tonight.",
+          "instruction": "Qual foi o problema e o que é possível pedir agora?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "O forno quebrou",
+            "Salada"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B2-3",
+        "familyId": "P045-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I order lunch.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I ordered lunch yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B2-4",
+        "familyId": "P045-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O link expirou. Peça um novo."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The link expired. Could you send me a new one?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B3-1",
+        "familyId": "P045-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The plan includes four free downloads per week. The counter shows three left. Previewing a file does not change the counter.",
+          "instruction": "Quantos downloads gratuitos ainda restam?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "3"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B3-2",
+        "familyId": "P045-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "Standard shipping is free for orders over $50. Pickup is always free. The order totals exactly $50.",
+          "instruction": "Que opção é gratuita e por que a entrega comum não é?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Retirada",
+            "O total não ultrapassa 50"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B3-3",
+        "familyId": "P045-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "It gets cold. We will move inside.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If it gets cold, we'll move inside.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P045-B3-4",
+        "familyId": "P045-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O pacote A permite exportar arquivos. B tem mais espaço. Escolha para quem precisa exportar e cite o limite."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'd take A to export files, but it offers less space.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  },
+  {
+    "marker": 60,
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P060-B1-1",
+        "familyId": "P060-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The ferry carries nine cars and thirty passengers.",
+          "instruction": "Quantos carros cabem na balsa?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "9"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B1-2",
+        "familyId": "P060-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The milk is in the fridge. Please pour some into a cup.",
+          "instruction": "Onde está o leite e onde deve ser colocado?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Na geladeira",
+            "Em uma xícara ou copo"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B1-3",
+        "familyId": "P060-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I eat meat.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I don't eat meat.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B1-4",
+        "familyId": "P060-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Bob e cuida de cães."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Bob. I look after dogs.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B2-1",
+        "familyId": "P060-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The concert was going to last 90 minutes. The new running time is 75 minutes, including a break.",
+          "instruction": "Qual a duração total atual em minutos?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "75"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B2-2",
+        "familyId": "P060-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The main path is flooded. Take the north path or use the shuttle.",
+          "instruction": "Por que o caminho principal está fechado e como seguir a pé?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Está alagado",
+            "Usar a trilha norte"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B2-3",
+        "familyId": "P060-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I finish the book.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I finished the book yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B2-4",
+        "familyId": "P060-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. A reunião foi cancelada. Pergunte a nova data."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The meeting was canceled. When can we reschedule?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B3-1",
+        "familyId": "P060-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The shop closes at six. The last tour starts at five and ends twenty minutes before closing.",
+          "instruction": "A que horas começa o último passeio no relógio de 12 horas?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "5"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B3-2",
+        "familyId": "P060-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The course accepts late applications only if a seat opens. No seats are available, but you can sign up for alerts.",
+          "instruction": "Por que uma inscrição tardia não entra agora e o que é possível fazer?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Nenhuma vaga aberta",
+            "Cadastrar-se para alertas"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B3-3",
+        "familyId": "P060-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "The camera arrives. I will test it.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If the camera arrives, I'll test it.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P060-B3-4",
+        "familyId": "P060-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. A oferta A inclui entrega. B inclui montagem. Escolha para quem não consegue montar sozinho e cite o que falta."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'd choose B for assembly, but delivery isn't included.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  },
+  {
+    "marker": 75,
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P075-B1-1",
+        "familyId": "P075-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The studio has four microphones and two cameras.",
+          "instruction": "Quantos microfones há?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "4"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B1-2",
+        "familyId": "P075-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The red badge is in the envelope. Give it to Kim.",
+          "instruction": "Onde está o crachá e quem deve recebê-lo?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "No envelope",
+            "Kim"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B1-3",
+        "familyId": "P075-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I sell books.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I don't sell books.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B1-4",
+        "familyId": "P075-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Dan e cozinha em casa."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Dan. I cook at home.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B2-1",
+        "familyId": "P075-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The parking fee was $6 per hour. It is now $4 per hour for all visitors.",
+          "instruction": "Qual é a tarifa atual por hora em dólares?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "4"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B2-2",
+        "familyId": "P075-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The tailor is away. Leave the suit at reception or book another visit.",
+          "instruction": "Por que é preciso mudar o atendimento e onde deixar o terno?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "O alfaiate está ausente",
+            "Na recepção"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B2-3",
+        "familyId": "P075-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I call my sister.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I called my sister yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B2-4",
+        "familyId": "P075-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O recibo mostra um preço incorreto. Peça correção."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The receipt shows the wrong price. Could you correct it?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B3-1",
+        "familyId": "P075-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "One bag is included. Extra bags cost $5 each. The receipt lists a $10 charge for the two extra bags.",
+          "instruction": "Quanto foi cobrado no total pelas duas malas extras, em dólares?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "10"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B3-2",
+        "familyId": "P075-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "Orders can be edited before dispatch. Once dispatched, only the delivery instructions can change. Your box left this morning.",
+          "instruction": "O que ainda pode mudar e por que o conteúdo já não pode?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Instruções de entrega",
+            "A caixa já foi enviada"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B3-3",
+        "familyId": "P075-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "The guests arrive early. We will open the hall.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If the guests arrive early, we'll open the hall.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P075-B3-4",
+        "familyId": "P075-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. A tela A é maior. B é mais leve. Escolha para quem viaja com pouca bagagem e cite a perda."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'd choose B because it's lighter to carry, but the screen is smaller.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  },
+  {
+    "marker": 90,
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P090-B1-1",
+        "familyId": "P090-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The hall has six windows and three doors.",
+          "instruction": "Quantas portas há no salão?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "3"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B1-2",
+        "familyId": "P090-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "My glasses are beside the sink. Put them on my desk.",
+          "instruction": "Onde estão os óculos e onde deixá-los?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Ao lado da pia",
+            "Na mesa de trabalho de quem pediu"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B1-3",
+        "familyId": "P090-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I teach math.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I don't teach math.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B1-4",
+        "familyId": "P090-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Kai e trabalha em Recife."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Kai. I work in Recife.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B2-1",
+        "familyId": "P090-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The bus used to stop at number 16. It now stops outside number 23 on the same street.",
+          "instruction": "Em frente a qual número ele para agora?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "23"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B2-2",
+        "familyId": "P090-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "Our washing machine broke. Use the laundry downstairs or ask for clean towels.",
+          "instruction": "Qual foi a falha e onde é possível lavar roupa?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "A máquina de lavar quebrou",
+            "Na lavanderia no andar de baixo"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B2-3",
+        "familyId": "P090-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I open the store.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I opened the store yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B2-4",
+        "familyId": "P090-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O pedido veio incompleto. Peça os itens que faltam."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The order was incomplete. Could you send the missing items?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B3-1",
+        "familyId": "P090-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "We ordered eight chairs for two tables. Six chairs arrived. The store listed the remaining two as delayed.",
+          "instruction": "Quantas cadeiras atrasaram?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "2"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B3-2",
+        "familyId": "P090-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The early train takes bicycles only with a booking. The late train takes them without one. Max has a bike but no booking.",
+          "instruction": "Qual trem permite viajar como está e o que falta para pegar o outro?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "O trem mais tarde",
+            "Uma reserva para a bicicleta"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B3-3",
+        "familyId": "P090-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "The test passes. We will publish the update.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If the test passes, we'll publish the update.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P090-B3-4",
+        "familyId": "P090-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O local A tem elevador. B é mais barato e só tem escadas. Escolha para alguém que precisa de elevador e indique o custo relativo."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'd choose A because it has an elevator, even though it costs more.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  },
+  {
+    "marker": "followup+30",
+    "usage": "assessment",
+    "version": "parallel.2",
+    "items": [
+      {
+        "id": "P120-B1-1",
+        "familyId": "P120-B1-1",
+        "band": 1,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The café has five tables inside and two outside.",
+          "instruction": "Quantas mesas ficam fora?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "2"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B1-2",
+        "familyId": "P120-B1-2",
+        "band": 1,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The map is on the counter. Please hand it to the driver.",
+          "instruction": "Onde está o mapa e quem deve recebê-lo?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "No balcão",
+            "O motorista"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B1-3",
+        "familyId": "P120-B1-3",
+        "band": 1,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I study history.",
+          "instruction": "Negue a frase mantendo a pessoa, o tempo e o sentido do verbo."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I don't study history.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B1-4",
+        "familyId": "P120-B1-4",
+        "band": 1,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. Você é Sol e gosta de cinema."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'm Sol. I like movies.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B2-1",
+        "familyId": "P120-B2-1",
+        "band": 2,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "Our new class size is 14 students. Until last year we accepted 20 per class.",
+          "instruction": "Quantos alunos a turma atual comporta?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "14"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B2-2",
+        "familyId": "P120-B2-2",
+        "band": 2,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "The bridge is closed for repairs. Walk through the park or catch a bus.",
+          "instruction": "Por que a ponte está fechada e como prosseguir a pé?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "Reparos",
+            "Pelo parque"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B2-3",
+        "familyId": "P120-B2-3",
+        "band": 2,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "I wash the dishes.",
+          "instruction": "Reescreva no passado simples e acrescente yesterday."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "I washed the dishes yesterday.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B2-4",
+        "familyId": "P120-B2-4",
+        "band": 2,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O teclado não funciona. Peça assistência."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "The keyboard doesn't work. Could you help me?",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B3-1",
+        "familyId": "P120-B3-1",
+        "band": 3,
+        "kind": "read_fact",
+        "modality": "READ",
+        "public": {
+          "source": "The room holds ten guests. The host counted children too and confirmed that three places were still available.",
+          "instruction": "Quantos lugares ainda restam?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "3"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B3-2",
+        "familyId": "P120-B3-2",
+        "band": 3,
+        "kind": "read_meaning",
+        "modality": "READ",
+        "public": {
+          "source": "Passes include the garden, but access to the tower requires a separate ticket. Dani has a pass only.",
+          "instruction": "O que Dani pode visitar agora e o que precisa para entrar na torre?"
+        },
+        "private": {
+          "rubric": "facts",
+          "criticalFacts": [
+            "O jardim",
+            "Um ingresso separado"
+          ],
+          "exampleEn": null,
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B3-3",
+        "familyId": "P120-B3-3",
+        "band": 3,
+        "kind": "transform",
+        "modality": "WRITE",
+        "public": {
+          "source": "The store has stock. We will place the order.",
+          "instruction": "Una a condição e o resultado com if, mantendo o sentido."
+        },
+        "private": {
+          "rubric": "directed",
+          "criticalFacts": [],
+          "exampleEn": "If the store has stock, we'll place the order.",
+          "acceptEquivalent": true
+        }
+      },
+      {
+        "id": "P120-B3-4",
+        "familyId": "P120-B3-4",
+        "band": 3,
+        "kind": "compose",
+        "modality": "WRITE",
+        "public": {
+          "source": null,
+          "instruction": "Escreva em inglês. O espaço A é coberto. O B é maior e ao ar livre. Escolha para um dia de chuva e explique a perda."
+        },
+        "private": {
+          "rubric": "writing",
+          "criticalFacts": [],
+          "exampleEn": "I'd choose A for shelter, but it has less space.",
+          "acceptEquivalent": true
+        }
+      }
+    ]
+  }
+]

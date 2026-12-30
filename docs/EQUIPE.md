@@ -1,0 +1,11 @@
+# Regras comuns da equipe
+
+1. Leia, nesta ordem: `docs/ARQUITETURA.md`, `src/shared/api.ts`, `src/domain/types.ts`, `src/main/ports.ts`, `src/main/db/migrations.ts`, `CLAUDE.md`, e as seções do PRD citadas no seu pedido (leia-as inteiras, por faixa de linhas). O PRD tem ~1000 linhas; `grep -n '^#' Read90-PRD.md` dá o índice.
+2. Seis agentes escrevem ao mesmo tempo nesta pasta. Edite só os arquivos do seu papel. Se um módulo alheio ainda não existe, programe contra a assinatura documentada e teste com um dublê mínimo no seu próprio teste. Não crie stubs no caminho de outro dono.
+3. Escreva os casos de aceite antes do código que os satisfaz. Prefira testes que atravessam o sistema real (SQLite real em arquivo temporário, processo falso real, Electron real) a testes unitários de detalhe. Nome do teste começa com o ID do critério quando houver (`AC23 …`). Nunca afrouxe um teste para passar.
+4. Código mínimo que cumpre o requisito inteiro: sem abstração, opção ou dependência não pedida. Comentário só para o porquê não óbvio, em uma linha. Atalho com limite conhecido: `// shortcut: <limite>, <quando evoluir>`. Textos de interface em PT-BR natural, sem travessão decorativo, sem inglês desnecessário, "você".
+5. Proibido: chamar `claude` com inferência; ler credenciais; `git commit`/`push`; apagar arquivos que não criou; `npm install` de pacote novo sem pedir; publicar qualquer coisa.
+6. Antes de comandos npm/electron: `. "/Volumes/ADATA SC735/Codex-temp/2026-12-27/read90/env.sh"`. Temporários vão em `$TMPDIR` (já no SSD). O caminho do projeto contém espaço: aspas sempre.
+7. Comandos rápidos: rode só os seus testes durante o trabalho; divida suítes lentas em partes independentes e rode-as em paralelo na mesma chamada, sem sobrecarregar um Mac de 16 GB (no máximo um Electron por agente). Scripts de medição devem terminar em cerca de um minuto, salvo se a confiabilidade exigir mais. Não pule verificações para ganhar tempo. Encerre só processos que você iniciou.
+8. `npx tsc --noEmit` pode mostrar erros de módulos alheios ainda incompletos; os seus arquivos devem ficar limpos. Rode também `npx oxlint <seus caminhos>`.
+9. Resposta final (curta): arquivos entregues, exports públicos reais, comandos executados com resultado, critérios AC cobertos com o nome do teste, lacunas honestas e pedidos a outros donos.

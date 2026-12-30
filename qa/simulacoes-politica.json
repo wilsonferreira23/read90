@@ -1,0 +1,130 @@
+{
+  "tipo": "SIMULAÇÃO DO CONTROLADOR · SEM DADOS DE ALUNO",
+  "cenarios": [
+    {
+      "cenario": "vantagem persistente",
+      "pares": 62,
+      "acertosNoTreino": [
+        31,
+        62
+      ],
+      "paresMaduros": 62,
+      "paresCompletos": 62,
+      "acertosPosteriores": [
+        31,
+        62
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        },
+        {
+          "ordinal": 44,
+          "state": "personalized",
+          "reason": "supported"
+        }
+      ],
+      "estadoFinal": "personalized"
+    },
+    {
+      "cenario": "empate",
+      "pares": 62,
+      "acertosNoTreino": [
+        31,
+        31
+      ],
+      "paresMaduros": 62,
+      "paresCompletos": 62,
+      "acertosPosteriores": [
+        31,
+        31
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        }
+      ],
+      "estadoFinal": "trial"
+    },
+    {
+      "cenario": "piora após adoção",
+      "pares": 52,
+      "acertosNoTreino": [
+        26,
+        34
+      ],
+      "paresMaduros": 52,
+      "paresCompletos": 52,
+      "acertosPosteriores": [
+        26,
+        34
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        },
+        {
+          "ordinal": 44,
+          "state": "personalized",
+          "reason": "supported"
+        },
+        {
+          "ordinal": 65,
+          "state": "cooldown",
+          "reason": "lost-evidence"
+        }
+      ],
+      "estadoFinal": "cooldown"
+    },
+    {
+      "cenario": "dados incompletos",
+      "pares": 62,
+      "acertosNoTreino": [
+        31,
+        62
+      ],
+      "paresMaduros": 62,
+      "paresCompletos": 31,
+      "acertosPosteriores": [
+        31,
+        31
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        }
+      ],
+      "estadoFinal": "trial"
+    },
+    {
+      "cenario": "ganho imediato sem retenção",
+      "pares": 62,
+      "acertosNoTreino": [
+        31,
+        62
+      ],
+      "paresMaduros": 62,
+      "paresCompletos": 62,
+      "acertosPosteriores": [
+        31,
+        31
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        }
+      ],
+      "estadoFinal": "trial"
+    }
+  ]
+}

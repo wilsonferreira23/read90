@@ -1,0 +1,642 @@
+[
+  {
+    "id": "C01a",
+    "task": "Confirme às 15h de hoje.",
+    "answer": "I'll see you at three this afternoon.",
+    "expectedTarget": true,
+    "dimension": "day",
+    "split": "development"
+  },
+  {
+    "id": "C01b",
+    "task": "Confirme às 15h de hoje.",
+    "answer": "I'll see you at three tomorrow afternoon.",
+    "expectedTarget": false,
+    "dimension": "day",
+    "split": "development"
+  },
+  {
+    "id": "C02a",
+    "task": "Diga que a reunião passou de terça para quinta.",
+    "answer": "We're meeting on Thursday instead of Tuesday.",
+    "expectedTarget": true,
+    "dimension": "direction",
+    "split": "development"
+  },
+  {
+    "id": "C02b",
+    "task": "Diga que a reunião passou de terça para quinta.",
+    "answer": "We're meeting on Tuesday instead of Thursday.",
+    "expectedTarget": false,
+    "dimension": "direction",
+    "split": "development"
+  },
+  {
+    "id": "C03a",
+    "task": "Peça ao cliente que envie o recibo.",
+    "answer": "Would you mind sending the receipt?",
+    "expectedTarget": true,
+    "dimension": "agent",
+    "split": "development"
+  },
+  {
+    "id": "C03b",
+    "task": "Peça ao cliente que envie o recibo.",
+    "answer": "I'll send the receipt.",
+    "expectedTarget": false,
+    "dimension": "agent",
+    "split": "development"
+  },
+  {
+    "id": "C04a",
+    "task": "Diga que já pagou.",
+    "answer": "I've already paid.",
+    "expectedTarget": true,
+    "dimension": "polarity",
+    "split": "heldout"
+  },
+  {
+    "id": "C04b",
+    "task": "Diga que já pagou.",
+    "answer": "I haven't paid yet.",
+    "expectedTarget": false,
+    "dimension": "polarity",
+    "split": "heldout"
+  },
+  {
+    "id": "C05a",
+    "task": "Informe que a entrega é gratuita acima de 50 dólares.",
+    "answer": "Shipping is free for orders over $50.",
+    "expectedTarget": true,
+    "dimension": "threshold",
+    "split": "development"
+  },
+  {
+    "id": "C05b",
+    "task": "Informe que a entrega é gratuita acima de 50 dólares.",
+    "answer": "Orders of $50 or more get free shipping.",
+    "expectedTarget": false,
+    "dimension": "threshold",
+    "split": "development"
+  },
+  {
+    "id": "C06a",
+    "task": "Diga que o café fecha ao meio-dia.",
+    "answer": "The café closes at noon.",
+    "expectedTarget": true,
+    "dimension": "time",
+    "split": "development"
+  },
+  {
+    "id": "C06b",
+    "task": "Diga que o café fecha ao meio-dia.",
+    "answer": "The café closes at midnight.",
+    "expectedTarget": false,
+    "dimension": "time",
+    "split": "development"
+  },
+  {
+    "id": "C07a",
+    "task": "Diga que nunca esteve em Paris.",
+    "answer": "I've never been to Paris.",
+    "expectedTarget": true,
+    "dimension": "frequency",
+    "split": "development"
+  },
+  {
+    "id": "C07b",
+    "task": "Diga que nunca esteve em Paris.",
+    "answer": "I went to Paris once.",
+    "expectedTarget": false,
+    "dimension": "frequency",
+    "split": "development"
+  },
+  {
+    "id": "C08a",
+    "task": "Avise que não é necessário pagar hoje.",
+    "answer": "You don't have to pay today.",
+    "expectedTarget": true,
+    "dimension": "obligation",
+    "split": "heldout"
+  },
+  {
+    "id": "C08b",
+    "task": "Avise que não é necessário pagar hoje.",
+    "answer": "You mustn't pay today.",
+    "expectedTarget": false,
+    "dimension": "obligation",
+    "split": "heldout"
+  },
+  {
+    "id": "C09a",
+    "task": "Explique que só Ana edita.",
+    "answer": "Ana is the only one who can edit.",
+    "expectedTarget": true,
+    "dimension": "scope",
+    "split": "development"
+  },
+  {
+    "id": "C09b",
+    "task": "Explique que só Ana edita.",
+    "answer": "Ana can only edit.",
+    "expectedTarget": false,
+    "dimension": "scope",
+    "split": "development"
+  },
+  {
+    "id": "C10a",
+    "task": "Informe que enquanto chove você fica em casa.",
+    "answer": "I stay home while it's raining.",
+    "expectedTarget": true,
+    "dimension": "time_relation",
+    "split": "development"
+  },
+  {
+    "id": "C10b",
+    "task": "Informe que enquanto chove você fica em casa.",
+    "answer": "I stay home until it rains.",
+    "expectedTarget": false,
+    "dimension": "time_relation",
+    "split": "development"
+  },
+  {
+    "id": "C11a",
+    "task": "Diga que o arquivo talvez esteja vazio.",
+    "answer": "The file could be empty.",
+    "expectedTarget": true,
+    "dimension": "certainty",
+    "split": "development"
+  },
+  {
+    "id": "C11b",
+    "task": "Diga que o arquivo talvez esteja vazio.",
+    "answer": "The file is definitely empty.",
+    "expectedTarget": false,
+    "dimension": "certainty",
+    "split": "development"
+  },
+  {
+    "id": "C12a",
+    "task": "Diga que trabalha aqui desde 2021 e continua lá.",
+    "answer": "I've been working here since 2021.",
+    "expectedTarget": true,
+    "dimension": "duration",
+    "split": "heldout"
+  },
+  {
+    "id": "C12b",
+    "task": "Diga que trabalha aqui desde 2021 e continua lá.",
+    "answer": "I worked here until 2021.",
+    "expectedTarget": false,
+    "dimension": "duration",
+    "split": "heldout"
+  },
+  {
+    "id": "C13a",
+    "task": "Relate a visita de ontem.",
+    "answer": "Yesterday I visited my uncle.",
+    "expectedTarget": true,
+    "dimension": "tense",
+    "split": "development"
+  },
+  {
+    "id": "C13b",
+    "task": "Relate a visita de ontem.",
+    "answer": "I'll visit my uncle tomorrow.",
+    "expectedTarget": false,
+    "dimension": "tense",
+    "split": "development"
+  },
+  {
+    "id": "C14a",
+    "task": "Pergunte se ele foi ao banco usando did.",
+    "answer": "Did he go to the bank?",
+    "expectedTarget": true,
+    "dimension": "auxiliary",
+    "split": "development"
+  },
+  {
+    "id": "C14b",
+    "task": "Pergunte se ele foi ao banco usando did.",
+    "answer": "Did he went to the bank?",
+    "expectedTarget": false,
+    "dimension": "auxiliary",
+    "split": "development"
+  },
+  {
+    "id": "C15a",
+    "task": "Diga que não viu a mensagem usando did.",
+    "answer": "I didn't see the message.",
+    "expectedTarget": true,
+    "dimension": "auxiliary",
+    "split": "development"
+  },
+  {
+    "id": "C15b",
+    "task": "Diga que não viu a mensagem usando did.",
+    "answer": "I didn't saw the message.",
+    "expectedTarget": false,
+    "dimension": "auxiliary",
+    "split": "development"
+  },
+  {
+    "id": "C16a",
+    "task": "Diga que ela trabalha em casa usando o presente simples.",
+    "answer": "She works from home.",
+    "expectedTarget": true,
+    "dimension": "agreement",
+    "split": "heldout"
+  },
+  {
+    "id": "C16b",
+    "task": "Diga que ela trabalha em casa usando o presente simples.",
+    "answer": "She work from home.",
+    "expectedTarget": false,
+    "dimension": "agreement",
+    "split": "heldout"
+  },
+  {
+    "id": "C17a",
+    "task": "Pergunte se Ana gosta de café usando does.",
+    "answer": "Does Ana like coffee?",
+    "expectedTarget": true,
+    "dimension": "agreement",
+    "split": "development"
+  },
+  {
+    "id": "C17b",
+    "task": "Pergunte se Ana gosta de café usando does.",
+    "answer": "Does Ana likes coffee?",
+    "expectedTarget": false,
+    "dimension": "agreement",
+    "split": "development"
+  },
+  {
+    "id": "C18a",
+    "task": "Peça a confirmação do horário até sexta inclusive.",
+    "answer": "Please confirm the time by Friday.",
+    "expectedTarget": true,
+    "dimension": "deadline",
+    "split": "development"
+  },
+  {
+    "id": "C18b",
+    "task": "Peça a confirmação do horário até sexta inclusive.",
+    "answer": "Please confirm the time after Friday.",
+    "expectedTarget": false,
+    "dimension": "deadline",
+    "split": "development"
+  },
+  {
+    "id": "C19a",
+    "task": "Diga que há dois arquivos na pasta usando there.",
+    "answer": "There are two files in the folder.",
+    "expectedTarget": true,
+    "dimension": "number",
+    "split": "development"
+  },
+  {
+    "id": "C19b",
+    "task": "Diga que há dois arquivos na pasta usando there.",
+    "answer": "There is two files in the folder.",
+    "expectedTarget": false,
+    "dimension": "number",
+    "split": "development"
+  },
+  {
+    "id": "C20a",
+    "task": "Diga que a reunião foi cancelada na voz passiva.",
+    "answer": "The meeting was cancelled.",
+    "expectedTarget": true,
+    "dimension": "passive",
+    "split": "heldout"
+  },
+  {
+    "id": "C20b",
+    "task": "Diga que a reunião foi cancelada na voz passiva.",
+    "answer": "The meeting canceled the team.",
+    "expectedTarget": false,
+    "dimension": "passive",
+    "split": "heldout"
+  },
+  {
+    "id": "C21a",
+    "task": "Diga que a loja está realmente aberta agora.",
+    "answer": "The shop really is open now.",
+    "expectedTarget": true,
+    "dimension": "time",
+    "split": "development"
+  },
+  {
+    "id": "C21b",
+    "task": "Diga que a loja está realmente aberta agora.",
+    "answer": "The shop was open yesterday.",
+    "expectedTarget": false,
+    "dimension": "time",
+    "split": "development"
+  },
+  {
+    "id": "C22a",
+    "task": "Diga que pretende vender o aplicativo.",
+    "answer": "I intend to sell the app.",
+    "expectedTarget": true,
+    "dimension": "false_friend",
+    "split": "development"
+  },
+  {
+    "id": "C22b",
+    "task": "Diga que pretende vender o aplicativo.",
+    "answer": "I pretend to sell the app.",
+    "expectedTarget": false,
+    "dimension": "false_friend",
+    "split": "development"
+  },
+  {
+    "id": "C23a",
+    "task": "Diga que sua irmã trabalha em uma biblioteca.",
+    "answer": "My sister works at a library.",
+    "expectedTarget": true,
+    "dimension": "false_friend",
+    "split": "development"
+  },
+  {
+    "id": "C23b",
+    "task": "Diga que sua irmã trabalha em uma biblioteca.",
+    "answer": "My sister works in a bookstore.",
+    "expectedTarget": false,
+    "dimension": "false_friend",
+    "split": "development"
+  },
+  {
+    "id": "C24a",
+    "task": "Diga que o pedido custa 15 dólares.",
+    "answer": "The order costs fifteen dollars.",
+    "expectedTarget": true,
+    "dimension": "number",
+    "split": "heldout"
+  },
+  {
+    "id": "C24b",
+    "task": "Diga que o pedido custa 15 dólares.",
+    "answer": "The order costs fifty dollars.",
+    "expectedTarget": false,
+    "dimension": "number",
+    "split": "heldout"
+  },
+  {
+    "id": "C25a",
+    "task": "Informe que o login funciona e o download falha.",
+    "answer": "I can sign in, but the download fails.",
+    "expectedTarget": true,
+    "dimension": "contrast",
+    "split": "development"
+  },
+  {
+    "id": "C25b",
+    "task": "Informe que o login funciona e o download falha.",
+    "answer": "I can't sign in, but downloads work.",
+    "expectedTarget": false,
+    "dimension": "contrast",
+    "split": "development"
+  },
+  {
+    "id": "C26a",
+    "task": "Explique que é preciso salvar antes de sair.",
+    "answer": "Save your work before leaving.",
+    "expectedTarget": true,
+    "dimension": "sequence",
+    "split": "development"
+  },
+  {
+    "id": "C26b",
+    "task": "Explique que é preciso salvar antes de sair.",
+    "answer": "Leave first and save later.",
+    "expectedTarget": false,
+    "dimension": "sequence",
+    "split": "development"
+  },
+  {
+    "id": "C27a",
+    "task": "Diga que o plano mais caro inclui suporte.",
+    "answer": "Support is included in the more expensive plan.",
+    "expectedTarget": true,
+    "dimension": "negation",
+    "split": "development"
+  },
+  {
+    "id": "C27b",
+    "task": "Diga que o plano mais caro inclui suporte.",
+    "answer": "Support isn't included in the more expensive plan.",
+    "expectedTarget": false,
+    "dimension": "negation",
+    "split": "development"
+  },
+  {
+    "id": "C28a",
+    "task": "Informe que a versão grátis só permite leitura.",
+    "answer": "The free version is read-only.",
+    "expectedTarget": true,
+    "dimension": "permission",
+    "split": "heldout"
+  },
+  {
+    "id": "C28b",
+    "task": "Informe que a versão grátis só permite leitura.",
+    "answer": "The free version lets you edit files.",
+    "expectedTarget": false,
+    "dimension": "permission",
+    "split": "heldout"
+  },
+  {
+    "id": "C29a",
+    "task": "Diga que quem comprou ontem pode trocar o produto.",
+    "answer": "Anyone who bought it yesterday can exchange it.",
+    "expectedTarget": true,
+    "dimension": "modality",
+    "split": "development"
+  },
+  {
+    "id": "C29b",
+    "task": "Diga que quem comprou ontem pode trocar o produto.",
+    "answer": "Anyone who bought it yesterday must exchange it.",
+    "expectedTarget": false,
+    "dimension": "modality",
+    "split": "development"
+  },
+  {
+    "id": "C30a",
+    "task": "Diga que precisa de mais informação.",
+    "answer": "I need some more information.",
+    "expectedTarget": true,
+    "dimension": "meaning",
+    "split": "development"
+  },
+  {
+    "id": "C30b",
+    "task": "Diga que precisa de mais informação.",
+    "answer": "I have all the information I need.",
+    "expectedTarget": false,
+    "dimension": "meaning",
+    "split": "development"
+  },
+  {
+    "id": "C31a",
+    "task": "Diga que o preço é por mês, por pessoa.",
+    "answer": "It costs $5 per person per month.",
+    "expectedTarget": true,
+    "dimension": "unit",
+    "split": "development"
+  },
+  {
+    "id": "C31b",
+    "task": "Diga que o preço é por mês, por pessoa.",
+    "answer": "It costs $5 per team per month.",
+    "expectedTarget": false,
+    "dimension": "unit",
+    "split": "development"
+  },
+  {
+    "id": "C32a",
+    "task": "Informe que a loja fecha se faltar energia.",
+    "answer": "The shop closes if the power goes out.",
+    "expectedTarget": true,
+    "dimension": "condition",
+    "split": "heldout"
+  },
+  {
+    "id": "C32b",
+    "task": "Informe que a loja fecha se faltar energia.",
+    "answer": "The shop closes unless the power goes out.",
+    "expectedTarget": false,
+    "dimension": "condition",
+    "split": "heldout"
+  },
+  {
+    "id": "C33a",
+    "task": "Diga que o ônibus só circula aos domingos.",
+    "answer": "The bus runs on Sundays only.",
+    "expectedTarget": true,
+    "dimension": "exception",
+    "split": "development"
+  },
+  {
+    "id": "C33b",
+    "task": "Diga que o ônibus só circula aos domingos.",
+    "answer": "The bus runs every day except Sunday.",
+    "expectedTarget": false,
+    "dimension": "exception",
+    "split": "development"
+  },
+  {
+    "id": "C34a",
+    "task": "Diga que Jo escreveu o texto mas você o revisou.",
+    "answer": "Jo wrote it, and I reviewed it.",
+    "expectedTarget": true,
+    "dimension": "agent",
+    "split": "development"
+  },
+  {
+    "id": "C34b",
+    "task": "Diga que Jo escreveu o texto mas você o revisou.",
+    "answer": "I wrote it and Jo reviewed it.",
+    "expectedTarget": false,
+    "dimension": "agent",
+    "split": "development"
+  },
+  {
+    "id": "C35a",
+    "task": "Diga que não se sabe o motivo do atraso.",
+    "answer": "We don't know what caused the delay.",
+    "expectedTarget": true,
+    "dimension": "invention",
+    "split": "development"
+  },
+  {
+    "id": "C35b",
+    "task": "Diga que não se sabe o motivo do atraso.",
+    "answer": "The delay was caused by a storm.",
+    "expectedTarget": false,
+    "dimension": "invention",
+    "split": "development"
+  },
+  {
+    "id": "C36a",
+    "task": "Diga que é possível devolver em até 30 dias.",
+    "answer": "You can return it within 30 days.",
+    "expectedTarget": true,
+    "dimension": "window",
+    "split": "heldout"
+  },
+  {
+    "id": "C36b",
+    "task": "Diga que é possível devolver em até 30 dias.",
+    "answer": "You can only return it after 30 days.",
+    "expectedTarget": false,
+    "dimension": "window",
+    "split": "heldout"
+  },
+  {
+    "id": "C37a",
+    "task": "Peça para a pessoa ligar o monitor.",
+    "answer": "Could you turn the monitor on?",
+    "expectedTarget": true,
+    "dimension": "particle",
+    "split": "development"
+  },
+  {
+    "id": "C37b",
+    "task": "Peça para a pessoa ligar o monitor.",
+    "answer": "Could you turn the monitor off?",
+    "expectedTarget": false,
+    "dimension": "particle",
+    "split": "development"
+  },
+  {
+    "id": "C38a",
+    "task": "Diga que você entendeu a explicação.",
+    "answer": "I get it now.",
+    "expectedTarget": true,
+    "dimension": "polarity",
+    "split": "development"
+  },
+  {
+    "id": "C38b",
+    "task": "Diga que você entendeu a explicação.",
+    "answer": "I don't get it.",
+    "expectedTarget": false,
+    "dimension": "polarity",
+    "split": "development"
+  },
+  {
+    "id": "C39a",
+    "task": "Diga que a opção mais barata é a mais lenta.",
+    "answer": "The cheaper option takes longer.",
+    "expectedTarget": true,
+    "dimension": "comparison",
+    "split": "development"
+  },
+  {
+    "id": "C39b",
+    "task": "Diga que a opção mais barata é a mais lenta.",
+    "answer": "The cheaper option saves time.",
+    "expectedTarget": false,
+    "dimension": "comparison",
+    "split": "development"
+  },
+  {
+    "id": "C40a",
+    "task": "Diga que apenas um dos arquivos está ausente.",
+    "answer": "Only one file is missing.",
+    "expectedTarget": true,
+    "dimension": "quantity",
+    "split": "heldout"
+  },
+  {
+    "id": "C40b",
+    "task": "Diga que apenas um dos arquivos está ausente.",
+    "answer": "Only one file is available.",
+    "expectedTarget": false,
+    "dimension": "quantity",
+    "split": "heldout"
+  }
+]

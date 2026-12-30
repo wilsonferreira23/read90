@@ -1,0 +1,106 @@
+$ node --test visual (sem acabamento) · 2.5.0 · 2026-12-28 22:27 (fim) · macOS 27.0.1 · 1 falha com o Mac carregado
+✔ AC03 dia 17 mantém ordem, cores e marca da imagem aprovada, com a escala das outras telas (5942.79ms)
+✔ topo com o mesmo tamanho e lugar em todas as telas (6540.531375ms)
+✔ AC03 AC04 Hoje em 1440 × 900: cabe sem rolar, com alvos de 44 px (6666.849125ms)
+✔ AC03 AC04 Hoje em 1280 × 800: cabe sem rolar, com alvos de 44 px (5629.5855ms)
+✔ AC03 AC04 Hoje em 1024 × 700: cabe sem rolar, com alvos de 44 px (5945.495958ms)
+✔ AC03 AC04 Hoje em 900 × 620: cabe sem rolar, com alvos de 44 px (6750.123292ms)
+✔ AC03 AC04 Hoje em 640 × 410: rola sem cortar, com alvos de 44 px (6456.859458ms)
+✔ AC03 AC04 Hoje em 450 × 310: rola sem cortar, com alvos de 44 px (5828.863292ms)
+✔ AC39 captura todas as telas sem corte lateral em 1280 × 800, 900 × 620 e zoom de 200% (281927.246291ms)
+✔ conteúdo curto fica no meio da janela e a questão não se move quando chega a correção (5840.434375ms)
+✔ AC39 nenhum texto comum fica abaixo de 4,5:1 (46640.808167ms)
+✔ AC39 nenhum texto comum fica abaixo de 4,5:1 no modo noite (59844.113084ms)
+✔ AC04 ciclo completo só com teclado (1296.513209ms)
+✔ AC04 texto longo: Enter cria linha, IME não envia, Esc fecha diálogo e devolve o foco (1249.02825ms)
+✔ AC04 foco volta ao controle que abriu Preferências (729.908125ms)
+✔ AC05 duplo clique gera um comando por ação (921.218333ms)
+✔ AC05 nova tentativa da mesma ação reutiliza o ID (797.945625ms)
+✔ AC06 rascunho salva em até 500 ms, no request-flush e nunca anuncia antes da confirmação (1235.395417ms)
+✔ AC31 erro de gravação mantém o texto visível e copiável e impede a pausa (1968.81ms)
+✔ AC14 colagem não é bloqueada, é sinalizada e sobrevive a recarregar; apagar tudo e escrever volta a contar (3423.688541ms)
+✔ AC14 pista, Travei e palavra pelo teclado mantêm o texto digitado (1641.489625ms)
+✔ STALE_REVISION troca o estado sem perder o texto digitado (613.023416ms)
+✔ AC25 espera da correção: o traço anda por baixo da resposta, e a tela só pede para esperar (4242.814834ms)
+✔ AC29 nada é autorizado antes de explicar o que sai do Mac (727.279875ms)
+✔ AC30 restauração mostra prévia e só troca depois da confirmação (1641.182833ms)
+✔ AC01 dia 1 abre o diagnóstico em um clique e Evolução vazia não mostra porcentagem (1078.44325ms)
+✔ AC50 AC52 AC59 AC74 Evolução mostra marcos, par semanal, amostra e reteste (4020.136542ms)
+✔ AC50 reteste nunca aparece como dia 120 e dois protocolos da mesma modalidade convivem (1366.519042ms)
+✔ professor: Hoje aprovado intacto, autorização própria e notas apagáveis (5324.40575ms)
+✔ recado novo do professor chega por today-changed depois do treino (526.52675ms)
+✔ palavras: ciclo completo só com teclado, uma por vez (764.932584ms)
+✔ voz: a mais natural instalada vence a básica, e só vozes locais em inglês dos EUA (447.719667ms)
+✔ palavra escrita: encaixa na frase, e o erro mostra a letra trocada, a que sobra e a que falta (4882.743792ms)
+✔ fim do treino: a barra anda um dia, as palavras vêm antes dos números e o botão cabe na janela (837.185125ms)
+✔ leitura extra: sublinha só a primeira vez de até 12 palavras aprendidas, e nada na medição (1643.695833ms)
+✔ intervalo com meditação: só toca com clique, pausa no botão e deixa Retomar à vista (1315.549083ms)
+✔ intervalo: o círculo fica no centro, as linhas não passam do texto e nada rola (4967.68075ms)
+✔ cartão: a palavra e o trecho correspondente da tradução ficam em destaque (1677.067375ms)
+✔ modo noite: liga em Preferências, vale depois de recarregar e desliga (1175.611458ms)
+✔ ver anterior: avisa que conta como ajuda, mostra a correção e volta com o texto digitado; na prova não existe (1875.667625ms)
+✔ narração do exemplo: começa sozinha, uma voz por língua, e quem para não a ouve na tela seguinte (6423.231125ms)
+✔ áudio: só com clique, nunca antes da resposta nem na prova, e só a frase mostrada (4322.916708ms)
+✔ leitura extra: oferta discreta, sentido junto da palavra e coluna de 55 a 75 caracteres (1308.17875ms)
+✔ escolha da leitura: até quatro textos, sugestão marcada, teclado, e só com leitura diária disponível (3690.137083ms)
+✔ colar texto: limite sem corte silencioso, erro mantém o texto, e apagar pede confirmação (1212.619083ms)
+✖ notícia: fonte completa, guardar palavra e explicar trecho com mouse e teclado, avaliação opcional (2443.629583ms)
+✔ leitura extra: ver o original da versão fácil e ler outro texto enquanto houver opção (1721.669292ms)
+✔ palavras reconhecidas pelo português: à parte, e só quando existem (1050.802917ms)
+✔ leitura diária: só os minutos lidos, sem meta nem aviso no limite; a medição mantém os dois (1004.195542ms)
+✔ diálogo: o fundo escurecido vai de borda a borda da janela (1117.647084ms)
+✔ treino encerrado por falta de atividades aparece em português na faixa e na lista (852.664917ms)
+✔ reescrita que não cabe hoje: a tela avisa na atividade seguinte e no resumo, e não avisa quando ela abre (1766.605334ms)
+✔ família da palavra: só no retorno e só quando existe (1870.177834ms)
+✔ mensagem do dia: lista do que dizer, contagem, blocos recolhidos e reescrita sobre o próprio texto (4298.305834ms)
+✔ texto corrido: à vista na pergunta e na correção, sem perder a rolagem; na janela estreita, acima (2017.99925ms)
+✔ gráfico de Evolução: já nasce na largura da coluna (805.766083ms)
+✔ Notícias reais: desligadas até ligar, temas com pelo menos um marcado, e formatos em Mais detalhes (2357.6725ms)
+✔ medição de leitura: sem glossário, texto some e resposta em branco vai como nula (763.489833ms)
+✔ Hoje só oferece a leitura extra depois do treino, e Evolução não promete vocabulário total (1621.656459ms)
+✔ avaliações: a linha para onde falta nota, o pendente fica vazado e o teclado mostra valor, data e amostra (12466.784917ms)
+✔ 90 treinos: uma parada de Tab, setas entre os feitos, Enter abre o dia e o foco volta (1038.164ms)
+✔ Evolução no dia 17 cabe em três janelas, com o gráfico na primeira e nada perdido (2525.354833ms)
+✔ AC50 com menos de 5 respostas, a prática mostra só a fração (493.811875ms)
+✔ fuso horário: busca sem acento, setas, Enter e Esc; escolher já salva (1479.613292ms)
+✔ Perfil salva ao sair do campo, sem mover nada; vazio volta e falha mantém o texto (943.635042ms)
+✔ Preferências: sete linhas sem rolagem nem parágrafo, uma aberta por vez, tudo pelo teclado (16500.824083ms)
+✔ Avançado: linhas simples com a mesma altura, respiro na nota e no campo e perfil novo já ligado, sem aviso (944.313ms)
+✔ Backup automático que falhou aparece na linha, com a ação ao lado e o resultado visível (1205.74925ms)
+✔ Preferências: escolha pendente aparece antes de comparar, e o link da conta abre a linha certa (1408.072334ms)
+✔ prévia e dados sintéticos ficam fora do build de produção (2.826208ms)
+✔ jogo do robô: ele faz o que foi escrito, explica o que faltou e a fase termina na tela (13852.439083ms)
+✔ jogo do café: a bandeja errada diz o que falta, e a certa passa ao próximo cliente (2977.89675ms)
+✔ jogo do detetive: a escolha errada mostra a pista que não bate, e dá para pular (1902.133416ms)
+✔ jogos: cabem sem rolagem lateral na janela mínima e à noite (3737.109542ms)
+✔ dúvida na correção: o termo vem explicado, a pergunta e a resposta ficam na tela, e a falha devolve a pergunta (1961.065833ms)
+✔ responder falando: só nas respostas em português, abre o ditado com o campo em foco, e o texto ditado não conta como colado (2768.790708ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 75
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 605989.565542
+
+✖ failing tests:
+
+test at tests/e2e/visual.test.ts:836:1
+✖ notícia: fonte completa, guardar palavra e explicar trecho com mouse e teclado, avaliação opcional (2443.629583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'The support team'
+  - 'team changed the way'
+  
+      at TestContext.<anonymous> (file:///Volumes/ADATA%20SC735/Codex-temp/2026-12-28/jogos-2.5/app/tests/e2e/visual.test.ts:894:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'The support team',
+    expected: 'team changed the way',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

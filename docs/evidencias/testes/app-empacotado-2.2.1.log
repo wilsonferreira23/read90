@@ -1,0 +1,15 @@
+versao do pacote: 2.2.1
+inicio 04:32:10
+✔ AC35 app empacotado abre sem servidor, ignora READ90_TEST e guarda a sessão ao fechar (21633.218666ms)
+✔ app empacotado leva os textos de licença exigidos (8.760166ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23697.522
+fim 04:32:34
+
+[exited with code 0]

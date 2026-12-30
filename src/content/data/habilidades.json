@@ -1,0 +1,1500 @@
+[
+  {
+    "day": 1,
+    "id": "be.identity",
+    "goal": "Apresentar-se com I am",
+    "prerequisites": [],
+    "pattern": "I am / I'm",
+    "practice": {
+      "model": "I'm Kim. I'm a designer.",
+      "instructionPt": "Sou Luiz. Sou professor.",
+      "exampleEn": "I'm Luiz. I'm a teacher.",
+      "explanationPt": "Profissão no singular costuma pedir a ou an."
+    },
+    "transferContext": "Apresentação em um fórum"
+  },
+  {
+    "day": 2,
+    "id": "subject.reference",
+    "goal": "Identificar pessoas e pronomes",
+    "prerequisites": [
+      "be.identity"
+    ],
+    "pattern": "she / he / they",
+    "practice": {
+      "model": "Jo is a doctor. She works here.",
+      "instructionPt": "Tom é um músico. Ele mora aqui.",
+      "exampleEn": "Tom is a musician. He lives here.",
+      "explanationPt": "Ligue o pronome à pessoa certa."
+    },
+    "transferContext": "Quem é quem numa família"
+  },
+  {
+    "day": 3,
+    "id": "noun.article",
+    "goal": "Usar a, an e plurais",
+    "prerequisites": [
+      "be.identity"
+    ],
+    "pattern": "a / an / plural",
+    "practice": {
+      "model": "I have an orange and two apples.",
+      "instructionPt": "Tenho uma mochila e três ovos.",
+      "exampleEn": "I have a backpack and three eggs.",
+      "explanationPt": "O som seguinte guia a escolha entre a e an."
+    },
+    "transferContext": "Inventário de escritório"
+  },
+  {
+    "day": 4,
+    "id": "possessive.owner",
+    "goal": "Indicar posse com my e your",
+    "prerequisites": [
+      "subject.reference"
+    ],
+    "pattern": "my / your",
+    "practice": {
+      "model": "Is that your bag? This is my bag.",
+      "instructionPt": "Este é meu celular. Aquele é o seu celular?",
+      "exampleEn": "This is my phone. Is that your phone?",
+      "explanationPt": "My e your acompanham o substantivo."
+    },
+    "transferContext": "Confirmar o dono de uma reserva"
+  },
+  {
+    "day": 5,
+    "id": "be.state",
+    "goal": "Descrever com be e adjetivos",
+    "prerequisites": [
+      "be.identity"
+    ],
+    "pattern": "be open / be closed",
+    "practice": {
+      "model": "The library is open. The gym is closed.",
+      "instructionPt": "O café está aberto. O banco está fechado.",
+      "exampleEn": "The café is open. The bank is closed.",
+      "explanationPt": "Use be antes do adjetivo."
+    },
+    "transferContext": "Estado de um aplicativo"
+  },
+  {
+    "day": 6,
+    "id": "place.locative",
+    "goal": "Localizar com in, on e at",
+    "prerequisites": [
+      "noun.article",
+      "be.state"
+    ],
+    "pattern": "in / on / at",
+    "practice": {
+      "model": "My card is in my bag. My bag is on the desk.",
+      "instructionPt": "Estou na estação. O mapa está na mesa.",
+      "exampleEn": "I'm at the station. The map is on the table.",
+      "explanationPt": "At localiza o ponto. On indica a superfície."
+    },
+    "transferContext": "Local de uma entrega"
+  },
+  {
+    "day": 7,
+    "id": "identify.location",
+    "goal": "Integrar identidade e localização",
+    "prerequisites": [
+      "be.identity",
+      "place.locative"
+    ],
+    "pattern": "I'm at / in room",
+    "practice": {
+      "model": "I'm Ana. I'm in room five.",
+      "instructionPt": "Sou Rui. Estou na sala oito.",
+      "exampleEn": "I'm Rui. I'm in room eight.",
+      "explanationPt": "Use in para o interior de uma sala."
+    },
+    "transferContext": "Chegada a um curso"
+  },
+  {
+    "day": 8,
+    "id": "present.habit",
+    "goal": "Descrever rotina no presente",
+    "prerequisites": [
+      "subject.reference"
+    ],
+    "pattern": "every day / on weekdays",
+    "practice": {
+      "model": "I read every night.",
+      "instructionPt": "Eu trabalho em casa nos dias úteis.",
+      "exampleEn": "I work from home on weekdays.",
+      "explanationPt": "Uma rotina pede presente simples."
+    },
+    "transferContext": "Rotina de fim de semana"
+  },
+  {
+    "day": 9,
+    "id": "present.agreement",
+    "goal": "Distinguir he works e I work",
+    "prerequisites": [
+      "present.habit"
+    ],
+    "pattern": "works / goes",
+    "practice": {
+      "model": "I cook. Leo cooks too.",
+      "instructionPt": "Eu leio todos os dias. Ela lê à noite.",
+      "exampleEn": "I read every day. She reads at night.",
+      "explanationPt": "Com she, acrescente a terminação do verbo."
+    },
+    "transferContext": "Horários de lojas"
+  },
+  {
+    "day": 10,
+    "id": "present.negative",
+    "goal": "Negar com do e does",
+    "prerequisites": [
+      "present.agreement"
+    ],
+    "pattern": "don't / doesn't",
+    "practice": {
+      "model": "I don't eat meat. He doesn't eat fish.",
+      "instructionPt": "Não bebo café. Ela não bebe chá.",
+      "exampleEn": "I don't drink coffee. She doesn't drink tea.",
+      "explanationPt": "Depois de doesn't, use a forma básica."
+    },
+    "transferContext": "Recursos ausentes de um produto"
+  },
+  {
+    "day": 11,
+    "id": "present.question",
+    "goal": "Perguntar com do e does",
+    "prerequisites": [
+      "present.negative"
+    ],
+    "pattern": "Do you / Does it",
+    "practice": {
+      "model": "Does this bus stop here?",
+      "instructionPt": "O curso inclui livros?",
+      "exampleEn": "Does the course include books?",
+      "explanationPt": "O auxiliar marca a pessoa na pergunta."
+    },
+    "transferContext": "Perguntas a um fornecedor"
+  },
+  {
+    "day": 12,
+    "id": "question.wh",
+    "goal": "Usar who, where e when",
+    "prerequisites": [
+      "present.question"
+    ],
+    "pattern": "who / where / when",
+    "practice": {
+      "model": "When do you start? Who works here?",
+      "instructionPt": "Onde ela mora e quando ela trabalha?",
+      "exampleEn": "Where does she live and when does she work?",
+      "explanationPt": "Where indica lugar. When indica tempo."
+    },
+    "transferContext": "Confirmar uma visita"
+  },
+  {
+    "day": 13,
+    "id": "time.schedule",
+    "goal": "Interpretar horários e datas",
+    "prerequisites": [
+      "place.locative",
+      "question.wh"
+    ],
+    "pattern": "at six / on Monday",
+    "practice": {
+      "model": "The bus leaves at six on Friday.",
+      "instructionPt": "O trem chega às nove na segunda-feira.",
+      "exampleEn": "The train arrives at nine on Monday.",
+      "explanationPt": "At para hora. On para dia."
+    },
+    "transferContext": "Agendar uma consulta"
+  },
+  {
+    "day": 14,
+    "id": "sentence.join",
+    "goal": "Combinar frases simples",
+    "prerequisites": [
+      "present.habit",
+      "time.schedule"
+    ],
+    "pattern": "and / at",
+    "practice": {
+      "model": "I can come, and I'll bring lunch.",
+      "instructionPt": "Estou livre e posso chegar às sete.",
+      "exampleEn": "I'm free and I can arrive at seven.",
+      "explanationPt": "Una as duas informações sem perder o horário."
+    },
+    "transferContext": "Responder ao convite de um amigo"
+  },
+  {
+    "day": 15,
+    "id": "imperative.steps",
+    "goal": "Seguir instruções com imperativo",
+    "prerequisites": [
+      "present.habit"
+    ],
+    "pattern": "open / select / save",
+    "practice": {
+      "model": "Open the file. Select a photo. Save it.",
+      "instructionPt": "Abra a janela e feche a porta.",
+      "exampleEn": "Open the window and close the door.",
+      "explanationPt": "Comece a instrução com o verbo."
+    },
+    "transferContext": "Instruções para retirada"
+  },
+  {
+    "day": 16,
+    "id": "past.regular",
+    "goal": "Relatar ações regulares no passado",
+    "prerequisites": [
+      "present.habit"
+    ],
+    "pattern": "called / finished",
+    "practice": {
+      "model": "I called Jo and booked a room.",
+      "instructionPt": "Ontem terminei o relatório e mandei um e-mail ao Leo.",
+      "exampleEn": "Yesterday I finished the report and emailed Leo.",
+      "explanationPt": "Marque as duas ações encerradas."
+    },
+    "transferContext": "Relatar uma tarefa da equipe"
+  },
+  {
+    "day": 17,
+    "id": "past.go.went",
+    "goal": "Usar went, saw e had",
+    "prerequisites": [
+      "past.regular"
+    ],
+    "pattern": "went / saw / had",
+    "practice": {
+      "model": "We went to the beach, saw a boat and had lunch.",
+      "instructionPt": "Fui ao escritório, vi Ana e tomei café.",
+      "exampleEn": "I went to the office, saw Ana and had coffee.",
+      "explanationPt": "As três formas são irregulares."
+    },
+    "transferContext": "Descrever um dia de trabalho"
+  },
+  {
+    "day": 18,
+    "id": "past.negative",
+    "goal": "Negar no passado com did not",
+    "prerequisites": [
+      "present.negative",
+      "past.go.went"
+    ],
+    "pattern": "didn't + base",
+    "practice": {
+      "model": "We didn't send the order.",
+      "instructionPt": "Não fui ao cinema ontem.",
+      "exampleEn": "I didn't go to the movies yesterday.",
+      "explanationPt": "Did já marca o passado."
+    },
+    "transferContext": "Informar falha num pagamento"
+  },
+  {
+    "day": 19,
+    "id": "past.question",
+    "goal": "Perguntar com did",
+    "prerequisites": [
+      "present.question",
+      "past.negative"
+    ],
+    "pattern": "Did you + base",
+    "practice": {
+      "model": "Did she call you?",
+      "instructionPt": "Você viu a mensagem ontem?",
+      "exampleEn": "Did you see the message yesterday?",
+      "explanationPt": "Depois de did, use see."
+    },
+    "transferContext": "Perguntar sobre um show"
+  },
+  {
+    "day": 20,
+    "id": "past.be",
+    "goal": "Distinguir was e were",
+    "prerequisites": [
+      "be.state",
+      "past.regular"
+    ],
+    "pattern": "was / were",
+    "practice": {
+      "model": "It was quiet. The rooms were clean.",
+      "instructionPt": "O site estava lento e os links estavam quebrados.",
+      "exampleEn": "The site was slow and the links were broken.",
+      "explanationPt": "Combine singular e plural."
+    },
+    "transferContext": "Relatar estado anterior do sistema"
+  },
+  {
+    "day": 21,
+    "id": "sequence.past",
+    "goal": "Ordenar ações passadas",
+    "prerequisites": [
+      "past.regular",
+      "past.go.went"
+    ],
+    "pattern": "first / then / finally",
+    "practice": {
+      "model": "First I called. Then I left.",
+      "instructionPt": "Primeiro testei o app. Depois mandei o relatório.",
+      "exampleEn": "First I tested the app. Then I sent the report.",
+      "explanationPt": "Marque a ordem e o tempo."
+    },
+    "transferContext": "Informar sequência de uma falha"
+  },
+  {
+    "day": 22,
+    "id": "present.ongoing",
+    "goal": "Diferenciar rotina e ação em andamento",
+    "prerequisites": [
+      "be.state",
+      "present.habit"
+    ],
+    "pattern": "usually / right now",
+    "practice": {
+      "model": "I usually walk, but I'm driving today.",
+      "instructionPt": "Geralmente trabalho em casa. Hoje estou trabalhando no escritório.",
+      "exampleEn": "I usually work from home. Today I'm working at the office.",
+      "explanationPt": "Para ação em andamento, combine be e verbo em ing."
+    },
+    "transferContext": "Movimento de uma loja"
+  },
+  {
+    "day": 23,
+    "id": "future.plan",
+    "goal": "Expressar planos com going to",
+    "prerequisites": [
+      "be.state",
+      "present.habit"
+    ],
+    "pattern": "be going to",
+    "practice": {
+      "model": "We're going to visit Tom.",
+      "instructionPt": "Vou lançar o app em maio.",
+      "exampleEn": "I'm going to launch the app in May.",
+      "explanationPt": "Use be antes de going to."
+    },
+    "transferContext": "Plano de lançamento"
+  },
+  {
+    "day": 24,
+    "id": "future.offer",
+    "goal": "Oferecer ajuda com will",
+    "prerequisites": [
+      "present.habit"
+    ],
+    "pattern": "I'll / by",
+    "practice": {
+      "model": "I'll check by noon.",
+      "instructionPt": "Vou te mandar o arquivo até sexta.",
+      "exampleEn": "I'll send you the file by Friday.",
+      "explanationPt": "By marca o limite de prazo."
+    },
+    "transferContext": "Combinar uma carona"
+  },
+  {
+    "day": 25,
+    "id": "request.polite",
+    "goal": "Solicitar com can e could",
+    "prerequisites": [
+      "present.question"
+    ],
+    "pattern": "can you / could you",
+    "practice": {
+      "model": "Could you change the date?",
+      "instructionPt": "Você poderia me enviar o recibo?",
+      "exampleEn": "Could you send me the receipt?",
+      "explanationPt": "Evite to depois de could."
+    },
+    "transferContext": "Pedir um arquivo"
+  },
+  {
+    "day": 26,
+    "id": "cause.reason",
+    "goal": "Explicar causa com because",
+    "prerequisites": [
+      "sentence.join"
+    ],
+    "pattern": "because",
+    "practice": {
+      "model": "I left because it was late.",
+      "instructionPt": "Escolhi este plano porque é barato.",
+      "exampleEn": "I chose this plan because it's cheap.",
+      "explanationPt": "Depois de because vem o motivo."
+    },
+    "transferContext": "Explicar escolha de ferramenta"
+  },
+  {
+    "day": 27,
+    "id": "cause.result",
+    "goal": "Relacionar causa e resultado com so",
+    "prerequisites": [
+      "cause.reason"
+    ],
+    "pattern": "so",
+    "practice": {
+      "model": "It was raining, so we stayed home.",
+      "instructionPt": "A loja estava fechada, então voltei para casa.",
+      "exampleEn": "The store was closed, so I went home.",
+      "explanationPt": "Depois de so vem o resultado."
+    },
+    "transferContext": "Mudança por chuva"
+  },
+  {
+    "day": 28,
+    "id": "contrast.but",
+    "goal": "Contrastar com but",
+    "prerequisites": [
+      "sentence.join"
+    ],
+    "pattern": "but",
+    "practice": {
+      "model": "It's small but comfortable.",
+      "instructionPt": "O app é rápido, mas custa caro.",
+      "exampleEn": "The app is fast, but it's expensive.",
+      "explanationPt": "Mantenha a ressalva."
+    },
+    "transferContext": "Descrever um apartamento"
+  },
+  {
+    "day": 29,
+    "id": "compare.quantity",
+    "goal": "Comparar preços e quantidades",
+    "prerequisites": [
+      "contrast.but"
+    ],
+    "pattern": "less / more / cheaper",
+    "practice": {
+      "model": "This one costs less but takes longer.",
+      "instructionPt": "O trem é mais barato que o ônibus.",
+      "exampleEn": "The train is cheaper than the bus.",
+      "explanationPt": "Than introduz o segundo elemento."
+    },
+    "transferContext": "Comparar transporte"
+  },
+  {
+    "day": 30,
+    "id": "report.next",
+    "goal": "Integrar passado e planos",
+    "prerequisites": [
+      "past.go.went",
+      "future.offer"
+    ],
+    "pattern": "yesterday / tomorrow",
+    "practice": {
+      "model": "We arrived yesterday. We'll leave tomorrow.",
+      "instructionPt": "Corrigi o erro ontem e vou testar a solução amanhã.",
+      "exampleEn": "I fixed the bug yesterday and I'll test the fix tomorrow.",
+      "explanationPt": "Separe a ação feita do próximo passo."
+    },
+    "transferContext": "Atualização de projeto"
+  },
+  {
+    "day": 31,
+    "id": "existence.number",
+    "goal": "Usar there is e there are",
+    "prerequisites": [
+      "noun.article",
+      "be.state"
+    ],
+    "pattern": "there is / there are",
+    "practice": {
+      "model": "There's a kitchen. There are two bedrooms.",
+      "instructionPt": "Há um arquivo e há três pastas.",
+      "exampleEn": "There is one file and there are three folders.",
+      "explanationPt": "O verbo depende da quantidade."
+    },
+    "transferContext": "Recursos numa página"
+  },
+  {
+    "day": 32,
+    "id": "quantity.enough",
+    "goal": "Quantificar com much, many e enough",
+    "prerequisites": [
+      "existence.number"
+    ],
+    "pattern": "many / much / enough",
+    "practice": {
+      "model": "How many seats are there? Is there enough room?",
+      "instructionPt": "Quanto espaço temos? Temos cadeiras suficientes?",
+      "exampleEn": "How much space do we have? Do we have enough chairs?",
+      "explanationPt": "Space no sentido de espaço disponível não pede many."
+    },
+    "transferContext": "Avaliar espaço em disco"
+  },
+  {
+    "day": 33,
+    "id": "obligation.have",
+    "goal": "Expressar obrigação com have to",
+    "prerequisites": [
+      "present.agreement",
+      "present.question"
+    ],
+    "pattern": "have to / has to",
+    "practice": {
+      "model": "She has to bring a receipt.",
+      "instructionPt": "Você precisa mostrar seu ingresso.",
+      "exampleEn": "You have to show your ticket.",
+      "explanationPt": "A obrigação recai sobre quem executa a ação."
+    },
+    "transferContext": "Lista de acesso ao evento"
+  },
+  {
+    "day": 34,
+    "id": "modal.scope",
+    "goal": "Distinguir must not e do not have to",
+    "prerequisites": [
+      "present.negative",
+      "obligation.have"
+    ],
+    "pattern": "must not / don't have to",
+    "practice": {
+      "model": "You must not park here. You don't have to pay.",
+      "instructionPt": "Você não precisa imprimir o bilhete. É proibido dobrá-lo.",
+      "exampleEn": "You don't have to print the ticket. You must not fold it.",
+      "explanationPt": "Opcional e proibido têm efeitos diferentes."
+    },
+    "transferContext": "Termos de uma reserva"
+  },
+  {
+    "day": 35,
+    "id": "advice.should",
+    "goal": "Sugerir com should",
+    "prerequisites": [
+      "request.polite",
+      "cause.reason"
+    ],
+    "pattern": "should + base",
+    "practice": {
+      "model": "You should book early.",
+      "instructionPt": "Você deveria salvar uma cópia porque o arquivo é importante.",
+      "exampleEn": "You should save a copy because the file is important.",
+      "explanationPt": "Depois de should, omita to."
+    },
+    "transferContext": "Conselho de viagem"
+  },
+  {
+    "day": 36,
+    "id": "condition.if",
+    "goal": "Usar if com consequência provável",
+    "prerequisites": [
+      "future.offer",
+      "obligation.have"
+    ],
+    "pattern": "if / will",
+    "practice": {
+      "model": "If it rains, we'll cancel.",
+      "instructionPt": "Se você clicar aqui, o arquivo vai abrir.",
+      "exampleEn": "If you click here, the file will open.",
+      "explanationPt": "Use presente na condição futura simples."
+    },
+    "transferContext": "Comportamento de um botão"
+  },
+  {
+    "day": 37,
+    "id": "condition.unless",
+    "goal": "Interpretar unless",
+    "prerequisites": [
+      "condition.if"
+    ],
+    "pattern": "unless / if not",
+    "practice": {
+      "model": "We'll meet outside unless it rains.",
+      "instructionPt": "Seu plano vai renovar a menos que você cancele.",
+      "exampleEn": "Your plan will renew unless you cancel.",
+      "explanationPt": "Unless já contém o sentido de se não."
+    },
+    "transferContext": "Prazo de inscrição"
+  },
+  {
+    "day": 38,
+    "id": "sequence.dependencies",
+    "goal": "Ordenar com before e after",
+    "prerequisites": [
+      "imperative.steps",
+      "sequence.past"
+    ],
+    "pattern": "before / after",
+    "practice": {
+      "model": "Save the file before you close it.",
+      "instructionPt": "Depois de instalar o app, abra o menu.",
+      "exampleEn": "After installing the app, open the menu.",
+      "explanationPt": "Preserve a ordem, mesmo se as orações mudarem de lugar."
+    },
+    "transferContext": "Receita curta"
+  },
+  {
+    "day": 39,
+    "id": "compare.reason",
+    "goal": "Comparar alternativas com than",
+    "prerequisites": [
+      "cause.reason",
+      "compare.quantity"
+    ],
+    "pattern": "faster than / more useful than",
+    "practice": {
+      "model": "This route is faster than the other one.",
+      "instructionPt": "Este curso é mais útil que o outro porque inclui prática.",
+      "exampleEn": "This course is more useful than the other one because it includes practice.",
+      "explanationPt": "Use more com useful."
+    },
+    "transferContext": "Opções de curso"
+  },
+  {
+    "day": 40,
+    "id": "duration.for.since",
+    "goal": "Distinguir for e since",
+    "prerequisites": [
+      "past.regular"
+    ],
+    "pattern": "for / since",
+    "practice": {
+      "model": "I've lived here since May.",
+      "instructionPt": "Trabalho aqui há dois anos.",
+      "exampleEn": "I've worked here for two years.",
+      "explanationPt": "For introduz duração e since introduz o início."
+    },
+    "transferContext": "Histórico de um serviço"
+  },
+  {
+    "day": 41,
+    "id": "experience.finished",
+    "goal": "Distinguir experiência e data fechada",
+    "prerequisites": [
+      "past.go.went",
+      "duration.for.since"
+    ],
+    "pattern": "have been / went",
+    "practice": {
+      "model": "I've visited Peru. I went in May.",
+      "instructionPt": "Já visitei Londres. Fui em 2024.",
+      "exampleEn": "I've visited London. I went in 2024.",
+      "explanationPt": "Uma data encerrada pede passado simples."
+    },
+    "transferContext": "Viagem passada"
+  },
+  {
+    "day": 42,
+    "id": "status.yet",
+    "goal": "Reconhecer already, yet e still",
+    "prerequisites": [
+      "experience.finished"
+    ],
+    "pattern": "already / yet / still",
+    "practice": {
+      "model": "I've already paid, but it hasn't arrived yet.",
+      "instructionPt": "Já enviei o pedido, mas ainda não recebi resposta.",
+      "exampleEn": "I've already sent the request, but I haven't received a reply yet.",
+      "explanationPt": "Em negativas, yet costuma ir ao fim."
+    },
+    "transferContext": "Status de correções"
+  },
+  {
+    "day": 43,
+    "id": "concession.although",
+    "goal": "Conectar com although e however",
+    "prerequisites": [
+      "contrast.but"
+    ],
+    "pattern": "although / however",
+    "practice": {
+      "model": "Although it's small, it works well.",
+      "instructionPt": "Embora seja caro, o curso é útil.",
+      "exampleEn": "Although it's expensive, the course is useful.",
+      "explanationPt": "Evite duplicar o contraste com but."
+    },
+    "transferContext": "Avaliar um filme"
+  },
+  {
+    "day": 44,
+    "id": "relative.who.that",
+    "goal": "Delimitar com who e that",
+    "prerequisites": [
+      "subject.reference",
+      "present.agreement"
+    ],
+    "pattern": "who / that",
+    "practice": {
+      "model": "I need a screen that fits here.",
+      "instructionPt": "Procuro alguém que fale inglês.",
+      "exampleEn": "I'm looking for someone who speaks English.",
+      "explanationPt": "O verbo de someone who fica no singular."
+    },
+    "transferContext": "Identificar um participante"
+  },
+  {
+    "day": 45,
+    "id": "choice.conditional",
+    "goal": "Explicar uma decisão condicional",
+    "prerequisites": [
+      "condition.if",
+      "compare.reason"
+    ],
+    "pattern": "if you need / choose",
+    "practice": {
+      "model": "If you need speed, choose the train.",
+      "instructionPt": "Se preço for prioridade, escolha o plano mais barato.",
+      "exampleEn": "If price is a priority, choose the cheaper plan.",
+      "explanationPt": "Declare a condição antes da recomendação."
+    },
+    "transferContext": "Escolher itinerário"
+  },
+  {
+    "day": 46,
+    "id": "email.action",
+    "goal": "Identificar objetivo de um e-mail",
+    "prerequisites": [
+      "imperative.steps",
+      "request.polite"
+    ],
+    "pattern": "please confirm / subject",
+    "practice": {
+      "model": "Room change. Please confirm by noon.",
+      "instructionPt": "Escreva um assunto sobre entrega e peça confirmação para hoje.",
+      "exampleEn": "Delivery update. Please confirm today.",
+      "explanationPt": "Torne a ação solicitada visível."
+    },
+    "transferContext": "Filtrar pedidos de suporte"
+  },
+  {
+    "day": 47,
+    "id": "request.deadline",
+    "goal": "Formular pedido profissional",
+    "prerequisites": [
+      "future.offer",
+      "request.polite"
+    ],
+    "pattern": "quote / delivery date",
+    "practice": {
+      "model": "Could you confirm the total cost?",
+      "instructionPt": "Peça um orçamento e uma data de entrega.",
+      "exampleEn": "Could you send a quote and a delivery date?",
+      "explanationPt": "Peça as duas informações sem inventar prazo."
+    },
+    "transferContext": "Pedir remarcação"
+  },
+  {
+    "day": 48,
+    "id": "confirm.scope",
+    "goal": "Confirmar entendimento",
+    "prerequisites": [
+      "request.polite",
+      "email.action"
+    ],
+    "pattern": "just to confirm / only",
+    "practice": {
+      "model": "Just to confirm, do you need two copies?",
+      "instructionPt": "Confirme se o cliente quer apenas a tela inicial.",
+      "exampleEn": "Just to confirm, do you only need the home screen?",
+      "explanationPt": "Posicione only perto da restrição."
+    },
+    "transferContext": "Confirmar escopo de entrega"
+  },
+  {
+    "day": 49,
+    "id": "prerequisite.order",
+    "goal": "Extrair pré-requisitos",
+    "prerequisites": [
+      "obligation.have",
+      "sequence.dependencies"
+    ],
+    "pattern": "make sure / before",
+    "practice": {
+      "model": "Make sure you have a ticket before you travel.",
+      "instructionPt": "Antes de instalar, verifique se há espaço livre.",
+      "exampleEn": "Before installing, make sure you have free space.",
+      "explanationPt": "Não inverter o pré-requisito e a ação."
+    },
+    "transferContext": "Preparação de viagem"
+  },
+  {
+    "day": 50,
+    "id": "field.required",
+    "goal": "Interpretar parâmetros obrigatórios",
+    "prerequisites": [
+      "modal.scope",
+      "prerequisite.order"
+    ],
+    "pattern": "required / optional",
+    "practice": {
+      "model": "A name is required. A photo is optional.",
+      "instructionPt": "O e-mail é obrigatório e o telefone é opcional.",
+      "exampleEn": "An email address is required. A phone number is optional.",
+      "explanationPt": "Mantenha explícito qual campo é dispensável."
+    },
+    "transferContext": "Formulário de inscrição"
+  },
+  {
+    "day": 51,
+    "id": "bug.expected",
+    "goal": "Descrever resultado esperado e observado",
+    "prerequisites": [
+      "contrast.but",
+      "condition.if"
+    ],
+    "pattern": "expected / instead",
+    "practice": {
+      "model": "I expected a file. Instead, I got a link.",
+      "instructionPt": "Eu esperava um recibo, mas recebi uma mensagem de erro.",
+      "exampleEn": "I expected a receipt, but I got an error message.",
+      "explanationPt": "Separe o que esperava do que ocorreu."
+    },
+    "transferContext": "Reclamação sobre compra"
+  },
+  {
+    "day": 52,
+    "id": "passive.result",
+    "goal": "Usar voz passiva em avisos",
+    "prerequisites": [
+      "past.be",
+      "experience.finished"
+    ],
+    "pattern": "was updated / was fixed",
+    "practice": {
+      "model": "The meeting was canceled.",
+      "instructionPt": "Os links foram corrigidos ontem.",
+      "exampleEn": "The links were fixed yesterday.",
+      "explanationPt": "Use be no passado e o particípio."
+    },
+    "transferContext": "Aviso de cancelamento"
+  },
+  {
+    "day": 53,
+    "id": "permission.access",
+    "goal": "Distinguir permissão e capacidade",
+    "prerequisites": [
+      "request.polite",
+      "modal.scope"
+    ],
+    "pattern": "can / may / only",
+    "practice": {
+      "model": "Only editors can publish.",
+      "instructionPt": "Visitantes podem ler, mas não podem editar.",
+      "exampleEn": "Visitors can read, but they can't edit.",
+      "explanationPt": "Preserve a restrição de acesso."
+    },
+    "transferContext": "Regulamento de biblioteca"
+  },
+  {
+    "day": 54,
+    "id": "instruction.constraint",
+    "goal": "Definir um pedido com restrições",
+    "prerequisites": [
+      "imperative.steps",
+      "modal.scope"
+    ],
+    "pattern": "keep / without",
+    "practice": {
+      "model": "Keep the title short. Leave the date unchanged.",
+      "instructionPt": "Resuma o texto sem mudar os números.",
+      "exampleEn": "Summarize the text without changing the numbers.",
+      "explanationPt": "Combine a ação e a restrição."
+    },
+    "transferContext": "Delegar uma tarefa a colega"
+  },
+  {
+    "day": 55,
+    "id": "progress.blocker",
+    "goal": "Registrar progresso e bloqueio",
+    "prerequisites": [
+      "report.next",
+      "status.yet"
+    ],
+    "pattern": "done / waiting for",
+    "practice": {
+      "model": "The layout is ready. We're waiting for the text.",
+      "instructionPt": "Terminei o teste e ainda estou aguardando aprovação.",
+      "exampleEn": "I've finished the test and I'm still waiting for approval.",
+      "explanationPt": "Waiting for exige a preposição."
+    },
+    "transferContext": "Acompanhar uma obra"
+  },
+  {
+    "day": 56,
+    "id": "hedge.possibility",
+    "goal": "Expressar hipóteses com might e could",
+    "prerequisites": [
+      "advice.should",
+      "bug.expected"
+    ],
+    "pattern": "might / could",
+    "practice": {
+      "model": "The delay might be temporary.",
+      "instructionPt": "O erro pode estar relacionado à atualização.",
+      "exampleEn": "The error might be related to the update.",
+      "explanationPt": "Não transforme hipótese em diagnóstico."
+    },
+    "transferContext": "Explicar atraso possível"
+  },
+  {
+    "day": 57,
+    "id": "clarify.symptom",
+    "goal": "Pedir informação diagnóstica",
+    "prerequisites": [
+      "question.wh",
+      "request.polite"
+    ],
+    "pattern": "what happens when",
+    "practice": {
+      "model": "What happens when you select Save?",
+      "instructionPt": "Pergunte o que aparece quando a pessoa abre o app.",
+      "exampleEn": "What appears when you open the app?",
+      "explanationPt": "Peça uma observação verificável."
+    },
+    "transferContext": "Investigar uma encomenda"
+  },
+  {
+    "day": 58,
+    "id": "exception.flow",
+    "goal": "Escrever instruções com exceções",
+    "prerequisites": [
+      "condition.if",
+      "sequence.dependencies"
+    ],
+    "pattern": "if that fails / otherwise",
+    "practice": {
+      "model": "Try the link. If that fails, use the code.",
+      "instructionPt": "Salve uma cópia. Se isso falhar, entre em contato conosco.",
+      "exampleEn": "Save a copy. If that fails, contact us.",
+      "explanationPt": "Indique a condição do caminho alternativo."
+    },
+    "transferContext": "Regra de troca de ingressos"
+  },
+  {
+    "day": 59,
+    "id": "handoff.deadline",
+    "goal": "Concluir um e-mail com ação clara",
+    "prerequisites": [
+      "future.offer",
+      "email.action"
+    ],
+    "pattern": "by Friday / next step",
+    "practice": {
+      "model": "Sam will send the file by Monday.",
+      "instructionPt": "Peça que Alex confirme o horário até amanhã.",
+      "exampleEn": "Alex, could you confirm the time by tomorrow?",
+      "explanationPt": "Deixe ação, pessoa e prazo claros."
+    },
+    "transferContext": "Agendar visita"
+  },
+  {
+    "day": 60,
+    "id": "support.resolution",
+    "goal": "Integrar documentação e suporte",
+    "prerequisites": [
+      "prerequisite.order",
+      "clarify.symptom",
+      "exception.flow"
+    ],
+    "pattern": "first / if it still",
+    "practice": {
+      "model": "First, check the date. If it's still wrong, tell us.",
+      "instructionPt": "Abra o menu. Se ele ainda estiver vazio, envie uma captura.",
+      "exampleEn": "Open the menu. If it's still empty, send a screenshot.",
+      "explanationPt": "Não prometa uma solução que não verificou."
+    },
+    "transferContext": "Orientar novo integrante"
+  },
+  {
+    "day": 61,
+    "id": "tone.polite",
+    "goal": "Reconhecer tom em mensagens",
+    "prerequisites": [
+      "request.polite",
+      "email.action"
+    ],
+    "pattern": "would you mind",
+    "practice": {
+      "model": "Would you mind sharing the link?",
+      "instructionPt": "Peça com educação que alguém verifique a data.",
+      "exampleEn": "Would you mind checking the date?",
+      "explanationPt": "Depois de mind use ing."
+    },
+    "transferContext": "Responder a um convite"
+  },
+  {
+    "day": 62,
+    "id": "request.indirect",
+    "goal": "Distinguir pedido direto e indireto",
+    "prerequisites": [
+      "request.polite",
+      "tone.polite"
+    ],
+    "pattern": "could you let me know",
+    "practice": {
+      "model": "Could you let me know where the office is?",
+      "instructionPt": "Pergunte indiretamente quando a loja abre.",
+      "exampleEn": "Could you tell me when the store opens?",
+      "explanationPt": "A pergunta embutida segue a ordem afirmativa."
+    },
+    "transferContext": "Pedido de um vizinho"
+  },
+  {
+    "day": 63,
+    "id": "reference.clarity",
+    "goal": "Resolver referentes de it e they",
+    "prerequisites": [
+      "subject.reference",
+      "relative.who.that"
+    ],
+    "pattern": "it / they",
+    "practice": {
+      "model": "Two links failed. They expired yesterday.",
+      "instructionPt": "Os arquivos estão prontos. Eles estão na pasta azul.",
+      "exampleEn": "The files are ready. They're in the blue folder.",
+      "explanationPt": "O pronome retoma um nome compatível."
+    },
+    "transferContext": "Resumo de notícia"
+  },
+  {
+    "day": 64,
+    "id": "inference.evidence",
+    "goal": "Inferir pelo contexto",
+    "prerequisites": [
+      "cause.reason",
+      "hedge.possibility"
+    ],
+    "pattern": "suggests / seems",
+    "practice": {
+      "model": "An empty shelf suggests the item sold out.",
+      "instructionPt": "As luzes apagadas sugerem que a loja está fechada.",
+      "exampleEn": "The fact that the lights are off suggests that the store is closed.",
+      "explanationPt": "Indique qual pista sustenta a hipótese."
+    },
+    "transferContext": "Inferir motivo de cancelamento"
+  },
+  {
+    "day": 65,
+    "id": "meaning.actually",
+    "goal": "Reconhecer falsos cognatos",
+    "prerequisites": [
+      "contrast.but"
+    ],
+    "pattern": "actually / eventually",
+    "practice": {
+      "model": "Actually, it was free. We eventually got in.",
+      "instructionPt": "Na verdade, ele trabalha em uma biblioteca.",
+      "exampleEn": "Actually, he works in a library.",
+      "explanationPt": "Actually significa na verdade. Currently significa atualmente."
+    },
+    "transferContext": "Distinguir pretend e intend"
+  },
+  {
+    "day": 66,
+    "id": "phrasal.discover",
+    "goal": "Interpretar expressões de uso comum",
+    "prerequisites": [
+      "past.go.went"
+    ],
+    "pattern": "find out / give up",
+    "practice": {
+      "model": "I found out why she left.",
+      "instructionPt": "Descobri que a loja estava fechada, mas não desisti.",
+      "exampleEn": "I found out the store was closed, but I didn't give up.",
+      "explanationPt": "Use found out para uma descoberta."
+    },
+    "transferContext": "Narrativa de um hobby"
+  },
+  {
+    "day": 67,
+    "id": "phrasal.setup",
+    "goal": "Reconhecer verbos com partículas",
+    "prerequisites": [
+      "imperative.steps",
+      "sequence.dependencies"
+    ],
+    "pattern": "turn on / set up",
+    "practice": {
+      "model": "Turn on the screen and set up your profile.",
+      "instructionPt": "Configure o equipamento e depois ligue a câmera.",
+      "exampleEn": "Set up the equipment and then turn on the camera.",
+      "explanationPt": "Set up é o verbo com duas palavras."
+    },
+    "transferContext": "Preparar um equipamento"
+  },
+  {
+    "day": 68,
+    "id": "conditional.would",
+    "goal": "Usar hipótese com would",
+    "prerequisites": [
+      "condition.if"
+    ],
+    "pattern": "if I had / I would",
+    "practice": {
+      "model": "If I had time, I'd walk.",
+      "instructionPt": "Se eu tivesse mais dinheiro, compraria um computador.",
+      "exampleEn": "If I had more money, I would buy a computer.",
+      "explanationPt": "Use would no resultado."
+    },
+    "transferContext": "Planejar viagem ideal"
+  },
+  {
+    "day": 69,
+    "id": "preference.tradeoff",
+    "goal": "Descrever preferência e concessão",
+    "prerequisites": [
+      "contrast.but",
+      "conditional.would"
+    ],
+    "pattern": "I'd rather / even if",
+    "practice": {
+      "model": "I'd rather wait, even if it takes longer.",
+      "instructionPt": "Prefiro trabalhar de casa, mesmo que eu ganhe menos.",
+      "exampleEn": "I'd rather work from home, even if I earn less.",
+      "explanationPt": "Depois de rather, use o verbo base."
+    },
+    "transferContext": "Escolher local de trabalho"
+  },
+  {
+    "day": 70,
+    "id": "claim.evidence",
+    "goal": "Distinguir afirmação de evidência",
+    "prerequisites": [
+      "hedge.possibility",
+      "inference.evidence"
+    ],
+    "pattern": "claims / shows",
+    "practice": {
+      "model": "The ad claims it's faster but gives no figures.",
+      "instructionPt": "A empresa diz que dobrou as vendas, mas não mostra dados.",
+      "exampleEn": "The company claims it doubled sales but provides no data.",
+      "explanationPt": "Separe declaração e comprovação."
+    },
+    "transferContext": "Analisar opinião de usuário"
+  },
+  {
+    "day": 71,
+    "id": "summary.report",
+    "goal": "Resumir uma fonte",
+    "prerequisites": [
+      "relative.who.that",
+      "claim.evidence"
+    ],
+    "pattern": "according to",
+    "practice": {
+      "model": "According to the team, sales grew in May.",
+      "instructionPt": "Segundo o artigo, mais pessoas ouvem música em casa.",
+      "exampleEn": "According to the article, more people listen to music at home.",
+      "explanationPt": "Preserve a origem da informação."
+    },
+    "transferContext": "Sintetizar nota técnica"
+  },
+  {
+    "day": 72,
+    "id": "sources.contrast",
+    "goal": "Comparar duas fontes",
+    "prerequisites": [
+      "concession.although",
+      "summary.report"
+    ],
+    "pattern": "both / while",
+    "practice": {
+      "model": "Both agree on cost, but only Jo mentions speed.",
+      "instructionPt": "Os dois elogiam o som, mas apenas Ana menciona o preço.",
+      "exampleEn": "Both praise the sound, but only Ana mentions the price.",
+      "explanationPt": "Não atribua a ambos o que só um disse."
+    },
+    "transferContext": "Confrontar dois orçamentos"
+  },
+  {
+    "day": 73,
+    "id": "opinion.reason",
+    "goal": "Defender opinião com motivo",
+    "prerequisites": [
+      "cause.reason",
+      "summary.report"
+    ],
+    "pattern": "I think / for example",
+    "practice": {
+      "model": "I think short meetings help us focus.",
+      "instructionPt": "Defenda o trabalho remoto citando a economia de tempo no trajeto.",
+      "exampleEn": "I support remote work because it saves commuting time.",
+      "explanationPt": "Apresente razão verificável."
+    },
+    "transferContext": "Argumentar sobre ensino"
+  },
+  {
+    "day": 74,
+    "id": "objection.reply",
+    "goal": "Responder a uma objeção",
+    "prerequisites": [
+      "concession.although",
+      "opinion.reason"
+    ],
+    "pattern": "I agree that / however",
+    "practice": {
+      "model": "I agree that it's slow. However, it works offline.",
+      "instructionPt": "Reconheça o custo, mas destaque que o plano inclui suporte.",
+      "exampleEn": "I agree it's expensive, but the plan includes support.",
+      "explanationPt": "Responda à preocupação sem apagar a ressalva."
+    },
+    "transferContext": "Discordar em fórum"
+  },
+  {
+    "day": 75,
+    "id": "register.shift",
+    "goal": "Adequar registro e sintetizar",
+    "prerequisites": [
+      "tone.polite",
+      "sources.contrast"
+    ],
+    "pattern": "thanks / please confirm",
+    "practice": {
+      "model": "Thanks for checking. Please confirm the time.",
+      "instructionPt": "Peça formalmente o envio da versão final até segunda.",
+      "exampleEn": "Could you please send the final version by Monday?",
+      "explanationPt": "Adequar o tom não permite mudar o prazo."
+    },
+    "transferContext": "Mensagem para cliente"
+  },
+  {
+    "day": 76,
+    "id": "review.detail",
+    "goal": "Retomar lacuna de leitura de maior impacto",
+    "prerequisites": [
+      "condition.unless"
+    ],
+    "pattern": "except / unless",
+    "practice": {
+      "model": "We're open every day except Tuesday.",
+      "instructionPt": "Informe que a loja abre todos os dias menos domingo.",
+      "exampleEn": "The store is open every day except Sunday.",
+      "explanationPt": "Preserve a exceção."
+    },
+    "transferContext": "Texto de outro domínio"
+  },
+  {
+    "day": 77,
+    "id": "review.form",
+    "goal": "Retomar lacuna de escrita de maior impacto",
+    "prerequisites": [
+      "past.question"
+    ],
+    "pattern": "did + base",
+    "practice": {
+      "model": "Did you check the date?",
+      "instructionPt": "Pergunte se ele recebeu o arquivo.",
+      "exampleEn": "Did he receive the file?",
+      "explanationPt": "Use o auxiliar com a forma base."
+    },
+    "transferContext": "Produção sem exemplo"
+  },
+  {
+    "day": 78,
+    "id": "pricing.condition",
+    "goal": "Extrair dados sob condições",
+    "prerequisites": [
+      "compare.quantity",
+      "condition.if"
+    ],
+    "pattern": "per month / up to",
+    "practice": {
+      "model": "The plan costs ten dollars per month for up to five people.",
+      "instructionPt": "Informe que o plano custa vinte dólares por mês para até três usuários.",
+      "exampleEn": "The plan costs twenty dollars per month for up to three users.",
+      "explanationPt": "Não multiplique o preço pelo número de pessoas."
+    },
+    "transferContext": "Comparar limites de serviço"
+  },
+  {
+    "day": 79,
+    "id": "scope.only",
+    "goal": "Preservar negação e escopo",
+    "prerequisites": [
+      "modal.scope",
+      "permission.access"
+    ],
+    "pattern": "only / not all",
+    "practice": {
+      "model": "Not all plans include support.",
+      "instructionPt": "Apenas os assinantes podem salvar alterações.",
+      "exampleEn": "Only subscribers can save changes.",
+      "explanationPt": "Uma única palavra muda o alcance da permissão."
+    },
+    "transferContext": "Limites de licença fictícia"
+  },
+  {
+    "day": 80,
+    "id": "timeline.order",
+    "goal": "Reconstruir cronologia",
+    "prerequisites": [
+      "sequence.past",
+      "sequence.dependencies"
+    ],
+    "pattern": "before / later",
+    "practice": {
+      "model": "I called before I left.",
+      "instructionPt": "Diga que o pedido chegou antes do aviso.",
+      "exampleEn": "The order arrived before the notification.",
+      "explanationPt": "Preserve qual evento veio primeiro."
+    },
+    "transferContext": "Histórico de atendimento"
+  },
+  {
+    "day": 81,
+    "id": "procedural.plain",
+    "goal": "Dar instruções a iniciante",
+    "prerequisites": [
+      "imperative.steps",
+      "prerequisite.order"
+    ],
+    "pattern": "choose / then",
+    "practice": {
+      "model": "Choose a date, then confirm your booking.",
+      "instructionPt": "Explique como selecionar uma foto e salvá-la.",
+      "exampleEn": "Select a photo, then save it.",
+      "explanationPt": "Prefira uma ação clara por etapa."
+    },
+    "transferContext": "Ensinar uma tarefa cotidiana"
+  },
+  {
+    "day": 82,
+    "id": "spec.acceptance",
+    "goal": "Escrever pedido para IA com critérios",
+    "prerequisites": [
+      "instruction.constraint",
+      "exception.flow"
+    ],
+    "pattern": "must / when",
+    "practice": {
+      "model": "Show a warning when a field is empty.",
+      "instructionPt": "Peça que o botão fique inativo até o usuário selecionar uma data.",
+      "exampleEn": "Keep the button disabled until the user selects a date.",
+      "explanationPt": "Especifique um comportamento observável."
+    },
+    "transferContext": "Briefing de texto"
+  },
+  {
+    "day": 83,
+    "id": "reschedule.change",
+    "goal": "Responder a mudança inesperada",
+    "prerequisites": [
+      "future.offer",
+      "confirm.scope"
+    ],
+    "pattern": "instead of / would that work",
+    "practice": {
+      "model": "Can we meet at five instead of three?",
+      "instructionPt": "Proponha terça no lugar de quinta e peça confirmação.",
+      "exampleEn": "Can we meet on Tuesday instead of Thursday? Would that work?",
+      "explanationPt": "Distinguir horário antigo e novo é obrigatório."
+    },
+    "transferContext": "Mudança de escopo"
+  },
+  {
+    "day": 84,
+    "id": "policy.exception",
+    "goal": "Localizar detalhes em documento longo",
+    "prerequisites": [
+      "condition.unless",
+      "scope.only"
+    ],
+    "pattern": "except for / within",
+    "practice": {
+      "model": "Returns are accepted within ten days except for custom items.",
+      "instructionPt": "Informe que há troca em sete dias, exceto para itens usados.",
+      "exampleEn": "Exchanges are allowed within seven days except for used items.",
+      "explanationPt": "Indique prazo e exceção."
+    },
+    "transferContext": "Política de entrega"
+  },
+  {
+    "day": 85,
+    "id": "missing.data",
+    "goal": "Tratar informação ausente",
+    "prerequisites": [
+      "clarify.symptom",
+      "request.indirect"
+    ],
+    "pattern": "which / could you specify",
+    "practice": {
+      "model": "Which device were you using?",
+      "instructionPt": "Peça o número do pedido sem presumir que foi cancelado.",
+      "exampleEn": "Could you share your order number?",
+      "explanationPt": "Preserve o que ainda é desconhecido."
+    },
+    "transferContext": "Orçamento sem data"
+  },
+  {
+    "day": 86,
+    "id": "decision.evidence",
+    "goal": "Resumir e recomendar",
+    "prerequisites": [
+      "sources.contrast",
+      "opinion.reason"
+    ],
+    "pattern": "recommend / because",
+    "practice": {
+      "model": "I recommend the train because it's faster and cheaper.",
+      "instructionPt": "Indique o plano anual por ter suporte e custar menos.",
+      "exampleEn": "I recommend the annual plan because it includes support and costs less.",
+      "explanationPt": "Justifique com dois fatos."
+    },
+    "transferContext": "Comparar dois cursos"
+  },
+  {
+    "day": 87,
+    "id": "revise.precision",
+    "goal": "Revisar a própria escrita",
+    "prerequisites": [
+      "reference.clarity",
+      "register.shift"
+    ],
+    "pattern": "replace vague references",
+    "practice": {
+      "model": "Send the draft to Ana before noon.",
+      "instructionPt": "Especifique que Rui deve enviar o arquivo azul a Lia hoje.",
+      "exampleEn": "Rui, please send the blue file to Lia today.",
+      "explanationPt": "Troque pronomes vagos por nomes."
+    },
+    "transferContext": "Editar nova mensagem"
+  },
+  {
+    "day": 88,
+    "id": "client.followup",
+    "goal": "Integrar leitura e redação profissional",
+    "prerequisites": [
+      "handoff.deadline",
+      "support.resolution",
+      "missing.data"
+    ],
+    "pattern": "confirm / send / ask",
+    "practice": {
+      "model": "The date is set. I'll send a map. How many people are coming?",
+      "instructionPt": "Confirme o pedido, prometa o recibo amanhã e pergunte o endereço.",
+      "exampleEn": "Your order is confirmed. I'll send the receipt tomorrow. What's your address?",
+      "explanationPt": "Confira os três pedidos antes de enviar."
+    },
+    "transferContext": "Pedido de fornecedor"
+  },
+  {
+    "day": 89,
+    "id": "review.sequence",
+    "goal": "Consolidar lacunas remanescentes",
+    "prerequisites": [
+      "sequence.dependencies",
+      "timeline.order"
+    ],
+    "pattern": "after / before",
+    "practice": {
+      "model": "Check the name before signing.",
+      "instructionPt": "Peça que a pessoa faça login antes de abrir o relatório.",
+      "exampleEn": "Please sign in before opening the report.",
+      "explanationPt": "Teste outra sequência se a anterior foi memorizada."
+    },
+    "transferContext": "Microtarefa de cotidiano"
+  },
+  {
+    "day": 90,
+    "id": "final.autonomy",
+    "goal": "Demonstrar autonomia em tarefas novas",
+    "prerequisites": [
+      "choice.conditional",
+      "support.resolution",
+      "decision.evidence",
+      "client.followup"
+    ],
+    "pattern": "integrated",
+    "practice": null,
+    "transferContext": "Relatório final por tarefa"
+  }
+]

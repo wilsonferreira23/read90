@@ -1,0 +1,155 @@
+[
+  {
+    "id": "SRC12",
+    "day": 12,
+    "source": "Library of Congress",
+    "url": "https://ask.loc.gov/faq/420132",
+    "usage": "authentic",
+    "passage": "Our goal is to respond within five business days.",
+    "questionPt": "A instituição promete uma resposta em cinco dias corridos?",
+    "taskPt": "Explique a um colega em inglês quando esperar uma resposta.",
+    "private": {
+      "facts": [
+        "É uma meta, não garantia",
+        "São cinco dias úteis"
+      ],
+      "sampleAnswer": "They aim to reply within five business days."
+    }
+  },
+  {
+    "id": "SRC20",
+    "day": 20,
+    "source": "NASA Glenn",
+    "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/moon/",
+    "usage": "authentic",
+    "passage": "The Moon completes an orbit of the Earth every 27.3 days (approximately 655 hours).",
+    "questionPt": "O que acontece em cerca de 655 horas e qual é o tempo equivalente em dias?",
+    "taskPt": "Escreva a duração de uma órbita em dias, sem usar horas.",
+    "private": {
+      "facts": [
+        "A Lua completa uma órbita da Terra",
+        "O prazo equivale a 27,3 dias"
+      ],
+      "sampleAnswer": "The Moon takes 27.3 days to orbit Earth."
+    }
+  },
+  {
+    "id": "SRC27",
+    "day": 27,
+    "source": "US Geological Survey",
+    "url": "https://www.usgs.gov/centers/new-york-water-science-center/science/hydrologic-cycle",
+    "usage": "authentic",
+    "passage": "The sun, which drives the water cycle, heats water in the oceans.",
+    "questionPt": "Qual relação entre o Sol e a água o trecho apresenta?",
+    "taskPt": "Explique o papel do Sol em duas frases simples.",
+    "private": {
+      "facts": [
+        "O Sol aquece a água dos oceanos",
+        "O Sol impulsiona o ciclo da água"
+      ],
+      "sampleAnswer": "The sun heats ocean water. It drives the water cycle."
+    }
+  },
+  {
+    "id": "SRC36",
+    "day": 36,
+    "source": "US Census Bureau",
+    "url": "https://www.census.gov/programs-surveys/decennial-census/about.html",
+    "usage": "authentic",
+    "passage": "Every 10 years, the U.S. Census Bureau conducts a census to determine the number of people living in the United States.",
+    "questionPt": "Qual é a frequência e o que está sendo contado?",
+    "taskPt": "Diga a um visitante se a contagem é anual e qual o objetivo.",
+    "private": {
+      "facts": [
+        "A cada dez anos",
+        "Pessoas que vivem nos EUA"
+      ],
+      "sampleAnswer": "It takes place every ten years to count people living in the US."
+    }
+  },
+  {
+    "id": "SRC46",
+    "day": 46,
+    "source": "US Web Design System",
+    "url": "https://designsystem.digital.gov/components/button/",
+    "usage": "authentic",
+    "passage": "Style the button most users should select in a way that distinguishes it from other buttons on the page.",
+    "questionPt": "Qual controle deve se destacar e em relação a quê?",
+    "taskPt": "Escreva uma instrução para destacar o botão de envio de uma página.",
+    "private": {
+      "facts": [
+        "O botão que a maioria deve escolher",
+        "Em relação aos outros botões"
+      ],
+      "sampleAnswer": "Make the Submit button stand out from the other buttons."
+    }
+  },
+  {
+    "id": "SRC55",
+    "day": 55,
+    "source": "National Park Service",
+    "url": "https://www.nps.gov/planyourvisit/passes.htm",
+    "usage": "authentic",
+    "passage": "Most of the sites managed by the National Park Service are free to visit, but some require an entrance pass.",
+    "questionPt": "O passe é obrigatório em todos os locais?",
+    "taskPt": "Responda em inglês a quem supõe que todos os locais são gratuitos.",
+    "private": {
+      "facts": [
+        "A maioria é gratuita",
+        "Alguns locais exigem passe"
+      ],
+      "sampleAnswer": "Most places are free, but some require a pass."
+    }
+  },
+  {
+    "id": "SRC67",
+    "day": 67,
+    "source": "National Archives",
+    "url": "https://www.archives.gov/research/news/faqs-research-rooms",
+    "usage": "authentic",
+    "passage": "Please consult the specific facility page to determine if research room appointments are required.",
+    "questionPt": "O que verificar e onde?",
+    "taskPt": "Oriente um visitante a verificar a regra, sem presumir que seja sempre obrigatório.",
+    "private": {
+      "facts": [
+        "Necessidade de agendamento",
+        "Na página da unidade específica"
+      ],
+      "sampleAnswer": "Check the facility's page to see whether you need an appointment."
+    }
+  },
+  {
+    "id": "SRC79",
+    "day": 79,
+    "source": "National Weather Service",
+    "url": "https://www.weather.gov/media/zhu/ZHU_Training_Page/fog_stuff/fog_guide/fog.pdf",
+    "usage": "authentic",
+    "passage": "Fog is often described as a stratus cloud resting near the ground.",
+    "questionPt": "Como o fenômeno é descrito e onde está a nuvem?",
+    "taskPt": "Descreva a neblina em inglês para alguém que não conhece o termo técnico.",
+    "private": {
+      "facts": [
+        "Nuvem do tipo stratus",
+        "Perto do chão"
+      ],
+      "sampleAnswer": "Fog is like a low cloud close to the ground."
+    }
+  },
+  {
+    "id": "SRC90",
+    "day": 90,
+    "source": "api.data.gov",
+    "url": "https://api.data.gov/docs/rate-limits/",
+    "usage": "holdout",
+    "passage": "If your API key exceeds the rate limits, you will receive a response with an HTTP status code of 429 (Too Many Requests).",
+    "questionPt": "Que evento leva ao status citado e qual é o código?",
+    "taskPt": "Explique ao cliente o significado do código sem inventar um horário para a normalização.",
+    "private": {
+      "facts": [
+        "O limite de solicitações foi excedido",
+        "Código HTTP 429"
+      ],
+      "sampleAnswer": "The service returned 429 because the request limit was exceeded."
+    }
+  }
+]

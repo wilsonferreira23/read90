@@ -1,0 +1,16 @@
+{
+  "version": "practice-request.1",
+  "usage": "practice",
+  "day": 18,
+  "skillId": "past.negative",
+  "modality": "WRITE",
+  "difficulty": 2,
+  "intentPt": "Relatar algo que não aconteceu ontem, usando did not ou didn't e o verbo base.",
+  "priorSignal": { "code": "PAST_AFTER_DID", "occurrences": 2, "status": "hypothesis" },
+  "firstHintPt": "Peça que o aluno identifique onde o passado já está marcado. Não dê o verbo pronto.",
+  "slots": [
+    {"id":"p18-01","familyId":"store.order","kind":"transform","contextPt":"Pedido de uma loja","targetSeconds":60},
+    {"id":"p18-02","familyId":"travel.train","kind":"compose","contextPt":"Viagem de trem","targetSeconds":100},
+    {"id":"p18-03","familyId":"music.event","kind":"transfer","contextPt":"Show cancelado","targetSeconds":90}
+  ]
+}

@@ -1,0 +1,143 @@
+{
+ "aviso": "Chamadas reais, textos sintéticos. AC47 exige o lote completo.",
+ "total": 15,
+ "medianaMs": 5841,
+ "p95Ms": 14584,
+ "envios": [
+  {
+   "tipo": "conexão",
+   "ms": 3145,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "ok"
+  },
+  {
+   "tipo": "correção de leitura",
+   "ms": 4673,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "aceita, esperado aceita"
+  },
+  {
+   "tipo": "calibração C01a",
+   "ms": 9847,
+   "ok": false,
+   "codigo": "malformed",
+   "detalhe": "invariante",
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "sem resultado"
+  },
+  {
+   "tipo": "geração de exercícios",
+   "ms": 14584,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "3 de 3 no contrato; ready, ready, ready"
+  },
+  {
+   "tipo": "professor read90-tutor.1",
+   "ms": 8292,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "1 prioridade(s), recado presente, alvo past.go.went"
+  },
+  {
+   "tipo": "calibração C05b",
+   "ms": 6894,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "recusada, esperado recusada"
+  },
+  {
+   "tipo": "calibração C09a",
+   "ms": 5684,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "aceita, esperado aceita"
+  },
+  {
+   "tipo": "calibração C13b",
+   "ms": 5883,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "recusada, esperado recusada"
+  },
+  {
+   "tipo": "calibração C17a",
+   "ms": 4759,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "aceita, esperado aceita"
+  },
+  {
+   "tipo": "calibração C21b",
+   "ms": 5949,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "recusada, esperado recusada"
+  },
+  {
+   "tipo": "calibração C25a",
+   "ms": 4649,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "aceita, esperado aceita"
+  },
+  {
+   "tipo": "calibração C29b",
+   "ms": 5841,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "recusada, esperado recusada"
+  },
+  {
+   "tipo": "calibração C33a",
+   "ms": 4764,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "aceita, esperado aceita"
+  },
+  {
+   "tipo": "calibração C37b",
+   "ms": 5896,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "recusada, esperado recusada"
+  },
+  {
+   "tipo": "calibração C01a",
+   "ms": 5098,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "resultado": "aceita, esperado aceita"
+  }
+ ]
+}

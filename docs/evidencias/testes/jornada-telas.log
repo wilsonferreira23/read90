@@ -1,0 +1,17 @@
+$ node --test tests/e2e/jornada-telas.test.ts · 2.6.0 · 2026-12-29 00:45 (fim) · macOS 27.0.1
+
+✔ AC39 início, Preferências e Evolução vazia (16197.448708ms)
+✔ AC39 escolha de não comparar formatos, começar, pausar e retomar (3830.138208ms)
+✔ AC39 leitura, dica, erro, escrita e pausa (13928.747209ms)
+✔ AC39 escrita com correção pelo Claude e por fim o encerramento, o resumo e a Evolução (9109.169333ms)
+✔ AC39 prova do dia 30, sem ajuda na tela (47828.263042ms)
+✔ AC39 AC34 dia 90: a última questão conclui o programa, sem dia 91, e o relatório continua acessível (292588.701833ms)
+✔ AC39 todo controle visto nas capturas foi acionado e teve efeito (0.188208ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 385444.860792

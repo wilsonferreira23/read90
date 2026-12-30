@@ -1,0 +1,91 @@
+﻿dia,tipo,objetivo,contexto,producao,transferencia
+1,D,Apresentar-se com I am,Perfil de um colega,Dizer nome e ocupação,Apresentação em um fórum
+2,T,Identificar pessoas e pronomes,Equipe de três pessoas,Apresentar duas pessoas,Quem é quem numa família
+3,T,"Usar a, an e plurais",Itens de uma mochila,Listar o que está faltando,Inventário de escritório
+4,T,Indicar posse com my e your,Mensagem sobre um celular,Perguntar pelo dono,Confirmar o dono de uma reserva
+5,T,Descrever com be e adjetivos,Status de uma loja,Dizer o que está aberto,Estado de um aplicativo
+6,T,"Localizar com in, on e at",Mapa descrito em texto,Explicar onde está a chave,Local de uma entrega
+7,A,Integrar identidade e localização,Recado de recepção,Apresentar-se e confirmar sala,Chegada a um curso
+8,T,Descrever rotina no presente,Agenda de trabalho,Descrever a própria manhã,Rotina de fim de semana
+9,T,Distinguir he works e I work,Perfis de profissionais,Comparar duas rotinas,Horários de lojas
+10,T,Negar com do e does,Preferências de comida,Explicar restrições,Recursos ausentes de um produto
+11,T,Perguntar com do e does,FAQ de uma escola,Pedir duas informações,Perguntas a um fornecedor
+12,T,"Usar who, where e when",Convite por mensagem,Pedir detalhes ausentes,Confirmar uma visita
+13,T,Interpretar horários e datas,Horários de ônibus,Confirmar partida e chegada,Agendar uma consulta
+14,A,Combinar frases simples,Anúncio de um evento,Confirmar presença e horário,Responder ao convite de um amigo
+15,T,Seguir instruções com imperativo,Guia de cadastro,Explicar três passos,Instruções para retirada
+16,T,Relatar ações regulares no passado,Diário de ontem,Contar o que terminou,Relatar uma tarefa da equipe
+17,T,"Usar went, saw e had",Relato de um passeio,Contar três acontecimentos,Descrever um dia de trabalho
+18,T,Negar no passado com did not,Chamado de entrega,Explicar o que não aconteceu,Informar falha num pagamento
+19,T,Perguntar com did,Relato de incidente,Pedir confirmação sobre ontem,Perguntar sobre um show
+20,T,Distinguir was e were,Avaliação de hospedagem,Descrever um lugar e pessoas,Relatar estado anterior do sistema
+21,A,Ordenar ações passadas,História curta,Recontar em três etapas,Informar sequência de uma falha
+22,T,Diferenciar rotina e ação em andamento,Status de colegas,Descrever o que muda hoje,Movimento de uma loja
+23,T,Expressar planos com going to,Roteiro de viagem,Contar planos da semana,Plano de lançamento
+24,T,Oferecer ajuda com will,Pedido de um colega,Assumir uma tarefa e prazo,Combinar uma carona
+25,T,Solicitar com can e could,Serviço de hospedagem,Pedir alteração educadamente,Pedir um arquivo
+26,T,Explicar causa com because,Aviso de atraso,Justificar um atraso,Explicar escolha de ferramenta
+27,T,Relacionar causa e resultado com so,Nota de manutenção,Informar efeito sobre clientes,Mudança por chuva
+28,T,Contrastar com but,Duas ofertas,Apontar uma vantagem e limite,Descrever um apartamento
+29,T,Comparar preços e quantidades,Planos mensais,Recomendar o mais econômico,Comparar transporte
+30,A,Integrar passado e planos,Conversa sobre viagem,Recapitular e combinar próximos passos,Atualização de projeto
+31,T,Usar there is e there are,Anúncio de imóvel,Descrever o que existe,Recursos numa página
+32,T,"Quantificar com much, many e enough",Lista de suprimentos,Pedir itens e quantidades,Avaliar espaço em disco
+33,T,Expressar obrigação com have to,Política de devolução,Explicar exigências,Lista de acesso ao evento
+34,T,Distinguir must not e do not have to,Regras de acesso,Separar proibição de opção,Termos de uma reserva
+35,T,Sugerir com should,Dúvida de um usuário,Recomendar com motivo,Conselho de viagem
+36,T,Usar if com consequência provável,Condições de cancelamento,Explicar dois resultados,Comportamento de um botão
+37,T,Interpretar unless,Regra de renovação,Reformular exceção,Prazo de inscrição
+38,T,Ordenar com before e after,Manual de instalação,Instruir sem inverter etapas,Receita curta
+39,T,Comparar alternativas com than,Ficha de dois notebooks,Defender uma escolha,Opções de curso
+40,T,Distinguir for e since,Biografia profissional,Indicar duração e início,Histórico de um serviço
+41,T,Distinguir experiência e data fechada,Entrevista escrita,Relatar experiência e episódio,Viagem passada
+42,T,"Reconhecer already, yet e still",Atualização de pedido,Esclarecer o que falta,Status de correções
+43,T,Conectar com although e however,Opiniões sobre um produto,Reconhecer uma objeção,Avaliar um filme
+44,T,Delimitar com who e that,Catálogo de serviços,Especificar qual opção quer,Identificar um participante
+45,A,Explicar uma decisão condicional,Comparativo de ferramentas,Recomendar sob uma condição,Escolher itinerário
+46,T,Identificar objetivo de um e-mail,Caixa de entrada fictícia,Redigir assunto e ação,Filtrar pedidos de suporte
+47,T,Formular pedido profissional,Troca com fornecedor,Solicitar prazo e orçamento,Pedir remarcação
+48,T,Confirmar entendimento,Briefing incompleto,Recapitular e pedir confirmação,Confirmar escopo de entrega
+49,T,Extrair pré-requisitos,Guia de instalação,Escrever checklist,Preparação de viagem
+50,T,Interpretar parâmetros obrigatórios,Documentação fictícia de serviço,Explicar campos em inglês,Formulário de inscrição
+51,T,Descrever resultado esperado e observado,Relato de erro,Escrever um chamado,Reclamação sobre compra
+52,T,Usar voz passiva em avisos,Histórico de alterações,Explicar o que foi corrigido,Aviso de cancelamento
+53,T,Distinguir permissão e capacidade,Regras de equipe,Explicar acessos disponíveis,Regulamento de biblioteca
+54,T,Definir um pedido com restrições,Instrução para uma IA,Escrever objetivo e limites,Delegar uma tarefa a colega
+55,T,Registrar progresso e bloqueio,Notas de projeto,Enviar atualização curta,Acompanhar uma obra
+56,T,Expressar hipóteses com might e could,Falha intermitente,Separar hipótese de fato,Explicar atraso possível
+57,T,Pedir informação diagnóstica,Relato vago de usuário,Fazer perguntas úteis,Investigar uma encomenda
+58,T,Escrever instruções com exceções,Guia de integração,Resumir fluxo alternativo,Regra de troca de ingressos
+59,T,Concluir um e-mail com ação clara,Negociação simples,Confirmar responsável e data,Agendar visita
+60,A,Integrar documentação e suporte,Manual de produto fictício,Responder com passos verificáveis,Orientar novo integrante
+61,T,Reconhecer tom em mensagens,Duas respostas ao cliente,Reescrever com cortesia,Responder a um convite
+62,T,Distinguir pedido direto e indireto,Mensagem de um gestor,Responder à ação implícita,Pedido de um vizinho
+63,T,Resolver referentes de it e they,Artigo sobre ferramentas,Eliminar ambiguidade,Resumo de notícia
+64,T,Inferir pelo contexto,Discussão em fórum,Explicar conclusão com pista,Inferir motivo de cancelamento
+65,T,Reconhecer falsos cognatos,Nota com actually e eventually,Parafrasear sem tradução literal,Distinguir pretend e intend
+66,T,Interpretar expressões de uso comum,Relato com find out e give up,Reformular com mesmo sentido,Narrativa de um hobby
+67,T,Reconhecer verbos com partículas,Guia com turn on e set up,Escrever instruções alternativas,Preparar um equipamento
+68,T,Usar hipótese com would,Dilema de orçamento,Justificar escolha hipotética,Planejar viagem ideal
+69,T,Descrever preferência e concessão,Comparação de serviços,Explicar do que abriria mão,Escolher local de trabalho
+70,T,Distinguir afirmação de evidência,Texto de divulgação,Extrair alegação e suporte,Analisar opinião de usuário
+71,T,Resumir uma fonte,Artigo curto sobre música,Escrever resumo fiel,Sintetizar nota técnica
+72,T,Comparar duas fontes,Duas avaliações divergentes,Relatar acordo e conflito,Confrontar dois orçamentos
+73,T,Defender opinião com motivo,Debate sobre trabalho remoto,Escrever posição e exemplo,Argumentar sobre ensino
+74,T,Responder a uma objeção,Proposta com crítica,Reconhecer limite e responder,Discordar em fórum
+75,A,Adequar registro e sintetizar,Pedido informal e e-mail formal,Reescrever para outro público,Mensagem para cliente
+76,T,Retomar lacuna de leitura de maior impacto,Mensagem com detalhe decisivo,Confirmar informação crítica,Texto de outro domínio
+77,T,Retomar lacuna de escrita de maior impacto,Erro recorrente anonimizado,Reformular intenção em frase inédita,Produção sem exemplo
+78,T,Extrair dados sob condições,Tabela textual de tarifas,Indicar custo e exceção,Comparar limites de serviço
+79,T,Preservar negação e escopo,Política com restrições,Explicar quem pode participar,Limites de licença fictícia
+80,T,Reconstruir cronologia,Troca de mensagens fora de ordem,Resumir o ocorrido,Histórico de atendimento
+81,T,Dar instruções a iniciante,Fluxo de uma ferramenta,Explicar sem jargão,Ensinar uma tarefa cotidiana
+82,T,Escrever pedido para IA com critérios,Requisito de interface fictício,Definir comportamento e aceite,Briefing de texto
+83,T,Responder a mudança inesperada,Alteração de agenda,Negociar alternativa,Mudança de escopo
+84,T,Localizar detalhes em documento longo,FAQ com notas de rodapé,Responder com exceção relevante,Política de entrega
+85,T,Tratar informação ausente,Descrição incompleta de problema,Perguntar sem presumir fatos,Orçamento sem data
+86,T,Resumir e recomendar,Relato com alternativas,Defender escolha com dois fatos,Comparar dois cursos
+87,T,Revisar a própria escrita,Rascunho produzido no treino,Editar sem receber a solução,Editar nova mensagem
+88,T,Integrar leitura e redação profissional,Caso simulado de cliente,Responder a três solicitações,Pedido de fornecedor
+89,T,Consolidar lacunas remanescentes,Dois contextos inéditos da prática,Resolver sem modelo e revisar,Microtarefa de cotidiano
+90,F,Demonstrar autonomia em tarefas novas,Núcleo paralelo e quatro casos reservados,Entregar mensagens e instruções próprias,Relatório final por tarefa

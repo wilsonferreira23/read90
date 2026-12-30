@@ -1,0 +1,12 @@
+$ node --test tests/e2e/app-empacotado.test.ts · 2026-12-28 11:58 · macOS 27.0.1 · pacote 2.3.0
+✔ AC35 app empacotado abre sem servidor, ignora READ90_TEST e guarda a sessão ao fechar (4089.943958ms)
+✔ app empacotado leva os textos de licença exigidos (1.273833ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4678.49475
+saída: 0

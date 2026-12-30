@@ -1,0 +1,189 @@
+// Única projeção que sai do processo principal. Campos escolhidos um a um: nada privado passa por espalhamento.
+import type { Feedback, PublicItem, SessionView } from '../../shared/api.ts'
+import { breakPoints, isExam } from '../../domain/budget.ts'
+import { situation, spokenParts } from '../../content/spoken.ts'
+import { looksPortuguese } from '../../domain/grading.ts'
+import { diff } from '../../domain/words-diff.ts'
+import type { CatalogItem, Item } from '../../domain/types.ts'
+import { rewriteOf } from './message.ts'
+import type { Picker } from './pick.ts'
+import type { Summaries } from './summary.ts'
+import type { Games } from './games.ts'
+import type { Words } from './words.ts'
+import { type Attempt, catalogOf, examOf, type Grade, isLadder, itemOf, MIN, type Presentation, type Session, type Store, verdictOf } from './store.ts'
+
+export const MAX_TRIES = 3
+/** Segundos. */
+export const LONG_WRITING = 400
+/** Sem correção por enquanto, a pessoa confere a própria mensagem. */
+const SELF_CHECK = ['Cada parte do pedido está na mensagem?', 'Toda frase diz quem faz e tem verbo?', 'Os verbos estão no tempo certo: ontem, hoje ou amanhã?']
+
+/** Pistas H1–H3 disponíveis no item; H4 é a resposta-modelo. */
+export const hintsOf = (item: Item) => item.private.hints.slice(0, 3)
+
+/** `fits`: outra passada cabe até o teto da data, no tempo da pessoa. */
+export function nextStep(p: Presentation, attempts: Attempt[], g: Grade, fits = true): Feedback['next'] {
+  const last = attempts.at(-1)!
+  // A mensagem do dia é reescrita uma vez, mesmo quando passou. Com H4 nela, a reescrita vem depois, por message.ts.
+  if (p.slot === 'rewrite') return 'advance'
+  if (p.slot === 'message' && last.kind === 'answer') return attempts.length === 1 && p.assistance !== 'H4' && (g.status === 'judged' || g.status === 'disputed') ? 'retry' : 'advance'
+  if (p.usage === 'assessment' || g.status !== 'judged' && g.status !== 'disputed' || g.pass || last.kind === 'reconstruct' || last.assistanceAtSubmit === 'H4') return 'advance'
+  if (!fits) return 'advance'
+  // Redação longa não se refaz inteira: o erro volta em frase curta, no reparo.
+  if (p.modality === 'WRITE' && catalogOf(p).seconds >= LONG_WRITING) return 'advance'
+  const tries = attempts.filter(a => a.kind !== 'reconstruct').length
+  if (last.kind !== 'unknown' && tries < MAX_TRIES && p.assistance !== 'H4') return 'retry'
+  // O degrau seguinte já pede a mesma frase, maior.
+  if (p.slot === 'ladder' && catalogOf(p).ladder!.rung < 3) return 'advance'
+  return p.modality === 'WRITE' ? 'reconstruct' : 'advance'
+}
+
+export function createViews(st: Store, picker: Picker, summaries: Summaries, words: Words, games: Games) {
+  const { content } = st.ctx
+
+  /** Resposta escrita que passou com ajustes, fora de prova e de mensagem (que já têm a própria reescrita). */
+  function canFix(s: Session, p: Presentation, aid: string): boolean {
+    const g = st.grade(aid)
+    return !!g?.pass && p.modality === 'WRITE' && p.usage !== 'assessment' && p.slot !== 'message' && p.slot !== 'rewrite' && p.assistance !== 'H4'
+      && catalogOf(p).seconds < LONG_WRITING && st.attempts(p.id).length < MAX_TRIES && pointsOf(aid).length > 0 && picker.againFits(s, p)
+  }
+
+  /** A resposta anterior com só a parte errada aberta; null quando é melhor reescrever tudo. */
+  function fixOf(p: Presentation, last: Attempt | undefined): NonNullable<PublicItem['ladder']>['fix'] {
+    if (last?.kind !== 'answer' || p.state !== 'OPEN') return null
+    const g = st.grade(last.id)!, v = verdictOf(g), d = diff(last.text, v.suggestionEn ? [v.suggestionEn] : itemOf(p).private.examples)
+    if (!d.edits.length || d.edits.length > 4 || d.share < 0.5) return null
+    return { note: v.issues[0]?.advicePt || v.feedbackPt || 'Conserte só as partes marcadas.', pieces: d.pieces }
+  }
+
+  function item(s: Session, p: Presentation): PublicItem {
+    const it = itemOf(p)
+    const exam = p.usage === 'assessment'
+    const cat = exam ? null : catalogOf(p)
+    const attempts = st.attempts(p.id)
+    const exposing = s.state.exposing && s.state.pid === p.id
+    const step = isLadder(p.slot) ? cat!.ladder! : null, grew = step?.before?.replace(/[.?!]$/, '')
+    const timed = cat?.role === 'timed-read'
+    const read = timed && s.state.reading?.group === cat!.passageGroup
+    const hidden = read && p.reopened === 0
+    const hints = hintsOf(it)
+    const alone = p.slot === 'long-again'
+    let position = exam ? null : picker.textPosition(p)
+    const open = Number(p.state === 'OPEN')
+    const before = rewriteOf(p) ?? (p.slot === 'message' && attempts[0]?.kind === 'answer' && attempts.length + open === 2 ? attempts[0].id : null)
+    if (exam) {
+      const { part, item: { id } } = examOf(p)
+      const part12 = picker.examItems(s).filter(x => (x.part === 'core') === (part === 'core'))
+      const ids = part12.map(x => x.item.id).filter(x => x === id || !invalidated(s).has(x))
+      position = { index: ids.indexOf(id) + 1, total: ids.length }
+    }
+    return {
+      presentationId: p.id, seq: p.seq, kind: it.kind, modality: p.modality, mode: exposing ? 'exposure' : 'answer', assessment: exam || p.slot === 'check', check: p.slot === 'check',
+      ladder: step && {
+        fresh: grew && it.public.stimulus!.startsWith(grew) ? it.public.stimulus!.slice(grew.length) : null, gloss: step.gloss,
+        fix: s.state.reconstructing && s.state.pid === p.id ? null : fixOf(p, attempts.at(-1)),
+      },
+      skillLabel: exam ? (p.modality === 'READ' ? 'Leitura' : 'Escrita') : content.skills.find(k => k.id === p.skillId)?.label ?? (p.modality === 'READ' ? 'Leitura' : 'Escrita'),
+      instructionPt: s.state.reconstructing && s.state.pid === p.id ? `Agora sem o exemplo: ${it.public.instructionPt}` : it.public.instructionPt,
+      passageEn: hidden ? null : it.public.passageEn, stimulus: it.public.stimulus,
+      stimulusLocale: it.kind === 'translate' || looksPortuguese(it.public.stimulus ?? '') === 'pt' ? 'pt-BR' : 'en-US', responseLocale: it.public.responseLocale, options: [...it.public.options],
+      reread: alone ? 'alone' : p.slot === 'reread' ? 'listen' : null, canSwap: !exam && picker.canSwap(s, p),
+      model: exposing && cat?.model ? { en: cat.model.en, note: spokenParts(cat.model.notePt) } : null,
+      situation: exam || exposing || before || it.public.responseLocale !== 'en-US' || it.public.passageEn || it.public.stimulus || it.public.options.length ? null : situation(it.public.instructionPt, w => content.gloss(w, it)),
+      source: exam ? sourceOf(examOf(p).source) : sourceOf(cat!.source), timedReading: timed, passageHidden: hidden, position,
+      assistance: p.assistance, hints: exam ? [] : hints.slice(0, p.hintsShown), hintsLeft: exam || exposing || (alone && !attempts.length) ? 0 : Math.max(0, hints.length - p.hintsShown) + Number(attempts.length > 0 && p.assistance !== 'H4'),
+      attemptNo: attempts.length + open + Number(p.slot === 'rewrite'), focus: before ? pointsOf(before) : null, draft: p.draft, draftRevision: p.draftRevision,
+    }
+  }
+  const sourceOf = (x: CatalogItem['source']) => x ? { label: x.label, url: x.url } : null
+  const invalidated = (s: Session) => new Set(st.all<{ itemId: string }>("SELECT itemId FROM presentations WHERE sessionId=? AND state='INVALID'", s.id).map(r => r.itemId))
+
+  /** Até dois ajustes da tentativa; o trecho só aparece se for literal. */
+  function pointsOf(aid: string): Feedback['points'] {
+    const { text } = st.get<Attempt>('SELECT * FROM attempts WHERE id=?', aid)!, g = st.grade(aid)!, v = verdictOf(g)
+    const plain = (s: string) => s.replace(/\s+/g, ' ')
+    const points = v.issues.slice(0, 2).map(i => ({ quote: i.quote && plain(text).includes(plain(i.quote)) ? i.quote : null, advicePt: i.advicePt }))
+    return points.length || g.pass || !v.feedbackPt ? points : [{ quote: null, advicePt: v.feedbackPt }]
+  }
+
+  function feedback(s: Session, p: Presentation, aid: string): Feedback {
+    const it = itemOf(p), cat = catalogOf(p)
+    const attempts = st.attempts(p.id)
+    const a = attempts.find(x => x.id === aid)!
+    const g = st.grade(aid)!
+    const v = verdictOf(g)
+    const next = nextStep(p, attempts, g, picker.againFits(s, p))
+    const base = { presentationId: p.id, attemptId: aid, answer: a.text, next, canDispute: g.status === 'judged' && a.kind !== 'unknown' && a.kind !== 'group-unknown', canFix: canFix(s, p, aid) }
+    if (g.status === 'pending') return { ...base, verdict: 'pending', title: 'Resposta salva. A correção fica para depois.', points: p.slot === 'message' ? SELF_CHECK.map(advicePt => ({ quote: null, advicePt })) : [], suggestionEn: isLadder(p.slot) ? it.private.examples[0]! : null,
+      explanationPt: p.modality === 'READ' && p.assistance === 'H4' ? `Resposta possível: ${it.private.examples[0]} ${cat.explanationPt}`.trim() : null }
+    if (g.status === 'inconclusive' || g.status === 'invalid') {
+      return { ...base, verdict: 'inconclusive', title: 'Não foi possível avaliar esta resposta com segurança.', points: [], suggestionEn: null, explanationPt: 'Ela não conta como erro nem como acerto.' }
+    }
+    const pass = !!g.pass
+    const rewrite = p.slot === 'message' && next === 'retry'
+    // O tempo da data pode acabar com a correção na tela: sem outra tentativa, o modelo aparece.
+    const revealed = !rewrite && (pass || p.assistance === 'H4' || next === 'advance')
+    const missedTarget = pass && v.targetObserved === false
+    // Só depois de decidido: a resposta correta não aparece enquanto ainda cabe outra tentativa.
+    const model = !revealed || p.modality === 'READ' ? null : pass ? v.suggestionEn : v.suggestionEn ?? it.private.examples[0] ?? null
+    // Passar não apaga o que o Claude escreveu: o ajuste aparece mesmo com nota suficiente.
+    const points = pointsOf(aid)
+    return {
+      ...base, verdict: pass ? 'pass' : (g.score ?? 0) >= 50 || (v.meaningPreserved === true && a.kind !== 'unknown') ? 'partial' : 'miss',
+      title: pass && rewrite ? (points.length ? 'Dá para entender. Reescreva com estes ajustes.' : 'Certo. Reescreva e tente melhorar uma frase.') : missedTarget ? 'Você se fez entender. A forma pedida fica para outra frase.' : pass ? (!points.length ? 'Certo.' : p.modality === 'READ' ? 'Certo. Só repare nisto.' : points.length > 1 ? 'Faltam dois ajustes.' : 'Falta só um ajuste.') : a.kind === 'unknown' ? 'Tudo bem. Veja um exemplo.' : (g.score ?? 0) >= 50 || v.meaningPreserved ? 'Quase lá.' : 'Ainda não.',
+      points, suggestionEn: model && model.trim() !== a.text.trim() ? model : null,
+      explanationPt: revealed ? (!pass && p.modality === 'READ' ? `Resposta: ${it.private.examples[0]} ${cat.explanationPt}` : (pass && !points.length && v.feedbackPt) || cat.explanationPt) || null : null,
+    }
+  }
+
+  function screen(s: Session): SessionView['screen'] {
+    const x = s.state
+    if (s.status === 'COMPLETED') return { type: 'summary', summary: summaries.read(s.id)! }
+    const remainingMinutes = Math.max(0, Math.ceil((s.budgetMs - s.activeMs) / MIN))
+    if (s.status === 'BREAK') return { type: 'break', minutes: x.breakMinutes, startedAt: x.breakAt!, kind: s.breaksTaken >= breakPoints(s.track).length ? 'calm' : 'move' }
+    if (s.status !== 'ACTIVE') return { type: 'paused', reason: s.status === 'CLOSING' ? 'Falta gravar o encerramento de hoje. Tente de novo.' : x.pauseReason, remainingMinutes }
+    if (x.idle) return { type: 'idle-check' }
+    if (x.screen === 'fatigue') return { type: 'fatigue-check' }
+    if (x.screen === 'group') { const o = groupOffer(s)!; return { type: 'group-unknown', band: o.band, count: o.ids.length } }
+    if (x.screen === 'words') return { type: 'words', ...words.view(s) }
+    if (x.screen === 'game') return { type: 'game', game: games.view(s) }
+    const p = x.pid ? st.presentation(x.pid) : undefined
+    if (!p) return { type: 'paused', reason: 'Falta carregar a próxima atividade. Tente retomar.', remainingMinutes }
+    if (x.screen === 'waiting') return { type: 'waiting', item: item(s, p) }
+    if (x.screen === 'feedback') return { type: 'feedback', item: item(s, p), feedback: feedback(s, p, x.aid!) }
+    return { type: 'item', item: item(s, p) }
+  }
+
+  /** Questões restantes da faixa da próxima questão do núcleo. */
+  function groupOffer(s: Session): { band: number; ids: string[] } | null {
+    const next = picker.examLeft(s)[0]
+    if (!next || next.part !== 'core') return null
+    return { band: next.band, ids: picker.examLeft(s).filter(i => i.part === 'core' && i.band === next.band).map(i => i.item.id) }
+  }
+
+  function blockLabel(s: Session): string {
+    if (s.state.screen === 'words') return 'Palavras'
+    if (s.state.screen === 'game') return 'Jogo'
+    const open = s.state.pid ? st.presentation(s.state.pid) : undefined
+    if (open && (isLadder(open.slot) || open.slot === 'check')) {
+      const at = picker.textPosition(open)
+      return `${open.slot === 'check' ? 'Medição da semana' : 'Escada'}${at ? `, ${at.index} de ${at.total}` : ''}`
+    }
+    if (s.state.phase === 'exam') {
+      const p = s.state.pid ? st.presentation(s.state.pid) : undefined
+      return !p || p.slot === 'core' ? (s.ordinal === 1 ? 'Diagnóstico' : 'Avaliação') : 'Situação prática'
+    }
+    if (isExam(s.track)) return 'Treino'
+    const kind = picker.blocks(s)[s.state.block]?.kind
+    return kind === 'review' ? 'Revisão' : kind === 'write' ? 'Escrita' : 'Leitura'
+  }
+
+  return {
+    canFix,
+    groupOffer,
+    session: (s: Session): SessionView => ({
+      sessionId: s.id, revision: s.revision, ordinal: s.ordinal ?? 0, track: s.track, status: s.status, blockLabel: blockLabel(s), activeMs: s.activeMs, budgetMs: s.budgetMs, screen: screen(s),
+    }),
+  }
+}
+export type Views = ReturnType<typeof createViews>

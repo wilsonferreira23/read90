@@ -1,0 +1,43 @@
+{
+  "version": "1",
+  "id": "d17-write-01",
+  "day": 17,
+  "usage": "practice",
+  "familyId": "office-yesterday",
+  "skillId": "past.go.went",
+  "modality": "WRITE",
+  "difficulty": 2,
+  "kind": "translate",
+  "public": {
+    "instructionPt": "Escreva em inglês. Use o passado de go.",
+    "passageEn": null,
+    "stimulus": "Ontem fui ao escritório.",
+    "responseLocale": "en-US",
+    "options": []
+  },
+  "private": {
+    "rubric": "directed",
+    "target": "Afirmativa no passado simples de go.",
+    "examples": [
+      "I went to the office yesterday.",
+      "Yesterday, I went to the office."
+    ],
+    "facts": [
+      {
+        "id": "f1",
+        "meaningPt": "A pessoa foi ao escritório ontem.",
+        "critical": true
+      }
+    ],
+    "exhaustive": false,
+    "hints": [
+      "A ação já terminou.",
+      "O passado de go é irregular.",
+      "Outro exemplo com esse verbo no passado é “She went home.”"
+    ],
+    "criticalErrors": [
+      "Negar a ida",
+      "Trocar ontem por amanhã"
+    ]
+  }
+}

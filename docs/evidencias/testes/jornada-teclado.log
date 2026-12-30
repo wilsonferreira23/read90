@@ -1,0 +1,12 @@
+$ node --test tests/e2e/jornada-teclado.test.ts · 2.6.0 · 2026-12-29 00:45 (fim) · macOS 27.0.1
+
+✔ AC04 do diagnóstico ao treino só com teclado, em 200% e 900 × 620 (25665.095458ms)
+✔ AC04 encerramento, resumo e Evolução só com teclado, em 200% e 900 × 620 (7367.446ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37249.606625

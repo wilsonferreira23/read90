@@ -1,0 +1,16 @@
+$ node --test tests/e2e/jornada-2-3.test.ts · 2.6.0 · 2026-12-29 00:45 (fim) · macOS 27.0.1
+
+✔ treino 6: palavras com família e cognato, depois texto corrido com perguntas seguidas (30151.399083ms)
+ℹ Questão 1 de 4, Questão 2 de 4, Questão 3 de 4, Questão 4 de 4, Questão 1 de 3, Questão 2 de 3, Questão 3 de 3, Questão 1 de 3, Questão 2 de 3, Questão 3 de 3
+✔ mensagem do dia: correção, reescrita com o texto do aluno e os ajustes, e fechar no meio sem perder nada (10788.710208ms)
+✔ correção atrasada: não mexe na tela em curso; a reescrita entra depois, uma vez (67895.839208ms)
+✔ leitura extra: ligar notícias, versão fácil e original, guardar palavra, explicar trecho, outro texto e texto colado (11310.461417ms)
+✔ atualização: banco 2.2 com treino pausado abre na 2.3 sem mudar um dado, com cópia antes da migração, e o treino continua (33973.994625ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158079.296834

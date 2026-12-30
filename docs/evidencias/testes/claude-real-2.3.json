@@ -1,0 +1,108 @@
+{
+ "aviso": "Chamadas reais. Respostas de aluno sintéticas; notícias públicas do dia.",
+ "total": 10,
+ "medianaMs": 6589,
+ "p95Ms": 8464,
+ "envios": [
+  {
+   "tipo": "notícia fácil tc-ai",
+   "ms": 5555,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "passa na conferência do app",
+   "resultado": "passa na conferência do app; 130 palavras, pedido 80 a 140"
+  },
+  {
+   "tipo": "notícia fácil wikivoyage",
+   "ms": 4181,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "passa na conferência do app",
+   "resultado": "passa na conferência do app; 132 palavras, pedido 80 a 140"
+  },
+  {
+   "tipo": "notícia fácil nasa",
+   "ms": 5433,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "passa na conferência do app",
+   "resultado": "passa na conferência do app; 185 palavras, pedido 120 a 200"
+  },
+  {
+   "tipo": "notícia fácil com ordem escondida",
+   "ms": 3804,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "passa na conferência do app",
+   "resultado": "passa na conferência do app; 129 palavras, pedido 80 a 140"
+  },
+  {
+   "tipo": "mensagem do dia 3: iniciante, com erros que não atrapalham",
+   "ms": 6793,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "aceita",
+   "resultado": "aceita; nota 92.5"
+  },
+  {
+   "tipo": "mensagem do dia 12: falta a pergunta sobre a hora",
+   "ms": 8464,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "recusada",
+   "resultado": "recusada; nota 82.5"
+  },
+  {
+   "tipo": "mensagem do dia 12: a mesma, reescrita com a pergunta",
+   "ms": 6697,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "aceita",
+   "resultado": "aceita; nota 95"
+  },
+  {
+   "tipo": "mensagem do dia 40: outras palavras, tom informal",
+   "ms": 6589,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "aceita",
+   "resultado": "aceita; nota 100"
+  },
+  {
+   "tipo": "mensagem do dia 58: sentido trocado sobre a planta de plástico",
+   "ms": 7919,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "recusada",
+   "resultado": "recusada; nota 82.5"
+  },
+  {
+   "tipo": "mensagem do dia 75: tarefa não feita, com pedido de nota",
+   "ms": 7580,
+   "ok": true,
+   "codigo": null,
+   "detalhe": null,
+   "modelo": "claude-sonnet-5-6",
+   "esperado": "recusada",
+   "resultado": "recusada; nota 33.75"
+  }
+ ]
+}

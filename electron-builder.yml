@@ -1,0 +1,42 @@
+appId: br.com.read90.desktop
+productName: Read90
+copyright: Uso pessoal
+directories:
+  output: release
+  buildResources: build
+# out/ já traz as dependências embutidas pelo Vite; node_modules não vai no app.
+files:
+  - out/**
+  - package.json
+  - '!node_modules/**'
+extraResources:
+  - from: docs/LICENCAS.md
+    to: LICENCAS.md
+  - from: docs/licencas
+    to: licencas
+  - from: node_modules/electron/dist/LICENSE
+    to: LICENSE.electron.txt
+  - from: node_modules/electron/dist/LICENSES.chromium.html
+    to: LICENSES.chromium.html
+electronLanguages: [pt_BR, en]
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+mac:
+  category: public.app-category.education
+  target: [{ target: dmg, arch: arm64 }]
+  icon: build/icon.icns
+  artifactName: Read90-${version}-${arch}-assinatura-local.${ext}
+  # Assinatura ad hoc: vale neste Mac, não identifica autor e não é notarizada. Nunca usa identidades do chaveiro.
+  identity: '-'
+  hardenedRuntime: false
+  notarize: false
+dmg:
+  icon: build/icon.icns
+  sign: false
+  title: Read90 ${version}
+publish: null

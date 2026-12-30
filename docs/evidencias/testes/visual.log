@@ -1,0 +1,422 @@
+$ node --test --test-name-pattern="acabamento" tests/e2e/visual.test.ts · 2.6.0 · 2026-12-29 00:45 (fim) · macOS 27.0.1
+12:25:28 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:25:28 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+12:26:06 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:26:06 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+12:27:07 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:27:07 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+12:27:53 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:27:53 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+✔ acabamento: uma coluna, um topo e só as escalas de texto e espaço, em todas as telas (191966.03875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193094.693375
+
+$ node --test --test-skip-pattern="acabamento" tests/e2e/visual.test.ts · 2.6.0 · 2026-12-29 00:45 (fim) · macOS 27.0.1
+✔ AC03 dia 17 mantém ordem, cores e marca da imagem aprovada, com a escala das outras telas (15789.495167ms)
+✔ topo com o mesmo tamanho e lugar em todas as telas (4154.915042ms)
+✔ AC03 AC04 Hoje em 1440 × 900: cabe sem rolar, com alvos de 44 px (5214.040167ms)
+✔ AC03 AC04 Hoje em 1280 × 800: cabe sem rolar, com alvos de 44 px (3909.1345ms)
+✔ AC03 AC04 Hoje em 1024 × 700: cabe sem rolar, com alvos de 44 px (3645.105708ms)
+✔ AC03 AC04 Hoje em 900 × 620: cabe sem rolar, com alvos de 44 px (3481.681584ms)
+✔ AC03 AC04 Hoje em 640 × 410: rola sem cortar, com alvos de 44 px (3585.066ms)
+✔ AC03 AC04 Hoje em 450 × 310: rola sem cortar, com alvos de 44 px (4004.071875ms)
+12:36:42 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:36:42 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+12:36:43 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:36:43 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+12:36:43 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:36:43 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+✔ AC39 captura todas as telas sem corte lateral em 1280 × 800, 900 × 620 e zoom de 200% (104732.30675ms)
+✔ conteúdo curto fica no meio da janela e a questão não se move quando chega a correção (3538.5865ms)
+12:38:06 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:38:06 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+✔ AC39 nenhum texto comum fica abaixo de 4,5:1 (33652.154083ms)
+12:38:39 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:38:39 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+✔ AC39 nenhum texto comum fica abaixo de 4,5:1 no modo noite (39020.117916ms)
+✔ correção: o texto curto fica à vista, o escondido fica fora, e a contestação não some (1806.279459ms)
+12:39:09 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:39:09 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+✔ AC04 ciclo completo só com teclado (902.070208ms)
+✔ AC04 texto longo: Enter cria linha, IME não envia, Esc fecha diálogo e devolve o foco (999.449875ms)
+✔ AC04 foco volta ao controle que abriu Preferências (492.598458ms)
+✔ AC05 duplo clique gera um comando por ação (836.476833ms)
+✔ AC05 nova tentativa da mesma ação reutiliza o ID (796.052708ms)
+✔ AC06 rascunho salva em até 500 ms, no request-flush e nunca anuncia antes da confirmação (1007.246916ms)
+✔ AC31 erro de gravação mantém o texto visível e copiável e impede a pausa (1565.984292ms)
+12:39:17 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:39:17 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+✔ AC14 colagem não é bloqueada, é sinalizada e sobrevive a recarregar; apagar tudo e escrever volta a contar (1928.135083ms)
+✔ AC14 pista, Travei e palavra pelo teclado mantêm o texto digitado (706.751792ms)
+✔ STALE_REVISION troca o estado sem perder o texto digitado (579.0325ms)
+✔ AC25 espera da correção: o traço anda por baixo da resposta, e a tela só pede para esperar (4021.281083ms)
+✔ AC29 nada é autorizado antes de explicar o que sai do Mac (513.075625ms)
+✔ AC30 restauração mostra prévia e só troca depois da confirmação (1388.173583ms)
+✔ AC01 dia 1 abre o diagnóstico em um clique e Evolução vazia não mostra porcentagem (858.195709ms)
+✔ AC50 AC52 AC59 AC74 Evolução mostra marcos, par semanal, amostra e reteste (2671.251334ms)
+✔ AC50 reteste nunca aparece como dia 120 e dois protocolos da mesma modalidade convivem (1117.544041ms)
+✔ professor: Hoje aprovado intacto, autorização própria e notas apagáveis (3230.027167ms)
+✔ recado novo do professor chega por today-changed depois do treino (370.731916ms)
+✔ palavras: ciclo completo só com teclado, uma por vez (489.569875ms)
+✔ voz: a mais natural instalada vence a básica, e só vozes locais em inglês dos EUA (326.702625ms)
+✔ palavra escrita: encaixa na frase, e o erro mostra a letra trocada, a que sobra e a que falta (2208.583916ms)
+✔ fim do treino: a barra anda um dia, as palavras vêm antes dos números e o botão cabe na janela (440.455083ms)
+✔ leitura extra: sublinha só a primeira vez de até 12 palavras aprendidas, e nada na medição (750.866667ms)
+✔ intervalo com meditação: só toca com clique, pausa no botão e deixa Retomar à vista (528.307917ms)
+✔ intervalo: o círculo fica no centro, as linhas não passam do texto e nada rola (2742.217542ms)
+✔ cartão: a palavra e o trecho correspondente da tradução ficam em destaque (988.284083ms)
+✔ modo noite: liga em Preferências, vale depois de recarregar e desliga (736.559667ms)
+✔ ver anterior: avisa que conta como ajuda, mostra a correção e volta com o texto digitado; na prova não existe (1215.818041ms)
+✔ narração do exemplo: começa sozinha, uma voz por língua, e quem para não a ouve na tela seguinte (5644.282334ms)
+12:39:50 AM [vite] (client) [console.error] In HTML, <h1> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  <App>
+    <Session view={{sessionId:"s", ...}} busy={false} error={null} send={function send} rescued={null} ...>
+      <header>
+      <main>
+        <Correction item={{...}} feedback={{...}} busy={false} error={null} send={function send} ...>
+          <section className={"column s..."}>
+            <div>
+            <div>
+            <div className="reply">
+              <div aria-live="polite" className="feedback">
+                <Fixes item={{...}} feedback={{...}} title={<Title>} stimulus={false}>
+                  <h2>
+                  <div className="ruled">
+                    <p>
+                    <div className="reply-note...">
+>                     <p>
+                        <Title>
+>                         <h1 ref={{current:null}} tabIndex={-1}>
+                        ...
+                  ...
+              ...
+
+12:39:50 AM [vite] (client) [console.error] <p> cannot contain a nested <h1>.
+See this log for the ancestor stack trace.
+✔ música de fundo: começa desligada, lembra a escolha, cala para qualquer voz e não existe na prova (3195.751125ms)
+✔ áudio: só com clique, nunca antes da resposta nem na prova, e só a frase mostrada (3297.748375ms)
+✔ leitura extra: oferta discreta, sentido junto da palavra e coluna de 55 a 75 caracteres (960.528ms)
+✔ escolha da leitura: até quatro textos, sugestão marcada, teclado, e só com leitura diária disponível (2268.015875ms)
+✔ colar texto: limite sem corte silencioso, erro mantém o texto, e apagar pede confirmação (639.680583ms)
+✔ notícia: fonte completa, guardar palavra e explicar trecho com mouse e teclado, avaliação opcional (1840.898125ms)
+✔ leitura extra: ver o original da versão fácil e ler outro texto enquanto houver opção (1152.477625ms)
+✔ palavras reconhecidas pelo português: à parte, e só quando existem (693.604ms)
+✔ leitura diária: só os minutos lidos, sem meta nem aviso no limite; a medição mantém os dois (685.678417ms)
+✔ diálogo: o fundo escurecido vai de borda a borda da janela (891.271667ms)
+✔ treino encerrado por falta de atividades aparece em português na faixa e na lista (444.483916ms)
+✔ reescrita que não cabe hoje: a tela avisa na atividade seguinte e no resumo, e não avisa quando ela abre (1175.203666ms)
+✔ família da palavra: só no retorno e só quando existe (1374.143959ms)
+✔ mensagem do dia: lista do que dizer, contagem, blocos recolhidos e reescrita sobre o próprio texto (2575.068208ms)
+✔ texto corrido: à vista na pergunta e na correção, sem perder a rolagem; na janela estreita, acima (1609.201625ms)
+✔ gráfico de Evolução: já nasce na largura da coluna (722.725541ms)
+✔ Notícias reais: desligadas até ligar, temas com pelo menos um marcado, e formatos em Mais detalhes (1541.055625ms)
+✔ medição de leitura: sem glossário, texto some e resposta em branco vai como nula (487.640583ms)
+✔ Hoje só oferece a leitura extra depois do treino, e Evolução não promete vocabulário total (1107.058583ms)
+✔ avaliações: a linha para onde falta nota, o pendente fica vazado e o teclado mostra valor, data e amostra (8354.369375ms)
+✔ 90 treinos: uma parada de Tab, setas entre os feitos, Enter abre o dia e o foco volta (871.155042ms)
+✔ Evolução no dia 17 cabe em três janelas, com o gráfico na primeira e nada perdido (2089.750583ms)
+✔ AC50 com menos de 5 respostas, a prática mostra só a fração (436.939667ms)
+✔ fuso horário: busca sem acento, setas, Enter e Esc; escolher já salva (1066.54875ms)
+✔ Perfil salva ao sair do campo, sem mover nada; vazio volta e falha mantém o texto (527.783667ms)
+✔ Preferências: sete linhas sem rolagem nem parágrafo, uma aberta por vez, tudo pelo teclado (13132.171708ms)
+✔ Avançado: linhas simples com a mesma altura, respiro na nota e no campo e perfil novo já ligado, sem aviso (689.310208ms)
+✔ Backup automático que falhou aparece na linha, com a ação ao lado e o resultado visível (432.872167ms)
+✔ Preferências: escolha pendente aparece antes de comparar, e o link da conta abre a linha certa (880.224042ms)
+✔ prévia e dados sintéticos ficam fora do build de produção (10.381583ms)
+✔ jogo do robô: ele faz o que foi escrito, explica o que faltou e a fase termina na tela (12445.604042ms)
+✔ jogo do café: a bandeja errada diz o que falta, e a certa passa ao próximo cliente (1571.536584ms)
+✔ jogo do detetive: a escolha errada mostra a pista que não bate, e dá para pular (760.624208ms)
+✔ jogos: cabem sem rolagem lateral na janela mínima e à noite (1584.546334ms)
+✔ dúvida na correção: o termo vem explicado, a pergunta e a resposta ficam na tela, e a falha devolve a pergunta (986.595625ms)
+✔ responder falando: só nas respostas em português, abre o ditado com o campo em foco, e o texto ditado não conta como colado (1180.542333ms)
+ℹ tests 78
+ℹ suites 0
+ℹ pass 78
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341548.831417

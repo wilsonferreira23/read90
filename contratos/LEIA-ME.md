@@ -1,0 +1,9 @@
+# Contratos de domínio · versão 1
+
+São dois esquemas JSON Schema 2020-12 para os pontos de integração pedagógicos. Não representam todo o banco de dados. O implementador gera os demais tipos internos e contratos IPC a partir do PRD. Exemplos em ../exemplos são dados de teste.
+
+- item.schema.json valida o registro privado de uma atividade. A camada principal atribui e confirma IDs, versão, dia, tipo de uso, família e habilidade. A tela recebe uma projeção com os dados públicos e o ID da apresentação. Não serializar o objeto privado inteiro no navegador. Solicitar pistas ao processo principal após gravar assistência. Provas usam hints vazio.
+- parecer.schema.json valida o julgamento antes do cálculo de nota. Os IDs são conferidos com a tentativa. Quando o provedor não aceitar algum campo do JSON Schema, usar um formato remoto compatível e converter na camada principal com validação rigorosa. Um formato válido não garante acerto semântico. O backend local é responsável por verificar regras do PRD.
+- Em facts, usar uma ocorrência de cada fato da chave e levels nulo. Em writing exigir os cinco níveis para parecer judged. Em directed usar levels nulo, cumprir todos os fatos obrigatórios e preservar sentido e alvo expressamente exigido. Nenhum parecer inconclusivo gera nota. Não aceitar julgamentos que classifiquem fatos críticos contraditos como sucesso. Para uncertain que afete a decisão, exigir segunda análise. Uma sugestão de frase corrigida fica oculta até o momento autorizado.
+- Uma atividade integrada pode conter duas apresentações encadeadas (READ e WRITE), sob o mesmo identificador de caso mas com rubricas próprias. A regra de separação de família entre prova e prática vale para ambas.
+- O exemplo do dia 17 reconhece a intenção comunicativa mas falha na exigência explícita do passado. A primeira tentativa errada de forma conta uma vez. A nova tentativa corrigida é assistida. Não entregar a sugestão completa na primeira pista.

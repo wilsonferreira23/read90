@@ -1,0 +1,139 @@
+$ node referencia/verificar.mjs · 2026-12-28 11:28
+Conteúdo: 90 nós, 120 itens, 20 casos, 9 fontes. Textos verificados sem duplicação literal.
+50 verificações de regras OK. Sem rede, sem inferência, sem validação de eficácia.
+saída: 0
+$ node referencia/testar-adaptacao.mjs · 2026-12-28 11:28
+98 verificações de adaptação aprovadas. Cenários sintéticos, sem inferência ou medição do aluno.
+saída: 0
+$ node referencia/simular-politica.mjs · 2026-12-28 11:28
+{
+  "tipo": "SIMULAÇÃO DO CONTROLADOR · SEM DADOS DE ALUNO",
+  "cenarios": [
+    {
+      "cenario": "vantagem persistente",
+      "pares": 62,
+      "acertosNoTreino": [
+        31,
+        62
+      ],
+      "paresMaduros": 62,
+      "paresCompletos": 62,
+      "acertosPosteriores": [
+        31,
+        62
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        },
+        {
+          "ordinal": 44,
+          "state": "personalized",
+          "reason": "supported"
+        }
+      ],
+      "estadoFinal": "personalized"
+    },
+    {
+      "cenario": "empate",
+      "pares": 62,
+      "acertosNoTreino": [
+        31,
+        31
+      ],
+      "paresMaduros": 62,
+      "paresCompletos": 62,
+      "acertosPosteriores": [
+        31,
+        31
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        }
+      ],
+      "estadoFinal": "trial"
+    },
+    {
+      "cenario": "piora após adoção",
+      "pares": 52,
+      "acertosNoTreino": [
+        26,
+        34
+      ],
+      "paresMaduros": 52,
+      "paresCompletos": 52,
+      "acertosPosteriores": [
+        26,
+        34
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        },
+        {
+          "ordinal": 44,
+          "state": "personalized",
+          "reason": "supported"
+        },
+        {
+          "ordinal": 65,
+          "state": "cooldown",
+          "reason": "lost-evidence"
+        }
+      ],
+      "estadoFinal": "cooldown"
+    },
+    {
+      "cenario": "dados incompletos",
+      "pares": 62,
+      "acertosNoTreino": [
+        31,
+        62
+      ],
+      "paresMaduros": 62,
+      "paresCompletos": 31,
+      "acertosPosteriores": [
+        31,
+        31
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        }
+      ],
+      "estadoFinal": "trial"
+    },
+    {
+      "cenario": "ganho imediato sem retenção",
+      "pares": 62,
+      "acertosNoTreino": [
+        31,
+        62
+      ],
+      "paresMaduros": 62,
+      "paresCompletos": 62,
+      "acertosPosteriores": [
+        31,
+        31
+      ],
+      "mudancas": [
+        {
+          "ordinal": 8,
+          "state": "trial",
+          "reason": "collect"
+        }
+      ],
+      "estadoFinal": "trial"
+    }
+  ]
+}
+saída: 0
