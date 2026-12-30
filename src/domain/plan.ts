@@ -1,7 +1,7 @@
 // Planejador diário (§8.1). Reproduzível: mesma entrada, mesmo hash.
 import { createHash } from 'node:crypto'
 import type { PlanBlock } from '../shared/api.ts'
-import { budgetFor, CASE_DAYS, isExam } from './budget.ts'
+import { budgetFor, CASE_DAYS, isExam, TASK_DAYS } from './budget.ts'
 import type { MasteryState } from './mastery.ts'
 import type { CurriculumDay, Modality, Skill, Track } from './types.ts'
 
@@ -87,7 +87,7 @@ export function buildPlan(input: PlanInput): Plan {
   const focus = { skillId: skill.id, label: skill.label, goal: day.goal, stretch }
 
   const lines = [
-    exam ? `O dia ${ordinal} mede o que você já faz sem ajuda${CASE_DAYS.includes(ordinal) ? ', com doze questões e quatro situações' : ', com doze questões'}.` : `O objetivo do dia ${ordinal} é: ${day.goal.replace(/\.$/, '')}.`,
+    exam ? `O dia ${ordinal} mede o que você já faz sem ajuda${TASK_DAYS.includes(ordinal) ? ', com doze questões, quatro situações e uma resposta a um texto maior' : CASE_DAYS.includes(ordinal) ? ', com doze questões e quatro situações' : ', com doze questões'}.` : `O objetivo do dia ${ordinal} é: ${day.goal.replace(/\.$/, '')}.`,
     due.length ? `${due.length} ${due.length === 1 ? 'revisão venceu' : 'revisões venceram'}.` : '',
     n ? `Nas últimas ${n} oportunidades, você acertou ${hit} sem ajuda.` : '',
     !exam && missing.length ? `Antes, uma explicação curta de ${missing.slice(0, 2).map(id => byId.get(id)!.label).join(' e ')}.` : '',

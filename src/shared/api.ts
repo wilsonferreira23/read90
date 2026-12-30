@@ -245,6 +245,18 @@ export type ProgressView = {
   practice: { modality: Modality; autonomy: Rate; h0: Rate; help: Rate; transfer: Rate; retention: Rate; independentUnits: number }[]
   skills: { group: 'alone' | 'help' | 'next'; skillId: string; label: string; modality: Modality; state: string; example: string | null; dueAt: string | null }[]
   cases: { ordinal: number; caseId: string; title: string; read: number | null; write: number | null; verdict: 'Fez sozinho' | 'Parcial' | 'Ainda em prática' | 'Sem evidência'; criticalDetail: string | null }[]
+  /** Tarefa integrada dos dias 30, 60 e 90 e do reteste. Fora da média do núcleo e das situações. */
+  tasks: {
+    ordinal: number; title: string; version: string
+    /** Só o que já foi corrigido. */
+    read: Fraction; write: number | null
+    /** Pontos críticos do pedido cumpridos na escrita. */ facts: Fraction; /** 0 a 4, do corretor. */ organization: number | null
+    words: number; range: [min: number, max: number]; /** Alcançou o mínimo da faixa com texto próprio. */ extended: boolean
+    minutes: number; assistance: Assistance; pending: boolean
+    /** Leitura e escrita cumpridas sem ajuda. null: falta correção ou parte com problema técnico. */ autonomy: boolean | null
+    verdict: 'Fez sozinho' | 'Ainda em prática' | 'Aguardando correção' | 'Sem conclusão'
+    reason: string | null; /** Só no reteste, contra o dia 90 na mesma versão. */ comparison: string | null
+  }[]
   /** Medições semanais sem ajuda, da mais nova para a mais antiga. pass null = correção pendente. */
   checks: { date: string; ordinal: number; pending: number; right: number; total: number; /** Palavras da maior frase certa. */ longest: number; textWords: number; textScore: number | null; answers: { pt: string; answer: string; example: string; pass: boolean | null }[] }[]
   weekly: { goal: string; difference: string; before: WeeklyAnswer; after: WeeklyAnswer } | null

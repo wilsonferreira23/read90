@@ -125,16 +125,32 @@ describe('provas', () => {
     assert.equal(content.assessment(8), null)
   })
   it('AC21 AC49 nada da reserva aparece na prática, e o detector reconhece a própria reserva', () => {
-    const families = new Set(ORDINALS.flatMap((o) => [0, 1].flatMap((n) => { const f = content.assessment(o, n)!; return [...f.core, ...f.extended].map((a) => a.item.familyId) })))
+    const families = new Set(ORDINALS.flatMap((o) => [0, 1].flatMap((n) => { const f = content.assessment(o, n)!; return [...f.core, ...f.extended, ...f.task].map((a) => a.item.familyId) })))
     const seen = JSON.stringify(everyPractice('reserva'))
     for (const t of reservedTexts.filter((r) => r.split(' ').length > 4)) assert.ok(!seen.includes(JSON.stringify(t).slice(1, -1)))
     for (const c of everyPractice('reserva')) assert.ok(!families.has(c.item.familyId), c.item.id)
     assert.ok(reservedTexts.filter((t) => t.split(' ').length > 4).every((t) => content.nearReserved(`Hello. ${t}`)))
     assert.equal(content.nearReserved('The purple giraffe sold umbrellas to a sleepy pirate.'), false)
   })
+  it('P1 tarefa integrada: uma forma e uma paralela em 30, 60, 90 e no reteste, com textos distintos, três perguntas abertas e um pedido', () => {
+    const texts: string[] = []
+    for (const o of ORDINALS) for (const attempt of [0, 1]) {
+      const { task } = content.assessment(o, attempt)!
+      if (!([30, 60, 90, 'followup'] as unknown[]).includes(o)) { assert.deepEqual(task, []); continue }
+      assert.deepEqual(task.map((a) => [a.part, a.item.kind, a.item.public.responseLocale, a.item.usage]), [
+        ['task-read', 'read_meaning', 'pt-BR', 'assessment'], ['task-read', 'read_meaning', 'pt-BR', 'assessment'], ['task-read', 'read_infer', 'pt-BR', 'assessment'], ['task-write', 'compose', 'en-US', 'assessment'],
+      ])
+      assert.equal(new Set(task.map((a) => a.item.public.passageEn)).size, 1)
+      assert.equal(new Set(task.map((a) => a.item.familyId)).size, 1)
+      for (const a of task) assert.ok(!a.item.public.options.length && !a.item.private.hints.length && a.item.private.facts.every((f) => f.critical))
+      texts.push(task[0]!.item.public.passageEn!)
+    }
+    assert.equal(new Set(texts).size, 8)
+    assert.doesNotMatch(texts.join(' '), /\bMB\b|export/i, 'o exemplo da auditoria não entra em prova')
+  })
   it('AC49 o relatório do validador não traz gabarito de prova', () => {
     const out = [...report.problems, ...report.summary].join('\n')
-    for (const o of ORDINALS) for (const a of content.assessment(o)!.core) for (const e of a.item.private.examples) if (e.length > 8) assert.ok(!out.includes(e))
+    for (const o of ORDINALS) for (const a of [...content.assessment(o)!.core, ...content.assessment(o)!.task]) for (const e of a.item.private.examples) if (e.length > 8) assert.ok(!out.includes(e))
   })
   it('AC21 campos públicos não contêm chave, pistas nem fatos', () => {
     for (const c of everyPractice('p')) assert.deepEqual(Object.keys(c.item.public).sort(), ['instructionPt', 'options', 'passageEn', 'responseLocale', 'stimulus'])

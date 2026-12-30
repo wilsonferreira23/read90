@@ -1,3 +1,4 @@
+import { FOLLOWUP_ORDINAL } from './progress.ts'
 import type { ReadingRecord } from '../session/reading.ts'
 import type { AdaptiveSummary, EvidenceDetail, Fraction, Modality, ProgressView } from '../../shared/api.ts'
 
@@ -15,6 +16,8 @@ const RATING = { liked: 'Gostei', hard: 'Difícil', boring: 'Não curti' } as co
 /** Título, fonte e link; o texto das notícias nunca sai no relatório. */
 const origin = (r: ReadingRecord) => ORIGIN[r.origin] + (r.easy ? ', versão fácil feita pelo Claude' : '')
 
+const extension = (t: ProgressView['tasks'][number]) => `${t.words} palavras, de ${t.range[0]} a ${t.range[1]} pedidas${t.extended ? '' : '. Extensão ainda não demonstrada'}`
+
 // ---------- CSV ----------
 type Cell = string | number | boolean | null | undefined
 /** Texto que uma planilha executaria como fórmula ganha apóstrofo. Números ficam intactos. */
@@ -29,7 +32,7 @@ export function toCsv(header: string[], rows: Cell[][]): string {
 }
 
 /** Respostas, medições de leitura e totais de palavras na mesma planilha; a coluna `tipo` separa. */
-export function resultsCsv(evidence: EvidenceDetail[], { vocabulary, errors, measures }: ProgressView, readings: ReadingRecord[]): string {
+export function resultsCsv(evidence: EvidenceDetail[], { vocabulary, errors, measures, tasks }: ProgressView, readings: ReadingRecord[]): string {
   return toCsv(
     ['dia', 'data', 'modalidade', 'tipo', 'enunciado', 'texto_lido', 'resposta', 'resultado', 'nota', 'ajuda', 'contestada', 'explicacao', 'tentativa_id', 'acertos', 'total'],
     [...evidence.flatMap(day => day.entries.map(e => [
@@ -37,6 +40,12 @@ export function resultsCsv(evidence: EvidenceDetail[], { vocabulary, errors, mea
       VERDICT[e.verdict], e.score, HELP[e.assistance], e.disputed, e.explanation, e.attemptId, null, null,
     ])),
     ...vocabulary.checks.map((c): Cell[] => [c.ordinal, c.date, MODALITY.READ, 'medição de leitura', `Texto de ${c.words} palavras`, ...Array<null>(8).fill(null), c.result.hit, c.result.n]),
+    ...tasks.flatMap((t): Cell[][] => {
+      const row = (modality: Cell, text: string, verdict: Cell, score: Cell, note: Cell, of: Fraction | null): Cell[] =>
+        [t.ordinal, null, modality, 'tarefa integrada', `${t.title} (${t.version})${text}`, null, null, verdict, score, HELP[t.assistance], null, note, null, of?.n ? of.hit : null, of?.n || null]
+      return [row(MODALITY.READ, '', null, null, null, t.read), row(MODALITY.WRITE, `: ${extension(t)}`, null, t.write, null, t.facts),
+        row(null, `: ${t.minutes} minutos`, t.verdict, null, [t.reason, t.comparison].filter(Boolean).join(' '), null)]
+    }),
     // Acertos e total trazem a cobertura: textos avaliados integralmente, de quantos havia.
     ...errors.flatMap(e => e.weeks.flatMap((w, i): Cell[][] => w.texts ? [[null, null, MODALITY.WRITE, 'erros identificados por 100 palavras', `${WRITING[e.kind]} na semana ${i + 1}: ${w.words} palavras em textos avaliados integralmente`,
       null, null, w.rate === null ? 'Dados insuficientes' : null, w.rate, null, null, null, null, w.annotated, w.texts]] : [])),
@@ -104,6 +113,10 @@ ${table(['Treino', 'Data', 'Modalidade', 'Média do núcleo', 'Notas', 'Corrigid
     a.score !== null ? pt(a.score) : a.waiting ? 'Sem média: falta correção' : 'Sem média: questão sem nota', a.scores.map(s => s === null ? '–' : pt(s)).join(' · '), `${a.judged} de ${a.total}`]), 'Nenhuma avaliação concluída.')}
 <h2>Casos práticos</h2>
 ${table(['Treino', 'Caso', 'Leitura', 'Escrita', 'Resultado', 'Detalhe crítico'], view.cases.map(c => [c.ordinal, c.title, c.read === null ? '–' : pt(c.read), c.write === null ? '–' : pt(c.write), c.verdict, c.criticalDetail]), 'Nenhum caso respondido.')}
+<h2>Ler e responder</h2>
+${table(['Treino', 'Texto', 'Leitura', 'Escrita', 'Pontos do pedido', 'Organização', 'Extensão', 'Minutos', 'Resultado', 'Observação'], view.tasks.map(t => [t.ordinal === FOLLOWUP_ORDINAL ? 'Reteste' : t.ordinal, t.title, t.read.n ? `${t.read.hit} de ${t.read.n}` : '–', t.write === null ? '–' : pt(t.write),
+    t.facts.n ? `${t.facts.hit} de ${t.facts.n}` : '–', t.organization === null ? '–' : `${t.organization} de 4`, extension(t), t.minutes, t.verdict, [t.reason, t.comparison].filter(Boolean).join(' ')]), 'Aparece nos dias 30, 60 e 90.')}
+<p class="muted">Um texto inédito, três perguntas e uma resposta em inglês, sem ajuda. Fica fora da média das avaliações.</p>
 <h2>Prática diária</h2>
 ${table(['Modalidade', 'Medida', 'Resultado', 'Observação'], view.practice.flatMap(p => [
     ...[p.autonomy, p.h0, p.help, p.transfer, p.retention].map(r => [MODALITY[p.modality], r.label, fraction(r), r.note]),

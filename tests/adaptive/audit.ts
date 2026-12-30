@@ -5,7 +5,8 @@ import { join } from 'node:path'
 import casos from '../../material/casos-reservados.json' with { type: 'json' }
 import fontes from '../../material/fontes-externas.json' with { type: 'json' }
 import provas from '../../material/provas-reservadas.json' with { type: 'json' }
-import { CASE_DAYS, DAILY_CAP, EXAM_DAYS } from '../../src/domain/budget.ts'
+import { tasks } from '../../src/content/tasks.ts'
+import { CASE_DAYS, DAILY_CAP, EXAM_DAYS, TASK_DAYS } from '../../src/domain/budget.ts'
 import { daysBetween, localDate } from '../../src/domain/calendar.ts'
 import { newCard, ratingFor, replay, review } from '../../src/domain/scheduler.ts'
 import type { Assistance, Modality, Outcome, VocabStore } from '../../src/domain/types.ts'
@@ -27,9 +28,10 @@ export const reservedStrings: string[] = [
   ...provas.flatMap(f => f.items.flatMap(i => [i.modality === 'READ' ? i.public.source : null, i.private.exampleEn])),
   ...casos.flatMap(c => [c.readPublic.passage, c.private.sampleAnswer]),
   ...fontes.filter(f => f.usage === 'holdout').flatMap(f => [f.passage, f.private.sampleAnswer]),
+  ...Object.values(tasks).flat().flatMap(t => [t.passage, t.sample]),
 ].filter((s): s is string => !!s)
 const reservedSentences = new Set(reservedStrings.flatMap(s => [s, ...s.split(/(?<=[.!?])\s+/)]).map(plain).filter(s => s.split(' ').length >= 4))
-const reservedFamilies = new Set([...provas.flatMap(f => f.items.flatMap(i => [i.id, i.familyId])), ...casos.map(c => c.id), ...fontes.filter(f => f.usage === 'holdout').map(f => f.id)])
+const reservedFamilies = new Set([...provas.flatMap(f => f.items.flatMap(i => [i.id, i.familyId])), ...casos.map(c => c.id), ...fontes.filter(f => f.usage === 'holdout').map(f => f.id), ...Object.values(tasks).flat().map(t => t.id)])
 
 const SECRET = /"(private|acceptedAnswers|examples|facts|criticalFacts|familyId|rubric|exampleEn|sampleAnswer)":/
 export function checkView(v: SessionView, vocab: VocabStore): string[] {
@@ -133,6 +135,11 @@ export async function audit(w: World, days: number): Promise<Check[]> {
     }),
     ...(days === 90 && (of(90, 'external-read').length !== 1 || of(90, 'external-write').length !== 1) ? ['dia 90 sem o texto externo reservado'] : []),
   ])
+
+  check('tarefa integrada', `${TASK_DAYS.filter(d => d <= days).length} tarefas nos dias ${TASK_DAYS.filter(d => d <= days).join(', ')}, fora do núcleo e dos casos`, due.flatMap(d => {
+    const want = TASK_DAYS.includes(d) ? [3, 1] : [0, 0], got = [of(d, 'task-read').length, of(d, 'task-write').length]
+    return String(got) === String(want) ? [] : [`dia ${d}: ${got.join(' leituras e ')} escritas`]
+  }))
 
   // Datas e tempo.
   const perDate = q('SELECT localDate, sum(activeMs) ms FROM (SELECT localDate, activeMs FROM activity_segments UNION ALL SELECT localDate, activeMs FROM readings) GROUP BY localDate')

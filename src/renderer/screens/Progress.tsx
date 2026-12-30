@@ -110,6 +110,21 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
         {earlier.length > 0 && <Disclosure title="Dias anteriores">{earlier.map(situations)}</Disclosure>}
       </Section>
 
+      {(p.tasks.length > 0 || p.completed < 90) && (
+        <Section title="Ler e responder">
+          {p.tasks.length === 0 ? <p className="note">Nos dias 30, 60 e 90 você lê um texto maior e responde em inglês.</p> : (
+            <>
+              <Table head={['Dia', 'Leitura', 'Escrita', 'Resultado']} rows={p.tasks.map((t) => [
+                <>{dayLabel(t.ordinal)}{t.reason && <small>{t.reason}</small>}</>, t.read.n ? `${t.read.hit} de ${t.read.n}` : '—',
+                <>{t.write === null ? '—' : Math.round(t.write)}{t.facts.n > 0 && <small>{t.facts.hit} de {t.facts.n} pontos</small>}</>,
+                <>{t.verdict}{t.write !== null && !t.extended && <small>Extensão ainda não demonstrada: {t.words} de {t.range[0]} palavras.</small>}</>,
+              ])} />
+              {p.tasks.map((t) => t.comparison && <p className="note" key={t.ordinal}>{t.comparison}</p>)}
+            </>
+          )}
+        </Section>
+      )}
+
       <Section title="Medição da semana">
         {p.checks.length === 0 ? <p className="note">A primeira entra no próximo treino: cinco frases e um texto, sem ajuda. As frases nunca aparecem nos exercícios.</p> : (
           <>
@@ -159,7 +174,7 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
 
       {(p.followup.available || p.followup.availableOn) && (
         <Section title="Reteste">
-          <p>{p.followup.status === 'done' ? 'Reteste concluído. O resultado está em Situações práticas.' : p.followup.available ? 'Uma prova nova, no mesmo formato da final. É opcional e não conta como treino.' : `Disponível a partir de ${date(p.followup.availableOn!)}.`}</p>
+          <p>{p.followup.status === 'done' ? 'Reteste concluído. O resultado está em Situações práticas e em Ler e responder.' : p.followup.available ? 'Uma prova nova, no mesmo formato da final. É opcional e não conta como treino.' : `Disponível a partir de ${date(p.followup.availableOn!)}.`}</p>
           {p.followup.available && p.followup.status !== 'done' && <div className="actions"><Button kind="primary" disabled={starting} onClick={onFollowup}>{p.followup.status === 'open' ? 'Retomar reteste' : 'Fazer reteste'}</Button></div>}
           <ErrorNote error={startError} />
         </Section>

@@ -91,8 +91,11 @@ export type Skill = {
   id: string; day: number; goal: string; pattern: string; label: string
   family: string; sense: string | null; difficulty: number; prerequisites: string[]
 }
-export type AssessmentItem = { item: Item; band: 1 | 2 | 3; part: 'core' | 'case-read' | 'case-write' | 'external-read' | 'external-write'; caseId: string | null; caseTitle: string | null; seconds: number; source: { label: string; url: string } | null }
-export type AssessmentForm = { id: string; ordinal: number | 'followup'; core: AssessmentItem[]; extended: AssessmentItem[] }
+export type AssessmentItem = { item: Item; band: 1 | 2 | 3; part: 'core' | 'case-read' | 'case-write' | 'external-read' | 'external-write' | 'task-read' | 'task-write'; caseId: string | null; caseTitle: string | null; seconds: number; source: { label: string; url: string } | null
+  /** Só na tarefa integrada (src/content/tasks.ts). */
+  task?: { version: string; words: [min: number, max: number] } }
+/** `task` fecha a prova nos dias 30, 60 e 90 e no reteste: três leituras e uma escrita sobre o mesmo texto, com resultado próprio. Vazia nos demais. */
+export type AssessmentForm = { id: string; ordinal: number | 'followup'; core: AssessmentItem[]; extended: AssessmentItem[]; task: AssessmentItem[] }
 
 /** Par preparado antes do sorteio (§8.6): mesmos alvos, dois formatos e uma verificação comum por alvo. */
 export type MethodTarget = {

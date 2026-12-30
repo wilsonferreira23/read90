@@ -1,5 +1,5 @@
 // Jornada, plano do dia e a tela Hoje (§§2.1–2.2, 4.1, 8.1).
-import { budgetFor, CASE_DAYS, DAILY_CAP, isExam, trackFor } from '../../domain/budget.ts'
+import { budgetFor, CASE_DAYS, DAILY_CAP, isExam, TASK_DAYS, trackFor } from '../../domain/budget.ts'
 import { addDays, daysBetween, localDate } from '../../domain/calendar.ts'
 import { buildPlan, type Plan, POLICY_VERSION } from '../../domain/plan.ts'
 import type { PlanBlock, TodayView } from '../../shared/api.ts'
@@ -125,7 +125,7 @@ export function createToday(st: Store, grades: Grades, summaries: Summaries, ai:
         focusLine: state === 'finished' ? 'Os 90 treinos foram concluídos. Seu relatório está em Evolução.'
           : state === 'closed' ? (day ? `O treino ${ordinal} continua a partir de amanhã.` : `O treino ${ordinal} abre em outra data.`)
           : ordinal === 1 ? 'Vamos descobrir o que você já lê e escreve sem ajuda.'
-          : exam ? `Hoje você vai fazer doze questões${CASE_DAYS.includes(ordinal) ? ' e quatro situações práticas' : ''}, sem ajuda.` : `Hoje você vai ${focus}.`,
+          : exam ? `Hoje você vai fazer doze questões${TASK_DAYS.includes(ordinal) ? ', quatro situações práticas e uma resposta a um texto maior' : CASE_DAYS.includes(ordinal) ? ' e quatro situações práticas' : ''}, sem ajuda.` : `Hoje você vai ${focus}.`,
         reason: built.reason, blocks: withWords(practiceBlocks(built.blocks, built.track, extra), extra, built.track), activeMinutes: active, breakMinutes: b.pause, durationLabel: `${duration(active + b.pause)} com pausas`,
         ctaLabel: state === 'finished' ? 'Ver evolução' : state === 'closed' ? 'Ver resumo' : maintenance ? `Retomar revisão · ${remaining} min restantes`
           : state === 'resume' ? (remaining ? `Retomar dia ${ordinal} · ${remaining} min restantes` : `Retomar dia ${ordinal} · falta concluir`)

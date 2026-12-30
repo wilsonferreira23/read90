@@ -3,6 +3,8 @@ import type { Track } from './types.ts'
 
 export const EXAM_DAYS = [1, 7, 14, 21, 30, 45, 60, 75, 90]
 export const CASE_DAYS = [1, 30, 60, 90]
+/** Marcos com a tarefa integrada. O reteste também tem a dele. */
+export const TASK_DAYS = [30, 60, 90]
 /** Teto de trabalho ativo por data civil, em minutos. */
 export const DAILY_CAP = 110
 

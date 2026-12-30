@@ -2,6 +2,7 @@ import provas from './data/provas-reservadas.json' with { type: 'json' }
 import casos from './data/casos-reservados.json' with { type: 'json' }
 import fontes from './data/fontes-externas.json' with { type: 'json' }
 import { spareCore, spareCases } from './spare.ts'
+import { tasks } from './tasks.ts'
 import { expand, sentences } from './util.ts'
 
 const NUM = new Set('one two three four five six seven eight nine ten eleven twelve noon'.split(' '))
@@ -17,6 +18,7 @@ export const reservedTexts: string[] = [
   ...spareCore.flatMap((f) => f.flatMap((i) => [i.source, i.exampleEn])),
   ...[...casos, ...spareCases].flatMap((c) => [c.readPublic.passage, c.private.sampleAnswer]),
   ...fontes.filter((f) => f.usage === 'holdout').flatMap((f) => [f.passage, f.private.sampleAnswer]),
+  ...Object.values(tasks).flat().flatMap((t) => [t.passage, t.sample]),
 ].filter((s): s is string => !!s)
 
 const reserved = reservedTexts.flatMap((t) => sentences(t).map(norm))

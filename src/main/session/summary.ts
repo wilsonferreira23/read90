@@ -47,8 +47,10 @@ export function createSummaries(st: Store, grades: Grades, vocab: VocabStore | n
     const lost = st.get<{ n: number }>("SELECT COUNT(*) n FROM presentations WHERE sessionId=? AND usage='assessment' AND state='INVALID'", s.id)!.n
     if (!lost) return ''
     const form = st.ctx.content.assessment(s.kind === 'followup' ? 'followup' : s.ordinal!)!
-    const valid = st.get<{ n: number }>("SELECT COUNT(*) n FROM presentations WHERE sessionId=? AND usage='assessment' AND state<>'INVALID'", s.id)!.n
-    const n = form.core.length + form.extended.length - valid
+    const valid = st.get<{ n: number }>("SELECT COUNT(*) n FROM presentations WHERE sessionId=? AND usage='assessment' AND state<>'INVALID' AND slot NOT LIKE 'task-%'", s.id)!.n
+    // A tarefa integrada tem uma troca só, e da forma inteira.
+    const task = st.get<{ n: number }>("SELECT COUNT(*) n FROM presentations WHERE sessionId=? AND slot LIKE 'task-%' AND state='INVALID'", s.id)!.n - Number(s.state.swapped.some(id => id.startsWith('INT')))
+    const n = form.core.length + form.extended.length - valid + task
     return n < 1 ? '' : ` ${n === 1 ? 'Uma questão da avaliação teve problema e ficou' : `${n} questões da avaliação tiveram problema e ficaram`} sem nota. Isso não conta como erro.`
   }
 

@@ -120,7 +120,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const row = st.get<{ questionOrder: string }>('SELECT questionOrder FROM assessments WHERE sessionId=?', s.id)
     if (!row) return []
     const key = s.kind === 'followup' ? 'followup' as const : s.ordinal!
-    const known = new Map([0, 1].flatMap(n => { const f = content.assessment(key, n); return f ? [...f.core, ...f.extended].map(i => [i.item.id, i] as const) : [] }))
+    const known = new Map([0, 1].flatMap(n => { const f = content.assessment(key, n); return f ? [...f.core, ...f.extended, ...f.task].map(i => [i.item.id, i] as const) : [] }))
     return (JSON.parse(row.questionOrder) as string[]).map(id => {
       const item = known.get(id)
       if (!item) throw new Fail('CONTENT_MISSING', 'Uma questão desta avaliação não foi encontrada. Seu progresso está salvo.', true)
@@ -135,11 +135,20 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   function swapExam(s: Session, p: Presentation): void {
     const cur = examOf(p)
     const key = s.kind === 'followup' ? 'followup' as const : s.ordinal!
-    if (s.state.swapped.includes(p.itemId) || cur.part === 'case-write' || cur.part === 'external-write') return
+    if (s.state.swapped.includes(p.itemId) || cur.part === 'case-write' || cur.part === 'external-write' || cur.part === 'task-write') return
     const base = content.assessment(key, 0), spare = content.assessment(key, 1)
     if (!base || !spare) return
     const a = [...base.core, ...base.extended], b = [...spare.core, ...spare.extended]
     const order = JSON.parse(st.get<{ questionOrder: string }>('SELECT questionOrder FROM assessments WHERE sessionId=?', s.id)!.questionOrder) as string[]
+    if (cur.part === 'task-read') {
+      // Outro texto pede leitura nova: a tarefa inteira recomeça na forma paralela. Ela fecha a prova, então nada vem depois.
+      const ids = spare.task.map(i => i.item.id)
+      if (order.some(id => ids.includes(id))) return
+      order.splice(order.indexOf(p.itemId) + 1, order.length, ...ids)
+      s.state.swapped.push(...ids)
+      st.run('UPDATE assessments SET questionOrder=? WHERE sessionId=?', JSON.stringify(order), s.id)
+      return
+    }
     const swap = (from: AssessmentItem, to: AssessmentItem | undefined) => {
       if (!to || to.item.id === from.item.id || to.part !== from.part || order.includes(to.item.id)) return
       const at = order.indexOf(from.item.id)

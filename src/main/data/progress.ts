@@ -2,7 +2,7 @@
 import type { Assistance, EvidenceDetail, Feedback, ProgressView, Rate } from '../../shared/api.ts'
 import { addDays, daysBetween, localDate } from '../../domain/calendar.ts'
 import { looksPortuguese } from '../../domain/grading.ts'
-import { delayedYield, errorRate, median, readingIsValid, speedMedian, summarize, weeklyMeasures } from '../../domain/metrics.ts'
+import { delayedYield, errorRate, median, ownLength, readingIsValid, speedMedian, summarize, weeklyMeasures } from '../../domain/metrics.ts'
 import type { SpeedObservation, YieldPair } from '../../domain/metrics.ts'
 import type { AssessmentItem, CatalogItem, Item, ItemKind, Modality, Outcome, Verdict, VocabStore } from '../../domain/types.ts'
 import type { Adaptive, Ctx, Progress } from '../ports.ts'
@@ -175,6 +175,42 @@ export function createProgress(
       const { caseId, caseTitle } = exam(list[0]!)
       return { ordinal: ordinalOf(list[0]!), caseId: caseId ?? '', title: caseTitle ?? '', read: a, write: b, verdict, criticalDetail: critical }
     })
+  }
+
+  /** Parcela própria da prova. Trocada por problema técnico, vale só a última forma. */
+  function tasks(rows: Row[]): ProgressView['tasks'] {
+    const forms = Map.groupBy(rows.filter(r => r.examStatus !== 'open' && r.usage === 'assessment' && r.slot.startsWith('task-')), r => r.sessionId)
+    const list = [...forms.values()].map(all => {
+      const { caseId, caseTitle, task } = exam(all.at(-1)!)
+      const own = all.filter(r => delivered(r) && exam(r).caseId === caseId)
+      const reads = own.filter(r => r.slot === 'task-read'), write = own.find(r => r.slot === 'task-write')
+      const judged = reads.filter(r => r.gradeStatus === 'judged'), hit = judged.filter(r => r.pass === 1).length
+      const v = write?.gradeStatus === 'judged' ? JSON.parse(write.result!) as Verdict : null
+      const critical = write ? exam(write).item.private.facts.filter(f => f.critical) : []
+      const got = (id: string) => v?.factResults.find(f => f.id === id)?.result
+      // Nota local não traz fatos: aprovada ou zerada, vale para todos.
+      const met = critical.filter(f => v?.factResults.length ? got(f.id) === 'met' : write?.pass === 1)
+      const pending = own.some(r => r.gradeStatus === 'pending' || r.gradeStatus === 'disputed')
+      const lost = reads.length < 3 || !write || own.some(r => r.gradeStatus === 'inconclusive' || r.gradeStatus === 'invalid')
+      const pasted = own.some(r => r.pasted), assistance = own.map(r => r.assistanceAtSubmit).sort().at(-1) ?? 'H0'
+      const missing = critical.filter(f => !met.includes(f)).map(f => f.meaningPt[0]!.toLowerCase() + f.meaningPt.slice(1))
+      const reasons = lost ? ['Uma parte teve problema e ficou sem nota.'] : pending ? ['Falta correção.'] : [
+        ...(pasted ? ['Houve texto colado.'] : []), ...(assistance !== 'H0' ? ['Houve ajuda.'] : []), ...(hit < 3 ? [`Leitura: ${hit} de 3 respostas certas.`] : []),
+        ...(write.pass === 1 ? [] : [`Escrita: ${criticalDetail(write) ?? (missing.length ? `faltou ${missing.join('; ')}` : 'o pedido ainda não foi cumprido')}.`]),
+      ]
+      const [min, max] = task!.words
+      return {
+        ordinal: ordinalOf(all[0]!), title: caseTitle ?? '', version: task!.version, read: { hit, n: judged.length }, write: write ? scoreOf(write) : null, facts: { hit: met.length, n: v ? critical.length : 0 },
+        organization: v?.levels?.clarity ?? null, words: words(write?.text ?? ''), range: [min, max] as [number, number], extended: ownLength(write?.text ?? '', write ? exam(write).item.public.passageEn! : '') >= min,
+        minutes: Math.round(own.reduce((n, r) => n + r.ms, 0) / MIN), assistance, pending, autonomy: lost || pending ? null : !reasons.length,
+        verdict: lost ? 'Sem conclusão' as const : pending ? 'Aguardando correção' as const : reasons.length ? 'Ainda em prática' as const : 'Fez sozinho' as const, reason: reasons.join(' ') || null, comparison: null as string | null, passed: write?.pass === 1,
+      }
+    })
+    const last = list.find(t => t.ordinal === FOLLOWUP_ORDINAL), base = list.find(t => t.ordinal === 90)
+    const line = (t: (typeof list)[number]) => `leitura ${t.read.hit} de 3 e pedido ${t.passed ? 'cumprido' : 'não cumprido'}`
+    if (last) last.comparison = !base || base.version !== last.version ? 'O dia 90 não teve esta tarefa. Sem base para comparar.'
+      : base.autonomy === null || last.autonomy === null ? 'Ainda falta resultado para comparar com o dia 90.' : `Dia 90: ${line(base)}. Reteste: ${line(last)}.`
+    return list.map(({ passed: _, ...t }) => t)
   }
 
   function skills(programId: string, rows: Row[], held: Map<string, string>): ProgressView['skills'] {
@@ -372,7 +408,7 @@ export function createProgress(
       completed: done.length, calendarDays: start ? Math.max(1, daysBetween(start, finished ?? today) + 1) : 0,
       activeMinutes: Math.round(sessions.reduce((n, s) => n + s.activeMs, 0) / MIN), reducedSessions: done.filter(s => s.stopReason === 'reduced').length,
       pending: { waiting: count.pending ?? 0, disputed: count.disputed ?? 0, inconclusive: count.inconclusive ?? 0 },
-      assessments: marks, practice: practice(programId, rows, held), skills: sk, cases: cs, checks: checks(programId, tz), weekly: weekly ? JSON.parse(weekly.facts) as ProgressView['weekly'] : null,
+      assessments: marks, practice: practice(programId, rows, held), skills: sk, cases: cs, tasks: tasks(rows), checks: checks(programId, tz), weekly: weekly ? JSON.parse(weekly.facts) as ProgressView['weekly'] : null,
       speed: speed(rows), yields: yields(programId, rows, held),
       days: done.map(s => ({ ordinal: s.ordinal!, date: s.localCompletionDate!, activeMinutes: Math.round(s.activeMs / MIN), reason: s.stopReason ?? '', sessionId: s.id })),
       adaptive: adaptive.summary(programId),

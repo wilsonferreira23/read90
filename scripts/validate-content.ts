@@ -87,7 +87,15 @@ export function validateContent(): Report {
     const form = content.assessment(o, attempt)
     if (!form) { if (attempt === 0) bad(`prova ${o}`, 'form', 'ausente'); continue }
     if (form.core.length !== 12) bad(form.id, 'core', `${form.core.length} de 12`)
-    for (const a of [...form.core, ...form.extended]) {
+    const [length, reply] = o === 30 ? [[90, 130], [30, 50]] : o === 60 ? [[150, 200], [45, 70]] : [[200, 260], [70, 100]]
+    if (form.task.length !== (o === 30 || o === 60 || o === 90 || o === 'followup' ? 4 : 0)) bad(form.id, 'task', `${form.task.length} partes`)
+    for (const a of form.task) {
+      const n = a.item.public.passageEn!.split(/\s+/).length, [min, max] = a.task!.words, sample = a.item.private.examples[0]!.split(/\s+/).length
+      if (n < length![0]! || n > length![1]!) bad(a.item.id, 'passageEn', `${n} palavras, faixa ${length!.join(' a ')}`)
+      if (min !== reply![0] || max !== reply![1]) bad(a.item.id, 'words', `${min} a ${max}`)
+      if (a.part === 'task-write' && (sample < min || sample > max)) bad(a.item.id, 'examples', `modelo com ${sample} palavras`)
+    }
+    for (const a of [...form.core, ...form.extended, ...form.task]) {
       assessmentItems++
       schemaOf(a.item)
       families.add(a.item.familyId)

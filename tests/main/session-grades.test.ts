@@ -238,7 +238,7 @@ test('AC34 AC50 dia 90 é terminal; reteste só depois de 30 dias, uma vez, sem 
   tomorrow(r.clock, 2)
   v = await play(r.app, r.clock, must(start()))
   assert.equal(v.screen.type, 'summary')
-  assert.equal(count(r, "SELECT COUNT(*) n FROM presentations p JOIN sessions s ON s.id=p.sessionId WHERE s.kind='followup'"), 20)
+  assert.equal(count(r, "SELECT COUNT(*) n FROM presentations p JOIN sessions s ON s.id=p.sessionId WHERE s.kind='followup'"), 24, 'doze do núcleo, quatro casos em duas partes e a tarefa integrada')
   assert.equal(start().ok, false)
   assert.equal(count(r, 'SELECT MAX(ordinal) n FROM sessions'), 90)
   assert.equal(must(r.app.engine.getToday()).completed, 90)

@@ -133,7 +133,7 @@ test('AC15 toda resposta da chave do acervo real é aceita e nenhuma opção err
   const content = createContent()
   const items = [
     ...Array.from({ length: 89 }, (_, i) => content.practice(i + 1, 'semente')).flat(),
-    ...([1, 7, 14, 21, 30, 45, 60, 75, 90, 'followup'] as const).flatMap(o => { const f = content.assessment(o)!; return [...f.core, ...f.extended] }),
+    ...([1, 7, 14, 21, 30, 45, 60, 75, 90, 'followup'] as const).flatMap(o => { const f = content.assessment(o)!; return [...f.core, ...f.extended, ...f.task] }),
   ].map(x => x.item)
   assert(items.length > 150)
   for (const i of items) {

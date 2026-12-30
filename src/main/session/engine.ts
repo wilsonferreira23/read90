@@ -352,7 +352,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
       const form = ctx.content.assessment(kind === 'followup' ? 'followup' : ordinal!)
       if (!form) throw new Fail('CONTENT_MISSING', 'A avaliação deste dia não foi encontrada. Seu progresso está salvo.', true)
       st.insert('assessments', {
-        id: ctx.newId(), programId, sessionId: id, ordinal, formId: form.id, protocolVersion: PROTOCOL, status: 'open', questionOrder: JSON.stringify([...form.core, ...form.extended].map(i => i.item.id)), createdAt: now,
+        id: ctx.newId(), programId, sessionId: id, ordinal, formId: form.id, protocolVersion: PROTOCOL, status: 'open', questionOrder: JSON.stringify([...form.core, ...form.extended, ...form.task].map(i => i.item.id)), createdAt: now,
       })
     }
     const s = load(id)

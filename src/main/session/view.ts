@@ -72,8 +72,9 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
     const open = Number(p.state === 'OPEN')
     const before = rewriteOf(p) ?? (p.slot === 'message' && attempts[0]?.kind === 'answer' && attempts.length + open === 2 ? attempts[0].id : null)
     if (exam) {
-      const { part, item: { id } } = examOf(p)
-      const part12 = picker.examItems(s).filter(x => (x.part === 'core') === (part === 'core'))
+      const { part, caseId, item: { id } } = examOf(p), isTask = part.startsWith('task-')
+      // Núcleo, situações e tarefa contam em separado; na tarefa, só a forma em uso.
+      const part12 = picker.examItems(s).filter(x => isTask ? x.caseId === caseId : !x.part.startsWith('task-') && (x.part === 'core') === (part === 'core'))
       const ids = part12.map(x => x.item.id).filter(x => x === id || !invalidated(s).has(x))
       position = { index: ids.indexOf(id) + 1, total: ids.length }
     }
@@ -171,7 +172,7 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
     }
     if (s.state.phase === 'exam') {
       const p = s.state.pid ? st.presentation(s.state.pid) : undefined
-      return !p || p.slot === 'core' ? (s.ordinal === 1 ? 'Diagnóstico' : 'Avaliação') : 'Situação prática'
+      return !p || p.slot === 'core' ? (s.ordinal === 1 ? 'Diagnóstico' : 'Avaliação') : p.slot.startsWith('task-') ? 'Ler e responder' : 'Situação prática'
     }
     if (isExam(s.track)) return 'Treino'
     const kind = picker.blocks(s)[s.state.block]?.kind

@@ -6,6 +6,7 @@ import casos from './data/casos-reservados.json' with { type: 'json' }
 import fontes from './data/fontes-externas.json' with { type: 'json' }
 import { fail, skillRows } from './import.ts'
 import { spareCases, spareCore } from './spare.ts'
+import { type Task, TASK_VERSION, tasks } from './tasks.ts'
 import { variants } from './util.ts'
 
 export type Marker = number | 'followup'
@@ -94,6 +95,24 @@ function externalFinal(): AssessmentItem[] {
   ]
 }
 
+/** Segundos previstos: texto e ideia central, detalhe, inferência e escrita. Saem do saldo que a prova já tinha. */
+const TASK_SECONDS: Record<keyof typeof tasks, [number, number, number, number]> = { 30: [150, 90, 90, 480], 60: [180, 90, 120, 600], 90: [240, 120, 120, 780], followup: [240, 120, 120, 780] }
+function taskItems(ordinal: Marker, attempt: 0 | 1): AssessmentItem[] {
+  if (!(ordinal in tasks)) return []
+  const marker = ordinal as keyof typeof tasks, t: Task = tasks[marker][attempt], seconds = TASK_SECONDS[marker]
+  const common = { family: t.id, day: dayOf(ordinal), band: 3, stimulus: null, passage: t.passage }
+  const meta = { band: 3 as const, caseId: t.id, caseTitle: t.title, source: null, task: { version: TASK_VERSION, words: t.words } }
+  return [
+    ...t.read.map(([instruction, facts], i): AssessmentItem => ({ ...meta, part: 'task-read', seconds: seconds[i]!, item: reserved({
+      ...common, id: `${t.id}-READ${i + 1}`, skillId: 'support.resolution', kind: i === 2 ? 'read_infer' : 'read_meaning', instruction, examples: [facts.join('. ')], facts, errors: ['Inverter permissão, ordem, horário, valor ou responsável'],
+    }) })),
+    { ...meta, part: 'task-write', seconds: seconds[3], item: reserved({
+      ...common, id: `${t.id}-WRITE`, skillId: 'client.followup', kind: 'compose', instruction: [`${t.to} em inglês, de ${t.words[0]} a ${t.words[1]} palavras.`, ...t.write].join('\n'), examples: variants(t.sample), facts: t.facts,
+      errors: ['Contradizer um fato do texto', 'Inverter ou negar uma condição do texto', 'Trocar dia, horário, valor ou pessoa'],
+    }) },
+  ]
+}
+
 function build(): Map<Marker, AssessmentForm> {
   const file = 'provas-reservadas.json', out = new Map<Marker, AssessmentForm>()
   if (provas.length !== 10) fail(file, 'arquivo', 'length', `${provas.length} formulários, esperados 10`)
@@ -107,7 +126,7 @@ function build(): Map<Marker, AssessmentForm> {
     })
     const cases = casos.filter((c) => c.marker === p.marker)
     if (![0, 4].includes(cases.length)) fail('casos-reservados.json', String(p.marker), 'marker', `${cases.length} casos, esperados 4`)
-    out.set(ordinal, { id: `${p.version}:${p.marker}`, ordinal, core, extended: [...cases.flatMap((c) => caseItems(c, day)), ...(ordinal === 90 ? externalFinal() : [])] })
+    out.set(ordinal, { id: `${p.version}:${p.marker}`, ordinal, core, extended: [...cases.flatMap((c) => caseItems(c, day)), ...(ordinal === 90 ? externalFinal() : [])], task: taskItems(ordinal, 0) })
   }
   return out
 }
@@ -123,5 +142,6 @@ export function assessmentForm(ordinal: Marker, attempt = 0): AssessmentForm | n
     id: `spare.1:${ordinal}`, ordinal,
     core: spare.map((i) => coreItem('spare.ts', { id: i.id, band: i.band, kind: i.kind, source: i.source, instruction: i.instruction, criticalFacts: i.facts, exampleEn: i.exampleEn, writing: i.facts }, day)),
     extended: form.extended.length ? [...spareCases.flatMap((c) => caseItems(c, day)), ...form.extended.filter((e) => e.part.startsWith('external'))] : [],
+    task: taskItems(ordinal, 1),
   }
 }

@@ -114,6 +114,18 @@ export function weeklyMeasures(o: {
   ]
 }
 
+/** Palavras que demonstram extensão: frase repetida conta uma vez, e trecho de sete palavras seguidas do texto lido não conta. */
+export function ownLength(text: string, source: string): number {
+  const flat = (s: string) => s.toLowerCase().split(/\s+/).map(w => w.replace(/[^\p{L}\p{N}']/gu, '')).filter(Boolean)
+  const from = ` ${flat(source).join(' ')} `
+  const sentences = new Map(text.split(/(?<=[.!?])\s+|\n+/).map(s => { const ws = flat(s); return [ws.join(' '), ws] as const }))
+  return [...sentences.values()].reduce((n, ws) => {
+    const copied = new Set<number>()
+    for (let i = 0; i + 7 <= ws.length; i++) if (from.includes(` ${ws.slice(i, i + 7).join(' ')} `)) for (let k = i; k < i + 7; k++) copied.add(k)
+    return n + ws.length - copied.size
+  }, 0)
+}
+
 export type SpeedObservation = {
   at: number
   modality: Modality
