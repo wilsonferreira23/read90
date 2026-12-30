@@ -1,6 +1,6 @@
 # Status
 
-Atualizado em 2026-12-29.
+Atualizado em 2026-12-30.
 
 ## Pronto
 
@@ -27,6 +27,8 @@ Atualizado em 2026-12-29.
 - [x] Segundo lote com o Claude real, autorizado, 10 de 10 envios usados em 2026-12-28: quatro notícias em versão fácil e seis mensagens do dia, todos como esperado (`scripts/claude-real-2-3.ts`, `docs/evidencias/testes/claude-real-2.3.json`). Direto no provedor, sem abrir o app nem gravar no banco. Novo envio exige nova autorização.
 - [x] Lista anunciada por dois-pontos volta a aparecer no texto das notícias (2.3.1).
 - [x] 2.3.1 (áudio com a voz do Mac, pausa, listas): `npm test` 371 de 371, E2E do app com janela invisível 29 de 29, pacote conferido por `scripts/conferir-pacote.sh` (dmg 8eef2122…). A voz Samantha falou dentro do app, em janela invisível e sem volume. O teste do pacote com janela visível não foi repetido. O teste visual "professor: Hoje aprovado intacto" oscila por 3 pixels de suavização, também na 2.3.0.
+- [x] 2.11.0 (correções da auditoria P1 a P6): 441 de 441 testes sem tela, 132 de 132 de tela, pacote conferido (dmg ada9533d…), comparação com a 2.9 em [AUDITORIA-2.11.md](AUDITORIA-2.11.md). Está no botão Atualizar desde 2026-12-30; backup em `Read90-backup/2026-12-30-antes-da-2.11`.
+- [ ] 2.11.0 aplicada pelo proprietário no botão Atualizar.
 - [ ] Integração com o Claude real (AC36, AC47, AC51), com autorização do proprietário.
 - [ ] Piloto de uso (AC54), separado do aceite técnico.
 

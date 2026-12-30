@@ -1,6 +1,6 @@
 # Correções da auditoria na 2.11.0 (2026-12-30)
 
-Referência: `35ac53d` (2.9.0). A 2.10, que não foi publicada, ficou guardada à parte. A calibração com o Claude real e o uso por uma pessoa **não** foram feitos: a implementação está concluída e a eficácia segue em avaliação. Nada aqui autoriza dizer 9/10.
+Referência: `35ac53d` (2.9.0). A 2.10, que não foi publicada, ficou na branch `2.10-guardada`. A calibração com o Claude real e o uso por uma pessoa **não** foram feitos: a implementação está concluída e a eficácia segue em avaliação. Nada aqui autoriza dizer 9/10.
 
 ## Uma linha por frente
 
@@ -10,8 +10,8 @@ Referência: `35ac53d` (2.9.0). A 2.10, que não foi publicada, ficou guardada �
 | P4 Erros por 100 palavras | A taxa usa todos os erros, só em textos anotados por inteiro. O número antigo aparece à parte, como "ajustes exibidos" | `src/domain/`, `src/main/data/progress.ts`, `Progress.tsx` | `tests/main/data-export.test.ts`, visual P1 P4 | A anotação depende do Claude real |
 | P6 O que a pergunta prova | Cada pergunta é específica, geral, opcional ou ambígua. Só a específica conta para a habilidade | `src/content/evidence.ts`, `src/domain/evidence.ts`, migração 8 | `tests/main/session-evidence.test.ts` e as quatro jornadas | 5 perguntas ambíguas, que não contam |
 | P1 Ler e responder | Texto maior, três perguntas e resposta em inglês nos dias 30, 60 e 90 e no reteste, com resultado separado | `src/content/tasks.ts` | `tests/main/session-task.test.ts` | Leitura por alguém fluente |
-| P2 Vocabulário | 60 palavras do dia a dia com cartão antecipado; frase que pede palavra não ensinada traz a pista | `src/content/vocab/early.ts`, `needs.ts` | `tests/main/session-words.test.ts`, `scripts/cobertura-vocabulario.ts` | *hungry* e *sorry* chegam ao cartão perto do treino 30; até lá, só a pista |
-| P5 Escada | 66 escadas novas, do treino 19 ao 89, com menos apoio a cada fase | `src/content/ladders/l19.ts`, `l46.ts` | `tests/main/session-ladder.test.ts`, `tests/content/ladders.test.ts` | Do 61 ao 89 a escada inteira coube em 6 de 28 treinos medidos; no resto entra em parte |
+| P2 Vocabulário | 60 palavras do dia a dia com cartão antecipado; frase que pede palavra não ensinada traz a pista | `src/content/vocab/early.ts`, `src/content/needs.ts` | `tests/main/session-words.test.ts`, `scripts/cobertura-vocabulario.ts` | *hungry* e *sorry* chegam ao cartão perto do treino 30; até lá, só a pista |
+| P5 Escada | 66 escadas novas, do treino 19 ao 89, com menos apoio a cada fase | `src/content/ladders/l19.ts`, `l46.ts` | `tests/main/session-ladder.test.ts`, `tests/content/ladders.test.ts` | Do 61 ao 89 a escada inteira coube em 6 de 28 treinos medidos; na maioria dos outros fica de fora por falta de tempo |
 
 Além da auditoria: ao errar, a pessoa conserta só o pedaço errado, até duas vezes.
 
@@ -39,7 +39,16 @@ Oito alunos simulados, duas vezes cada, 90 treinos. Isto mede o método contra u
 
 ## Testes
 
-@@TESTES@@
+Tudo rodado no código final (`e5a69c8`), com o Claude falso:
+
+- 441 de 441 testes sem tela, incluindo as jornadas simuladas de 90 treinos.
+- 132 de 132 testes de tela: 83 visuais, 41 de jornada e música, 6 do botão Atualizar e 2 do pacote.
+- Tipos, lint, validação do conteúdo e conferência do pacote sem erro.
+- Uma cópia do progresso real migrou, retomou o treino 3 no ponto certo depois de fechar no meio e foi até o fim.
+
+O botão Atualizar é testado no disco interno. Com o app no SSD externo, ele não reabriu em 3 de 6 casos.
+
+**Não feito:** calibração com o Claude real (AC47) e piloto com uma pessoa.
 
 ## Progresso e volta
 
