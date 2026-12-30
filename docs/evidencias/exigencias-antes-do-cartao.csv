@@ -343,10 +343,21 @@ day,item,lemma,cardDay,treatment
 18,d18-w1,stop,24,pista
 19,d19-w2,invitation,,pista
 19,s-get.receive-W1,email,,pista
+19,esc19a-1,save,42,glossário da escada
+19,esc19a-2,save,42,pista
+19,esc19a-volta,send,22,glossário da escada
+19,esc19a-volta,forget,49,glossário da escada
 20,d20-guided,slow,88,pista
 20,d20-guided,broken,26,pista
 20,g20-w1-2-1,nervous,,pista
 20,g20-w1-2-1,stair,,pista
+20,esc20a-1,page,49,pista
+20,esc20a-1,slow,88,glossário da escada
+20,esc20a-1,morning,32,glossário da escada
+20,esc20a-2,page,49,pista
+20,esc20a-2,slow,88,pista
+20,esc20a-2,morning,32,pista
+20,esc20a-2,user,87,glossário da escada
 21,d21-guided,test,23,pista
 21,d21-guided,send,22,pista
 21,d21-w1,lunch,,pista
@@ -355,33 +366,66 @@ day,item,lemma,cardDay,treatment
 22,d22-w2,outside,36,pista
 22,g22-w0-0-1,walk,24,pista
 22,g22-w0-0-1,taxi,,pista
+22,esc22a-1,usually,41,glossário da escada
+22,esc22a-2,usually,41,pista
+22,esc22a-volta,usually,41,pista
 23,d23-guided,launch,89,pista
 23,d23-w1,grandparent,,pista
 23,d23-w1,sunday,,pista
 23,d23-w2,august,,pista
 23,s-do.task-W1,dish,,pista
 23,s-do.task-W1,dinner,88,pista
+23,esc23a-1,app,,pista
+23,esc23a-2,app,,pista
+23,esc23a-2,friday,,glossário da escada
+23,esc23a-volta,clean,65,glossário da escada
+23,esc23a-volta,cook,,glossário da escada
 24,d24-guided,friday,,pista
 24,d24-w1,five,,pista
 24,d24-w2,worry,49,pista
 24,s-take.time-W1,two,,pista
+24,esc24a-volta,food,26,glossário da escada
+24,esc24a-volta,drink,50,pista
 25,g25-w0-3-1,check,43,pista
+25,esc25a-1,appointment,,glossário da escada
+25,esc25a-2,appointment,,pista
+25,esc25a-2,friday,,glossário da escada
 26,d26-guided,choose,33,pista
 26,d26-w1,elevator,,pista
 26,s-make.appointment-W1,appointment,,pista
 26,s-make.appointment-W1,monday,,pista
+26,esc26a-1,miss,49,glossário da escada
+26,esc26a-2,miss,49,pista
+26,esc26a-volta,choose,33,pista
+26,esc26a-volta,tool,,glossário da escada
+26,esc26a-volta,free,28,glossário da escada
 27,d27-w1,sleep,64,pista
 27,d27-w2,huge,67,pista
 27,g27-w1-6-1,sick,,pista
 27,g27-w1-6-1,bed,53,pista
+27,esc27a-1,server,,glossário da escada
+27,esc27a-1,restart,,glossário da escada
+27,esc27a-1,everything,31,glossário da escada
+27,esc27a-2,server,,pista
+27,esc27a-2,restart,,pista
+27,esc27a-2,everything,31,pista
+27,esc27a-volta,rain,,pista
 28,d28-guided,fast,48,pista
 28,d28-w1,restaurant,71,pista
 28,d28-w2,size,54,pista
 28,s-get.prepare-W1,ready,59,pista
+28,esc28a-1,battery,,glossário da escada
+28,esc28a-2,battery,,pista
+28,esc28a-2,screen,74,glossário da escada
+28,esc28a-volta,short,30,glossário da escada
 29,d29-c4,fast,48,pista
 29,d29-w2,trip,63,pista
 29,g29-w0-0-1,white,36,pista
 29,g29-w0-0-1,black,30,pista
+29,esc29a-1,monthly,,glossário da escada
+29,esc29a-2,monthly,,pista
+29,esc29a-volta,keyboard,,glossário da escada
+29,esc29a-volta,mine,73,glossário da escada
 30,d30-guided,bug,,pista
 30,d30-w1,ticket,,pista
 30,d30-w2,owner,,pista
@@ -392,6 +436,9 @@ day,item,lemma,cardDay,treatment
 31,d31-guided,folder,,pista
 31,d31-w1,corner,,pista
 31,g31-w0-2-1,mirror,,pista
+31,esc31a-1,page,49,pista
+31,esc31a-volta,three,,pista
+31,esc31a-volta,floor,57,glossário da escada
 32,d32-guided,space,41,pista
 32,d32-w1,battery,,pista
 32,g32-w0-1-1,ticket,,pista
@@ -399,6 +446,10 @@ day,item,lemma,cardDay,treatment
 33,d33-w1,photo,,pista
 33,d33-w1,id,,pista
 33,d33-w2,four,,pista
+33,esc33a-1,friday,,glossário da escada
+33,esc33a-volta,sign,37,glossário da escada
+33,esc33a-volta,contract,54,glossário da escada
+33,esc33a-volta,monday,,glossário da escada
 34,d34-guided,print,86,pista
 34,d34-guided,ticket,,pista
 34,d34-guided,fold,,pista
@@ -407,25 +458,41 @@ day,item,lemma,cardDay,treatment
 34,g34-w1-4-1,english,,pista
 34,g34-w0-0-1,smoke,,pista
 34,g34-w0-0-1,garden,76,pista
+34,esc34a-1,badge,,glossário da escada
 35,d35-guided,save,42,pista
+35,esc35a-1,two,,pista
+35,esc35a-volta,boss,,glossário da escada
 36,d36-guided,click,,pista
 36,g36-w1-20-1,museum,,pista
 36,g36-w0-2-1,tool,,pista
+36,esc36a-1,click,,pista
 37,d37-guided,renew,,pista
 37,d37-guided,cancel,,pista
 37,d37-w1,bed,53,pista
 37,d37-w2,holiday,57,pista
+37,esc37a-1,nine,,pista
+37,esc37a-1,unless,78,glossário da escada
+37,esc37a-volta,unless,78,pista
+37,esc37a-volta,cancel,,glossário da escada
 38,d38-guided,install,,pista
 38,d38-w1,contract,54,pista
 38,d38-w2,lunch,,pista
 38,d38-w2,museum,,pista
+38,esc38a-1,router,,glossário da escada
+38,esc38a-1,cable,,glossário da escada
+38,esc38a-volta,dog,69,pista
 39,d39-guided,useful,71,pista
 39,d39-w1,safe,80,pista
 39,g39-w1-4-1,safe,80,pista
 39,g39-w0-2-1,mine,73,pista
+39,esc39a-volta,version,76,pista
+39,esc39a-volta,fast,48,pista
+39,esc39a-volta,memory,73,pista
 40,d40-guided,two,,pista
 40,d40-w1,five,,pista
 40,g40-w0-4-1,six,,pista
+40,esc40a-1,three,,pista
+40,esc40a-1,march,,glossário da escada
 41,d41-guided,london,,pista
 41,d41-w1,ride,82,pista
 41,d41-w1,horse,89,pista
@@ -436,9 +503,13 @@ day,item,lemma,cardDay,treatment
 42,d42-w1,bill,69,pista
 42,g42-w0-2-1,clean,65,pista
 42,g42-w0-2-1,done,,pista
+42,esc42a-1,search,69,glossário da escada
+42,esc42a-volta,bill,69,glossário da escada
 43,d43-guided,useful,71,pista
 43,g43-w0-2-1,swam,,pista
 43,g43-w0-2-1,lake,,pista
+43,esc43a-1,app,,pista
+43,esc43a-volta,comfortable,,glossário da escada
 44,d44-guided,english,,pista
 44,d44-w1,fit,53,pista
 44,d44-w2,retire,,pista
@@ -454,6 +525,8 @@ day,item,lemma,cardDay,treatment
 46,d46-w2,thursday,,pista
 46,g46-w1-0-1,contract,54,pista
 46,g46-w1-0-1,ready,59,pista
+46,esc46a-volta,confirm,,pista
+46,esc46a-volta,thursday,,glossário da escada
 47,d47-guided,quote,,pista
 47,d47-guided,delivery,,pista
 47,d47-w1,twenty,,pista
@@ -466,6 +539,9 @@ day,item,lemma,cardDay,treatment
 48,d48-w2,deadline,,pista
 48,d48-w2,friday,,pista
 48,g48-w0-2-1,friday,,pista
+48,esc48a-volta,confirm,,pista
+48,esc48a-volta,delivery,,glossário da escada
+48,esc48a-volta,tuesday,,glossário da escada
 49,d49-guided,install,,pista
 49,d49-w1,oven,,pista
 49,d49-w1,clean,65,pista
@@ -479,26 +555,34 @@ day,item,lemma,cardDay,treatment
 51,d51-w1,hot,68,pista
 51,d51-w1,soup,,pista
 51,d51-w2,two,,pista
+51,esc51a-volta,screen,74,glossário da escada
 52,d52-w2,snow,,pista
 53,d53-guided,visitor,,pista
 53,d53-guided,edit,,pista
 53,g53-w0-0-1,adult,68,pista
 53,g53-w0-0-1,wine,,pista
+53,esc53a-volta,pool,,glossário da escada
 54,d54-guided,text,82,pista
 54,d54-w1,hair,71,pista
 54,d54-w2,alphabetical,,pista
+54,esc54a-volta,grammar,,pista
+54,esc54a-volta,tone,,glossário da escada
 55,d55-guided,approval,,pista
 55,d55-w1,text,82,pista
 55,g55-w1-4-1,boss,,pista
+55,esc55a-volta,password,,glossário da escada
 56,d56-guided,error,,pista
 56,d56-guided,update,,pista
 56,d56-w1,snow,,pista
 56,g56-w0-3-1,dog,69,pista
+56,esc56a-volta,cable,,pista
 57,d57-w1,engine,,pista
 58,d58-w1,restart,,pista
 58,d58-w1,router,,pista
 58,g58-w0-2-1,card,60,pista
 58,g58-w0-2-1,cash,,pista
+58,esc58a-volta,card,60,pista
+58,esc58a-volta,cash,,glossário da escada
 59,d59-guided,confirm,,pista
 59,d59-w1,wednesday,,pista
 59,g59-w0-2-1,lawyer,,pista
@@ -510,6 +594,7 @@ day,item,lemma,cardDay,treatment
 60,d60-w2,lemon,,pista
 60,g60-w1-6-1,hot,68,pista
 60,g60-w1-6-1,fan,,pista
+62,esc62a-volta,exit,,glossário da escada
 63,d63-guided,folder,,pista
 63,d63-w1,three,,pista
 63,g63-w1-2-1,clock,72,pista
@@ -526,17 +611,21 @@ day,item,lemma,cardDay,treatment
 67,g67-w0-0-1,oven,,pista
 67,g67-w0-0-1,ten,,pista
 67,s-get.remove-W1,rid,,pista
+67,esc67a-volta,microphone,,pista
 68,d68-w1,beach,,pista
 68,d68-w1,swim,,pista
+68,esc68a-volta,cook,,pista
 69,d69-guided,earn,72,pista
 70,d70-guided,double,86,pista
 70,d70-w1,ad,,pista
 70,d70-w1,cream,,pista
 70,d70-w2,smoke,,pista
 70,g70-w1-5-1,map,,pista
+70,esc70a-volta,safe,80,glossário da escada
 71,d71-w1,bridge,,pista
 71,g71-w1-1-1,six,,pista
 71,g71-w1-1-1,website,,pista
+71,esc71a-volta,according,,pista
 72,d72-guided,praise,,pista
 72,d72-w2,rent,,pista
 72,g72-w1-11-1,boss,,pista
@@ -545,6 +634,7 @@ day,item,lemma,cardDay,treatment
 73,d73-w1,meetings,,pista
 73,d73-w2,river,,pista
 73,g73-w1-6-1,fair,84,pista
+73,esc73a-volta,meetings,,glossário da escada
 74,d74-w2,rain,,pista
 74,g74-w1-4-1,balcony,,pista
 75,d75-guided,version,76,pista
@@ -557,6 +647,8 @@ day,item,lemma,cardDay,treatment
 75,g75-w1-5-1,hey,,pista
 76,d76-guided,sunday,,pista
 76,d76-w2,pool,,pista
+76,esc76a-volta,deliver,83,glossário da escada
+76,esc76a-volta,our,,pista
 77,d77-w1,umbrella,,pista
 77,d77-w3,grandmother,,pista
 78,d78-guided,twenty,,pista
@@ -568,9 +660,12 @@ day,item,lemma,cardDay,treatment
 78,g78-w1-7-1,ten,,pista
 78,g78-w0-4-1,lunch,,pista
 78,g78-w0-4-1,eight,,pista
+78,esc78a-volta,five,,pista
 79,d79-w2,valid,,pista
 79,g79-w1-1-1,grades,,pista
+79,esc79a-volta,app,,pista
 80,d80-guided,notification,,pista
+80,esc80a-volta,lock,,glossário da escada
 81,d81-guided,select,,pista
 81,d81-guided,photo,,pista
 81,d81-w1,arrow,,pista
@@ -579,12 +674,16 @@ day,item,lemma,cardDay,treatment
 82,d82-guided,user,87,pista
 82,d82-guided,select,,pista
 82,d82-w1,password,,pista
+82,esc82a-volta,error,,pista
 83,d83-guided,tuesday,,pista
 83,d83-guided,thursday,,pista
 83,g83-w1-9-1,six,,pista
 83,g83-w1-9-1,client,,pista
+83,esc83a-volta,thursday,,glossário da escada
+83,esc83a-volta,wednesday,,glossário da escada
 84,d84-guided,seven,,pista
 84,d84-w1,five,,pista
+84,esc84a-volta,two,,pista
 85,d85-w2,specify,,pista
 85,g85-w1-2-1,guest,,pista
 86,d86-guided,annual,,pista
@@ -594,8 +693,10 @@ day,item,lemma,cardDay,treatment
 87,d87-w1,eight,,pista
 87,g87-w1-2-1,map,,pista
 87,g87-w1-2-1,bag,,pista
+87,esc87a-volta,drawer,,glossário da escada
 88,d88-guided,confirm,,pista
 88,d88-w1,map,,pista
 88,g88-w1-0-1,monday,,pista
+88,esc88a-volta,confirm,,pista
 89,d89-w3,pear,,pista
 89,g89-w1-7-1,beach,,pista

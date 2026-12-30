@@ -50,7 +50,7 @@ A ordem por frequência deixava palavra do dia a dia para depois da primeira fra
 
 | | Antes | Depois |
 |---|---|---|
-| Exigências em frases dirigidas e escadas antes do cartão | 804, de 315 palavras | 600, de 274 palavras, todas com pista ou glossário |
+| Exigências em frases dirigidas e escadas antes do cartão | 804, de 315 palavras | 701, de 300 palavras, todas com pista ou glossário (as escadas do 19 ao 89 somaram 101) |
 | As mesmas, nos treinos 1 a 30 | 536 | 389 |
 | 40 treinos com aluno que acerta tudo: as dez palavras da auditoria | nenhuma apresentada | todas até o treino 13 |
 | Nesse aluno: cartões, escritas certas, minutos de palavras por treino | 683, 284, 12,2 | 681, 295, 12,2 |
