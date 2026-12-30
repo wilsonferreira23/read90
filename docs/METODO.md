@@ -135,3 +135,27 @@ O tempo sai do saldo que a prova já deixava dentro dos 110 minutos da data. Lei
 - `retencao` começa 30 dias depois do fim. `intervalo_dias` guarda o intervalo real.
 - Quem já começou deixa em branco o que não foi medido no início e anota "sem base".
 - Se a nota subir e a tarefa não melhorar em dois marcos, reveja o método antes de aumentar a dificuldade.
+
+## Correções da auditoria medidas contra a 2.9 (2026-12-30)
+
+Oito alunos simulados, duas vezes cada, mesma régua. Cada número é a diferença para a 2.9, com margem de 95%. A versão reprova se cair 0,5 ou mais além da margem no dia 30, 90 ou 120.
+
+**Palavras antecipadas, dia 30**
+
+| Regra | Frases que passam | Palavras entendidas ao ler |
+|---|---|---|
+| Três por treino, dentro das 12 novas (só o vocabulário) | +3,6 ± 1,2 | −1,6 ± 0,5 |
+| Três, além das 12 só com a fila folgada | +4,4 ± 1,6 | −1,1 ± 0,5 |
+| Três, sempre depois das comuns | +2,9 ± 1,1 | −0,9 ± 0,4 |
+| Duas, idem | +2,6 ± 1,0 | −0,7 ± 0,3 |
+| Uma, idem | +1,5 ± 0,5 | −0,5 ± 0,3 |
+| Duas, sem a revisão delas cortar vagas | +2,9 ± 1,4 | −0,6 ± 0,3 |
+| **Uma, sem a revisão delas cortar vagas (escolhida)** | +2,1 ± 1,0 | −0,4 ± 0,3 |
+
+As antecipadas são menos frequentes que as que elas atrasam, e a régua da leitura pesa pela frequência. A perda da regra escolhida é pequena, mas a margem não inclui o zero: é empate pela regra, não prova de que a leitura ficou igual. A escolha entre as variantes usou os mesmos alunos, então o ganho pode estar um pouco inflado.
+
+**Escada até o treino 89.** Vocabulário com e sem ela, dia 90: +2,7 e +2,8 na escrita. Não somou nem tirou.
+
+**Refazer até acertar.** Refazer o texto inteiro caía 0,7 a 0,9 na escrita do dia 30. Consertar só o pedaço errado, no máximo duas vezes, empatou em 90 dias (0,0 ± 0,9) e ficou.
+
+**Aula sobre o próprio erro (2.10).** Derrubou a escrita e ficou de fora.
