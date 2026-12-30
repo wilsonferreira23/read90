@@ -32,7 +32,7 @@ const summary: SummaryView = {
 const item: PublicItem = {
   presentationId: 'q1', seq: 4, kind: 'translate', modality: 'WRITE', mode: 'answer', assessment: false, skillLabel: 'Passado de go',
   instructionPt: 'Escreva em inglês. Use o passado de go.', passageEn: null, stimulus: 'Ontem fui ao escritório.', stimulusLocale: 'pt-BR', responseLocale: 'en-US', options: [],
-  model: null, source: null, timedReading: false, passageHidden: false, position: null, assistance: 'H0', hints: [], hintsLeft: 3, attemptNo: 1, focus: null, situation: null, draft: '', reread: null, canSwap: false, draftRevision: 0, check: false, ladder: null,
+  fix: null, model: null, source: null, timedReading: false, passageHidden: false, position: null, assistance: 'H0', hints: [], hintsLeft: 3, attemptNo: 1, focus: null, situation: null, draft: '', reread: null, canSwap: false, draftRevision: 0, check: false, ladder: null,
 }
 const short = 'Yesterday, I went to the office to pick up my laptop. The office was closed, so I called Ana. She told me to come back on Friday.'
 const long = `The support team changed the way it handles urgent tickets last month. Before the change, every ticket went to the same queue, and the first person who was free answered it. This was simple, but customers with serious problems often waited behind customers with small questions.

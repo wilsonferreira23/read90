@@ -63,7 +63,7 @@ function answer(i: PublicItem): Answer {
   const { item } = stored(i.presentationId), key = item.private.examples[0]!, skill = `${item.skillId}/${item.modality}`
   if (typed(item)) {
     if (i.passageEn) brain.read(i.passageEn, now())
-    const fix = i.ladder?.fix ? tries.get(i.presentationId)?.wrong : undefined
+    const fix = (i.fix ?? (i.ladder as { fix?: unknown } | null)?.fix) ? tries.get(i.presentationId)?.wrong : undefined
     const t = hand.write(key, now(), { rule: brain.recall('skill', skill, now()), help: i.hints.length > 0 || (i.attemptNo > 1 && !i.assessment), given: item.kind === 'reconstruct', ...(fix ? { only: fix } : {}), learn: !i.assessment && !i.check, seen: visible(item, i) })
     const ok = t.wrong.length <= PASS * t.words
     if (i.attemptNo === 1) tally(i.assessment ? 'prova' : i.check ? 'medição' : 'escrita', ok)

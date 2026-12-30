@@ -247,7 +247,7 @@ function Item({ item, busy, error, send }: StepProps) {
   const lang = item.responseLocale === 'pt-BR' ? 'pt-BR' : 'en-US'
   // Rascunho já mexido volta no campo inteiro, para nada do que foi escrito se perder.
   const flat = (t: string) => t.replace(/\s+/g, ' ').trim()
-  const [fix] = useState(() => { const f = item.ladder?.fix; return f && flat(draft.text) === flat(f.pieces.map((p) => p.text).join(' ')) ? f : null })
+  const [fix] = useState(() => { const f = item.fix; return f && flat(draft.text) === flat(f.pieces.map((p) => p.text).join(' ')) ? f : null })
 
   useEffect(() => {
     if (fix) return () => void drafts.flush(id)

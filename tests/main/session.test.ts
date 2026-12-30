@@ -1,4 +1,5 @@
 // Fatia vertical e máquina de estados, com SQLite em arquivo e quedas reais do banco.
+import { WRONG } from '../fixtures/provider.ts'
 import assert from 'node:assert/strict'
 import { setImmediate as turn } from 'node:timers/promises'
 import { test, type TestContext } from 'node:test'
@@ -251,11 +252,20 @@ test('AC14 pista, colagem, modelo e reescrita não viram acerto independente', a
   const again3 = itemOf(v)
   assert.equal(again3.draft, '', 'reconstrução começa sem o texto anterior')
   assert.equal(again3.assistance, 'H4')
+  // Errou de novo: vê a resposta certa e conserta, em vez de seguir com o erro. Só uma vez a mais.
+  const slip = `${right(r.app, again3).replace(/[.?!]$/, '')} ${WRONG}`
+  r.clock.advance(1000)
+  v = await graded(must(submit(r.app, v, { text: slip })))
+  assert.equal(feedbackOf(v).next, 'reconstruct')
+  v = must(r.app.engine.nextItem(cmd(v)))
+  assert.equal(itemOf(v).presentationId, p.presentationId)
+  assert.equal(itemOf(v).draft, slip, 'o que estava certo fica')
+  assert.ok(itemOf(v).fix?.pieces.some(x => x.state === 'fix' && x.text === WRONG))
   r.clock.advance(1000)
   v = await graded(must(submit(r.app, v, { text: right(r.app, again3) })))
   assert.equal(feedbackOf(v).next, 'advance')
   const rows = r.app.ctx.db.prepare('SELECT outcome, independent, firstTry FROM evidence WHERE presentationId=? AND current=1 ORDER BY occurredAt').all(p.presentationId)
-  assert.equal(rows.length, 4)
+  assert.equal(rows.length, 5)
   assert.equal(rows.filter(e => e.outcome === 'pass').length, 0)
   assert.equal(rows.filter(e => e.firstTry === 1 && e.outcome === 'miss').length, 1)
   const events = r.app.ctx.db.prepare('SELECT rating FROM review_events WHERE presentationId=? AND current=1').all(p.presentationId)

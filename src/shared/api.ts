@@ -75,8 +75,10 @@ export type PublicItem = {
   options: string[]
   /** Medição da semana: sem ajuda, como a prova. */
   check: boolean
-  /** Escada de Frases. fresh: parte nova do português, no fim do estímulo. fix: a resposta anterior, com só o que consertar aberto. */
-  ladder: { fresh: string | null; gloss: { en: string; pt: string }[]; fix: { note: string; pieces: { text: string; state: 'ok' | 'fix' }[] } | null } | null
+  /** Escada de Frases. fresh: parte nova do português, no fim do estímulo. */
+  ladder: { fresh: string | null; gloss: { en: string; pt: string }[] } | null
+  /** A resposta anterior com só a parte errada aberta. */
+  fix: { note: string; pieces: { text: string; state: 'ok' | 'fix' }[] } | null
   /** Exemplo exibido na exposição guiada; ausente quando já deve estar oculto. */
   model: { en: string; note: SpokenPart[] } | null
   /** Texto de um treino anterior: relido com áudio, ou sozinho, sem áudio nem sentido das palavras. */

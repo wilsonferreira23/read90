@@ -994,7 +994,8 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
 
   /** Mesma questão, nova tentativa: o exemplo e a resposta sugerida somem da tela. */
   function reopen(s: Session, p: Presentation, reconstruct: boolean): void {
-    st.run("UPDATE presentations SET state='OPEN', draft=CASE WHEN ? THEN '' ELSE draft END, draftRevision=draftRevision+1 WHERE id=?", Number(reconstruct), p.id)
+    // Errou refazendo: o texto fica, e só o pedaço errado abre.
+    st.run("UPDATE presentations SET state='OPEN', draft=CASE WHEN ? THEN '' ELSE draft END, draftRevision=draftRevision+1 WHERE id=?", Number(reconstruct && st.attempts(p.id).at(-1)?.kind !== 'reconstruct'), p.id)
     Object.assign(s.state, { screen: 'item', aid: null, reconstructing: reconstruct, exposing: false })
   }
   function start(s: Session): string {

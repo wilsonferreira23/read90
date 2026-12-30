@@ -13,6 +13,8 @@ import type { Words } from './words.ts'
 import { type Attempt, catalogOf, examOf, type Grade, isLadder, itemOf, MIN, type Presentation, type Session, type Store, verdictOf } from './store.ts'
 
 export const MAX_TRIES = 3
+/** Sem o exemplo: a frase inteira e, se ainda houver erro, só o pedaço errado. Mais que isso tirou tempo das frases novas na simulação (docs/METODO.md). */
+const MAX_REWRITES = 2
 /** Segundos. */
 export const LONG_WRITING = 400
 /** Sem correção por enquanto, a pessoa confere a própria mensagem. */
@@ -27,8 +29,9 @@ export function nextStep(p: Presentation, attempts: Attempt[], g: Grade, fits = 
   // A mensagem do dia é reescrita uma vez, mesmo quando passou. Com H4 nela, a reescrita vem depois, por message.ts.
   if (p.slot === 'rewrite') return 'advance'
   if (p.slot === 'message' && last.kind === 'answer') return attempts.length === 1 && p.assistance !== 'H4' && (g.status === 'judged' || g.status === 'disputed') ? 'retry' : 'advance'
-  if (p.usage === 'assessment' || g.status !== 'judged' && g.status !== 'disputed' || g.pass || last.kind === 'reconstruct' || last.assistanceAtSubmit === 'H4') return 'advance'
-  if (!fits) return 'advance'
+  if (p.usage === 'assessment' || g.status !== 'judged' && g.status !== 'disputed' || g.pass) return 'advance'
+  if (last.kind === 'reconstruct') return fits && attempts.filter(a => a.kind === 'reconstruct').length < MAX_REWRITES ? 'reconstruct' : 'advance'
+  if (!fits || last.assistanceAtSubmit === 'H4') return 'advance'
   // Redação longa não se refaz inteira: o erro volta em frase curta, no reparo.
   if (p.modality === 'WRITE' && catalogOf(p).seconds >= LONG_WRITING) return 'advance'
   const tries = attempts.filter(a => a.kind !== 'reconstruct').length
@@ -49,8 +52,8 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
   }
 
   /** A resposta anterior com só a parte errada aberta; null quando é melhor reescrever tudo. */
-  function fixOf(p: Presentation, last: Attempt | undefined): NonNullable<PublicItem['ladder']>['fix'] {
-    if (last?.kind !== 'answer' || p.state !== 'OPEN') return null
+  function fixOf(p: Presentation, last: Attempt | undefined): PublicItem['fix'] {
+    if (!last || p.state !== 'OPEN' || last.kind !== (st.session(p.sessionId)!.state.reconstructing ? 'reconstruct' : 'answer') || last.kind === 'answer' && !isLadder(p.slot)) return null
     const g = st.grade(last.id)!, v = verdictOf(g), d = diff(last.text, v.suggestionEn ? [v.suggestionEn] : itemOf(p).private.examples)
     if (!d.edits.length || d.edits.length > 4 || d.share < 0.5) return null
     return { note: v.issues[0]?.advicePt || v.feedbackPt || 'Conserte só as partes marcadas.', pieces: d.pieces }
@@ -82,8 +85,8 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
       presentationId: p.id, seq: p.seq, kind: it.kind, modality: p.modality, mode: exposing ? 'exposure' : 'answer', assessment: exam || p.slot === 'check', check: p.slot === 'check',
       ladder: step && {
         fresh: grew && it.public.stimulus!.startsWith(grew) ? it.public.stimulus!.slice(grew.length) : null, gloss: step.gloss,
-        fix: s.state.reconstructing && s.state.pid === p.id ? null : fixOf(p, attempts.at(-1)),
       },
+      fix: fixOf(p, attempts.at(-1)),
       skillLabel: exam ? (p.modality === 'READ' ? 'Leitura' : 'Escrita') : content.skills.find(k => k.id === p.skillId)?.label ?? (p.modality === 'READ' ? 'Leitura' : 'Escrita'),
       instructionPt: s.state.reconstructing && s.state.pid === p.id ? `Agora sem o exemplo: ${it.public.instructionPt}` : it.public.instructionPt,
       passageEn: hidden ? null : it.public.passageEn, stimulus: it.public.stimulus,
