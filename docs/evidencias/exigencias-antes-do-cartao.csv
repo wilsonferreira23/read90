@@ -1,0 +1,601 @@
+day,item,lemma,cardDay,treatment
+1,d1-w2,artist,,pista
+1,g1-w0-10-1,my,10,pista
+1,g1-w0-10-1,name,13,pista
+1,g1-w0-10-1,and,3,pista
+1,g1-w0-10-1,artist,,pista
+2,d2-guided,musician,,pista
+2,d2-guided,from,13,pista
+2,d2-w1,my,10,pista
+2,g2-w0-4-1,this,10,pista
+2,g2-w0-4-1,doctor,15,pista
+2,g2-w1-18-1,and,3,pista
+2,g2-w1-18-1,friend,13,pista
+2,g2-w1-18-1,in,4,pista
+2,esc2a-1,friend,13,glossário da escada
+2,esc2a-2,friend,13,pista
+2,esc2a-3,friend,13,pista
+2,esc2a-volta,friend,13,pista
+2,esc2a-semana,friend,13,pista
+2,esc2a-semana,school,8,glossário da escada
+2,esc2b-1,home,9,glossário da escada
+2,esc2b-2,home,9,pista
+2,esc2b-2,today,16,glossário da escada
+2,esc2b-3,home,9,pista
+2,esc2b-3,today,16,pista
+2,esc2b-volta,home,9,pista
+2,esc2b-volta,today,16,pista
+2,esc2b-semana,today,16,pista
+2,esc2b-semana,home,9,pista
+3,d3-guided,backpack,,pista
+3,d3-guided,three,,pista
+3,d3-guided,egg,10,pista
+3,d3-c4,three,,pista
+3,d3-w1,pen,,pista
+3,d3-w2,two,,pista
+3,g3-w1-0-1,we,8,pista
+3,g3-w1-0-1,six,,pista
+3,g3-w1-0-1,cup,,pista
+3,g3-w1-0-1,for,7,pista
+3,g3-w1-0-1,party,20,pista
+3,esc3a-1,pen,,glossário da escada
+3,esc3a-2,pen,,pista
+3,esc3a-2,two,,glossário da escada
+3,esc3a-2,notebook,,pista
+3,esc3a-3,pen,,pista
+3,esc3a-3,two,,pista
+3,esc3a-3,notebook,,pista
+3,esc3a-3,class,26,glossário da escada
+3,esc3a-volta,pen,,pista
+3,esc3a-volta,two,,pista
+3,esc3a-volta,notebook,,pista
+3,esc3a-volta,class,26,pista
+3,esc3a-semana,pencil,,glossário da escada
+3,esc3a-semana,three,,glossário da escada
+3,esc3a-semana,book,10,pista
+3,esc3a-semana,class,26,pista
+3,esc3b-1,apple,,glossário da escada
+3,esc3b-2,apple,,pista
+3,esc3b-2,two,,glossário da escada
+3,esc3b-2,egg,10,glossário da escada
+3,esc3b-3,apple,,pista
+3,esc3b-3,two,,pista
+3,esc3b-3,egg,10,pista
+3,esc3b-3,breakfast,6,glossário da escada
+3,esc3b-volta,apple,,pista
+3,esc3b-volta,two,,pista
+3,esc3b-volta,egg,10,pista
+3,esc3b-volta,breakfast,6,pista
+3,esc3b-semana,egg,10,pista
+3,esc3b-semana,two,,pista
+3,esc3b-semana,apple,,pista
+3,esc3b-semana,lunch,,glossário da escada
+4,d4-w2,car,9,pista
+4,g4-w0-7-1,bag,,pista
+4,g4-w0-7-1,car,9,pista
+4,esc4a-3,key,15,pista
+4,esc4a-volta,key,15,pista
+4,esc4a-semana,key,15,pista
+4,esc4b-1,job,15,glossário da escada
+4,esc4b-2,job,15,pista
+4,esc4b-2,team,29,glossário da escada
+4,esc4b-3,job,15,pista
+4,esc4b-3,team,29,pista
+4,esc4b-volta,job,15,pista
+4,esc4b-volta,team,29,pista
+4,esc4b-semana,job,15,pista
+4,esc4b-semana,team,29,pista
+5,d5-guided,open,13,pista
+5,d5-guided,closed,15,pista
+5,d5-w1,open,13,pista
+5,d5-w2,street,6,pista
+5,esc5a-1,closed,15,glossário da escada
+5,esc5a-2,closed,15,pista
+5,esc5a-2,open,13,glossário da escada
+5,esc5a-3,closed,15,pista
+5,esc5a-3,open,13,pista
+5,esc5a-3,today,16,pista
+5,esc5a-volta,closed,15,pista
+5,esc5a-volta,open,13,pista
+5,esc5a-volta,today,16,pista
+5,esc5a-semana,closed,15,pista
+5,esc5a-semana,open,13,pista
+5,esc5a-semana,today,16,pista
+5,esc5b-1,app,,glossário da escada
+5,esc5b-1,slow,88,glossário da escada
+5,esc5b-2,app,,pista
+5,esc5b-2,slow,88,pista
+5,esc5b-2,today,16,glossário da escada
+5,esc5b-3,app,,pista
+5,esc5b-3,slow,88,pista
+5,esc5b-3,today,16,pista
+5,esc5b-volta,app,,pista
+5,esc5b-volta,slow,88,pista
+5,esc5b-volta,today,16,pista
+5,esc5b-semana,slow,88,pista
+5,esc5b-semana,today,16,pista
+5,esc5b-semana,app,,pista
+6,d6-guided,airport,,pista
+6,d6-guided,passport,18,pista
+6,d6-guided,suitcase,,pista
+6,d6-w2,school,8,pista
+6,g6-w1-7-1,theater,,pista
+6,g6-w1-7-1,umbrella,,pista
+6,g6-w1-7-1,kitchen,13,pista
+6,esc6a-1,home,9,pista
+6,esc6a-2,home,9,pista
+6,esc6a-3,home,9,pista
+6,esc6a-3,dog,69,glossário da escada
+6,esc6a-volta,home,9,pista
+6,esc6a-volta,dog,69,pista
+6,esc6a-semana,office,7,glossário da escada
+6,esc6b-1,key,15,glossário da escada
+6,esc6b-2,key,15,pista
+6,esc6b-2,kitchen,13,glossário da escada
+6,esc6b-3,key,15,pista
+6,esc6b-3,kitchen,13,pista
+6,esc6b-volta,key,15,pista
+6,esc6b-volta,kitchen,13,pista
+6,esc6b-semana,office,7,glossário da escada
+6,esc6b-semana,window,14,glossário da escada
+7,d7-guided,eight,,pista
+7,d7-w1,at,12,pista
+7,d7-w1,entrance,,pista
+7,d7-w2,on,9,pista
+7,d7-w2,second,14,pista
+7,d7-w2,floor,57,pista
+7,g7-w0-12-1,hello,,pista
+7,g7-w0-12-1,at,12,pista
+7,g7-w0-12-1,until,17,pista
+7,g7-w0-12-1,six,,pista
+7,g7-w1-5-1,singer,,pista
+7,g7-w1-5-1,at,12,pista
+7,g7-w1-5-1,theater,,pista
+8,d8-guided,from,13,pista
+8,d8-guided,home,9,pista
+8,d8-guided,weekday,,pista
+8,d8-c4,every,11,pista
+8,d8-c4,night,18,pista
+8,d8-w1,up,17,pista
+8,d8-w1,at,12,pista
+8,d8-w1,six,,pista
+8,d8-w1,every,11,pista
+8,d8-w2,lunch,,pista
+8,d8-w2,at,12,pista
+8,d8-w2,home,9,pista
+8,d8-w2,weekday,,pista
+8,g8-w0-3-1,my,10,pista
+8,g8-w0-3-1,mother,24,pista
+8,g8-w0-3-1,every,11,pista
+8,g8-w0-3-1,sunday,,pista
+8,g8-w1-13-1,study,11,pista
+8,g8-w1-13-1,english,,pista
+8,g8-w1-13-1,fridays,,pista
+8,esc8a-1,morning,32,glossário da escada
+8,esc8a-2,morning,32,pista
+8,esc8a-2,study,11,glossário da escada
+8,esc8a-2,english,,glossário da escada
+8,esc8a-3,morning,32,pista
+8,esc8a-3,study,11,pista
+8,esc8a-3,english,,pista
+8,esc8a-volta,morning,32,pista
+8,esc8a-volta,study,11,pista
+8,esc8a-volta,english,,pista
+8,esc8a-semana,study,11,pista
+8,esc8a-semana,english,,pista
+8,esc8a-semana,morning,32,pista
+8,esc8b-2,sugar,,glossário da escada
+8,esc8b-3,sugar,,pista
+8,esc8b-3,lunch,,glossário da escada
+8,esc8b-volta,sugar,,pista
+8,esc8b-volta,lunch,,pista
+8,esc8b-semana,tea,10,glossário da escada
+8,esc8b-semana,sugar,,pista
+8,esc8b-semana,dinner,88,glossário da escada
+9,d9-guided,read,13,pista
+9,d9-guided,every,11,pista
+9,d9-guided,at,12,pista
+9,d9-guided,night,18,pista
+9,d9-w1,my,10,pista
+9,d9-w2,watch,23,pista
+9,d9-w2,news,41,pista
+9,d9-w2,every,11,pista
+9,d9-w2,night,18,pista
+9,g9-w0-1-1,my,10,pista
+9,g9-w0-1-1,wife,45,pista
+9,g9-w0-1-1,at,12,pista
+9,s-have.meal-W1,lunch,,pista
+9,s-have.meal-W1,one,14,pista
+9,esc9a-3,husband,62,glossário da escada
+9,esc9a-volta,husband,62,pista
+9,esc9a-semana,wife,45,glossário da escada
+9,esc9b-1,code,,glossário da escada
+9,esc9b-2,code,,pista
+9,esc9b-2,test,23,glossário da escada
+9,esc9b-2,app,,glossário da escada
+9,esc9b-3,code,,pista
+9,esc9b-3,test,23,pista
+9,esc9b-3,app,,pista
+9,esc9b-volta,code,,pista
+9,esc9b-volta,test,23,pista
+9,esc9b-volta,app,,pista
+9,esc9b-semana,code,,pista
+9,esc9b-semana,test,23,pista
+9,esc9b-semana,app,,pista
+10,d10-guided,drink,50,pista
+10,d10-w1,sugar,,pista
+10,d10-w2,pet,,pista
+10,g10-w1-3-1,answer,25,pista
+10,g10-w1-3-1,sundays,,pista
+10,g10-w0-2-1,drive,28,pista
+10,g10-w0-2-1,but,13,pista
+10,s-have.own-W1,dog,69,pista
+10,esc10a-1,drink,50,glossário da escada
+10,esc10a-2,drink,50,pista
+10,esc10a-2,cheese,,glossário da escada
+10,esc10a-3,drink,50,pista
+10,esc10a-3,cheese,,pista
+10,esc10a-volta,drink,50,pista
+10,esc10a-volta,cheese,,pista
+10,esc10a-semana,drink,50,pista
+10,esc10a-semana,juice,,glossário da escada
+10,esc10a-semana,fruit,,glossário da escada
+10,esc10b-1,app,,glossário da escada
+10,esc10b-2,app,,pista
+10,esc10b-3,app,,pista
+10,esc10b-3,today,16,pista
+10,esc10b-volta,app,,pista
+10,esc10b-volta,today,16,pista
+10,esc10b-semana,computer,31,glossário da escada
+10,esc10b-semana,today,16,pista
+11,d11-w1,speak,19,pista
+11,d11-w1,spanish,,pista
+11,d11-w2,card,60,pista
+11,g11-w0-14-1,tennis,,pista
+11,g11-w0-14-1,fridays,,pista
+11,s-do.aux-W1,fish,64,pista
+11,esc11a-3,today,16,pista
+11,esc11a-volta,today,16,pista
+11,esc11a-semana,today,16,pista
+11,esc11b-1,speak,19,glossário da escada
+11,esc11b-1,english,,pista
+11,esc11b-2,speak,19,pista
+11,esc11b-2,english,,pista
+11,esc11b-3,speak,19,pista
+11,esc11b-3,english,,pista
+11,esc11b-volta,speak,19,pista
+11,esc11b-volta,english,,pista
+11,esc11b-semana,speak,19,pista
+11,esc11b-semana,english,,pista
+12,g12-w1-1-1,class,26,pista
+12,g12-w2-11-1,drive,28,pista
+12,g12-w2-11-1,fridays,,pista
+13,d13-guided,nine,,pista
+13,d13-guided,monday,,pista
+13,d13-w1,ten,,pista
+13,d13-w1,thursday,,pista
+13,d13-w2,nine,,pista
+13,g13-w0-32-1,race,56,pista
+13,g13-w0-32-1,eight,,pista
+13,g13-w0-32-1,tuesday,,pista
+13,s-take.transport-W1,seven,,pista
+13,esc13a-1,seven,,glossário da escada
+13,esc13a-2,seven,,pista
+13,esc13a-2,nine,,glossário da escada
+13,esc13a-3,seven,,pista
+13,esc13a-3,nine,,pista
+13,esc13a-volta,seven,,pista
+13,esc13a-volta,nine,,pista
+13,esc13a-semana,eight,,glossário da escada
+13,esc13a-semana,ten,,glossário da escada
+13,esc13b-1,tuesday,,glossário da escada
+13,esc13b-2,tuesday,,pista
+13,esc13b-2,three,,glossário da escada
+13,esc13b-3,tuesday,,pista
+13,esc13b-3,three,,pista
+13,esc13b-3,wednesday,,glossário da escada
+13,esc13b-volta,tuesday,,pista
+13,esc13b-volta,three,,pista
+13,esc13b-volta,wednesday,,pista
+13,esc13b-semana,class,26,glossário da escada
+13,esc13b-semana,thursday,,glossário da escada
+13,esc13b-semana,six,,glossário da escada
+13,esc13b-semana,friday,,glossário da escada
+14,d14-guided,free,28,pista
+14,d14-guided,seven,,pista
+14,d14-w1,can,15,pista
+14,d14-w1,nine,,pista
+14,g14-w1-2-1,until,17,pista
+14,g14-w1-2-1,four,,pista
+14,g14-w1-2-1,five,,pista
+15,g15-w0-1-1,stair,,pista
+15,g15-w0-1-1,wait,29,pista
+15,s-get.arrive-W1,eight,,pista
+15,esc15a-1,app,,glossário da escada
+15,esc15a-2,app,,pista
+15,esc15a-2,language,26,glossário da escada
+15,esc15a-3,app,,pista
+15,esc15a-3,language,26,pista
+15,esc15a-volta,app,,pista
+15,esc15a-volta,language,26,pista
+15,esc15a-semana,app,,pista
+15,esc15a-semana,language,26,pista
+15,esc15b-1,send,22,glossário da escada
+15,esc15b-2,send,22,pista
+15,esc15b-3,send,22,pista
+15,esc15b-3,wait,29,glossário da escada
+15,esc15b-volta,send,22,pista
+15,esc15b-volta,wait,29,pista
+15,esc15b-semana,file,18,glossário da escada
+15,esc15b-semana,wait,29,pista
+16,d16-guided,email,,pista
+16,d16-w2,sunday,,pista
+16,g16-w1-10-1,cook,,pista
+16,g16-w1-10-1,tourist,,pista
+16,esc16a-3,team,29,glossário da escada
+16,esc16a-volta,team,29,pista
+16,esc16b-3,lunch,,glossário da escada
+16,esc16b-volta,lunch,,pista
+16,esc16b-semana,lunch,,pista
+17,d17-w2,saturday,,pista
+17,g17-w0-8-1,park,50,pista
+17,g17-w0-8-1,black,30,pista
+18,d18-w1,stop,24,pista
+19,d19-w2,invitation,,pista
+19,s-get.receive-W1,email,,pista
+20,d20-guided,slow,88,pista
+20,d20-guided,broken,26,pista
+20,g20-w1-2-1,nervous,,pista
+20,g20-w1-2-1,stair,,pista
+21,d21-guided,test,23,pista
+21,d21-guided,send,22,pista
+21,d21-w1,lunch,,pista
+22,d22-w1,cook,,pista
+22,d22-w2,wait,29,pista
+22,d22-w2,outside,36,pista
+22,g22-w0-0-1,walk,24,pista
+22,g22-w0-0-1,taxi,,pista
+23,d23-guided,launch,89,pista
+23,d23-w1,grandparent,,pista
+23,d23-w1,sunday,,pista
+23,d23-w2,august,,pista
+23,s-do.task-W1,dish,,pista
+23,s-do.task-W1,dinner,88,pista
+24,d24-guided,friday,,pista
+24,d24-w1,five,,pista
+24,d24-w2,worry,49,pista
+24,s-take.time-W1,two,,pista
+25,g25-w0-3-1,check,43,pista
+26,d26-guided,choose,33,pista
+26,d26-w1,elevator,,pista
+26,s-make.appointment-W1,appointment,,pista
+26,s-make.appointment-W1,monday,,pista
+27,d27-w1,sleep,64,pista
+27,d27-w2,huge,67,pista
+27,g27-w1-6-1,sick,,pista
+27,g27-w1-6-1,bed,53,pista
+28,d28-guided,fast,48,pista
+28,d28-w1,restaurant,71,pista
+28,d28-w2,size,54,pista
+28,s-get.prepare-W1,ready,59,pista
+29,d29-c4,fast,48,pista
+29,d29-w2,trip,63,pista
+29,g29-w0-0-1,white,36,pista
+29,g29-w0-0-1,black,30,pista
+30,d30-guided,bug,,pista
+30,d30-w1,ticket,,pista
+30,d30-w2,owner,,pista
+30,d30-w2,contract,54,pista
+30,g30-w0-2-1,exam,,pista
+30,g30-w0-2-1,rest,39,pista
+31,d31-guided,three,,pista
+31,d31-guided,folder,,pista
+31,d31-w1,corner,,pista
+31,g31-w0-2-1,mirror,,pista
+32,d32-guided,space,41,pista
+32,d32-w1,battery,,pista
+32,g32-w0-1-1,ticket,,pista
+33,d33-guided,ticket,,pista
+33,d33-w1,photo,,pista
+33,d33-w1,id,,pista
+33,d33-w2,four,,pista
+34,d34-guided,print,86,pista
+34,d34-guided,ticket,,pista
+34,d34-guided,fold,,pista
+34,d34-w2,fee,,pista
+34,d34-w2,animal,44,pista
+34,g34-w1-4-1,english,,pista
+34,g34-w0-0-1,smoke,,pista
+34,g34-w0-0-1,garden,76,pista
+35,d35-guided,save,42,pista
+36,d36-guided,click,,pista
+36,g36-w1-20-1,museum,,pista
+36,g36-w0-2-1,tool,,pista
+37,d37-guided,renew,,pista
+37,d37-guided,cancel,,pista
+37,d37-w1,bed,53,pista
+37,d37-w2,holiday,57,pista
+38,d38-guided,install,,pista
+38,d38-w1,contract,54,pista
+38,d38-w2,lunch,,pista
+38,d38-w2,museum,,pista
+39,d39-guided,useful,71,pista
+39,d39-w1,safe,80,pista
+39,g39-w1-4-1,safe,80,pista
+39,g39-w0-2-1,mine,73,pista
+40,d40-guided,two,,pista
+40,d40-w1,five,,pista
+40,g40-w0-4-1,six,,pista
+41,d41-guided,london,,pista
+41,d41-w1,ride,82,pista
+41,d41-w1,horse,89,pista
+41,g41-w0-2-1,famous,79,pista
+41,g41-w0-2-1,writer,80,pista
+42,d42-guided,request,79,pista
+42,d42-guided,reply,87,pista
+42,d42-w1,bill,69,pista
+42,g42-w0-2-1,clean,65,pista
+42,g42-w0-2-1,done,,pista
+43,d43-guided,useful,71,pista
+43,g43-w0-2-1,swam,,pista
+43,g43-w0-2-1,lake,,pista
+44,d44-guided,english,,pista
+44,d44-w1,fit,53,pista
+44,d44-w2,retire,,pista
+44,g44-w1-3-1,everyone,49,pista
+45,d45-guided,priority,,pista
+45,d45-w1,garden,76,pista
+45,d45-w2,comfort,,pista
+45,g45-w0-3-1,taxi,,pista
+46,d46-guided,delivery,,pista
+46,d46-guided,update,,pista
+46,d46-guided,confirm,,pista
+46,d46-w1,update,,pista
+46,d46-w2,thursday,,pista
+46,g46-w1-0-1,contract,54,pista
+46,g46-w1-0-1,ready,59,pista
+47,d47-guided,quote,,pista
+47,d47-guided,delivery,,pista
+47,d47-w1,twenty,,pista
+47,d47-w1,t-shirt,,pista
+47,g47-w1-5-1,july,,pista
+47,g47-w0-3-1,quote,,pista
+47,g47-w0-3-1,garden,76,pista
+48,d48-guided,screen,74,pista
+48,d48-w1,three,,pista
+48,d48-w2,deadline,,pista
+48,d48-w2,friday,,pista
+48,g48-w0-2-1,friday,,pista
+49,d49-guided,install,,pista
+49,d49-w1,oven,,pista
+49,d49-w1,clean,65,pista
+49,d49-w2,trip,63,pista
+50,d50-guided,email,,pista
+50,d50-w1,signature,,pista
+50,d50-w2,comment,55,pista
+50,g50-w1-1-1,uniform,,pista
+50,g50-w1-1-1,badge,,pista
+51,d51-guided,error,,pista
+51,d51-w1,hot,68,pista
+51,d51-w1,soup,,pista
+51,d51-w2,two,,pista
+52,d52-w2,snow,,pista
+53,d53-guided,visitor,,pista
+53,d53-guided,edit,,pista
+53,g53-w0-0-1,adult,68,pista
+53,g53-w0-0-1,wine,,pista
+54,d54-guided,text,82,pista
+54,d54-w1,hair,71,pista
+54,d54-w2,alphabetical,,pista
+55,d55-guided,approval,,pista
+55,d55-w1,text,82,pista
+55,g55-w1-4-1,boss,,pista
+56,d56-guided,error,,pista
+56,d56-guided,update,,pista
+56,d56-w1,snow,,pista
+56,g56-w0-3-1,dog,69,pista
+57,d57-w1,engine,,pista
+58,d58-w1,restart,,pista
+58,d58-w1,router,,pista
+58,g58-w0-2-1,card,60,pista
+58,g58-w0-2-1,cash,,pista
+59,d59-guided,confirm,,pista
+59,d59-w1,wednesday,,pista
+59,g59-w0-2-1,lawyer,,pista
+59,g59-w0-2-1,thursday,,pista
+60,d60-guided,empty,,pista
+60,d60-guided,screenshot,,pista
+60,d60-w2,salt,,pista
+60,d60-w2,soup,,pista
+60,d60-w2,lemon,,pista
+60,g60-w1-6-1,hot,68,pista
+60,g60-w1-6-1,fan,,pista
+63,d63-guided,folder,,pista
+63,d63-w1,three,,pista
+63,g63-w1-2-1,clock,72,pista
+63,g63-w1-2-1,noise,,pista
+64,d64-w1,empty,,pista
+64,g64-w0-1-1,owner,,pista
+65,d65-guided,library,,pista
+65,g65-w1-2-1,boat,,pista
+66,d66-w1,smoke,,pista
+66,d66-w1,january,,pista
+67,d67-guided,equipment,82,pista
+67,d67-guided,camera,,pista
+67,d67-w1,camera,,pista
+67,g67-w0-0-1,oven,,pista
+67,g67-w0-0-1,ten,,pista
+67,s-get.remove-W1,rid,,pista
+68,d68-w1,beach,,pista
+68,d68-w1,swim,,pista
+69,d69-guided,earn,72,pista
+70,d70-guided,double,86,pista
+70,d70-w1,ad,,pista
+70,d70-w1,cream,,pista
+70,d70-w2,smoke,,pista
+70,g70-w1-5-1,map,,pista
+71,d71-w1,bridge,,pista
+71,g71-w1-1-1,six,,pista
+71,g71-w1-1-1,website,,pista
+72,d72-guided,praise,,pista
+72,d72-w2,rent,,pista
+72,g72-w1-11-1,boss,,pista
+72,g72-w1-11-1,partner,89,pista
+73,d73-guided,remote,,pista
+73,d73-w1,meetings,,pista
+73,d73-w2,river,,pista
+73,g73-w1-6-1,fair,84,pista
+74,d74-w2,rain,,pista
+74,g74-w1-4-1,balcony,,pista
+75,d75-guided,version,76,pista
+75,d75-guided,monday,,pista
+75,d75-w1,patience,,pista
+75,d75-w1,confirm,,pista
+75,g75-w0-0-1,dear,,pista
+75,g75-w0-0-1,confirm,,pista
+75,g75-w0-0-1,monday,,pista
+75,g75-w1-5-1,hey,,pista
+76,d76-guided,sunday,,pista
+76,d76-w2,pool,,pista
+77,d77-w1,umbrella,,pista
+77,d77-w3,grandmother,,pista
+78,d78-guided,twenty,,pista
+78,d78-guided,three,,pista
+78,d78-guided,user,87,pista
+78,d78-w1,three,,pista
+78,d78-w2,two,,pista
+78,d78-w2,guest,,pista
+78,g78-w1-7-1,ten,,pista
+78,g78-w0-4-1,lunch,,pista
+78,g78-w0-4-1,eight,,pista
+79,d79-w2,valid,,pista
+79,g79-w1-1-1,grades,,pista
+80,d80-guided,notification,,pista
+81,d81-guided,select,,pista
+81,d81-guided,photo,,pista
+81,d81-w1,arrow,,pista
+81,g81-w1-2-1,ten,,pista
+81,g81-w0-0-1,arrow,,pista
+82,d82-guided,user,87,pista
+82,d82-guided,select,,pista
+82,d82-w1,password,,pista
+83,d83-guided,tuesday,,pista
+83,d83-guided,thursday,,pista
+83,g83-w1-9-1,six,,pista
+83,g83-w1-9-1,client,,pista
+84,d84-guided,seven,,pista
+84,d84-w1,five,,pista
+85,d85-w2,specify,,pista
+85,g85-w1-2-1,guest,,pista
+86,d86-guided,annual,,pista
+86,d86-w1,boat,,pista
+86,d86-w2,solve,,pista
+86,g86-w0-3-1,friendly,,pista
+87,d87-w1,eight,,pista
+87,g87-w1-2-1,map,,pista
+87,g87-w1-2-1,bag,,pista
+88,d88-guided,confirm,,pista
+88,d88-w1,map,,pista
+88,g88-w1-0-1,monday,,pista
+89,d89-w3,pear,,pista
+89,g89-w1-7-1,beach,,pista

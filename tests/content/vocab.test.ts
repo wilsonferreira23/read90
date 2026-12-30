@@ -10,14 +10,24 @@ const vocab = createVocab()
 const days = Array.from({ length: 89 }, (_, i) => vocab.words(i + 1))
 const kind = (k: string) => days.flat().filter(w => w.id.startsWith(k))
 const all = kind('v-'), grammar = kind('g-')
+/** Antecipadas por DAY_OF ou acrescentadas: fora da contagem por posição no arquivo. */
+const usual = all.filter(w => !w.early)
 const ngsl = new Map(readFileSync(new URL('../../src/content/data/ngsl-1.2-stats.csv', import.meta.url), 'latin1').split(/\r?\n/).slice(1).filter(Boolean)
   .map(l => l.split(',')).map(([lemma, rank]) => [lemma!.toLowerCase(), Number(rank)]))
 const bad = (f: (w: (typeof all)[number]) => boolean) => all.filter(f).map(w => w.id)
 const count = (text: string, form: string) => (text.toLowerCase().match(/[\p{L}']+/gu) ?? []).filter(x => x === form.toLowerCase()).length
 
-test('12 palavras por dia do 1 ao 89, em ordem de frequência, e nada fora disso', () => {
-  days.forEach((d, i) => { assert.equal(d.filter(w => w.id.startsWith('v-')).length, 12, `dia ${i + 1}`); assert.ok(d.every(w => w.day === i + 1)) })
-  assert.ok(all.every((w, i) => i === 0 || w.rank > all[i - 1]!.rank))
+test('12 posições por dia do 1 ao 89, em ordem de frequência; as antecipadas saem do lugar e ninguém mais se move', () => {
+  const file = readFileSync(new URL('./vocab-dias-2.9.json', import.meta.url), 'utf8')
+  const before = JSON.parse(file) as Record<string, number>
+  assert.equal(Object.keys(before).length, 12 * 89)
+  // O dia de cada palavra na versão anterior continua o mesmo, com o mesmo ID.
+  assert.deepEqual(usual.filter(w => before[w.id] !== w.day).map(w => w.id), [])
+  assert.deepEqual(Object.keys(before).filter(id => !vocab.word(id)), [])
+  assert.deepEqual(all.filter(w => w.early === 'moved' && before[w.id]! <= w.day).map(w => w.id), [], 'só se antecipa')
+  assert.deepEqual(all.filter(w => (w.early === 'added') === (w.id in before)).map(w => w.id), [])
+  days.forEach((d, i) => { assert.ok(d.every(w => w.day === i + 1)); assert.ok(d.filter(w => w.early).length <= 3, `dia ${i + 1}`) })
+  assert.ok(usual.every((w, i) => i === 0 || w.rank > usual[i - 1]!.rank))
   for (const d of [0, 90, 1.5]) assert.deepEqual(vocab.words(d), [])
 })
 
@@ -58,6 +68,21 @@ test('blocos, falsos cognatos e cognatos: contrato com o motor de palavras', () 
   assert.ok(vocab.word('v-improve')!.family!.some(x => x.form === 'improvement'))
 })
 
+test('as dez lacunas da auditoria: cartão cedo, escrita em outra frase e uma terceira situação sem modelo', () => {
+  const by: Record<string, number> = { bread: 10, breakfast: 6, bathroom: 14, hungry: 10, tired: 5, angry: 11, coffee: 8, sorry: 25, bus: 8, sister: 2 }
+  for (const [lemma, day] of Object.entries(by)) {
+    const w = vocab.word(`v-${lemma}`)
+    assert.ok(w, lemma)
+    assert.ok(w.early && w.day <= day && !w.cognate && !w.readOnly, `${lemma}: dia ${w.day}`)
+    const three = [w.sentenceEn, w.recallEn, w.again?.en]
+    assert.ok(three.every(Boolean) && new Set(three).size === 3, lemma)
+  }
+  const extra = all.flatMap(w => w.again ? [[w, w.again] as const] : [])
+  assert.deepEqual(all.filter(w => w.early === 'added' && !w.again).map(w => w.id), [])
+  assert.deepEqual(extra.filter(([, a]) => count(a.en, a.form) !== 1 || a.en.split(' ').length > 15 || !a.formPt || nearReserved(a.en)).map(([w]) => w.id), [])
+  assert.deepEqual(extra.filter(([w, a]) => vocab.gloss(a.form) !== w.meaningPt).map(([w]) => w.id), [])
+})
+
 test('leitura fácil: vem na ordem, fora dos dias de medição, e o texto é achado pelo id', () => {
   const easy = Array.from({ length: 90 }, (_, i) => vocab.easyReads!(i + 1))
   for (const d of [2, 30, 32, 60, 62, 89, 90]) assert.deepEqual(easy[d - 1], [], `dia ${d}`)
@@ -67,7 +92,8 @@ test('leitura fácil: vem na ordem, fora dos dias de medição, e o texto é ach
 test('ids e lemas únicos, posição igual à da NGSL', () => {
   assert.equal(new Set(all.map(w => w.id)).size, all.length)
   assert.equal(new Set(all.map(w => w.lemma)).size, all.length)
-  assert.deepEqual(bad(w => ngsl.get(w.lemma) !== w.rank), [])
+  // 9999: fora da NGSL, escolha editorial anotada em early.ts.
+  assert.deepEqual(bad(w => (ngsl.get(w.lemma) ?? (w.early === 'added' ? 9999 : -1)) !== w.rank), [])
   assert.deepEqual(bad(w => vocab.word(w.id) !== w), [])
   assert.equal(vocab.word('v-nada'), null)
 })

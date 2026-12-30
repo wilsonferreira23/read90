@@ -1,6 +1,9 @@
 // Palavras no treino e leitura extra depois dele (docs/VOCABULARIO.md).
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { test, type TestContext } from 'node:test'
+import { needsOf } from '../../src/content/needs.ts'
+import type { Item } from '../../src/domain/types.ts'
 import { createVocab } from '../../src/content/vocab/index.ts'
 import type { PublicWord, ReadingView, SessionView } from '../../src/shared/api.ts'
 import { type Rig, rig } from '../fixtures/app.ts'
@@ -126,6 +129,97 @@ test('palavras novas: 12 com até 40 vencidas, 6 de 41 a 80, nenhuma acima de 80
     assert.ok(queue.slice(0, due).every(x => Number(x.id.slice(1)) >= 100), 'vencidas primeiro')
     assert.equal(new Set(queue.slice(due).map(x => x.id)).size, fresh, `${due} vencidas`)
   }
+})
+
+/** Perfil que já estudou as palavras até `day` na versão anterior: nenhuma das que ganharam prioridade, salvo as que ele já tinha. */
+function migrated(r: Rig, day: number, due: number, cognates = 0): Set<string> {
+  const v = createVocab(), { db } = r.app.ctx, { programId } = today(r)
+  const old = JSON.parse(readFileSync(new URL('../content/vocab-dias-2.9.json', import.meta.url), 'utf8')) as Record<string, number>
+  const mine = [...Object.keys(old).filter(id => old[id]! < day / 2), ...Array.from({ length: 23 }, (_, i) => v.words(i + 1)).flat().filter(w => w.id.startsWith('g-')).map(w => w.id)].slice(0, 200)
+  assert.ok(mine.length > due)
+  const past = new Date(r.clock.now() - MIN).toISOString(), later = new Date(r.clock.now() + 90 * DAY).toISOString()
+  const put = (id: string, at: string) => db.prepare("INSERT INTO vocab_cards VALUES(?,?,'2026-01-01T00:00:00.000Z',?,?,'x')").run(programId, id, JSON.stringify({ stability: 5, difficulty: 5, dueAt: at, reps: 1 }), at)
+  mine.forEach((id, i) => put(id, i < due ? past : later))
+  Array.from({ length: cognates }, (_, i) => v.cognates!(5 + Math.floor(i / 7))[i % 7]!).forEach(w => put(w.id, past))
+  return new Set(mine)
+}
+
+test('perfil migrado: no máximo três das palavras antecipadas por treino, dentro das 12, 6 ou 0 novas, sem tocar nos cartões que já existem', async t => {
+  const v = createVocab()
+  for (const cognates of [0, 21]) for (const [due, fresh] of [[40, 12], [41, 6], [80, 6], [81, 0]] as const) {
+    const r = rig({ vocab: v }); t.after(() => r.dispose())
+    reach(r, 50)
+    const mine = migrated(r, 50, due, cognates), rows = () => all(r, 'SELECT wordId, dueAt, state, introducedAt FROM vocab_cards ORDER BY wordId')
+    const before = rows()
+    begin(r.app)
+    const { queue } = wordsState(r), plain = queue.filter(q => !q.id.startsWith('k-')), ids = [...new Set(plain.map(q => q.id))], news = ids.filter(id => !mine.has(id))
+    const name = `${due} vencidas, ${cognates} cognatos`
+    assert.equal(news.length, fresh, name)
+    const early = news.filter(id => v.word(id)!.early)
+    assert.equal(early.length, Math.min(3, fresh), name)
+    assert.ok(news.slice(0, early.length).every(id => early.includes(id)), 'as antecipadas vêm antes das outras novas')
+    assert.deepEqual(early, early.toSorted((a, b) => v.word(a)!.day - v.word(b)!.day))
+    assert.deepEqual(rows(), before, name)
+    // Uma palavra não entra duas vezes: nova só com cartão ausente.
+    assert.equal(ids.length, due + fresh, name)
+    const log = JSON.parse(String(all(r, "SELECT detail FROM change_log WHERE type='words'")[0]!.detail)) as { due: number; slots: number; taken: number; presented: number; written: number; essentialLate: string[] }
+    assert.deepEqual([log.due, log.slots, log.taken, log.presented, log.written], [due, fresh, 12 - fresh, mine.size, 0], name)
+    assert.ok(log.essentialLate.includes('v-hungry') && !log.essentialLate.some(id => mine.has(id)), name)
+  }
+})
+
+test('palavra guardada na leitura continua à frente das antecipadas, e sorry não volta para quem já tem o cartão', async t => {
+  const r = rig({ vocab: createVocab() }); t.after(() => r.dispose())
+  reach(r, 50)
+  migrated(r, 50, 0)
+  const { programId } = today(r), { db } = r.app.ctx
+  db.exec('PRAGMA foreign_keys=OFF')
+  db.prepare("INSERT INTO vocab_saved(programId,wordId,readingId,at) VALUES(?,?,'r1',?)").run(programId, 'v-horse', '2026-01-02T00:00:00.000Z')
+  db.prepare("INSERT INTO vocab_cards VALUES(?,'v-sorry','2026-01-01T00:00:00.000Z','{}','2090-01-01T00:00:00.000Z','x')").run(programId)
+  begin(r.app)
+  const ids = [...new Set(wordsState(r).queue.map(q => q.id))]
+  assert.equal(ids[0], 'v-horse')
+  assert.ok(!ids.includes('v-sorry'))
+})
+
+test('depois do primeiro acerto na escrita, a palavra volta em outra frase, sem modelo, e a fila guarda qual', async t => {
+  const r = rig({ vocab: createVocab() }); t.after(() => r.dispose())
+  await day(r.app, r.clock)
+  const w = createVocab().word('v-sister')!, frames: string[] = []
+  assert.equal(count(r, "SELECT COUNT(*) n FROM vocab_cards WHERE wordId='v-sister'"), 1, 'entra no primeiro treino')
+  for (let i = 0; i < 2; i++) {
+    r.app.ctx.db.prepare("UPDATE vocab_cards SET dueAt=CASE wordId WHEN 'v-sister' THEN '2020-01-01T00:00:00.000Z' ELSE '2090-01-01T00:00:00.000Z' END").run()
+    tomorrow(r.clock)
+    let v = await play(r.app, r.clock, begin(r.app), { until: x => isWords(x) && wordOf(x).wordId === 'v-sister' && wordOf(x).step === 'recall' })
+    if (i) { r.crash(); v = begin(r.app) }
+    frames.push(wordOf(v).sentenceEn)
+    assert.equal(wordOf(v).lemma, null)
+    v = must(answer(r, v, 'sister'))
+    assert.equal(wordOf(v).feedback?.correct, true)
+    await play(r.app, r.clock, must(r.app.engine.nextItem(cmd(v))))
+  }
+  assert.deepEqual(frames, [w.recallEn, w.again!.en].map(x => x.replace('sister', '___')))
+})
+
+test('frase do treino com palavra ainda não ensinada: a primeira pista traz o sentido, e usar a pista tira o crédito de independência', async t => {
+  const r = rig({ vocab: createVocab() }); t.after(() => r.dispose())
+  const glossed = (v: SessionView) => v.screen.type === 'item' && v.screen.item.kind === 'translate' && !v.screen.item.assessment && !v.screen.item.ladder
+  let seen = 0
+  const watch = (v: SessionView) => {
+    if (!glossed(v) || v.screen.type !== 'item') return
+    const { item } = JSON.parse(String(all(r, 'SELECT content FROM presentations WHERE id=?', v.screen.item.presentationId)[0]!.content)) as { item: Item }
+    const taught = new Set(all(r, 'SELECT wordId FROM vocab_cards').map(x => String(x.wordId)))
+    const missing = needsOf(item).filter(n => !(n.id && taught.has(n.id)) && !n.id?.startsWith('g-'))
+    for (const n of missing) { seen++; assert.ok(item.private.hints[0]!.includes(`${n.en} = ${n.pt}`), `${item.id}: ${n.en}`) }
+    assert.equal(v.screen.item.hints.length > 0, v.screen.item.assistance !== 'H0')
+  }
+  for (let i = 0; i < 3; i++) { await day(r.app, r.clock, { onView: watch }); tomorrow(r.clock) }
+  assert.ok(seen > 0)
+  const v = await play(r.app, r.clock, begin(r.app), { until: x => glossed(x) && x.screen.type === 'item' && x.screen.item.hints.length === 0 && x.screen.item.hintsLeft > 0 })
+  assert.equal(v.screen.type, 'item')
+  if (v.screen.type !== 'item') return
+  const helped = must(r.app.engine.requestHint({ ...cmd(v), presentationId: v.screen.item.presentationId, grade: 1 }))
+  assert.equal(helped.screen.type === 'item' && helped.screen.item.assistance, 'H1')
 })
 
 test('palavras somam até dezoito minutos ao treino, sem tirar tempo da prática', async t => {

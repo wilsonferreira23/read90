@@ -36,3 +36,23 @@ Objetivo: aumentar a compreensão de textos comuns. Limite de sempre: 110 min at
 | NGSL inteira | 2.809 | 85,4% |
 
 É o que o app oferece, não o que uma pessoa vai saber. Pela referência usada (Milton e Alexiou, teste XLex), B1 pede cerca de 2.750 a 3.250 palavras e B2, de 3.250 a 3.750. Ver tudo o que está aqui deixa a pessoa **abaixo do vocabulário de B1**. O restante depende de leitura extra depois dos 90 dias.
+
+## Palavras que o treino pede cedo
+A ordem por frequência deixava palavra do dia a dia para depois da primeira frase que a exigia (`yesterday` era pedida no treino 16 e tinha cartão no 53), e sete lemas básicos nem tinham cartão.
+
+- `src/content/vocab/early.ts` tem o dia explícito de 60 palavras: 21 novas (bread, breakfast, bathroom, hungry, tired, angry, coffee e outras 14 que as frases dirigidas pedem) e 39 antecipadas (sorry, bus, sister, yesterday, tomorrow…). O dia das outras continua saindo da posição no arquivo, e nenhum ID mudou.
+- Até três por treino vão à frente da fila, dentro das mesmas 12, 6 ou 0 vagas e dos mesmos 18 minutos. As guardadas na leitura continuam em primeiro. Quem já usava o app recebe as que faltam aos poucos, sem perder cartão, data nem palavra guardada.
+- As novas e sorry, bus e sister têm uma terceira frase: depois do primeiro acerto na escrita, a palavra volta em outra situação.
+- **Palavra pedida antes do cartão:** a primeira pista da frase traz o sentido (“Palavras: receipt = recibo.”). Só entra o que a pessoa ainda não estudou. Pedir a pista marca H1, e a resposta deixa de contar como independente. Prova e medição não têm pista.
+- **Relatório:** `node scripts/cobertura-vocabulario.ts docs/evidencias` grava a cobertura por palavra (primeiro contato, primeira exigência, uso opcional em modelo, dia do cartão, contextos) e a lista de exigências anteriores ao cartão. `validate:content` falha se alguma ficar sem pista nem glossário. O sentido é o do cartão ou do glossário: o relatório não separa dois sentidos da mesma palavra.
+- Cada treino grava em `change_log`, tipo `words`, as vagas que a fila consumiu e quantas palavras estão elegíveis, apresentadas, reconhecidas, escritas e retidas (duas escritas certas com 7 dias ou mais entre elas), além das essenciais atrasadas.
+- A escolha das 60 é editorial: utilidade, exigência próxima e repetição no acervo. Não é uma lista A1 nem A2, e a estimativa de 400 lacunas de A1 do plano 3.0 não foi reproduzida.
+
+| | Antes | Depois |
+|---|---|---|
+| Exigências em frases dirigidas e escadas antes do cartão | 804, de 315 palavras | 600, de 274 palavras, todas com pista ou glossário |
+| As mesmas, nos treinos 1 a 30 | 536 | 389 |
+| 40 treinos com aluno que acerta tudo: as dez palavras da auditoria | nenhuma apresentada | todas até o treino 13 |
+| Nesse aluno: cartões, escritas certas, minutos de palavras por treino | 683, 284, 12,2 | 681, 295, 12,2 |
+
+O aluno que acerta tudo mede a fila, não a memória. O efeito na escrita e na leitura depende do teste com alunos simulados.

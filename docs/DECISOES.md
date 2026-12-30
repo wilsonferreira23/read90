@@ -107,3 +107,6 @@
 | 2026-12-30 | Problema técnico em uma leitura da tarefa troca a tarefa inteira pela paralela, uma vez; na escrita, a parte fica sem nota | As quatro partes dependem do mesmo texto |
 | 2026-12-30 | A ordem gravada na prova decide se há tarefa: prova iniciada antes termina como começou. O reteste só compara com um dia 90 da mesma versão | Preservar a jornada atual |
 | 2026-12-30 | `qa/piloto.csv` passa a ter uma linha por momento, com oferecidas, válidas, êxitos e exclusões em colunas (docs/METODO.md) | Instrumento do piloto sem dados reais |
+| 2026-12-30 | 60 palavras com dia explícito (`early.ts`), até três por treino à frente da fila, dentro das 12, 6 ou 0 novas | A frequência geral ensinava `yesterday` 37 treinos depois da primeira frase que a pedia; mudar a posição no arquivo deslocaria o acervo todo |
+| 2026-12-30 | Palavra pedida antes do cartão aparece na primeira pista, e não na tela | Mostrar sempre tiraria o crédito de independência de quem já sabe a palavra |
+| 2026-12-30 | As 21 palavras novas ficam fora da lista de palavras das provas simuladas (`plainWords`) | A lista precisa ser a mesma em todas as versões; com as novas nela, a comparação com a 2.9 mudaria de régua |

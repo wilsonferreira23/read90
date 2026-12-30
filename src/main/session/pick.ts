@@ -1,6 +1,7 @@
 // Escolha e apresentação da próxima atividade (§8.2). O domínio decide a ordem; aqui ficam quotas, material e persistência.
 import { budgetFor, DAILY_CAP, isExam } from '../../domain/budget.ts'
 import { daysBetween, localDate } from '../../domain/calendar.ts'
+import { withWords } from '../../content/needs.ts'
 import type { SkillStatus } from '../../domain/plan.ts'
 import { type Candidate, chooseNext, type Slot } from '../../domain/select.ts'
 import type { PlanBlock } from '../../shared/api.ts'
@@ -165,8 +166,8 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   }
 
   // ---------- Apresentação ----------
-  function insertPresentation(s: Session, body: { item: Item }, o: Served): string {
-    const { item } = body
+  function insertPresentation(s: Session, served: { item: Item }, o: Served): string {
+    const body = withWords(served, id => !!st.get('SELECT 1 FROM vocab_cards WHERE programId=? AND wordId=?', s.programId, id)), { item } = body
     const id = ctx.newId()
     const seq = st.get<{ n: number }>('SELECT COALESCE(MAX(seq),0)+1 n FROM presentations WHERE sessionId=?', s.id)!.n
     const text = JSON.stringify(body)

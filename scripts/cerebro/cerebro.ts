@@ -36,8 +36,8 @@ export type Unit = 'rec' | 'prod' | 'skill'
 
 const vocab = createVocab()
 
-/** Só palavras de verdade (v-, g-): bloco pronto (c-) e falso cognato (f-) não mudam a lista, igual em todas as versões. */
-export const plainWords = Array.from({ length: 89 }, (_, i) => vocab.words(i + 1)).flat().filter(w => /^[vg]-/.test(w.id))
+/** Só palavras de verdade (v-, g-): bloco pronto (c-) e falso cognato (f-) não mudam a lista, igual em todas as versões; por isso as acrescentadas depois da 2.9 também ficam fora. */
+export const plainWords = Array.from({ length: 89 }, (_, i) => vocab.words(i + 1)).flat().filter(w => /^[vg]-/.test(w.id) && w.early !== 'added')
 
 /** Forma regular → lema; forma irregular ou com sentido próprio (building = prédio) é outra unidade, que precisa ser aprendida. */
 const lemmas = [...new Set([...plainWords.map(w => w.lemma), ...ngslLemmas])]
