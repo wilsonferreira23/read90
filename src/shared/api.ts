@@ -241,7 +241,7 @@ export type ProgressView = {
   skills: { group: 'alone' | 'help' | 'next'; skillId: string; label: string; modality: Modality; state: string; example: string | null; dueAt: string | null }[]
   cases: { ordinal: number; caseId: string; title: string; read: number | null; write: number | null; verdict: 'Fez sozinho' | 'Parcial' | 'Ainda em prática' | 'Sem evidência'; criticalDetail: string | null }[]
   /** Medições semanais sem ajuda, da mais nova para a mais antiga. pass null = correção pendente. */
-  checks: { date: string; ordinal: number; pending: number; right: number; total: number; /** Palavras da maior frase certa. */ longest: number; textWords: number; textScore: number | null; answers: { pt: string; answer: string; example: string; pass: boolean | null }[] }[]
+  checks: { date: string; ordinal: number; pending: number; right: number; total: number; /** Palavras da maior frase certa. */ longest: number; textWords: number; textScore: number | null; textPass: boolean | null; answers: { pt: string; answer: string; example: string; pass: boolean | null }[] }[]
   weekly: { goal: string; difference: string; before: WeeklyAnswer; after: WeeklyAnswer } | null
   speed: { modality: Modality; median: number | null; unit: string; n: number; note: string }[]
   yields: { modality: Modality; passed: number; observed: number; eligible: number; minutes: number; perHour: number | null; note: string }[]

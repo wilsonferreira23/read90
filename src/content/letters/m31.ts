@@ -18,14 +18,14 @@ Um parente está sem espaço no celular. Ajude a descobrir o que apagar.
 Responda a quem divide o aluguel de temporada com você.
 - duas obrigações
 - um lembrete
-= Citar pelo menos duas coisas que precisam fazer; Lembrar de verificar algo
+= Citar pelo menos duas coisas que precisam fazer; ?Lembrar de verificar algo
 + We have to leave before eleven, so let's pack on Saturday night. We also have to wash the dishes and take out the trash. Make sure the windows are closed, and check under the beds. Last time you left a shoe there, and we had to pay to get it back.
 @34.sister regras da casa para o hóspede
 > I arrive tonight! Any house rules I should know?
 Alguém vai dormir no seu sofá por uma semana. Explique as regras.
 - uma proibição
 - uma liberdade
-= Dizer algo que a pessoa não pode fazer; Dizer algo que ela não precisa fazer
+= Dizer algo que a pessoa não pode fazer; Dizer algo que ela pode fazer ou não precisa fazer
 + Great, make yourself at home. You don't have to take off your shoes or wash the sheets. But you mustn't open the balcony door, because the cat likes to visit the neighbors. Also, you're not allowed to sing before seven. My roommate works at night.
 @35.sister opinião sobre mensagens à noite
 > My boss texts me at 11 p.m. Should I answer?
@@ -53,14 +53,14 @@ Responda ao grupo que divide a assinatura.
 Ajude uma amizade a salvar a comida.
 - o que fazer agora
 - o que fazer da próxima vez
-= Dar um passo para corrigir; Dar um conselho para depois
+= Dar um passo para corrigir; ?Dar um conselho para depois
 + Don't panic. First, add two cups of water and some lemon juice. Then cook it for ten more minutes and taste it again. While it cooks, make some rice, because rice helps a lot. Next time, don't add salt until the beans are soft.
 @39.sister opinião sobre ir de bicicleta
 > Is your electric bike really better than a car? I'm thinking about it.
 Um vizinho quer saber se vale a pena a bicicleta elétrica.
 - uma vantagem
 - uma desvantagem
-= Dar uma vantagem comparando; Dar uma desvantagem ou ressalva
+= Dar uma vantagem da bicicleta; Dar uma desvantagem ou ressalva
 + For me, it is. I get to work faster than before, because I don't sit in traffic, and it costs much less than driving. Rain is worse on a bike, though, and big shopping trips are harder. Try mine on Sunday before you sell your car.
 @40.sister apresentar um hobby antigo
 > You play the guitar? Since when? Tell me about it!
@@ -91,7 +91,7 @@ Uma amizade está em dúvida sobre o restaurante sem cardápio.
 - sua experiência
 - um lado ruim
 - se recomenda
-= Contar como foi; Fazer uma ressalva com contraste; Recomendar ou não
+= Contar como foi; Citar um lado ruim; Recomendar ou não
 + It was wonderful, although I was nervous at first. The cook asked what I hated, and then he served it. I ate it all. However, you don't see prices before the bill arrives. Go, but take some extra money and an open mind.
 @45.sister consertar ou comprar um celular
 > My phone only charges if I hold the cable. Buy a new one or fix it?

@@ -11,14 +11,14 @@ Responda a Sam, que mora ao lado agora.
 Uma amizade viu sua foto no trabalho. Explique quem aparece.
 - quem são as duas pessoas
 - como é o grupo
-= Dizer quem são as pessoas; Dizer algo sobre elas
+= Dizer quem são as pessoas; ?Dizer algo sobre elas
 + They're Leo and Bia. We're designers, and they're great.
 @3.sister pedido antes de um passeio
 > I'm at the store for our trip. What do you need?
 Responda a quem vai fazer as compras da viagem de vocês.
 - duas coisas para a viagem
 - um detalhe sobre uma delas
-= Pedir pelo menos duas coisas; Dar um detalhe de quantidade, cor ou tipo
+= Pedir pelo menos duas coisas; ?Dar um detalhe de quantidade, cor ou tipo
 + I need a hat and two bottles of water, please.
 @4.sister mensagem na recepção da academia
 > Hello! A jacket is here at the desk. Is this your jacket?
@@ -90,7 +90,7 @@ Marque um horário com o consultório.
 Responda ao convite de quem faz aniversário.
 - sua resposta
 - um presente ou comida
-= Aceitar ou recusar; Dizer algo sobre presente, comida ou horário
+= Aceitar ou recusar; ?Dizer algo sobre presente, comida ou horário
 + Happy birthday! Sunday is good, and a party at your house is always fun. My chocolate cake is famous. Is three o'clock okay?
 @15.sister instruções para quem cuida da casa
 > I'm at your place with the plants and the fish. What do I do?

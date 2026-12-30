@@ -1,7 +1,7 @@
 // Fila de IA sobre jobs/usage/generated_items (PRD §§14–15). Uma execução por vez; pareceres só entram pelo engine.
 import { createHash } from 'node:crypto'
 import { localDate } from '../domain/calendar.ts'
-import { gradeClosed, gradeVerdict } from '../domain/grading.ts'
+import { gradeClosed, gradeVerdict, LEGACY_RUBRIC } from '../domain/grading.ts'
 import type { AiErrorCode, AiMeta, AiProvider, AiResult, GradeRequest, Item, ItemKind, Modality, PracticeRequest, ReaderProvider, TutorProvider, Verdict } from '../domain/types.ts'
 import type { SettingsView } from '../shared/api.ts'
 import { tx } from '../main/db/open.ts'
@@ -94,7 +94,7 @@ export function createAiService(ctx: Ctx, provider: AiProvider & Partial<TutorPr
     const row = db.prepare('SELECT a.text, p.content, p.sessionId FROM attempts a JOIN presentations p ON p.id=a.presentationId WHERE a.id=?').get(attemptId) as
       { text: string; content: string; sessionId: string } | undefined
     if (!row) return null
-    const own = JSON.parse(row.content) as { item: Item; caseId?: string | null; passageGroup?: string | null }
+    const own = JSON.parse(row.content) as { item: Item; caseId?: string | null; passageGroup?: string | null; rubricVersion?: string }
     let passageEn = own.item.public.passageEn
     const [by, key] = own.caseId ? ['caseId', own.caseId] : ['passageGroup', own.passageGroup]
     if (!passageEn && key) {
@@ -103,7 +103,7 @@ export function createAiService(ctx: Ctx, provider: AiProvider & Partial<TutorPr
         .get(row.sessionId, by!, key) as { passage: string } | undefined
       passageEn = sibling?.passage ?? null
     }
-    return { item: own.item, attemptId, text: row.text, passageEn }
+    return { item: own.item, attemptId, text: row.text, passageEn, rubricVersion: own.rubricVersion ?? LEGACY_RUBRIC }
   }
 
   // ---------- Fila ----------
@@ -239,13 +239,13 @@ export function createAiService(ctx: Ctx, provider: AiProvider & Partial<TutorPr
   }
 
   function settle(j: Job, req: GradeRequest, v: Verdict, meta: AiMeta) {
-    const open = undecided(req.item, v)
+    const open = undecided(req.item, v, req)
     if (open && j.type === 'grade') return second(j)
     setJob(j.id, 'done', { requestId: meta.requestId })
     const before = j.type === 'dispute'
       ? db.prepare('SELECT pass FROM grades WHERE attemptId=? AND pass IS NOT NULL ORDER BY revision DESC LIMIT 1').get(req.attemptId) as { pass: number } | undefined
       : undefined
-    if (open || (before && !!before.pass !== gradeVerdict(req.item, v).pass)) return engine().markInconclusive(req.attemptId)
+    if (open || (before && !!before.pass !== gradeVerdict(req.item, v, req).pass)) return engine().markInconclusive(req.attemptId)
     // O modelo gravado é o solicitado; o informado pela CLI fica em usage.
     engine().applyVerdict(req.attemptId, v, j.type === 'dispute' ? 'dispute' : 'ai', { model: meta.requestedModel, promptVersion: PROMPT_VERSION })
   }

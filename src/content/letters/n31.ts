@@ -21,7 +21,7 @@ Uma amizade vai organizar o café do escritório; responda ajudando a calcular o
 Uma amizade alugou um violino na escola do aviso; explique o que precisa fazer antes e na hora de devolver.
 - duas obrigações
 - um lembrete
-= Citar pelo menos duas coisas que precisa fazer; Lembrar de um prazo ou de um cuidado
+= Citar pelo menos duas coisas que precisa fazer; ?Lembrar de um prazo ou de um cuidado
 ~ have to be back | its own case | loosen the bow
 + Listen, all instruments have to be back by June 30. You have to clean the violin and put it in its own case. You also have to loosen the bow. Make sure you take it to room 4, not to the front desk. Please don't leave it for the last day!
 + First, you have to check inside the case, because people forget things there. Then clean the violin and loosen the bow. You don't have to call the school, but you have to go to room 4. Don't forget: June is almost over, so do it this week.
@@ -90,7 +90,7 @@ Uma amizade leu a entrevista do cozinheiro; conte uma crítica que você já rec
 - o que você fez e quando
 - a crítica
 - algo que nunca aconteceu
-= Contar uma experiência; Dizer quando ou onde; Citar algo que nunca fez ou que nunca aconteceu
+= Contar uma experiência; Dizer quando ou onde; ?Citar algo que nunca fez ou que nunca aconteceu
 ~ Have you ever | a whole winter | so small
 + Yes, I have. In 2020, I made a website for my uncle's shop. He looked at it for a long time and asked where the page was. I've never felt so small. I've made many sites since then, but I've never shown him another one.
 + Only one, but it was hard. I've cooked many times for my friends, and they're usually nice. Last July, I made a fish soup, and my friend's dog smelled it and walked away. I've never tried that recipe again. Have you ever had a review from a dog?
@@ -136,7 +136,7 @@ Lúcia convidou você para o aniversário dela com um e-mail em forma de cobran�
 - uma desculpa e o motivo
 - se você vai
 - o que vai levar ou mandar
-= Desculpar-se ou explicar o silêncio; Dizer se vai ou não; Dizer o que vai levar ou mandar
+= Desculpar-se ou explicar o silêncio; Dizer se vai ou não; ?Dizer o que vai levar ou mandar
 ~ by Wednesday | please confirm | two bags of ice
 + Dear Lúcia, I'm writing to say sorry. I was very busy at work, and I forgot to answer by Wednesday. I'm coming on Saturday, and I'll bring two bags of ice. Please tell your mother that she can stay at home!
 + Hi, Lúcia! I apologize for my silence. I wanted to answer sooner, but my phone fell in the sink. Sadly, I can't go on Saturday, because I have to work late. I'll send a chocolate cake with my brother as soon as possible. Happy birthday!
@@ -203,7 +203,7 @@ Você mora no prédio da cozinha compartilhada; explique a Tales o que pode e o 
 - o que não pode
 - o que pode
 - um convite ou conselho
-= Dizer pelo menos uma coisa proibida; Dizer o que é permitido ou uma alternativa; Dar um conselho ou fazer um convite
+= Dizer pelo menos uma coisa proibida; Dizer o que é permitido ou uma alternativa; ?Dar um conselho ou fazer um convite
 ~ only the microwave is allowed | Guests can sit | with the window open
 + Welcome, Tales! I'm afraid you may not fry anything at eleven. After ten, only the microwave is allowed, but not for fish. You can cook it earlier with the window open. Feel free to use the table, because guests can sit there.
 + Hi, Tales, nice to have you here. You're allowed to use the stove until ten, so start your dinner early. Your friends can't use the shelves, and you shouldn't wash the blue pan with soap. Write your name on your food. Come and have coffee on Sunday!
@@ -241,7 +241,7 @@ Você dá suporte ao site de agendamento que fez; responda a uma cliente para de
 - uma frase calma
 - perguntas sobre o problema
 - algo que ela pode enviar ou tentar
-= Acalmar ou mostrar que vai ajudar; Fazer pelo menos duas perguntas úteis; Pedir algo ou sugerir um teste
+= ?Acalmar ou mostrar que vai ajudar; Fazer pelo menos duas perguntas úteis; Pedir algo ou sugerir um teste
 ~ Sorry to hear that | what happened instead | picture of your screen
 + Hello, Mrs. Prado. Sorry to hear that. Could you tell me what you were trying to do, and what happened instead? Do you see any message? It would help if you could send me a picture of your screen. I'll check it as soon as possible.
 + Good morning! I'm here to help you. Which page has the problem, the booking page or the contact form? Are you using your phone or a computer? Have you tried opening it again? If you can, please send me a photo of what you see right now.

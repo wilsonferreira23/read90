@@ -5,7 +5,7 @@ Você faltou à consulta no dentista. Responda à recepção.
 - um pedido de desculpas
 - o motivo
 - quando você pode ir
-= Pedir desculpas; Dar um motivo; Propor um dia ou horário
+= ?Pedir desculpas; Dar um motivo; Propor um dia ou horário
 + Hello, I'm writing to apologize for missing my appointment. My car broke down on the highway, and my phone had no battery. Could I come on Thursday morning? I'm also free on Friday after four. Please let me know as soon as possible. Thank you.
 @47.sister pedido de equipamento
 > Hi, it's Glória from IT. I got a message that says "need laptop NOW." Who is this, and why?
@@ -29,7 +29,7 @@ Você organiza um piquenique no parque. Responda a quem vai pela primeira vez.
 - o que é obrigatório levar
 - o que é opcional
 - o que não pode
-= Dizer algo obrigatório; Dizer algo opcional; Dizer algo proibido
+= Dizer algo obrigatório; ?Dizer algo opcional; Dizer algo proibido
 + Hi Nina, I'm glad you're coming! You need to bring your own cup and something to eat with the group. A blanket is a good idea, but it's optional because we have two big ones. Please don't bring glass bottles. The park doesn't allow them.
 @50.sister colega e a senha
 > My password is "lucas123" and I use it everywhere. It's easy to remember. That's fine, right? Bento
@@ -52,7 +52,7 @@ Você sabe de quem é a câmera. Responda a Regina.
 - de quem você acha que é
 - como sabe
 - o que sugere fazer
-= Dizer de quem é ou pode ser; Explicar como sabe; Sugerir o que fazer com ela
+= Dizer de quem é ou pode ser; Explicar como sabe; ?Sugerir o que fazer com ela
 + Hi Regina, I think the camera belongs to Osvaldo, who was moved to the other building last year. I saw it on his desk many times. He was always taking photos of his lunch. I can call him today. If he doesn't want it, it could be given to the school.
 @53.sister senha do blog
 > Hi, it's Davi. Can I have the password of our club's blog? I want to delete the old posts tonight.
@@ -83,7 +83,7 @@ Seu primo se assustou com um avião quase vazio. Acalme-o com explicações poss
 - uma ou duas razões possíveis
 - se há perigo
 - um conselho
-= Oferecer pelo menos uma explicação; Dizer se ele precisa se preocupar; Dar um conselho ou fazer graça
+= Oferecer pelo menos uma explicação; Dizer se ele precisa se preocupar; ?Dar um conselho ou fazer graça
 + Relax, Rafa! It might be a plane that they need in another city tomorrow. It could also be a quiet day when nobody wants to travel. I don't think you're in danger. Take a whole row, sleep and enjoy it. You may never be so lucky again.
 @57.sister planta doente
 > My plant looks very sad and the leaves are falling. You know about plants. Help! Igor
@@ -91,7 +91,7 @@ Um amigo pede socorro por causa de uma planta. Peça as informações que faltam
 - perguntas sobre os cuidados
 - perguntas sobre o lugar
 - uma primeira sugestão
-= Perguntar algo sobre os cuidados; Perguntar algo sobre o ambiente; Dar uma sugestão inicial
+= Perguntar algo sobre os cuidados; Perguntar algo sobre o ambiente; ?Dar uma sugestão inicial
 + Poor plant! Could you tell me how often you water it? Is it near a window or a heater? Have you moved it lately? Before you do anything, put your finger in the soil. If it's very wet, don't give it more water for a week.
 @58.sister atualização do aplicativo
 > After the update, I can't find the button to save my photos. Is it gone? Aunt Célia
@@ -99,7 +99,7 @@ Sua tia não acha o botão depois de uma atualização. Explique.
 - onde procurar
 - o que mais mudou
 - o que fazer se ela não encontrar
-= Dizer onde está ou onde procurar; Citar outra mudança; Oferecer um caminho se não funcionar
+= Dizer onde está ou onde procurar; ?Citar outra mudança; Oferecer um caminho se não funcionar
 + Hi, Aunt Célia! It isn't gone. All the menus moved to the bottom, except for Settings, so look for a small arrow there. The colors are new too, but your albums are the same. If that doesn't work, I'll visit you on Sunday and show you.
 @59.sister marcar um passeio
 > Hi! This is Bruno from Blue Bay Boats. We have places on Saturday at 9 or Sunday at 2. Which one, and how many people?
@@ -115,7 +115,7 @@ Você não quer ir à noite de poesia do vizinho. Recuse com gentileza e sem “
 - agradecer
 - recusar com clareza, com um motivo
 - oferecer algo menor
-= Agradecer o convite; Recusar claramente e dar um motivo; Propor uma alternativa
+= ?Agradecer o convite; Recusar claramente e dar um motivo; Propor uma alternativa
 + Dear Amadeu, thank you for thinking of me. I'm afraid I can't come on Friday, because I promised to drive my father to the airport at eight. I'm going to sit this one out. I was wondering if you could lend me one of the poems instead. I'd like to read it at home with a cup of coffee on Sunday. Do you know when your next coffee morning is? Mornings are easier for me.
 @63.sister ave ladra
 > A bird took my sandwich right out of my hand in your square! What kind of town is this? A visitor
@@ -131,7 +131,7 @@ O vizinho misterioso respondeu. Escreva um bilhete para ele.
 - sobre a furadeira
 - algo que você percebeu sobre ele
 - um convite ou proposta
-= Dizer se empresta a furadeira; Comentar uma pista sobre o vizinho; Propor algo
+= Dizer se empresta a furadeira; ?Comentar uma pista sobre o vizinho; Propor algo
 + Hello, neighbor! Yes, you can borrow my drill. I'll leave it under your mat after three, very quietly. It looks like you're a baker, because the whole floor smells of bread on Wednesdays. That's probably why I'm always hungry that day. Could we make a deal? I lend you tools, and you leave me one small loaf a week. My son still thinks you're a spy, so please don't tell him the truth yet.
 @65.sister mal-entendido em um jantar
 > You told my mom you have no parents here. Then your mother opened the door! What did you mean? Julie
@@ -171,7 +171,7 @@ Recomende um aplicativo para uma viagem em família.
 - sua preferência
 - um ponto fraco
 - um conselho além do aplicativo
-= Indicar qual usar; Apontar uma limitação; Dar uma dica de viagem
+= Indicar qual usar; Apontar uma limitação; ?Dar uma dica de viagem
 + Hi Lívia! For your parents, I'd go with PocketPhrase. It works without internet and shows the words in huge letters, so they can read it. The bad part is that the translations sound strange sometimes. I don't mind that, but your mother might. Lingo Lantern sounds better, but it talks very loudly and needs a good signal. Also, learn how to say "please" and "thank you" yourselves. A smile and a drawing can solve a lot of problems.
 @70.sister aplicativo de humor
 > My new app says you're sad in this photo, 91 percent. Are you OK?? Gabi
@@ -179,7 +179,7 @@ Uma amiga acredita num aplicativo que “lê” emoções. Responda.
 - como você está de verdade
 - por que não confiar no número
 - uma proposta
-= Dizer como se sente; Questionar o aplicativo com um motivo; Propor algo à amiga
+= Dizer como se sente; Questionar o aplicativo com um motivo; ?Propor algo à amiga
 + Hi Gabi, I'm fine, just tired! According to my dog, I'm also very slow with dinner. Don't trust that number too much. To test an app like that, someone has to know the right answer first, and it can't ask my face. I was probably looking at a bill when you took the photo. If you want to know how I am, call me or come over. I'll make tea, and you can decide with your own eyes.
 @71.sister resumir uma notícia
 > What is this story about a town where the lampposts sing? My train leaves in two minutes! Mom
@@ -211,7 +211,7 @@ Seu vizinho detesta o mato alto no parque. Responda discordando com educação.
 - o que ele tem de razão
 - seu argumento
 - um exemplo
-= Concordar em parte; Defender a própria opinião; Dar um exemplo
+= Concordar em parte; Defender a própria opinião; ?Dar um exemplo
 + Hi Tito, I see your point. You can't play ball in long grass, and in August it looks dry. But the city still cuts it near the paths and the playground. In the corners where nobody sits, it's doing something good. For example, last week I saw a blue butterfly there, the first one in many years. My daughter followed it for ten minutes without looking at her phone. Come with us on Saturday and see.
 @75.sister pedir folga de um dia
 Você precisa sair mais cedo na sexta para a apresentação escolar de uma criança da família. Escreva à chefia em tom formal.
@@ -305,7 +305,7 @@ Aconselhe um amigo sobre um aparelho antigo.
 - o que você faria
 - o motivo principal
 - um cuidado antes de se desfazer
-= Recomendar uma das opções; Explicar o porquê; Lembrar de apagar dados ou outro cuidado
+= Recomendar uma das opções; Explicar o porquê; ?Lembrar de apagar dados ou outro cuidado
 + Hi Zeca, if the phone is less than five years old, I would fix it. The main reason is that a new battery is much cheaper than a new phone, and it may feel fast again after you delete some apps. If it's older than that, give it away or take it to a recycling point. In any case, save your photos and then erase everything before the phone leaves your hands.
 @87.sister cortar um texto
 > My post for the company blog has 900 words and the limit is 500. Help me cut! Renato
@@ -313,7 +313,7 @@ Ajude um colega a encurtar um texto.
 - o que cortar primeiro
 - o que manter
 - sua disposição de ajudar
-= Sugerir algo para cortar; Dizer o que preservar; Oferecer ou perguntar algo
+= Sugerir algo para cortar; Dizer o que preservar; ?Oferecer ou perguntar algo
 + Hi Renato! Start with the first two paragraphs. You're probably just warming up there, and the story begins later. Then look for doubles like "first began" and words like "very" and "truly." Keep your example about the angry customer, because it's the best part. What do you think about moving the history of the team to another post? Send me the new version, and I'll read it after lunch.
 @88.sister reunião marcada errada
 > I've been waiting in the video call for twenty minutes. Did we say Tuesday or Thursday? Mr. Kim
@@ -329,6 +329,6 @@ Uma colega que sempre ajudou a equipe vai embora. Escreva no cartão.
 - uma lembrança
 - um agradecimento
 - um último recado
-= Contar uma lembrança; Agradecer; Desejar algo ou dar um último recado
+= Contar uma lembrança; Agradecer; ?Desejar algo ou dar um último recado
 + Dear Sônia, I'll never forget the day the printer stopped working five minutes before a big meeting. You came in, talked to it quietly and it started. Thank you for your patience with all our machines and with all of us. We don't know what we're going to do without you. One last thing: please leave the secret words on a piece of paper. Good luck in your new job!
 `

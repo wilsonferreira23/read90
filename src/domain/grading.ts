@@ -2,7 +2,9 @@
 import type { Item, Score, Verdict } from './types.ts'
 
 export type Locale = 'pt-BR' | 'en-US' | 'value'
-export const RUBRIC_VERSION = 'rubric-1'
+/** rubric-2: na escrita livre, fato crítico ausente reprova. Vale a versão gravada na apresentação; as antigas não têm e seguem a primeira. */
+export const RUBRIC_VERSION = 'rubric-2'
+export const LEGACY_RUBRIC = 'rubric-1'
 
 // ---------- Normalização ----------
 const units = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
@@ -137,7 +139,8 @@ export function gradeClosed(item: Item, text: string): Score | null {
   if (/mai[uú]scul|pontua[cç]/i.test(target)) return examples.some(e => e.trim() === text.trim()) ? { ...full } : null
   const answer = normalize(text, locale)
   const keys = examples.map(e => normalize(e, locale))
-  if (keys.includes(answer)) return { ...full }
+  // Igual ao exemplo cumpre o pedido; se usou a forma opcional do dia, só a leitura do texto diz.
+  if (keys.includes(answer)) return { ...full, targetObserved: item.private.rubric === 'writing' ? null : true }
 
   if (options.length) {
     if (options.some(o => normalize(o, locale) === answer)) return miss(item)
@@ -160,12 +163,20 @@ export class VerdictError extends Error {}
 const must = (ok: boolean, why: string) => { if (!ok) throw new VerdictError(why) }
 const plain = (s: string) => s.normalize('NFC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ')
 
+const criticals = (item: Item, v: Verdict, result: Verdict['factResults'][number]['result']) =>
+  item.private.facts.filter(f => f.critical && v.factResults.some(r => r.id === f.id && r.result === result)).map(f => f.meaningPt)
+/** Partes obrigatórias que a resposta não trouxe. */
+export const omissions = (item: Item, v: Verdict): string[] => criticals(item, v, 'missing')
+/** Partes obrigatórias que a resposta disse ao contrário. */
+export const contradictions = (item: Item, v: Verdict): string[] => v.criticalError ? [v.criticalError] : criticals(item, v, 'contradicted')
+
 /**
  * Aplica §9.2/§9.3. Lança VerdictError se o parecer violar o contrato.
  * Com `against`, confere também a tentativa e a citação literal; passe sempre que a resposta estiver à mão.
+ * `rubricVersion` é a da apresentação; sem ela, vale a atual.
  * `score: null` = inconclusivo (inclusive quando um fato incerto muda a decisão): pedir segunda análise.
  */
-export function gradeVerdict(item: Item, v: Verdict, against?: { attemptId: string; text: string }): Score {
+export function gradeVerdict(item: Item, v: Verdict, against?: { attemptId: string; text: string; rubricVersion?: string }): Score {
   must(v.version === '1' && v.itemId === item.id, 'O parecer é de outro item.')
   if (against) {
     must(v.attemptId === against.attemptId, 'O parecer é de outra tentativa.')
@@ -192,7 +203,8 @@ export function gradeVerdict(item: Item, v: Verdict, against?: { attemptId: stri
     const levels = v.levels!
     must(Object.keys(weights).every(k => { const n = levels[k as keyof typeof weights]; return Number.isInteger(n) && n >= 0 && n <= 4 }), 'Nível fora de 0 a 4.')
     const score = (Object.keys(weights) as (keyof typeof weights)[]).reduce((n, k) => n + weights[k] * levels[k], 0) / 4
-    const pass = score >= 75 && levels.task >= 3 && levels.clarity >= 3 && v.meaningPreserved !== false
+    const omitted = against?.rubricVersion !== LEGACY_RUBRIC && is('missing').some(f => critical.has(f.id))
+    const pass = score >= 75 && levels.task >= 3 && levels.clarity >= 3 && v.meaningPreserved !== false && !omitted
     if (pass && !contradiction && uncertain.some(f => critical.has(f.id))) return undecided
     return done(score, pass)
   }

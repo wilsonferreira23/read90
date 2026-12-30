@@ -104,7 +104,7 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
           <>
             <Table head={['Dia', 'Frases certas', 'Maior frase certa', 'Texto']} rows={(p.checks.length > 1 ? [p.checks[0]!, p.checks.at(-1)!] : p.checks).map((c) => [
               <>{dayLabel(c.ordinal)}<small>{date(c.date)}</small></>,
-              `${c.right} de ${c.total}`, c.longest ? `${c.longest} palavras` : '—', `${c.textWords} palavras${c.textScore === null ? '' : `, nota ${Math.round(c.textScore)}`}`,
+              `${c.right} de ${c.total}`, c.longest ? `${c.longest} palavras` : '—', `${c.textWords} palavras${c.textScore === null ? '' : `, nota ${Math.round(c.textScore)}${c.textPass === false ? ', ainda incompleto' : ''}`}`,
             ])} />
             {p.checks[0]!.pending > 0 && <p className="note">{p.checks[0]!.pending === 1 ? 'Falta corrigir uma resposta.' : `Faltam corrigir ${p.checks[0]!.pending} respostas.`}</p>}
             <Disclosure title={`Suas respostas do ${dayLabel(p.checks[0]!.ordinal).toLowerCase()}`}>

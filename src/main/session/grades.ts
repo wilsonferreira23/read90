@@ -1,11 +1,11 @@
 // Nota, evidência, evento FSRS, investigação de erros e observação adaptativa, sempre na mesma transação.
 import { localDate } from '../../domain/calendar.ts'
-import { gradeVerdict, RUBRIC_VERSION } from '../../domain/grading.ts'
+import { gradeVerdict } from '../../domain/grading.ts'
 import { ratingFor, recall, replay, SCHEDULER_VERSION, type RatingName } from '../../domain/scheduler.ts'
 import { diagnose, type Probe } from '../../domain/select.ts'
 import type { Item, Modality, Outcome, PracticeRequest, Score, Verdict } from '../../domain/types.ts'
 import type { Adaptive } from '../ports.ts'
-import { type Attempt, type Grade, iso, isTransfer, itemOf, type Presentation, type Store, verdictOf } from './store.ts'
+import { type Attempt, type Grade, iso, isTransfer, itemOf, rubricOf, type Presentation, type Store, verdictOf } from './store.ts'
 
 type Entry = { status: Grade['status']; source: 'local' | 'ai' | 'dispute'; score: Score | null; verdict: Verdict; model?: string | null; promptVersion?: string | null }
 
@@ -115,7 +115,7 @@ export function createGrades(st: Store, adaptive: Adaptive) {
     const judged = e.status === 'judged'
     st.insert('grades', {
       id: gradeId, attemptId: a.id, revision, status: e.status, source: e.source, score: judged ? e.score!.score : null, pass: judged ? Number(e.score!.pass) : null,
-      rubricVersion: RUBRIC_VERSION, model: e.model ?? null, promptVersion: e.promptVersion ?? null, result: JSON.stringify(e.verdict), replacesId: old?.id ?? null, createdAt: iso(st.now()),
+      rubricVersion: rubricOf(p), model: e.model ?? null, promptVersion: e.promptVersion ?? null, result: JSON.stringify(e.verdict), replacesId: old?.id ?? null, createdAt: iso(st.now()),
     })
     const firstTry = a.attemptNo === 1 && a.kind !== 'reconstruct' && p.slot !== 'rewrite'
     const independent = firstTry && a.assistanceAtSubmit === 'H0' && !a.pasted && !p.guided
@@ -158,7 +158,7 @@ export function createGrades(st: Store, adaptive: Adaptive) {
       if (cur && source !== 'dispute' && cur.status !== 'pending') return false
       if (cur && source === 'dispute' && cur.status !== 'disputed') return false
       if (p.state === 'INVALID') return false
-      const score = gradeVerdict(itemOf(p), verdict, { attemptId: a.id, text: a.text })
+      const score = gradeVerdict(itemOf(p), verdict, { attemptId: a.id, text: a.text, rubricVersion: rubricOf(p) })
       record(a, p, { status: score.score === null ? 'inconclusive' : 'judged', source, score: score.score === null ? null : score, verdict, ...meta })
       return true
     },

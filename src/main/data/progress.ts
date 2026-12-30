@@ -5,7 +5,7 @@ import { delayedYield, readingIsValid, speedMedian, summarize, weeklyMeasures } 
 import type { SpeedObservation, YieldPair } from '../../domain/metrics.ts'
 import type { AssessmentItem, CatalogItem, Item, ItemKind, Modality, Outcome, Verdict, VocabStore } from '../../domain/types.ts'
 import type { Adaptive, Ctx, Progress } from '../ports.ts'
-import { createStore, DAY, MIN, verdictOf } from '../session/store.ts'
+import { createStore, DAY, MIN, omissionNote, verdictOf } from '../session/store.ts'
 import type { Grade } from '../session/store.ts'
 import { restingWords } from '../session/words.ts'
 
@@ -161,6 +161,10 @@ export function createProgress(
     const lost = exam(r).item.private.facts.find(f => f.critical && v.factResults.some(x => x.id === f.id && x.result === 'contradicted'))
     return lost ? `Detalhe perdido: ${lost.meaningPt}` : null
   }
+  /** Nota alta com o pedido incompleto não pode parecer aprovação. */
+  function omission(r: Row): string | null {
+    return r.gradeStatus === 'judged' && r.pass === 0 && r.result ? omissionNote(exam(r).item, JSON.parse(r.result) as Verdict) : null
+  }
 
   function cases(rows: Row[]): ProgressView['cases'] {
     const parts = rows.filter(r => delivered(r) && (r.slot === 'case-read' || r.slot === 'case-write'))
@@ -172,7 +176,7 @@ export function createProgress(
       const verdict = a === null || b === null ? 'Sem evidência' : critical ? 'Ainda em prática' : alone ? 'Fez sozinho'
         : read!.pass === 1 || write!.pass === 1 || (a >= 50 && b >= 50) ? 'Parcial' : 'Ainda em prática'
       const { caseId, caseTitle } = exam(list[0]!)
-      return { ordinal: ordinalOf(list[0]!), caseId: caseId ?? '', title: caseTitle ?? '', read: a, write: b, verdict, criticalDetail: critical }
+      return { ordinal: ordinalOf(list[0]!), caseId: caseId ?? '', title: caseTitle ?? '', read: a, write: b, verdict, criticalDetail: critical ?? list.map(omission).find(x => x !== null) ?? null }
     })
   }
 
@@ -320,7 +324,7 @@ export function createProgress(
       const lines = all.filter(r => r.item.kind !== 'compose'), text = all.find(r => r.item.kind === 'compose')
       return {
         date: localDate(Date.parse(all[0]!.at), tz), ordinal: all[0]!.ordinal, pending: all.filter(r => r.status === 'pending' || r.status === 'disputed').length,
-        right: lines.filter(r => r.ok).length, total: lines.length, longest: Math.max(0, ...lines.filter(r => r.ok).map(r => words(r.text))), textWords: words(text?.text ?? ''), textScore: text?.score ?? null,
+        right: lines.filter(r => r.ok).length, total: lines.length, longest: Math.max(0, ...lines.filter(r => r.ok).map(r => words(r.text))), textWords: words(text?.text ?? ''), textScore: text?.score ?? null, textPass: text?.ok ?? null,
         answers: all.map(r => ({ pt: r.item.public.stimulus ?? r.item.public.instructionPt, answer: r.text, example: (JSON.parse(r.result) as { suggestionEn: string | null }).suggestionEn ?? r.item.private.examples[0]!, pass: r.ok })),
       }
     })
@@ -379,7 +383,8 @@ export function createProgress(
         const judged = !hidden && r.gradeStatus === 'judged'
         const verdict: Feedback['verdict'] = hidden || !r.gradeStatus || r.gradeStatus === 'pending' || r.gradeStatus === 'disputed' ? 'pending' : !judged ? 'inconclusive' : r.pass ? 'pass' : r.score! >= 50 ? 'partial' : 'miss'
         // A explicação do item pode conter a solução: só com o treino encerrado.
-        const explanation = judged ? verdictOf({ result: r.result! } as Grade).feedbackPt || (s.status === 'COMPLETED' ? explanationPt : null) || null : null
+        const told = judged ? verdictOf({ result: r.result! } as Grade) : null, lost = told && !r.pass ? omissionNote(item, told) : null
+        const explanation = told ? [lost, told.feedbackPt].filter(Boolean).join(' ') || (s.status === 'COMPLETED' ? explanationPt : null) || null : null
         return {
           presentationId: r.presentationId, attemptId: r.attemptId, prompt: [item.public.instructionPt, item.public.stimulus].filter(Boolean).join('\n'), passage: item.public.passageEn,
           answer: r.text, verdict, score: judged ? r.score : null, assistance: r.assistance, explanation, modality: r.modality, assessment, canDispute: judged, disputed: !hidden && r.gradeStatus === 'disputed',

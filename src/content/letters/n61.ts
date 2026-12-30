@@ -83,7 +83,7 @@ Seu colega Sam vai ficar sem casa para trabalhar por uma semana (pintura) e est�
 - o lugar que você escolheria
 - um ponto fraco dele
 - um conselho prático
-= Recomendar um dos lugares; Apontar uma desvantagem dele; Dar um conselho prático
+= Recomendar um dos lugares; Apontar uma desvantagem dele; ?Dar um conselho prático
 ~ I got the most done | I'd take the library | it closes at five
 + Hi Sam! I'd rather work at the library than at the other two places. It's quiet and free, and that's where I got the most done last month. The bad part is that it closes at five, and you can't eat inside. I don't mind that, but you eat all the time. So take a sandwich and have it on the stairs. For late meetings, go to the café. Please don't go to your cousin's house, unless you want to draw horses.
 + Hello Sam, I'd take the library in the morning and the café after lunch. The library is perfect for difficult work, but you can't talk there. In the café you can have your calls, although the tables are very small. Bring a long charger, because the only plug is far from the window. Your cousin's house sounds fun, but three kids and one video meeting is not a good idea.
@@ -102,7 +102,7 @@ Sua colega Nina está há dois dias com uma música na cabeça: resuma para ela 
 - a ideia principal
 - um ou dois jeitos de parar
 - um toque pessoal
-= Dizer o que caracteriza a música grudada ou quando ela aparece; Citar uma forma de parar; Acrescentar um comentário ou experiência
+= Dizer o que caracteriza a música grudada ou quando ela aparece; Citar uma forma de parar; ?Acrescentar um comentário ou experiência
 ~ an idle mind | listen to the whole song | close the loop
 + Hi Nina! In short, quick and simple songs stick in your head, mostly when you have an idle mind. To get rid of it, listen to the whole song until the end. This can close the loop. If that doesn't work, read something aloud or call a friend. Don't fight with it, because that makes it worse. I once had a birthday song in my head during a job interview, so I understand you very well. Good luck!
 + Nina, the main idea is that your brain likes easy songs that you've heard a lot, and it plays them when it has nothing to do. So give it something to do. Talk to someone, chew gum or read a text in a loud voice. Some people listen to the whole song once. None of these always works. My own method is to sing another song, but then I have a new problem.
@@ -130,7 +130,7 @@ Você propôs não reescrever um sistema antigo que funciona, e um colega discor
 - o que ele tem de razão
 - seu argumento
 - um exemplo ou um combinado
-= Reconhecer algo da crítica; Defender a própria posição; Dar um exemplo ou propor um combinado
+= Reconhecer algo da crítica; Defender a própria posição; ?Dar um exemplo ou propor um combinado
 ~ what the critics get right | are not opposites | It is true that
 + Hi Victor, I see your point. It is true that few people understand that code, and that is a real risk. But I don't want to write it all again now. It has worked for six years, and a new version would bring new errors. Saving time and taking care of the system are not opposites. For example, we could write tests and notes for one part each month. Then we'll know what it does before we change anything. Can we start in May?
 + Victor, let me begin with what the critics get right: the code is old and ugly, and I don't enjoy opening it. However, the clients use it every day without problems. Last year we changed a small report, and it took three weeks. I'd rather spend that time on the errors that people see. We can rewrite a part only when we need to change it. Does that sound fair?
@@ -235,7 +235,7 @@ Um colega avisa de um defeito sem dar nenhum dado: peça o que falta antes de me
 - uma frase calma
 - ao menos três perguntas
 - algo para ele tentar
-= Dizer que vai ajudar; Perguntar o que falha, qual a mensagem ou o que mudou; Sugerir algo para tentar
+= ?Dizer que vai ajudar; Perguntar o que falha, qual a mensagem ou o que mudou; Sugerir algo para tentar
 ~ What happens when you | word for word | Did it ever work
 + Hi Marcos, I'll help you right now. Before I can answer, I need a few details. What happens when you open the app? Can you send me the message on the screen, word for word? Which phone or computer is the client using? Did it ever work there, and what changed since the last time? In the meantime, please ask one client to close the app and open it again. A photo of the screen would help me a lot.
 + Marcos, don't worry, we'll find it. I can't see any error here yet, so tell me more. Is it one client or all of them? Which page are they on when it stops? What time did it start? Have you tried it on your own phone? Try the website on a computer, too. If it works there, the problem is probably only in the phone app, and I know where to look.
@@ -257,14 +257,14 @@ Seu colega escreveu no calor da raiva: revise com ele antes de publicar.
 = Comentar o tom; Sugerir um corte; Propor um texto claro
 ~ could someone look at | pushed the drawer shut | I still have
 + Hi Igor, I understand you, but what do you think will happen if you post that? People will read "very smart person" and stop listening. Cut the first line, the question and the word in capital letters. Try this: "The test server has been down since two o'clock. It shows error 502. Could someone look at it before five? We have to test the new version today." It's short, and it says what you need. I still have my old angry messages, and I'm glad nobody saw them.
-+ Igor, don't send it yet. Go and get a coffee first. The message says that you're angry, but it doesn't say what is broken. Nobody can help with that. Write the time, the error and what you were doing when it stopped. Then ask one clear question, like "could someone look at it this morning?" Remove "you people", because you're part of the team too. Show me the new one.
++ Igor, don't send it yet. Go and get a coffee first. The message says that you're angry, but it doesn't say what is broken. Nobody can help with that. Try this: "The test server stopped at two, and it shows error 502. Could someone look at it this morning?" Remove "you people", because you're part of the team too. Show me the new one before you send it.
 @88.main patins que não chegaram
 > My daughters gave me roller skates for my 70th birthday. Instead, I got a desk lamp with another name on it. Where are my skates? Tobias Amaral
 Você trabalha na loja que trocou as caixas: responda ao sr. Tobias. Por telefone, vocês combinaram que um motorista leva os patins na sexta e recolhe a luminária, sem custo.
 - um pedido de desculpas
 - o que foi combinado
 - o que ele precisa fazer
-= Desculpar-se pela troca; Dizer quando os patins chegam ou quando a luminária será recolhida; Dizer que ele não paga nada
+= Desculpar-se pela troca; Dizer quando os patins chegam ou quando a luminária será recolhida; ?Dizer que ele não paga nada
 ~ with my name and address | arrange to have | any day
 + Dear Mr. Amaral, I'm very sorry, and happy birthday! We put the wrong labels on two boxes, so another customer has your present. As we agreed on the phone, a driver will bring the skates on Friday and take the lamp back. You don't have to pay anything. If you can't be home, you can leave the box with your doorman. We can also arrange to have it picked up any day next week. I hope your daughters will see you on wheels soon!
 + Dear Mr. Amaral, please accept our apologies. The mistake with the boxes is my responsibility, because I closed them. Your skates are safe, and they will arrive on Friday morning. The same driver is going to collect the lamp, at no cost to you. Please keep it in its box until then. I'm also sending you a pair of knee pads as a present. Kind regards, Rosa
@@ -273,7 +273,7 @@ O boletim do bairro pede recados para a pessoa que conseguiu levar internet até
 - uma lembrança de antes
 - um agradecimento
 - um último recado
-= Contar como era antes ou uma lembrança; Agradecer; Desejar algo ou dar um último recado
+= Contar como era antes ou uma lembrança; Agradecer; ?Desejar algo ou dar um último recado
 ~ wind to drop | the only place with | Not everyone is delighted
 + Dear Nina, I remember when the only place with a signal was the corner by the bakery. I stood there in the rain for a job interview. Thank you for every form you filled in and every cable you fixed. Because of you, I can work from home and my mother can see her grandchildren. One last thing: please don't stop coming to the corner. We'll bring a bench and coffee. Enjoy your free time, because you've earned it!
 + Dear Mr. Sousa, before your antenna, my children walked up the hill to send their homework. They were waiting for the wind to drop, and I was waiting for them with dry towels. Now they study at the kitchen table. Thank you for your patience with our street and with our questions. Not everyone is delighted, because my son now plays games all night, but I am very grateful. I wish you many quiet mornings.

@@ -1,6 +1,7 @@
 // Escolha e apresentação da próxima atividade (§8.2). O domínio decide a ordem; aqui ficam quotas, material e persistência.
 import { budgetFor, DAILY_CAP, isExam } from '../../domain/budget.ts'
 import { daysBetween, localDate } from '../../domain/calendar.ts'
+import { RUBRIC_VERSION } from '../../domain/grading.ts'
 import type { SkillStatus } from '../../domain/plan.ts'
 import { type Candidate, chooseNext, type Slot } from '../../domain/select.ts'
 import type { PlanBlock } from '../../shared/api.ts'
@@ -160,7 +161,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const { item } = body
     const id = ctx.newId()
     const seq = st.get<{ n: number }>('SELECT COALESCE(MAX(seq),0)+1 n FROM presentations WHERE sessionId=?', s.id)!.n
-    const text = JSON.stringify(body)
+    const text = JSON.stringify({ ...body, rubricVersion: RUBRIC_VERSION })
     const group = (body as Partial<CatalogItem>).passageGroup
     const hintsShown = Math.min(o.hints ?? 0, item.private.hints.length)
     const guided = ['demo', 'ladder', 'check'].includes(o.slot) || !!o.expose || (body as Partial<CatalogItem>).role === 'guided'

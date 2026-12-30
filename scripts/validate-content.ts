@@ -212,6 +212,7 @@ export function validateContent(): Report {
       if (families.has(c.item.familyId)) bad(id, 'familyId', 'família de prova na prática')
       if (n < min || n > max) bad(id, 'examples', `${n} palavras, pedidas de ${min} a ${max}`)
       if (key.facts.length < 2 || key.facts.length > 4) bad(id, 'facts', `${key.facts.length} informações`)
+      if (!key.facts.some((f) => f.critical)) bad(id, 'facts', 'nenhuma parte obrigatória')
       if (key.hints.length !== (c === m.main ? 3 : 0)) bad(id, 'hints', 'pistas só na primeira mensagem')
       passages.push({ id, day: d, g: grams(en, 5) })
       english.add(en)

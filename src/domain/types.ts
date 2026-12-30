@@ -129,7 +129,7 @@ export type AiMeta = { durationMs: number; requestedModel: string; requestedEffo
 export type AiResult<T> =
   | { ok: true; value: T; meta: AiMeta }
   | { ok: false; code: AiErrorCode; retryAfterMs: number | null; /** envio pode ter sido consumido */ uncertain: boolean; detail: string; meta: AiMeta | null }
-export type GradeRequest = { item: Item; attemptId: string; text: string; /** passagem do caso, quando a escrita depende dela */ passageEn: string | null }
+export type GradeRequest = { item: Item; attemptId: string; text: string; /** passagem do caso, quando a escrita depende dela */ passageEn: string | null; /** regra congelada na apresentação; não vai ao Claude */ rubricVersion?: string }
 export type PracticeRequest = {
   version: 'practice-request.1'; usage: 'practice'; day: number; skillId: string; modality: Modality; difficulty: number; intentPt: string
   priorSignal: { code: string; occurrences: number; status: 'hypothesis' | 'confirmed' } | null

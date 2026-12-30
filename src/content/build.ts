@@ -24,7 +24,7 @@ export function make(s: Spec): CatalogItem {
       version: '1', id: s.id, day: s.day, usage: 'practice', familyId: s.family, skillId: s.skillId, modality: s.modality, difficulty: difficultyOf(s.day), kind: s.kind,
       public: { instructionPt: s.instruction, passageEn: s.passage ?? null, stimulus: s.stimulus ?? null, responseLocale: s.locale, options: s.options ? shuffle(s.options, s.id) : [] },
       private: {
-        rubric: s.rubric, target: s.target, examples: [...new Set(s.examples)], facts: s.facts.map((meaningPt, i) => ({ id: `f${i + 1}`, meaningPt, critical: s.critical ?? true })),
+        rubric: s.rubric, target: s.target, examples: [...new Set(s.examples)], facts: s.facts.map((f, i) => ({ id: `f${i + 1}`, meaningPt: f.replace(/^\?/, ''), critical: !f.startsWith('?') && (s.critical ?? true) })),
         exhaustive: s.exhaustive, hints: s.hints, criticalErrors: s.errors ?? ['Inverter ou negar o sentido', 'Trocar pessoa, número ou prazo informado'],
       },
     },

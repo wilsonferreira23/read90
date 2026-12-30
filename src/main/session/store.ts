@@ -5,6 +5,7 @@ import type { ErrorCode, PlanBlock, SessionStatus, SummaryView } from '../../sha
 import type { Assistance, AssessmentItem, CatalogItem, Item, ItemKind, Modality, Outcome, Track, Verdict } from '../../domain/types.ts'
 import { localDate } from '../../domain/calendar.ts'
 import { mastery, type MasteryEvidence } from '../../domain/mastery.ts'
+import { contradictions, LEGACY_RUBRIC, omissions } from '../../domain/grading.ts'
 import type { SkillStatus } from '../../domain/plan.ts'
 import { nextDifficulty } from '../../domain/select.ts'
 import type { Ctx } from '../ports.ts'
@@ -127,6 +128,13 @@ export const itemOf = (p: Presentation): Item => (JSON.parse(p.content) as { ite
 export const catalogOf = (p: Presentation) => JSON.parse(p.content) as CatalogItem
 export const examOf = (p: Presentation) => JSON.parse(p.content) as AssessmentItem
 export const verdictOf = (g: Grade) => JSON.parse(g.result) as Verdict
+/** Regra de correção congelada quando a questão foi mostrada. */
+export const rubricOf = (p: Presentation) => (JSON.parse(p.content) as { rubricVersion?: string }).rubricVersion ?? LEGACY_RUBRIC
+/** O que faltou num texto livre reprovado por omissão; null quando a falha é outra. */
+export function omissionNote(item: Item, v: Verdict): string | null {
+  const lost = item.private.rubric === 'writing' && !contradictions(item, v).length ? omissions(item, v) : []
+  return lost.length ? `Falta ${lost.map(x => x[0]!.toLowerCase() + x.slice(1)).join(' e ')}.` : null
+}
 
 export type Store = ReturnType<typeof createStore>
 export function createStore(ctx: Ctx) {
