@@ -101,7 +101,7 @@ Vale o plano de `PLANO-APRENDIZADO.md`. O teto continua 110 min por treino e as 
 7. **Inglês que não existe não passa** (`read90-prompts.4`).
 8. **Programação e IA** em ao menos um quarto dos textos, conferido por `scripts/validate-content.ts`. O passado aparece como palavra pronta (was, went, did, had) desde a primeira semana; a aula continua no dia 16.
 9. **Trocar de texto** antes de responder, até duas vezes por treino. O texto trocado não conta como erro.
-10. **Sua semana**, em Evolução: palavras por minuto, acerto nos textos e erros apontados a cada 100 palavras, tirados do que já foi feito, sem tempo extra.
+10. **Sua semana**, em Evolução: palavras por minuto, acerto nos textos e erros identificados a cada 100 palavras, tirados do que já foi feito, sem tempo extra.
 11. **Contar em inglês** (`retell`): a partir do dia 8, logo depois de reler um texto sozinho, a pessoa conta em inglês o que leu, sem ele na tela. O corretor recebe o texto. Quem está abaixo do nível na escrita não recebe este pedido.
 
 **A escrita decide a dosagem.** A primeira versão lia quase o dobro, mas a nota de escrita nas provas simuladas caiu de 39,6% para 35,8% e foi descartada. A escolhida lê menos que a meta do plano e escreve mais. `scripts/cerebro/simular.ts` agora mede `writing`: chance de acertar, sem ajuda e sem sorteio, todas as frases de escrita do currículo. Comparação com a 2.7.4 em 16 pares, com os 10 tipos de aluno simulado: 63,1 contra 59,9 no dia 90, maior nos 16 pares. Provas a partir do dia 14: escrita 38,8% nas duas versões, leitura 49,1% contra 45,7%. Palavras lembradas 30 dias depois: 1.397 contra 1.365 reconhecidas e 647 contra 629 escritas.
@@ -113,3 +113,25 @@ A comparação acima foi refeita com 16 pares de alunos simulados e a régua de 
 ## Medição da semana e Escada de Frases (2.9, 2026-12-30)
 
 Regras em [ESCADA.md](ESCADA.md).
+
+## Tarefa integrada e piloto (2026-12-30)
+
+**Ler e responder.** Fecha as provas dos dias 30, 60 e 90 e o reteste: um texto inédito, três perguntas em português e uma resposta em inglês com o texto à vista, sem ajuda. Textos em `src/content/tasks.ts`, uma forma principal e uma paralela por marco.
+
+| Marco | Texto | Resposta | Tempo previsto |
+|---|---|---|---|
+| 30 | 90 a 130 palavras | 30 a 50 | 13,5 min |
+| 60 | 150 a 200 | 45 a 70 | 16,5 min |
+| 90 e reteste | 200 a 260 | 70 a 100 | 21 min |
+
+O tempo sai do saldo que a prova já deixava dentro dos 110 minutos da data. Leitura e escrita têm resultados separados e ficam fora da média do núcleo e dos quatro casos. "Fez sozinho" exige as três leituras certas e o pedido cumprido, sem ajuda nem colagem. O tamanho não reprova: texto próprio abaixo da faixa aparece como "Extensão ainda não demonstrada".
+
+**Piloto.** `qa/piloto.csv` é o modelo, sem dados. Copie para fora do repositório antes de preencher. Uma linha por momento, só com a primeira tentativa de cada tarefa inédita.
+
+- Indicador principal: `exitos / validas`, sempre ao lado de `validas / oferecidas`. Êxito é entender e responder sem ajuda e sem erro crítico.
+- "Ainda não sei" é decisão válida sem êxito. Assistida, pendente, sem resposta e falha técnica têm coluna própria e nunca viram êxito nem erro.
+- Secundários: palavra essencial em frase nova, escrita sem modelo depois de sete dias, fatos cumpridos, palavras dos textos com êxito e minutos por tarefa. Em `observacao`, separe tema cotidiano de técnico.
+- `medicao-N` segue a data real de cada medição da semana. Nos dias 30, 60 e 90, use a tarefa integrada. Nos dias 15, 45 e 75, use um texto inédito no lugar de uma prática equivalente.
+- `retencao` começa 30 dias depois do fim. `intervalo_dias` guarda o intervalo real.
+- Quem já começou deixa em branco o que não foi medido no início e anota "sem base".
+- Se a nota subir e a tarefa não melhorar em dois marcos, reveja o método antes de aumentar a dificuldade.

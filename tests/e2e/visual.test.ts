@@ -489,6 +489,20 @@ test('AC50 AC52 AC59 AC74 Evolução mostra marcos, par semanal, amostra e retes
   assert.equal((await calls('startOrResume'))[0].kind, 'followup')
 })
 
+test('P1 P4 Evolução separa leitura, escrita e extensão da tarefa, e erros identificados de ajustes exibidos', async () => {
+  for (const [w, h] of [[900, 620], [1280, 800]] as const) {
+    await show('reteste', w, h)
+    const rows = await page.locator('section', { has: page.getByRole('heading', { name: 'Ler e responder', exact: true }) }).last().locator('tbody tr').evaluateAll((all) => all.map((r) => [...r.children].map((c) => c.textContent)))
+    assert.equal(rows.length, 4)
+    assert.deepEqual(rows[0], ['Dia 30Leitura: 2 de 3 respostas certas. Escrita: faltou confirmar o lugar.', '2 de 3', '563 de 4 pontos', 'Ainda em práticaExtensão ainda não demonstrada: 24 de 30 palavras.'])
+    assert.deepEqual(rows[3], ['Reteste', '3 de 3', '815 de 5 pontos', 'Fez sozinho'])
+    await page.click('summary:has-text("Mais detalhes")')
+    await page.click('summary:has-text("Ajustes exibidos por 100 palavras")')
+    await noSideScroll(`evolucao-tarefa ${w}`)
+    await shot(`evolucao-tarefa-${w}x${h}`, true)
+  }
+})
+
 test('AC50 reteste nunca aparece como dia 120 e dois protocolos da mesma modalidade convivem', async () => {
   const errors: string[] = []
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()) })

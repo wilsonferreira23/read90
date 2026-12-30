@@ -99,3 +99,11 @@
 | 2026-12-30 | 2.9: medição da semana e Escada de Frases, só nos treinos 2 a 18 (docs/ESCADA.md) | Aprovado pelo proprietário para testar antes do resto do plano 3.0 |
 | 2026-12-30 | O ganho de escrita da 2.8 passa a constar como inconclusivo | 16 pares: diferença de 0,3 com erro de 2,5 |
 | 2026-12-30 | Meditações em português com voz feminina, do IFCE (CC BY-NC 3.0 BR), reduzidas a 5 minutos, no lugar das três em inglês da UCLA | Pedido do proprietário |
+| 2026-12-30 | O parecer anota todos os erros de inglês em `languageErrors`, com cobertura, na mesma chamada (`read90-prompts.5`). A tela segue com até dois conselhos. Trecho que não existe no texto é descartado e rebaixa a cobertura para parcial | A contagem dos conselhos caía só porque o texto crescia |
+| 2026-12-30 | Erros por 100 palavras = 100 × erros / palavras, só em textos livres próprios, da primeira tentativa, sem ajuda nem colagem e com anotação completa. Sem isso, "Dados insuficientes". Exercício dirigido e reteste ficam fora; estilo, pontuação e maiúscula não contam | Comparar textos equivalentes |
+| 2026-12-30 | A série antiga vira "Ajustes exibidos por 100 palavras" e não gera aviso de estagnação | Ela mede o limite de dois conselhos |
+| 2026-12-30 | Tarefa integrada "Ler e responder" (`integrada.1`) nos dias 30, 60 e 90 e no reteste, com forma paralela, em parcela própria | A prova só tinha textos de até 27 palavras |
+| 2026-12-30 | Autonomia integrada pede 3 de 3 leituras e pedido cumprido, sem ajuda nem colagem. Extensão conta só texto próprio (sem frase repetida nem trecho de sete palavras do texto lido) e não reprova | Compreensão, comunicação e tamanho são coisas diferentes |
+| 2026-12-30 | Problema técnico em uma leitura da tarefa troca a tarefa inteira pela paralela, uma vez; na escrita, a parte fica sem nota | As quatro partes dependem do mesmo texto |
+| 2026-12-30 | A ordem gravada na prova decide se há tarefa: prova iniciada antes termina como começou. O reteste só compara com um dia 90 da mesma versão | Preservar a jornada atual |
+| 2026-12-30 | `qa/piloto.csv` passa a ter uma linha por momento, com oferecidas, válidas, êxitos e exclusões em colunas (docs/METODO.md) | Instrumento do piloto sem dados reais |
