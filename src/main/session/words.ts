@@ -79,7 +79,9 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
     const saved = ordinal === null ? [] : st.all<{ wordId: string }>('SELECT wordId FROM vocab_saved WHERE programId=? ORDER BY at, rowid', programId).flatMap(x => vocab!.word(x.wordId) ?? [])
     const listed = ordinal === null ? [] : Array.from({ length: ordinal }, (_, i) => vocab!.words(i + 1)).flat().sort((a, b) => a.rank - b.rank)
     const early = listed.filter(w => w.early && !known.has(w.id)).sort((a, b) => a.day - b.day).slice(0, EARLY_PER_DAY)
-    const fresh = [...new Map([...saved, ...early, ...listed].map(w => [w.id, w])).values()].filter(w => !known.has(w.id) && !isCognate(w.id)).slice(0, newPerDay([...queue, ...again].filter(x => !isCognate(x.id)).length))
+    // Com a fila folgada, as antecipadas entram além das 12: dentro delas, tomavam o lugar das mais frequentes, e a leitura caía (docs/METODO.md).
+    const slots = newPerDay([...queue, ...again].filter(x => !isCognate(x.id)).length)
+    const fresh = [...new Map([...saved, ...early, ...listed].map(w => [w.id, w])).values()].filter(w => !known.has(w.id) && !isCognate(w.id)).slice(0, slots === 12 ? slots + early.length : slots)
     const due = queue.length + again.length
     const learn = [...again, ...fresh]
     for (let i = 0; i < learn.length; i += BATCH) {

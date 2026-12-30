@@ -30,7 +30,8 @@ test('o apoio diminui: tradução, depois fatos, depois só a situação; e o te
 })
 
 test('as 30 escadas do começo e as 13 medições continuam iguais às da 2.9', () => {
-  const hash = (x: unknown) => createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16)
+  // `evidence` veio depois da 2.9 e não muda o que a pessoa vê.
+  const hash = (x: unknown) => createHash('sha256').update(JSON.stringify(x, (k, v) => k === 'evidence' ? undefined : v)).digest('hex').slice(0, 16)
   assert.equal(hash(Array.from({ length: 18 }, (_, i) => on(i + 1))), '2fb8b494b4bd0be7')
   assert.equal(hash(Array.from({ length: 13 }, (_, i) => content.check!(i + 1, 1))), '0fcb8bc3af072fae')
 })

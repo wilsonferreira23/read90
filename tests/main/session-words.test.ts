@@ -144,9 +144,9 @@ function migrated(r: Rig, day: number, due: number, cognates = 0): Set<string> {
   return new Set(mine)
 }
 
-test('perfil migrado: no máximo três das palavras antecipadas por treino, dentro das 12, 6 ou 0 novas, sem tocar nos cartões que já existem', async t => {
+test('perfil migrado: três das palavras antecipadas por treino, além das 12 novas com a fila folgada e dentro das 6 ou 0, sem tocar nos cartões que já existem', async t => {
   const v = createVocab()
-  for (const cognates of [0, 21]) for (const [due, fresh] of [[40, 12], [41, 6], [80, 6], [81, 0]] as const) {
+  for (const cognates of [0, 21]) for (const [due, fresh] of [[40, 15], [41, 6], [80, 6], [81, 0]] as const) {
     const r = rig({ vocab: v }); t.after(() => r.dispose())
     reach(r, 50)
     const mine = migrated(r, 50, due, cognates), rows = () => all(r, 'SELECT wordId, dueAt, state, introducedAt FROM vocab_cards ORDER BY wordId')
@@ -163,7 +163,7 @@ test('perfil migrado: no máximo três das palavras antecipadas por treino, dent
     // Uma palavra não entra duas vezes: nova só com cartão ausente.
     assert.equal(ids.length, due + fresh, name)
     const log = JSON.parse(String(all(r, "SELECT detail FROM change_log WHERE type='words'")[0]!.detail)) as { due: number; slots: number; taken: number; presented: number; written: number; essentialLate: string[] }
-    assert.deepEqual([log.due, log.slots, log.taken, log.presented, log.written], [due, fresh, 12 - fresh, mine.size, 0], name)
+    assert.deepEqual([log.due, log.slots, log.taken, log.presented, log.written], [due, Math.min(12, fresh), Math.max(0, 12 - fresh), mine.size, 0], name)
     assert.ok(log.essentialLate.includes('v-hungry') && !log.essentialLate.some(id => mine.has(id)), name)
   }
 })
