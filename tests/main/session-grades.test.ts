@@ -72,8 +72,9 @@ test('AC24 contestação cria revisão, refaz só o cartão afetado e não muda 
   await day(r.app, r.clock, free(r))
   const list = pending(r).filter(a => count(r, 'SELECT guided n FROM presentations WHERE id=?', a.presentationId) === 0)
   for (const a of list) r.app.engine.applyVerdict(a.id, judge(r, a, true), 'ai', META)
-  // Só a primeira resposta da data move o cartão.
-  const a = list.find(x => count(r, `SELECT COUNT(*) n FROM review_events o JOIN review_events e ON e.skillId=o.skillId AND e.modality=o.modality AND e.current=1
+  // Só a primeira resposta da data move o cartão, e só a que conta para a habilidade tem evento.
+  const events = (x: Row) => count(r, 'SELECT COUNT(*) n FROM review_events WHERE presentationId=? AND current=1', x.presentationId)
+  const a = list.find(x => events(x) && count(r, `SELECT COUNT(*) n FROM review_events o JOIN review_events e ON e.skillId=o.skillId AND e.modality=o.modality AND e.current=1
     WHERE o.presentationId=? AND o.current=1 AND (e.originalAt, e.presentationId) < (o.originalAt, o.presentationId)`, x.presentationId) === 0)!
   const p = r.app.ctx.db.prepare('SELECT skillId, modality FROM presentations WHERE id=?').get(a.presentationId) as { skillId: string; modality: string }
   const others = () => all(r, 'SELECT * FROM cards WHERE NOT (skillId=? AND modality=?) ORDER BY skillId, modality', p.skillId, p.modality)
@@ -90,10 +91,17 @@ test('AC24 contestação cria revisão, refaz só o cartão afetado e não muda 
   assert.notEqual(card(), cardBefore)
   assert.deepEqual(others(), othersBefore)
   assert.equal(must(r.app.engine.getToday()).completed, 1)
-  assert.equal(count(r, 'SELECT COUNT(*) n FROM review_events WHERE presentationId=? AND current=1', a.presentationId), 1)
+  // É a mensagem do dia: aprovada com a forma, valia crédito; recusada, o crédito sai e não vira esquecimento.
+  assert.equal(count(r, "SELECT json_extract(content,'$.evidence')='optional' n FROM presentations WHERE id=?", a.presentationId), 1)
+  assert.equal(events(a), 0)
+  // A pergunta que mede a habilidade continua com um evento só, agora de erro.
+  const c = list.find(x => x !== a && events(x) && count(r, "SELECT json_extract(content,'$.evidence')='specific' n FROM presentations WHERE id=?", x.presentationId))!
+  must(r.app.engine.reviewGrade({ attemptId: c.id }))
+  r.app.engine.applyVerdict(c.id, judge(r, c, false), 'dispute', META)
+  assert.deepEqual(all(r, 'SELECT rating FROM review_events WHERE presentationId=? AND current=1', c.presentationId).map(x => x.rating), ['Again'])
   assert.equal((r.app.ctx.db.prepare('SELECT text FROM attempts WHERE id=?').get(a.id) as { text: string }).text, a.text)
   // Pareceres divergentes: fora do domínio e do agendador.
-  const b = list.find(x => x !== a)!
+  const b = list.find(x => x !== a && x !== c)!
   must(r.app.engine.reviewGrade({ attemptId: b.id }))
   r.app.engine.markInconclusive(b.id)
   r.app.engine.markInconclusive(b.id)
@@ -154,10 +162,14 @@ test('AC18 o erro volta depois de três itens e cinco minutos, em outra família
 
 test('exercício gerado pronto vence o local do mesmo alvo; sem ele o local entra na hora; o erro repetido vai como sinal', async t => {
   const r = open(t, { ai: true })
+  // Num treino sem a medição da semana, que toma parte do bloco de escrita.
+  Object.assign(r.app.ctx.content, { check: () => [] })
   await day(r.app, r.clock)
   tomorrow(r.clock)
   r.provider.practice = scenePractice()
-  const v = await day(r.app, r.clock, { answer: i => ({ text: i.modality === 'WRITE' && !i.options.length && i.attemptNo === 1 ? wrong(r.app, i) : right(r.app, i) }) })
+  // Só a questão que mede a habilidade vira sinal; errar texto livre não diz qual forma falhou.
+  const specific = (id: string) => count(r, "SELECT json_extract(content,'$.item.private.rubric')='directed' n FROM presentations WHERE id=?", id) === 1
+  const v = await day(r.app, r.clock, { answer: i => ({ text: i.modality === 'WRITE' && !i.options.length && i.attemptNo === 1 && specific(i.presentationId) ? wrong(r.app, i) : right(r.app, i) }) })
   assert.equal(v.screen.type, 'summary')
   const rows = all(r, 'SELECT p.origin, p.slot, p.seq, p.selectionReason FROM presentations p JOIN sessions s ON s.id=p.sessionId WHERE s.ordinal=2 ORDER BY seq')
   assert.equal(rows[0]!.origin, 'local', 'a primeira questão é sempre local')
@@ -281,7 +293,10 @@ test('clicar em nome próprio diz que é nome e não conta como ajuda', async t 
 })
 test('consulta de palavra conta como ajuda na questão e nas seguintes da mesma passagem', async t => {
   const r = open(t)
-  let v = await play(r.app, r.clock, begin(r.app), { until: x => x.screen.type === 'item' && x.screen.item.mode === 'answer' && !x.screen.item.assessment && count(r, "SELECT COUNT(*) n FROM presentations WHERE id=? AND json_extract(content,'$.passageGroup') IS NOT NULL", x.screen.item.presentationId) === 1 })
+  // A primeira do texto do dia 2 mede a habilidade, então a ajuda aparece também na agenda.
+  await day(r.app, r.clock)
+  tomorrow(r.clock)
+  let v = await play(r.app, r.clock, begin(r.app), { until: x => x.screen.type === 'item' && itemIn(r.app, x.screen.item.presentationId).id === 'd2-a1' })
   const p = itemOf(v)
   // O glossário é do conteúdo; aqui importa o registro da ajuda.
   r.app.ctx.content.gloss = w => `nota de ${w}`

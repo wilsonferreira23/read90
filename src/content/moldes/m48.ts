@@ -73,6 +73,12 @@ gap required / requiring / requires
 W {a} is optional, but {b} is required. == {a} é opcional, mas {b} é obrigatório.
 a+b: Lunch+a ticket=O almoço+um ingresso | A uniform+a badge=O uniforme+um crachá | A gift+an invitation=O presente+o convite | Wine+a reservation=O vinho+um horário marcado | The class+the test=O curso+o teste | A tie+a jacket=O uso de gravata+o de paletó
 gap optional / optionally / option
+R Hi, {n}. {a} is not required to {f}, but {b} is.
+a+b: Your phone number+your address=o telefone+o endereço | Your address+your company name=o endereço+o nome da empresa | Your company name+your phone number=o nome da empresa+o telefone
+f: open the account=abrir a conta | join the group=entrar no grupo | book a room=reservar uma sala
+n: Rita | Caio | Olga | Leo
+? a: O que {n} pode deixar em branco para {f}?
+? b: O que {n} precisa informar para {f}?
 #51
 R {n} ordered {a} and expected it on {t}. Instead, {he} received {b} two days later. The store promised {c}.
 n: Ingrid | Wagner | Mrs. Lobo=a senhora Lobo
@@ -498,6 +504,11 @@ gap on / to / in
 W We set up the {o} {t}. == Montamos {o} {t}.
 o+t: stage+yesterday=o palco+ontem | tent+in the garden=a barraca+no jardim | new office+last week=o escritório novo+na semana passada | baby bed+before lunch=o berço+antes do almoço | tables+near the pool=as mesas+perto da piscina | drums+in the garage=a bateria+na garagem | lights+on the balcony=as luzes+na varanda | computer+in ten minutes=o computador+em dez minutos
 gap up / on / in
+R Before the meeting, {n} turned off {a} and turned on {b}. {he} didn't touch {c}.
+a+b+c: the light+the fan+the heater=a luz+o ventilador+o aquecedor | the fan+the heater+the light=o ventilador+o aquecedor+a luz | the heater+the light+the fan=o aquecedor+a luz+o ventilador
+n: Clara | Hugo | Lara | Raul
+? a: O que {n} desligou?
+? b: O que {n} ligou?
 #68
 R If {n} had {a}, {he} would {b}. In real life, {he} {c}. {his} family would {d} if that changed.
 n: Eunice | Baltasar | Tim

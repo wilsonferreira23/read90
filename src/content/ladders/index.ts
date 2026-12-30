@@ -26,7 +26,8 @@ const has = (en: string, w: string) => new RegExp(`(?<![\\p{L}'])${w}(?:s|es|d|e
 const TARGET = 'Escrever em inglês o sentido completo da frase em português. Outra forma natural e correta também vale.'
 const translate = (o: { id: string; family: string; day: number; skillId: string; seconds: number; hints: string[]; micro: string }, x: Line): CatalogItem => make({
   ...o, modality: 'WRITE', kind: 'translate', role: 'write', context: 'escada de frases', instruction: 'Escreva em inglês.', stimulus: x.pt, locale: 'en-US', rubric: 'directed',
-  target: TARGET, examples: x.en.flatMap(variants), facts: [x.pt], exhaustive: false, explanation: '',
+  // Montar a frase é o objetivo, e outra forma também vale: não prova a forma do dia.
+  evidence: 'general', target: TARGET, examples: x.en.flatMap(variants), facts: [x.pt], exhaustive: false, explanation: '',
 })
 
 const ladders = blocksOf(l01).map(([head, ...rest]) => {
@@ -72,7 +73,7 @@ export function checkOf(n: number, day: number, skillId: string): CatalogItem[] 
   return [
     ...f.lines.map((x, i) => translate({ ...base, id: `med${n}-${i + 1}`, family: `medida.${n}.${i + 1}`, seconds: 60 + CHECK_WORDS[i]! * 4, micro: `medida.${i + 1}` }, x)),
     make({
-      ...base, id: `med${n}-6`, family: `medida.${n}.6`, modality: 'WRITE', kind: 'compose', role: 'write', seconds: 180, context: 'medição da semana', locale: 'en-US', rubric: 'writing', micro: 'medida.6',
+      ...base, id: `med${n}-6`, family: `medida.${n}.6`, modality: 'WRITE', kind: 'compose', role: 'write', seconds: 180, context: 'medição da semana', locale: 'en-US', rubric: 'writing', micro: 'medida.6', evidence: 'general',
       instruction: `Escreva em inglês sobre ${f.text.pt}: o que aconteceu, o que você achou e o que pretende fazer depois. Use uns três minutos e escreva o que conseguir.`,
       target: 'Contar um fato passado, dar uma opinião e dizer um plano, com clareza.', examples: f.text.en,
       facts: ['O que aconteceu', 'O que a pessoa achou', 'O que pretende fazer depois'], critical: false, exhaustive: false, explanation: '',

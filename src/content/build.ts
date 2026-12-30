@@ -1,5 +1,6 @@
-import type { CatalogItem, Item, ItemKind, ItemRole, Skill } from '../domain/types.ts'
+import type { CatalogItem, Evidence, Item, ItemKind, ItemRole, Skill } from '../domain/types.ts'
 import type { C, Day, Form, GenRead, GenWrite, Q, Slots, Text, Timed, W } from './authoring.ts'
+import { evidenceOf } from './evidence.ts'
 import { cap, hash, permute, sentences, shuffle, variants, words } from './util.ts'
 
 export type SkillSource = { day: number; id: string; practice?: { model: string; instructionPt: string; exampleEn: string; explanationPt: string } }
@@ -16,7 +17,7 @@ type Spec = {
   id: string; family: string; skillId: string; day: number; modality: Item['modality']; kind: ItemKind; role: ItemRole; seconds: number; context: string
   instruction: string; passage?: string | null; stimulus?: string | null; locale: Item['public']['responseLocale']; options?: string[]
   rubric: Item['private']['rubric']; target: string; examples: string[]; facts: string[]; critical?: boolean; exhaustive: boolean; hints: string[]; errors?: string[]
-  explanation: string; group?: string | null; model?: CatalogItem['model']; micro: string; source?: CatalogItem['source']
+  explanation: string; group?: string | null; model?: CatalogItem['model']; micro: string; source?: CatalogItem['source']; evidence?: Evidence
 }
 export function make(s: Spec): CatalogItem {
   return {
@@ -29,7 +30,7 @@ export function make(s: Spec): CatalogItem {
       },
     },
     role: s.role, seconds: s.seconds, microTarget: `${s.skillId}/${s.micro}`, model: s.model ?? null, explanationPt: s.explanation,
-    passageGroup: s.group ?? null, context: s.context, source: s.source ?? null,
+    passageGroup: s.group ?? null, context: s.context, source: s.source ?? null, evidence: s.evidence ?? evidenceOf(s.id, s.rubric, s.micro.split('.').at(-1)!),
   }
 }
 
@@ -155,26 +156,30 @@ function locate<G extends GenRead | GenWrite>(gens: G[], index: number): { g: G;
   for (const [gi, g] of gens.entries()) { const t = size(g.s) * each(g); if (index < t) return { g, gi, combo: Math.floor(index / each(g)), way: index % each(g) }; index -= t }
   throw new Error('combinação fora do intervalo')
 }
-/** Ordem de uso das variações: a próxima é sempre a que menos repete o que já saiu. */
-export function arrange(gens: (GenRead | GenWrite)[], key: string): (n: number) => number {
-  const total = combos(gens), pool = Math.min(total, 240), used = new Map<string, number>(), order: number[] = []
+/** Ordem de uso das variações: a próxima é sempre a que menos repete o que já saiu. As perguntas que medem a habilidade vêm antes; com `only`, só elas. */
+export function arrange(gens: (GenRead | GenWrite)[], key: string, measures?: (g: GenRead, gi: number, way: number) => boolean, only = false): (n: number) => number {
+  const general = (index: number) => { const { g, gi, way } = locate(gens, index); return !!measures && 'q' in g && !measures(g, gi, way) }
+  const own = only ? Array.from({ length: combos(gens) }, (_, i) => i).filter((i) => !general(i)) : null
+  const total = own?.length ?? combos(gens), pool = Math.min(total, 240), used = new Map<string, number>(), order: number[] = []
+  const drawn = (n: number) => { const i = permute(n, total, key); return own ? own[i]! : i }
   // Repetir uma frase inteira ou uma pergunta incomoda mais do que repetir uma palavra.
   const weights = Array.from({ length: pool }, (_, n) => {
-    const index = permute(n, total, key), { g, gi, combo, way } = locate(gens, index), { v, rows } = pick(g.s, combo)
+    const index = drawn(n), { g, gi, combo, way } = locate(gens, index), { v, rows } = pick(g.s, combo)
     const traits: [string, number][] = [[`${gi}`, 3], [`${gi}?${way}`, 40], ...rows.map((r, i): [string, number] => [`${gi}/${i}/${r}`, 1])]
     for (const t of sentences(fill('q' in g ? g.p : g.en, v, 0))) if (words(t).length > 2) traits.push([t, 20])
-    return { index, traits }
+    // Menos que uma frase repetida: sem outra pergunta nova da habilidade, entra uma geral.
+    return { index, traits, late: general(index) ? 10 : 0 }
   })
   // Só até a posição pedida: um treino usa poucas, e ordenar as 240 de cada dia anterior parava a tela por 1 s.
   const extend = () => {
     let best = 0, least = Infinity
-    for (const [i, c] of weights.entries()) { const score = c.traits.reduce((n, [t, w]) => n + w * (used.get(t) ?? 0), 0); if (score < least) { least = score; best = i } }
+    for (const [i, c] of weights.entries()) { const score = c.traits.reduce((n, [t, w]) => n + w * (used.get(t) ?? 0), c.late); if (score < least) { least = score; best = i } }
     const [next] = weights.splice(best, 1)
     order.push(next!.index)
     for (const [t] of next!.traits) used.set(t, (used.get(t) ?? 0) + 1)
   }
   return (n) => {
-    if (n % total >= pool) return permute(n, total, key)
+    if (n % total >= pool) return drawn(n)
     while (order.length <= n % total) extend()
     return order[n % total]!
   }

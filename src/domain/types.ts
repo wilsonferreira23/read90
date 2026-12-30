@@ -61,6 +61,8 @@ export type Score = { score: number | null; pass: boolean; targetObserved: boole
 
 // ---------- Catálogo ----------
 export type ItemRole = 'demo' | 'guided' | 'read' | 'write' | 'closed' | 'transfer' | 'review' | 'timed-read' | 'timed-write' | 'external'
+/** O que a resposta prova sobre a habilidade: sempre, nunca, só quando a forma opcional aparece, ou não dá para saber (não conta). */
+export type Evidence = 'specific' | 'general' | 'optional' | 'ambiguous'
 export type CatalogItem = {
   item: Item
   role: ItemRole
@@ -76,6 +78,7 @@ export type CatalogItem = {
   /** Contexto não técnico, técnico, etc. — para generalização. */
   context: string
   source: { label: string; url: string } | null
+  evidence?: Evidence
   /** Só na Escada de Frases. before: o português do degrau anterior, para mostrar o que cresceu. */
   ladder?: { rung: number; before: string | null; gloss: { en: string; pt: string }[] }
 }
@@ -115,6 +118,8 @@ export type ContentStore = {
   check?(n: number, day: number): CatalogItem[]
   /** Leitura curta e frase para manutenção, revisão etc. */
   review(skillId: string, modality: Modality, seed: string, n: number): CatalogItem | null
+  /** Classificação de um item gravado por versão anterior; undefined quando a pergunta não existe mais. */
+  evidenceOf?(c: CatalogItem): Evidence | undefined
   assessment(ordinal: number | 'followup', attempt?: number): AssessmentForm | null
   methodPairs(day: number, modality: Modality, seed: string): MethodPairTemplate[]
   /** Glossário contextual PT-BR para lookupWord; null se desconhecida. */

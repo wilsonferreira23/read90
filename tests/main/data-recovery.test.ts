@@ -56,7 +56,7 @@ test('banco 2.2 com progresso chega à 2.3 sem perder leitura, palavra, fila ou 
   old.close()
   assert.deepEqual(await openWithRecovery(at(dir)), { state: 'ok' })
   const db = openDb(dbPath)
-  assert.equal(schemaVersion(db), 7)
+  assert.equal(schemaVersion(db), SCHEMA_VERSION)
   assert.equal(JSON.stringify(read(db)), before)
   assert.deepEqual({ ...db.prepare("SELECT origin, easy, copy, rating FROM readings WHERE id='r2'").get() }, { origin: 'app', easy: 0, copy: null, rating: null })
   assert.equal((db.prepare('SELECT newsEnabled n FROM profiles').get() as { n: number }).n, 0)

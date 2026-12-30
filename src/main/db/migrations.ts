@@ -239,4 +239,10 @@ UPDATE profiles SET newsTopics = json_insert(newsTopics, '$[#]', 'brazil', '$[#]
 -- A NASA saiu das fontes: o que não foi lido dela sai junto.
 DELETE FROM library_texts WHERE sourceId='nasa' AND id NOT IN (SELECT textId FROM readings);`,
   },
+  {
+    version: 8,
+    name: 'evidencia-da-habilidade',
+    // 0 = a resposta não prova nada sobre a habilidade do dia. O histórico é reclassificado ao abrir, por grades.reclassify.
+    sql: 'ALTER TABLE evidence ADD COLUMN aboutSkill INTEGER NOT NULL DEFAULT 1;',
+  },
 ]

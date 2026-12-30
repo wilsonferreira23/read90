@@ -19,7 +19,7 @@ type Row = {
   familyId: string; difficulty: number; usage: string; guided: number; assistance: Assistance; state: string; readingMs: number | null; reopened: number; ms: number; presentedAt: string
   examStatus: string | null
   attemptId: string | null; text: string | null; attemptKind: string | null; pasted: number; assistanceAtSubmit: Assistance; spentMs: number; submittedAt: string | null
-  gradeStatus: Grade['status'] | null; score: number | null; pass: number | null; result: string | null; source: string | null
+  gradeStatus: Grade['status'] | null; score: number | null; pass: number | null; result: string | null; source: string | null; aboutSkill: number | null
 }
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length
 const round1 = (x: number) => Math.round(x * 10) / 10
@@ -57,12 +57,12 @@ const FORMAT_MIN = 20
 /**
  * Acerto sem ajuda na primeira volta a uma habilidade, sete dias civis ou mais depois do último treino dela, por formato desse treino.
  * O formato é o do exercício treinado, não o da revisão. Cada formato respondido naquele dia recebe um caso; por isso a mesma revisão pode contar em mais de um.
- * Se houve contato antes dos sete dias, não há caso: o acerto poderia vir desse contato. Comparação A/B e exemplo guiado contam só como contato; prova não entra.
+ * Se houve contato antes dos sete dias, não há caso: o acerto poderia vir desse contato. Comparação A/B, exemplo guiado e pergunta que não mede a habilidade contam só como contato; prova não entra.
  * Limite: formatos usados no mesmo dia dividem o resultado, e a dificuldade e a habilidade variam entre eles. Descreve, não indica causa.
  */
 export function laterByFormat(db: Ctx['db'], programId: string, timezone: string): ProgressView['formats'] {
   const rows = db.prepare(`SELECT p.skillId||'|'||p.modality target, json_extract(p.content,'$.item.kind') kind, p.presentedAt at,
-      CASE WHEN p.guided=1 OR e.guided=1 OR p.assignmentId IS NOT NULL OR e.outcome='invalid' THEN NULL ELSE e.outcome END outcome
+      CASE WHEN p.guided=1 OR e.guided=1 OR p.assignmentId IS NOT NULL OR e.outcome='invalid' OR e.aboutSkill=0 THEN NULL ELSE e.outcome END outcome
     FROM presentations p JOIN sessions s ON s.id=p.sessionId LEFT JOIN evidence e ON e.presentationId=p.id AND e.current=1 AND e.firstTry=1
     WHERE s.programId=? AND p.usage='practice' ORDER BY p.presentedAt, p.seq`).all(programId) as { target: string; kind: ItemKind; at: string; outcome: Outcome | null }[]
   const later = new Map<ItemKind, { hit: number; n: number }>()
@@ -97,7 +97,7 @@ export function createProgress(
   const rowsOf = (programId: string) => st.all<Row>(
     `SELECT s.id sessionId, s.ordinal, s.kind, p.id presentationId, p.seq, p.content, p.slot, p.skillId, p.modality, p.familyId, p.difficulty, p.usage, p.guided, p.assistance, p.state,
        p.readingMs, p.reopened, p.activeMs ms, p.presentedAt, x.status examStatus, a.id attemptId, a.text, a.kind attemptKind, COALESCE(a.pasted,0) pasted,
-       COALESCE(a.assistanceAtSubmit,'H0') assistanceAtSubmit, COALESCE(a.spentMs,0) spentMs, a.submittedAt, g.status gradeStatus, g.score, g.pass, g.result, g.source
+       COALESCE(a.assistanceAtSubmit,'H0') assistanceAtSubmit, COALESCE(a.spentMs,0) spentMs, a.submittedAt, (SELECT e.aboutSkill FROM evidence e WHERE e.gradeId=g.id) aboutSkill, g.status gradeStatus, g.score, g.pass, g.result, g.source
      FROM presentations p JOIN sessions s ON s.id=p.sessionId LEFT JOIN assessments x ON x.sessionId=s.id
      LEFT JOIN attempts a ON a.presentationId=p.id AND a.attemptNo=1 LEFT JOIN grades g ON g.attemptId=a.id AND g.current=1
      WHERE s.programId=? ORDER BY p.presentedAt, s.startedAt, p.seq`, programId)
@@ -117,9 +117,9 @@ export function createProgress(
         return list.slice(0, list.findIndex(x => x.id === e.presentationId))
       }
       const at = new Map(exposures.map(x => [x.id, x.at]))
-      const transfer = judged.filter(e => { const b = before(e); return b.length > 0 && b.every(x => x.family !== e.familyId) })
+      const transfer = judged.filter(e => { const b = before(e); return e.aboutSkill && b.length > 0 && b.every(x => x.family !== e.familyId) })
       // Atraso real: nenhum contato com o alvo nos sete dias anteriores.
-      const retention = judged.filter(e => { const last = before(e).at(-1); return !!last && at.get(e.presentationId)! - last.at >= 7 * DAY })
+      const retention = judged.filter(e => { const last = before(e).at(-1); return !!e.aboutSkill && !!last && at.get(e.presentationId)! - last.at >= 7 * DAY })
       const wins = (xs: { outcome: Outcome }[]) => xs.filter(x => x.outcome === 'pass').length
       const rate = (label: string, hit: number, n: number, empty: string): Rate => ({ label, hit, n, note: n === 0 ? empty : n < 5 ? 'Amostra pequena' : null })
       return {
@@ -183,7 +183,7 @@ export function createProgress(
   function skills(programId: string, rows: Row[], held: Map<string, string>): ProgressView['skills'] {
     const label = new Map(ctx.content.skills.map(s => [s.id, s.label]))
     const example = new Map<string, string>()
-    for (const r of rows) if (r.usage === 'practice' && r.pass === 1 && r.gradeStatus === 'judged' && !r.guided && r.assistanceAtSubmit === 'H0' && !r.pasted && r.text) example.set(`${r.skillId}|${r.modality}`, short(r.text))
+    for (const r of rows) if (r.usage === 'practice' && r.aboutSkill && r.pass === 1 && r.gradeStatus === 'judged' && !r.guided && r.assistanceAtSubmit === 'H0' && !r.pasted && r.text) example.set(`${r.skillId}|${r.modality}`, short(r.text))
     // O estado do alvo já reflete a correção guardada; ele volta à lista quando ela puder aparecer.
     const hidden = new Set(held.values())
     const all = st.skillStatus(programId).filter(s => s.state !== 'unseen' && label.has(s.skillId) && !hidden.has(`${s.skillId}|${s.modality}`)).sort((a, b) => b.lastAt - a.lastAt)
@@ -247,7 +247,7 @@ export function createProgress(
   function yields(programId: string, rows: Row[], held: Map<string, string>): ProgressView['yields'] {
     const now = ctx.clock.now()
     const ordinal = new Map(rows.map(r => [r.presentationId, r.ordinal]))
-    const tries = st.firstTries(programId).filter(e => e.usage === 'practice' && !e.guided && e.outcome !== 'invalid' && !held.has(e.presentationId))
+    const tries = st.firstTries(programId).filter(e => e.usage === 'practice' && e.aboutSkill && !e.guided && e.outcome !== 'invalid' && !held.has(e.presentationId))
     return MODALITIES.map(modality => {
       const own = tries.filter(e => e.modality === modality)
       const entries: { skillId: string; week: number; at: number; family: string; outcome: Outcome }[] = []

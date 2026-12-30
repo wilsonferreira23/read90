@@ -432,7 +432,9 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
     if (late || missed && nextStep(p, attempts, g, picker.againFits(s, p)) !== 'retry') st.run("UPDATE presentations SET assistance='H4' WHERE id=?", p.id)
     if (last.attemptNo !== 1 || p.slot === 'rewrite') return
     const bypassed = !missed && JSON.parse(g.result).targetObserved === false
-    if ((missed || bypassed || last.assistanceAtSubmit !== 'H0') && !p.guided && s.status !== 'COMPLETED' && !s.state.repairs.some(r => r.skillId === p.skillId && r.modality === p.modality)) {
+    // Texto do dia que não passou não prova falha na forma, mas pede uma questão que a meça. A mensagem trata de outro assunto, e forma ausente num texto que passou não pede nada.
+    const kind = st.evidenceOf(p)
+    if ((kind === 'specific' && (missed || bypassed || last.assistanceAtSubmit !== 'H0') || kind === 'optional' && missed && p.slot !== 'message') && !p.guided && s.status !== 'COMPLETED' && !s.state.repairs.some(r => r.skillId === p.skillId && r.modality === p.modality)) {
       s.state.repairs.push({ skillId: p.skillId, modality: p.modality, familyId: p.familyId, seq: p.seq, activeMs: s.activeMs })
     }
     const f = s.state.fatigue
@@ -1006,6 +1008,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
   // ---------- Abertura ----------
   tx(ctx.db, () => {
     today.ensureProgram()
+    grades.reclassify()
     grades.reschedule()
     const s = openSession()
     if (s?.status === 'ACTIVE') {

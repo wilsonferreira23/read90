@@ -10,6 +10,7 @@ import test from 'node:test'
 import type { ElectronApplication, Page } from 'playwright'
 import { createVocab } from '../../src/content/vocab/index.ts'
 import { createApp } from '../../src/main/app.ts'
+import { SCHEMA_VERSION } from '../../src/main/db/open.ts'
 import { rig, stores } from '../fixtures/app.ts'
 import type { Rig } from '../fixtures/app.ts'
 import { fakeClock, seeded } from '../fixtures/clock.ts'
@@ -343,10 +344,10 @@ test('atualização: banco 2.2 com treino pausado abre na 2.3 sem mudar um dado,
   const press = byMouse(page)
   await page.locator('#start').waitFor()
   assert.match(await page.locator('#start').innerText(), new RegExp(`^Retomar dia ${paused.ordinal} `))
-  assert.equal(p.query<{ user_version: number }>('PRAGMA user_version')[0]!.user_version, 7)
+  assert.equal(p.query<{ user_version: number }>('PRAGMA user_version')[0]!.user_version, SCHEMA_VERSION)
   const now = readAll(path, old.cols)
-  // A 2.7.4 refaz a agenda de revisão uma vez, sem tocar em respostas nem notas.
-  const agenda = ['cards', 'review_events']
+  // A agenda de revisão (2.7.4) e o que cada resposta prova sobre a habilidade são refeitos uma vez, sem tocar em respostas nem notas.
+  const agenda = ['cards', 'review_events', 'diagnostic_observations', 'diagnostic_probes', 'meta']
   for (const table of Object.keys(old.cols)) if (!agenda.includes(table)) assert.equal(now.rows[table] === old.rows[table], true, `${table} mudou na atualização`)
   assert.deepEqual(p.query("SELECT count(*) n FROM cards WHERE schedulerVersion NOT LIKE '%first-of-day'"), [{ n: 0 }])
   assert.deepEqual(p.query('PRAGMA integrity_check'), [{ integrity_check: 'ok' }])

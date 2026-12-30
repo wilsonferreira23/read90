@@ -13,6 +13,6 @@ export function seenBefore(r: Rig, cat: CatalogItem, at: number, o: { outcome?: 
   put('presentations', { ...p, id: `p${k}`, sessionId: o.sessionId ?? p.sessionId!, seq: 1000 + n, itemId: item.id, content: JSON.stringify(cat), contentHash: createHash('sha256').update(JSON.stringify(item.public)).digest('hex'), slot: 'review', skillId: item.skillId, modality: item.modality, familyId: item.familyId, assignmentId: null, presentedAt: when })
   put('attempts', { ...a, id: `a${k}`, presentationId: `p${k}`, submissionId: `s${k}`, submittedAt: when })
   put('grades', { ...g, id: `g${k}`, attemptId: `a${k}` })
-  put('evidence', { ...e, id: `e${k}`, gradeId: `g${k}`, presentationId: `p${k}`, skillId: item.skillId, modality: item.modality, familyId: item.familyId, outcome: o.outcome ?? 'pass', guided: 0, occurredAt: when })
+  put('evidence', { ...e, id: `e${k}`, gradeId: `g${k}`, presentationId: `p${k}`, skillId: item.skillId, modality: item.modality, familyId: item.familyId, outcome: o.outcome ?? 'pass', guided: 0, aboutSkill: 1, occurredAt: when })
   db.prepare("INSERT OR REPLACE INTO cards(programId,skillId,modality,state,dueAt,schedulerVersion) SELECT programId,?,?,state,?,schedulerVersion FROM cards LIMIT 1").run(item.skillId, item.modality, when)
 }

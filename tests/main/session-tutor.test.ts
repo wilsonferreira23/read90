@@ -59,10 +59,10 @@ test('prioridade do professor só desempata: decide entre reparos iguais e não 
 })
 
 // ---------- Corte semanal ----------
-type Try = { skillId: string; modality: Modality; familyId: string; outcome: string; guided: number; usage: string; ordinal: number | null; at: string }
+type Try = { skillId: string; modality: Modality; familyId: string; outcome: string; aboutSkill: number; guided: number; usage: string; ordinal: number | null; at: string }
 /** Coorte da semana `w`: n alvos com falha e, oito dias depois, `passed` recuperados entre `seen` retestados. */
 const cohort = (w: number, passed: number, n = 10, seen = n, modality: Modality = 'WRITE'): Try[] => Array.from({ length: n }, (_, i): Try[] => {
-  const base = { skillId: `s${w}-${i}`, modality, guided: 0, usage: 'practice', ordinal: w * 7 + 1 }, at = (d: number) => new Date(Date.UTC(2026, 0, 1 + w * 7 + d)).toISOString()
+  const base = { skillId: `s${w}-${i}`, modality, aboutSkill: 1, guided: 0, usage: 'practice', ordinal: w * 7 + 1 }, at = (d: number) => new Date(Date.UTC(2026, 0, 1 + w * 7 + d)).toISOString()
   return [{ ...base, familyId: 'a', outcome: 'miss', at: at(0) }, ...(i < seen ? [{ ...base, familyId: 'b', outcome: i < passed ? 'pass' : 'miss', at: at(8) }] : [])]
 }).flat()
 const cut = (tries: Try[], date = '2026-12-01') => noveltyCut({ now: () => Date.parse(date), firstTries: () => tries.toSorted((a, b) => a.at < b.at ? -1 : 1) } as unknown as Store, 'p')

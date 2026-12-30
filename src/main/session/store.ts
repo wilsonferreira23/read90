@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto'
 import type { SQLInputValue, StatementSync } from 'node:sqlite'
 import type { ErrorCode, PlanBlock, SessionStatus, SummaryView } from '../../shared/api.ts'
-import type { Assistance, AssessmentItem, CatalogItem, Item, ItemKind, Modality, Outcome, Track, Verdict } from '../../domain/types.ts'
+import type { Assistance, AssessmentItem, CatalogItem, Evidence, Item, ItemKind, Modality, Outcome, Track, Verdict } from '../../domain/types.ts'
 import { localDate } from '../../domain/calendar.ts'
 import { mastery, type MasteryEvidence } from '../../domain/mastery.ts'
 import { contradictions, LEGACY_RUBRIC, omissions } from '../../domain/grading.ts'
@@ -176,10 +176,16 @@ export function createStore(ctx: Ctx) {
   const log = (sessionId: string | null, type: string, reason: string, detail: unknown = {}) =>
     insert('change_log', { id: ctx.newId(), sessionId, type, reason, detail: JSON.stringify(detail), createdAt: iso(now()) })
 
-  type EvidenceRow = { presentationId: string; skillId: string; modality: Modality; familyId: string; outcome: Outcome; guided: number; targetObserved: number | null; selectionOnly: number; revision: number; at: string; difficulty: number; slot: string; usage: string; ordinal: number | null }
+  /** O que a resposta desta apresentação prova. Prova e exercício feito pela IA não passaram pela classificação: a pergunta de leitura deles é ambígua. */
+  function evidenceOf(p: Presentation): Evidence {
+    const cat = JSON.parse(p.content) as CatalogItem, { rubric } = cat.item.private
+    return cat.evidence ?? ctx.content.evidenceOf?.(cat) ?? (rubric === 'directed' ? 'specific' : rubric === 'writing' ? 'optional' : 'ambiguous')
+  }
+
+  type EvidenceRow = { presentationId: string; skillId: string; modality: Modality; familyId: string; outcome: Outcome; guided: number; targetObserved: number | null; selectionOnly: number; revision: number; at: string; difficulty: number; slot: string; usage: string; ordinal: number | null; aboutSkill: number }
   /** Primeiras tentativas vigentes, em ordem de resposta. */
   const readFirstTries = (programId: string) => all<EvidenceRow>(
-    `SELECT e.presentationId, e.skillId, e.modality, e.familyId, e.outcome, e.guided, e.targetObserved, e.selectionOnly, e.revision, e.occurredAt at, p.difficulty, p.slot, p.usage, s.ordinal
+    `SELECT e.presentationId, e.skillId, e.modality, e.familyId, e.outcome, e.guided, e.targetObserved, e.selectionOnly, e.revision, e.occurredAt at, p.difficulty, p.slot, p.usage, s.ordinal, e.aboutSkill
      FROM evidence e JOIN presentations p ON p.id=e.presentationId JOIN sessions s ON s.id=p.sessionId WHERE e.programId=? AND e.current=1 AND e.firstTry=1 ORDER BY e.occurredAt, e.presentationId`, programId)
   // Toda mudança em evidence insere uma linha com ID novo; o último ID diz se a leitura anterior ainda vale, mesmo após rollback.
   let tries: { key: string; rows: EvidenceRow[] } | null = null
@@ -193,6 +199,7 @@ export function createStore(ctx: Ctx) {
   function skillStatus(programId: string): (SkillStatus & { firstMissAt: number | null; lastAt: number; families: string[]; last: Outcome })[] {
     const groups = new Map<string, EvidenceRow[]>()
     for (const e of firstTries(programId)) {
+      if (!e.aboutSkill) continue
       const key = `${e.skillId}|${e.modality}`
       const list = groups.get(key)
       if (list) list.push(e)
@@ -248,6 +255,6 @@ export function createStore(ctx: Ctx) {
 
   return {
     ctx, db, get, all, run, insert, now, session, openSession, save, program, profile, presentation, attempts, grade, activeOn, today, lastCompletion, completed, log,
-    firstTries, skillStatus, difficulty, costs,
+    evidenceOf, firstTries, skillStatus, difficulty, costs,
   }
 }

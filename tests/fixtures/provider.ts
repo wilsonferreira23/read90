@@ -56,7 +56,7 @@ export function scenePractice(): (req: PracticeRequest) => Item[] {
         stimulus: read ? null : `${quem} deixou ${oque}: não está em outro lugar, está em ${onde}.`, responseLocale: read ? 'pt-BR' : 'en-US', options: [],
       },
       private: {
-        rubric: read ? 'facts' : 'writing', target: 'Cumprir o pedido.', examples: [read ? `Perto de: ${onde}.` : `The ${who} left the ${what} in the ${where}.`], facts: [{ id: 'f1', meaningPt: 'O lugar do objeto', critical: true }],
+        rubric: read ? 'facts' : s.kind === 'compose' ? 'writing' : 'directed', target: 'Cumprir o pedido.', examples: [read ? `Perto de: ${onde}.` : `The ${who} left the ${what} in the ${where}.`], facts: [{ id: 'f1', meaningPt: 'O lugar do objeto', critical: true }],
         exhaustive: false, hints: ['Procure a informação principal.'], criticalErrors: [],
       },
     }

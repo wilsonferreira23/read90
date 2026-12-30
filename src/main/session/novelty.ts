@@ -8,7 +8,7 @@ const CUT = 2
 /** Vagas de alvo novo a retirar nesta semana: 2 com o sinal; cada coorte seguinte sem ele devolve uma. */
 export function noveltyCut(st: Store, programId: string): number {
   const now = st.now()
-  const tries = st.firstTries(programId).filter(e => e.usage === 'practice' && !e.guided && e.outcome !== 'invalid')
+  const tries = st.firstTries(programId).filter(e => e.usage === 'practice' && e.aboutSkill && !e.guided && e.outcome !== 'invalid')
   return Math.max(...(['READ', 'WRITE'] as Modality[]).map(modality => {
     const own = tries.filter(e => e.modality === modality)
     const weeks = Map.groupBy(own.filter(e => e.ordinal !== null && (e.outcome === 'miss' || e.outcome === 'assisted')), e => Math.floor((e.ordinal! - 1) / 7))

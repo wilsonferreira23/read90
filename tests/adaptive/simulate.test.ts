@@ -33,7 +33,7 @@ test('AC34 sem dia 91 em datas seguintes e relatório acessível', () => clean(N
 test('AC21 nenhum texto ou família reservada na prática, nem gabarito na tela', () => clean(NAMES, 'reserva das provas', 'vazamento em tela'))
 test('AC61 partida a frio: sem sorteio nos sete primeiros treinos nem sinal com menos de quatro evidências', () => clean(NAMES, 'partida a frio'))
 test('AC33 progresso refeito do zero igual ao gravado', () => clean(NAMES, 'progresso recalculável'))
-test('AC33 nenhum domínio artificial', () => clean(NAMES, 'sem domínio artificial'))
+test('AC33 nenhum domínio artificial, e só a resposta que depende da habilidade conta para ela', () => clean(NAMES, 'sem domínio artificial', 'evidência da habilidade'))
 test('AC10 AC43 faltas, quedas e manutenção mantêm ordinal, questão, rascunho e data', () => {
   clean(['interrupcoes'], 'retomada', 'manutenção')
   const { counts } = report('interrupcoes')
@@ -71,6 +71,7 @@ test('AC33 o exame acusa um banco adulterado', async t => {
   for (const [name, sql] of [
     ['teto por data', 'UPDATE activity_segments SET activeMs=activeMs+6600000 WHERE rowid=(SELECT min(rowid) FROM activity_segments)'],
     ['progresso recalculável', "UPDATE cards SET dueAt='2030-01-01T00:00:00.000Z' WHERE rowid=(SELECT min(rowid) FROM cards)"],
+    ['evidência da habilidade', "UPDATE evidence SET aboutSkill=1-aboutSkill WHERE rowid=(SELECT max(rowid) FROM evidence WHERE outcome='pass' AND current=1 AND firstTry=1)"],
     ['sem domínio artificial', "UPDATE evidence SET outcome='pass' WHERE rowid=(SELECT min(rowid) FROM evidence WHERE outcome<>'pass' AND current=1 AND firstTry=1)"],
     ['reserva das provas', "UPDATE presentations SET content=json_set(content,'$.item.public.passageEn','The school desk opens at nine.') WHERE rowid=(SELECT max(rowid) FROM presentations WHERE usage='practice')"],
     ['provas', "UPDATE presentations SET slot='focus', usage='practice' WHERE rowid=(SELECT min(rowid) FROM presentations WHERE slot='core')"],
