@@ -274,7 +274,8 @@ test('intensivo sem palavras volta a 95 min de prática; palavras que acabam ced
 })
 
 test('dia de prova longo: palavras depois da prova, até o teto de 110 min, e o dia conclui', async t => {
-  for (const [ordinal, seconds] of [[7, 60], [30, 60], [30, 300], [90, 60], [90, 240]] as const) {
+  // 100 min de prova no dia 30: 24 questões de 250 s, com a tarefa integrada. Acima do teto, tests/main/session-task.test.ts.
+  for (const [ordinal, seconds] of [[7, 60], [30, 60], [30, 250], [90, 60], [90, 240]] as const) {
     const r = open(t)
     reach(r, ordinal)
     await day(r.app, r.clock, { seconds: () => seconds, until: x => x.screen.type === 'words' })
