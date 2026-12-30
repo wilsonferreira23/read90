@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { gradeInput, EVALUATOR } from '../../src/ai/prompts.ts'
-import { checkItem, checkVerdict, fingerprint, undecided } from '../../src/ai/validate.ts'
+import { checkItem, checkVerdict, fingerprint, undecided, VERDICT_SCHEMA } from '../../src/ai/validate.ts'
 import { gradeVerdict } from '../../src/domain/grading.ts'
 import type { Item, Verdict } from '../../src/domain/types.ts'
 import example from '../../exemplos/parecer-dia17.json' with { type: 'json' }
@@ -130,4 +130,36 @@ test('detalhe de formato não custa a correção: níveis sobrando, citação va
   assert.deepEqual(['', ' ', 'não sei o resto', "I'm a new", 'nao sei o resto '].map(quote), [null, null, 'nao sei o resto', 'I´m a new', 'nao sei o resto'])
   assert.equal(gradeVerdict(req.item, read({})).pass, false)
   refuse(req, { ...base, issues: [{ code: 'MISSING', quote: 'roommate', advicePt: 'x' }] }, true)
+})
+
+// ---------- P4: todos os erros, à parte dos dois conselhos ----------
+type Annotation = NonNullable<Verdict['languageErrors']>
+const mark = (quote: string, occurrence = 1, category: Annotation['items'][number]['category'] = 'verb') => ({ category, quote, occurrence })
+
+test('P4 parecer antigo sem anotação continua válido, e o parecer novo é pedido com ela', () => {
+  const req = request('Yesterday I go to the office.')
+  const old = checkVerdict(verdict(req), req)
+  assert.ok(old.ok)
+  assert.equal(old.value.languageErrors, undefined)
+  assert.ok((VERDICT_SCHEMA as unknown as { required: string[] }).required.includes('languageErrors'), 'a CLI exige o campo')
+  assert.match(EVALUATOR, /languageErrors/)
+})
+
+test('P4 a anotação guarda todos os erros, mesmo com dois conselhos, e funde só a marcação repetida', () => {
+  const text = 'Yesterday I go to the office and he go to a informations desk because she go too.'
+  const req = request(text)
+  const read = (a: object) => { const c = checkVerdict(verdict(req, { languageErrors: a as Annotation }), req); assert.ok(c.ok, c.ok ? '' : c.reason); return c.value.languageErrors! }
+  const five = [mark('go'), mark('go', 2), mark('go', 3), mark('a informations', 1, 'article'), mark('informations', 1, 'noun')]
+  assert.deepEqual(read({ coverage: 'complete', items: [...five, mark('GO'), mark('go', 2)] }), { coverage: 'complete', items: five })
+  refuse(req, { issues: five.slice(0, 3).map(m => ({ code: 'X', quote: m.quote, advicePt: 'x' })) }, false)
+})
+
+test('P4 marcação que não existe na resposta não derruba a correção, mas tira a anotação da taxa', () => {
+  const free = item({ kind: 'compose', private: { rubric: 'writing' } }), req = request('I goed home.', free)
+  const read = (a: object, over: Partial<Verdict> = {}) => { const c = checkVerdict(verdict(req, { ...over, languageErrors: a as Annotation }), req); assert.ok(c.ok, c.ok ? '' : c.reason); return c.value.languageErrors! }
+  assert.deepEqual(read({ coverage: 'complete', items: [mark('goed'), mark('went')] }), { coverage: 'partial', items: [mark('goed')] })
+  assert.deepEqual(read({ coverage: 'complete', items: [mark('goed', 2)] }), { coverage: 'partial', items: [] })
+  assert.equal(read({ coverage: 'complete', items: [] }, { levels: { task: 4, clarity: 3, grammar: 2, vocabulary: 3, register: 3 } }).coverage, 'partial', 'gramática fraca sem erro marcado é anotação incompleta, não zero')
+  assert.equal(read({ coverage: 'complete', items: [] }).coverage, 'complete')
+  refuse(req, { languageErrors: { coverage: 'complete', items: [{ category: 'verb', quote: 'goed' }] } }, false)
 })

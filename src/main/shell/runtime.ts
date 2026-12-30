@@ -160,7 +160,7 @@ export async function startRuntime(options: RuntimeOptions) {
     const evidence = format === 'learning' ? [] : view.days.map(d => progress.getEvidence(d.sessionId)).filter(e => e !== null)
     const { name, timezone } = settings!.get(), readings = format === 'learning' ? [] : app!.engine.readingHistory()
     const content = format === 'html' ? reportHtml(view, evidence, readings, name, now, timezone)
-      : format === 'csv' ? resultsCsv(evidence, view.vocabulary, readings) : learningCsv(view, now, decisionNumbers)
+      : format === 'csv' ? resultsCsv(evidence, view, readings) : learningCsv(view, now, decisionNumbers)
     const path = await host.saveFile({
       title: file.title, defaultName: `${file.name}.${file.extension}`, extension: file.extension,
       message: format === 'learning' ? 'Contém apenas contagens e tempos.' : 'O arquivo contém suas respostas em texto claro.',

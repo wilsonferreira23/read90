@@ -153,8 +153,8 @@ test('Evolução do aluno do dia 17: “Sua semana” bate com o banco', { timeo
   })
   const { page } = await open(t, p.env(plant(p, r)))
 
-  const rows = p.query<{ slot: string; ordinal: number; content: string; readingMs: number | null; reopened: number; assistance: string; pasted: number; guided: number; text: string; status: string; source: string; pass: number; result: string }>(
-    `SELECT p.slot, s.ordinal, p.content, p.readingMs, p.reopened, a.assistanceAtSubmit assistance, a.pasted, p.guided, a.text, g.status, g.source, g.pass, g.result
+  const rows = p.query<{ slot: string; ordinal: number; content: string; readingMs: number | null; reopened: number; assistance: string; pasted: number; guided: number; text: string; status: string; source: string; pass: number; result: string; usage: string; kind: string }>(
+    `SELECT p.slot, s.ordinal, p.content, p.readingMs, p.reopened, a.assistanceAtSubmit assistance, a.pasted, p.guided, a.text, g.status, g.source, g.pass, g.result, p.usage, a.kind
      FROM presentations p JOIN sessions s ON s.id=p.sessionId LEFT JOIN attempts a ON a.presentationId=p.id AND a.attemptNo=1 LEFT JOIN grades g ON g.attemptId=a.id AND g.current=1
      WHERE s.kind='day' AND p.state<>'INVALID' ORDER BY p.presentedAt, p.seq`)
   const count = (s: string) => s.trim().split(/\s+/).length
@@ -167,12 +167,14 @@ test('Evolução do aluno do dia 17: “Sua semana” bate com o banco', { timeo
     }
     const speeds = [...texts.values()].sort((a, b) => a - b), mid = speeds.length / 2
     const long = own.filter(x => x.slot === 'long' && x.status === 'judged' && x.assistance === 'H0' && !x.pasted && !x.guided)
-    const drafts = own.filter(x => x.slot === 'message' && x.status === 'judged' && x.source !== 'local')
+    const drafts = own.filter(x => x.usage === 'practice' && x.slot !== 'check' && x.slot !== 'rewrite' && (JSON.parse(x.content) as { item: { private: { rubric: string } } }).item.private.rubric === 'writing'
+      && x.kind === 'answer' && x.status === 'judged' && x.assistance === 'H0' && !x.pasted && !x.guided)
+      .map(x => ({ words: count(x.text), noted: (JSON.parse(x.result) as { languageErrors?: { coverage: string; items: unknown[] } }).languageErrors })).filter(x => x.noted?.coverage === 'complete')
     const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0)
     return [
       speeds.length ? Math.round((speeds[Math.floor(mid - 0.5)]! + speeds[Math.floor(mid)]!) / 2) : null,
       long.length ? Math.round(100 * long.filter(x => x.pass).length / long.length) : null,
-      drafts.length ? Math.round(1000 * sum(drafts.map(x => (JSON.parse(x.result) as { issues: unknown[] }).issues.length)) / sum(drafts.map(x => count(x.text)))) / 10 : null,
+      drafts.length ? Math.round(1000 * sum(drafts.map(x => x.noted!.items.length)) / sum(drafts.map(x => x.words))) / 10 : null,
     ]
   })
 

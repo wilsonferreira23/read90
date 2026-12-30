@@ -7,7 +7,11 @@ import { NOW } from './data-helpers.ts'
 
 const rate = (hit: number, n: number) => ({ hit, n, label: 'Autonomia', note: null })
 const view: ProgressView = {
-  measures: [],
+  measures: [{ key: 'write', values: [10, null, 2], stalled: false }],
+  errors: [
+    { kind: 'free', weeks: [{ rate: 5, words: 120, annotated: 2, texts: 3 }, { rate: null, words: 0, annotated: 0, texts: 2 }], total: { rate: 5, words: 120, annotated: 2, texts: 5 }, done: { hit: 3, n: 4 }, omissions: 1, length: 60 },
+    { kind: 'check', weeks: [], total: { rate: null, words: 0, annotated: 0, texts: 0 }, done: { hit: 0, n: 0 }, omissions: 0, length: null },
+  ],
   completed: 12, calendarDays: 15, activeMinutes: 800, reducedSessions: 1, pending: { waiting: 2, disputed: 1, inconclusive: 0 },
   assessments: [{ ordinal: 1, date: '2026-03-01', modality: 'READ', score: null, scores: [100, null], judged: 1, total: 6, waiting: true }, { ordinal: 7, date: '2026-03-08', modality: 'READ', score: null, scores: [100, null], judged: 1, total: 6, waiting: false }],
   practice: [{ modality: 'WRITE', autonomy: rate(6, 10), h0: rate(6, 8), help: rate(2, 10), transfer: rate(1, 3), retention: rate(0, 0), independentUnits: 4 }],
@@ -32,6 +36,9 @@ test('AC42 HTML autocontido: texto escapado e fiel, denominadores, sem rede e se
   assert.doesNotMatch(html, /<script|<b>|href=|src=|url\(|@import/)
   assert.match(html, /6 de 10 \(60%\)/)
   assert.match(html, /<td>1 de 3<\/td>/)
+  assert.match(html, /<td>Mensagens do treino<\/td><td>5<\/td><td>120<\/td><td>2 de 5<\/td><td>3 de 4<\/td><td>1<\/td>/)
+  assert.match(html, /<td>Medições da semana<\/td><td>Dados insuficientes<\/td>/)
+  assert.match(html, /Ajustes exibidos por 100 palavras/)
   assert.match(html, /40 palavras apresentadas, 6 consolidadas/)
   assert.match(html, /<td>250<\/td><td>4 de 6<\/td>/)
   assert.match(html, /Treinos 6 a 12[^]*Você usou &#60;went&#62; bem\./)
@@ -42,14 +49,17 @@ test('AC42 HTML autocontido: texto escapado e fiel, denominadores, sem rede e se
 })
 
 test('AC42 CSV: BOM, aspas e proteção contra fórmula', () => {
-  const csv = resultsCsv(evidence, view.vocabulary, [])
+  const csv = resultsCsv(evidence, view, [])
   assert.equal(csv.charCodeAt(0), 0xfeff)
   assert.ok(csv.includes('"<script>alert(1)</script> & ""aspas"""'))
   assert.ok(csv.includes(`"'=HYPERLINK(""http://x"")"`))
   assert.ok(csv.includes('"a,b\nc"'))
   assert.ok(csv.includes('2,2026-03-02,Leitura,medição de leitura,Texto de 250 palavras,,,,,,,,,4,6\r\n'))
+  assert.ok(csv.includes(',,Escrita,erros identificados por 100 palavras,Mensagens do treino na semana 1: 120 palavras em textos avaliados integralmente,,,,5,,,,,2,3\r\n'))
+  assert.ok(csv.includes(',,Escrita,erros identificados por 100 palavras,Mensagens do treino na semana 2: 0 palavras em textos avaliados integralmente,,,Dados insuficientes,,,,,,0,2\r\n'))
+  assert.ok(csv.includes(',,Escrita,ajustes exibidos por 100 palavras,Mensagens do treino na semana 1,,,,10,'))
   assert.ok(csv.endsWith('palavras consolidadas de apresentadas,,,,,,,,,,6,40\r\n'))
-  for (const start of ['+1', '-1', '@x', '\t=1', '  =1']) assert.ok(resultsCsv([{ ...evidence[0]!, entries: [entry(start)] }], view.vocabulary, []).includes(`'${start}`), start)
+  for (const start of ['+1', '-1', '@x', '\t=1', '  =1']) assert.ok(resultsCsv([{ ...evidence[0]!, entries: [entry(start)] }], view, []).includes(`'${start}`), start)
 })
 
 test('AC42 relatório de aprendizagem usa as colunas de qa/comparacoes.csv e deixa vazio o que falta', () => {

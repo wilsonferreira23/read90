@@ -63,6 +63,7 @@ const practice = (modality: 'READ' | 'WRITE', a: number[]): ProgressView['practi
 })
 const emptyProgress: ProgressView = {
   measures: (['read', 'accuracy', 'write'] as const).map((key) => ({ key, values: [], stalled: false })),
+  errors: (['free', 'check', 'exam'] as const).map((kind) => ({ kind, weeks: [], total: { rate: null, words: 0, annotated: 0, texts: 0 }, done: { hit: 0, n: 0 }, omissions: 0, length: null })),
   completed: 0, calendarDays: 0, activeMinutes: 0, reducedSessions: 0, pending: { waiting: 0, disputed: 0, inconclusive: 0 }, assessments: [], checks: [],
   practice: [practice('READ', [0, 0, 0, 0, 0, 0, 0, 0, 0]), practice('WRITE', [0, 0, 0, 0, 0, 0, 0, 0, 0])], skills: [], cases: [], weekly: null,
   speed: [{ modality: 'READ', median: null, unit: 'palavras por minuto', n: 0, note: 'Aguardando três leituras válidas' }, { modality: 'WRITE', median: null, unit: 'segundos', n: 0, note: 'Aguardando três mensagens válidas' }],
@@ -78,7 +79,12 @@ const cases = (ordinal: number, v: [number | null, number | null, ProgressView['
   ['Mensagem cotidiana', 'Suporte de software', 'Documentação curta', 'Proposta ou artigo'].map((title, i) => ({ ordinal, caseId: `${ordinal}-${i}`, title, read: v[i]![0], write: v[i]![1], verdict: v[i]![2], criticalDetail: v[i]![3] }))
 const progress: ProgressView = {
   ...emptyProgress, measures: [
-    { key: 'read', values: [118, 126, 131], stalled: false }, { key: 'accuracy', values: [72, null, 81], stalled: false }, { key: 'write', values: [3.1, 3.4, 3.6], stalled: true },
+    { key: 'read', values: [118, 126, 131], stalled: false }, { key: 'accuracy', values: [72, null, 81], stalled: false }, { key: 'write', values: [3.1, 3.4, 3.6], stalled: false },
+  ],
+  errors: [
+    { kind: 'free', weeks: [{ rate: 14.3, words: 98, annotated: 5, texts: 6 }, { rate: 11.8, words: 187, annotated: 6, texts: 6 }, { rate: 10.5, words: 124, annotated: 4, texts: 6 }], total: { rate: 12, words: 409, annotated: 15, texts: 18 }, done: { hit: 9, n: 16 }, omissions: 4, length: 26 },
+    { kind: 'check', weeks: [{ rate: null, words: 0, annotated: 0, texts: 0 }, { rate: 12.5, words: 32, annotated: 1, texts: 1 }], total: { rate: 12.5, words: 32, annotated: 1, texts: 1 }, done: { hit: 1, n: 1 }, omissions: 0, length: 32 },
+    { kind: 'exam', weeks: [{ rate: null, words: 0, annotated: 0, texts: 3 }], total: { rate: null, words: 0, annotated: 0, texts: 3 }, done: { hit: 0, n: 2 }, omissions: 1, length: 14 },
   ],
   completed: 17, calendarDays: 20, activeMinutes: 1384, reducedSessions: 1, pending: { waiting: 2, disputed: 1, inconclusive: 0 },
   vocabulary: { introduced: 180, cognates: 37, consolidated: 41, due: 9, readingMinutes: 146, textsRead: 14, checks: [{ ordinal: 2, date: '2026-05-01', words: 248, result: { hit: 2, n: 6 } }] },

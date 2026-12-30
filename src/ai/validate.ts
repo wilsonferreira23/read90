@@ -10,7 +10,8 @@ const isVerdict = ajv.compile<Verdict>(verdictSchema)
 
 // A CLI valida com draft-07 e, na 2.1.78, ignora em silêncio um schema com outro $schema. Por isso o cabeçalho sai.
 const bare = ({ $schema: _s, $id: _i, ...rest }: Record<string, unknown>) => rest
-export const VERDICT_SCHEMA = bare(verdictSchema)
+// O contrato guardado aceita parecer antigo sem a anotação dos erros; o parecer novo é pedido com ela.
+export const VERDICT_SCHEMA = { ...bare(verdictSchema), required: [...verdictSchema.required, 'languageErrors'] }
 export const ITEMS_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['items'],
   properties: { items: { type: 'array', minItems: 1, maxItems: 3, items: bare(itemSchema) } },
@@ -52,6 +53,22 @@ function cited(text: string, quote: string | null): string | null | undefined {
   return at < 0 ? undefined : [...text.normalize('NFC')].slice(at, at + soft(q).length).join('')
 }
 
+/** Tira marcação repetida ou que não existe na resposta. Sobrou dúvida, a anotação deixa de ser completa: a taxa nunca trata falta de informação como zero erro. */
+function annotated(text: string, a: NonNullable<Verdict['languageErrors']>, grammar: number | undefined): Verdict['languageErrors'] {
+  const flat = (s: string) => soft(s.replace(/\s+/g, ' ').trim()).join('')
+  const seen = new Set<string>()
+  let lost = false
+  const items = a.items.filter((i) => {
+    const q = flat(i.quote)
+    const at = q && [...flat(text).matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'gu'))][i.occurrence - 1]?.index
+    if (typeof at !== 'number') { lost = true; return false }
+    const key = `${i.category} ${at} ${q.length}`
+    return !seen.has(key) && !!seen.add(key)
+  })
+  const doubt = lost || (!items.length && grammar !== undefined && grammar <= 2)
+  return { coverage: doubt && a.coverage === 'complete' ? 'partial' : a.coverage, items }
+}
+
 /** Contrato + invariantes que o schema não expressa. `contradictory` pede segunda análise; o resto é resposta malformada. */
 export function checkVerdict(raw: unknown, req: GradeRequest): VerdictCheck {
   const bad = (reason: string, contradictory = false): VerdictCheck => ({ ok: false, contradictory, reason })
@@ -63,6 +80,7 @@ export function checkVerdict(raw: unknown, req: GradeRequest): VerdictCheck {
   const value: Verdict = {
     ...raw, criticalError: raw.criticalError?.trim() || null, levels: item.private.rubric === 'writing' ? raw.levels : null,
     issues: raw.issues.map((i, n) => ({ ...i, quote: quotes[n]! })),
+    ...(raw.languageErrors ? { languageErrors: annotated(req.text, raw.languageErrors, item.private.rubric === 'writing' ? raw.levels?.grammar : undefined) } : {}),
   }
   try {
     gradeVerdict(item, value, req)

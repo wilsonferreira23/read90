@@ -141,6 +141,62 @@
         "additionalProperties": false
       }
     },
+    "languageErrors": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "type": "string",
+                "enum": [
+                  "verb",
+                  "noun",
+                  "article",
+                  "pronoun",
+                  "preposition",
+                  "word-order",
+                  "word-choice",
+                  "spelling",
+                  "missing-word",
+                  "extra-word",
+                  "other"
+                ]
+              },
+              "quote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "occurrence": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "category",
+              "quote",
+              "occurrence"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "coverage",
+        "items"
+      ],
+      "additionalProperties": false
+    },
     "feedbackPt": {
       "type": "string",
       "minLength": 1

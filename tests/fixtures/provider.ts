@@ -11,6 +11,7 @@ export function verdictFor({ item, attemptId, text }: Pick<GradeRequest, 'item' 
     factResults: item.private.facts.map(f => ({ id: f.id, result: pass ? 'met' as const : 'missing' as const })), criticalError: null,
     levels: item.private.rubric === 'writing' ? { task: n, clarity: n, grammar: n, vocabulary: n, register: n } : null,
     issues: pass ? [] : [{ code: 'TENSE_PAST', quote: text.trim().split(/\s+/)[0]!, advicePt: 'Confira o tempo do verbo.' }],
+    languageErrors: item.modality === 'READ' ? { coverage: 'unavailable', items: [] } : { coverage: 'complete', items: pass ? [] : [{ category: 'verb', quote: text.trim().split(/\s+/)[0]!, occurrence: 1 }] },
     feedbackPt: pass ? 'A ideia está clara.' : 'Falta uma parte do pedido.', suggestionEn: null,
   }
 }

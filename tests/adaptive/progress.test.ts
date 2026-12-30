@@ -13,7 +13,7 @@ const evidence = (id: string) => createProgress(w.ctx(), w.adaptive).getEvidence
 
 type Put = {
   content: CatalogItem | AssessmentItem; slot?: string; outcome?: Outcome; score?: number | null; status?: string; at?: number; ms?: number; guided?: boolean; text?: string; assistance?: Assistance
-  verdict?: Partial<Verdict>; readingMs?: number; reopened?: boolean; kind?: string; pasted?: boolean
+  verdict?: Partial<Verdict>; source?: string; readingMs?: number; reopened?: boolean; kind?: string; pasted?: boolean
 }
 let n = 0
 /** Mesmas colunas que o motor de sessão grava (docs/pedidos/3.md). */
@@ -27,7 +27,7 @@ function put(sessionId: string, o: Put): string {
   })
   w.insert('attempts', { id: 'a' + id, presentationId: id, attemptNo: 1, submissionId: id, text: o.text ?? 'minha resposta', kind: o.kind ?? 'answer', assistanceAtSubmit: o.assistance ?? (outcome === 'assisted' ? 'H1' : 'H0'), pasted: Number(!!o.pasted), spentMs: o.ms ?? 60_000, submittedAt: iso(at), payloadHash: 'h' })
   const verdict: Verdict = { version: '1', itemId: item.id, attemptId: 'a' + id, status: 'judged', targetObserved: outcome === 'pass', meaningPreserved: true, factResults: [], criticalError: null, levels: null, issues: [], feedbackPt: 'Parecer.', suggestionEn: 'SOLUCAO', ...o.verdict }
-  w.insert('grades', { id: 'g' + id, attemptId: 'a' + id, revision: 1, status, source: 'local', score, pass: score === null ? null : Number(outcome === 'pass'), rubricVersion: 'r', result: JSON.stringify(verdict), createdAt: iso(at) })
+  w.insert('grades', { id: 'g' + id, attemptId: 'a' + id, revision: 1, status, source: o.source ?? 'local', score, pass: score === null ? null : Number(outcome === 'pass'), rubricVersion: 'r', result: JSON.stringify(verdict), createdAt: iso(at) })
   w.insert('evidence', { id: 'e' + id, gradeId: 'g' + id, programId: 'prog', presentationId: id, skillId: item.skillId, modality: item.modality, familyId: item.familyId, outcome, firstTry: 1, independent: 1, guided: Number(!!o.guided), targetObserved: Number(outcome === 'pass'), valid: 1, revision: 1, occurredAt: iso(at) })
   return id
 }
@@ -278,4 +278,75 @@ test('formatos: a primeira volta 7 dias ou mais depois conta para os formatos do
   // Lacuna tem 19; a volta por "corrigir" conta para o formato treinado, não para o da revisão.
   go('k19', 0, 'cloze'); go('k19', 10, 'correct', { outcome: 'miss' })
   assert.deepEqual(view().formats, [{ label: 'Completar a frase', later: { hit: 12, n: 20 } }, { label: 'Passar para o inglês', later: { hit: 13, n: 20 } }])
+})
+
+// ---------- P4: erros identificados por 100 palavras ----------
+const free = (id: string): CatalogItem => { const c = catalogItem(id); return { ...c, item: { ...c.item, kind: 'compose', private: { ...c.item.private, rubric: 'writing' } } } }
+const english = (n: number) => 'word '.repeat(n).trim()
+const noted = (n: number, coverage: 'complete' | 'partial' | 'unavailable' = 'complete'): Partial<Verdict> => ({
+  languageErrors: { coverage, items: Array.from({ length: n }, (_, i) => ({ category: 'verb' as const, quote: 'word', occurrence: i + 1 })) },
+  issues: Array.from({ length: Math.min(n, 2) }, () => ({ code: 'VERB', quote: 'word', advicePt: 'Confira o verbo.' })),
+})
+const message = (s: string, id: string, n: number, errors: number, o: Partial<Put> = {}) => put(s, { content: free(id), slot: 'message', text: english(n), verdict: noted(errors), source: 'ai', ...o })
+const errorsOf = (kind = 'free') => view().errors.find(e => e.kind === kind)!
+
+test('P4 dez erros em cem palavras valem 10, qualquer que seja o tamanho do texto', () => {
+  for (const [day, words, errors] of [[2, 20, 2], [9, 50, 5], [16, 100, 10]] as const) { message(w.start(day), 't' + day, words, errors); w.finish(day) }
+  assert.deepEqual(errorsOf().weeks.map(x => x.rate), [10, 10, 10])
+  // A série antiga cai só porque a tela mostra no máximo dois conselhos: não pode concluir nada.
+  const old = view().measures.find(m => m.key === 'write')!
+  assert.deepEqual([old.values, old.stalled], [[10, 4, 2], false])
+})
+
+test('P4 a semana soma ocorrências e palavras, não a média das taxas', () => {
+  const s = w.start(2)
+  message(s, 'a', 20, 2); message(s, 'b', 100, 4)
+  assert.deepEqual(errorsOf().weeks, [{ rate: 5, words: 120, annotated: 2, texts: 2 }])
+})
+
+test('P4 só entra texto próprio, em inglês, sem ajuda e com anotação completa; o resto aparece na cobertura ou fica fora', () => {
+  const s = w.start(2)
+  message(s, 'ok', 50, 3)
+  // Elegíveis sem anotação completa: baixam a cobertura e nunca viram zero.
+  message(s, 'parcial', 40, 1, { verdict: noted(1, 'partial') })
+  message(s, 'antigo', 40, 0, { verdict: {} })
+  const late = message(s, 'pendente', 50, 2, { outcome: 'pending' })
+  message(s, 'falhou', 40, 0, { status: 'inconclusive', outcome: 'invalid', verdict: noted(0, 'unavailable') })
+  // Fora: vazio, "não sei", português, ajuda, colagem, guiada e reescrita.
+  message(s, 'vazio', 0, 0)
+  message(s, 'nao-sei', 0, 0, { kind: 'unknown', outcome: 'miss' })
+  message(s, 'portugues', 0, 0, { text: 'Eu não consegui chegar porque o ônibus atrasou muito' })
+  message(s, 'ajuda', 40, 0, { assistance: 'H1' }); message(s, 'colou', 40, 0, { pasted: true }); message(s, 'guiada', 40, 0, { guided: true })
+  message(s, 'reescrita', 40, 0, { kind: 'reconstruct' })
+  assert.deepEqual(errorsOf().total, { rate: 6, words: 50, annotated: 1, texts: 5 })
+  // A correção chega: entra uma vez, com o mesmo total de textos.
+  w.db.prepare("UPDATE grades SET status='judged', score=100, pass=1 WHERE attemptId=?").run('a' + late)
+  assert.deepEqual(errorsOf().total, { rate: 5, words: 100, annotated: 2, texts: 5 })
+  // Contestada, sai do cálculo até a nova decisão, que substitui a primeira.
+  w.db.prepare("UPDATE grades SET status='disputed' WHERE attemptId=?").run('a' + late)
+  assert.deepEqual(errorsOf().total, { rate: 6, words: 50, annotated: 1, texts: 5 })
+})
+
+test('P4 sem amostra não há taxa; mensagens, medições e provas não se misturam; exercício dirigido fica fora', () => {
+  assert.deepEqual(errorsOf().total, { rate: null, words: 0, annotated: 0, texts: 0 })
+  const s = w.start(2)
+  message(s, 'm', 100, 4)
+  put(s, { content: free('c'), slot: 'check', text: english(50), verdict: noted(5) })
+  put(s, { content: catalogItem('dirigido'), slot: 'write', text: english(10), verdict: noted(5) })
+  w.finish(2)
+  const x = assessment(7, 'open')
+  const e = exam('p', 'WRITE', 'core')
+  put(x, { content: { ...e, item: { ...e.item, private: { ...e.item.private, rubric: 'writing' } } }, slot: 'core', text: english(20), verdict: noted(4) })
+  assert.deepEqual(view().errors.map(k => [k.kind, k.total.rate]), [['free', 4], ['check', 10], ['exam', null]], 'prova em coleta não revela nada')
+  w.db.exec("UPDATE assessments SET status='collected'")
+  assert.equal(errorsOf('exam').total.rate, 20)
+})
+
+test('P4 tarefa completa, omissão crítica e extensão aparecem à parte da taxa', () => {
+  const s = w.start(2)
+  message(s, 'a', 20, 0); message(s, 'b', 40, 0)
+  message(s, 'c', 60, 0, { outcome: 'miss', verdict: { ...noted(0), factResults: [{ id: 'f1', result: 'missing' }] } })
+  message(s, 'd', 90, 0, { outcome: 'pending' })
+  const { done, omissions, length } = errorsOf()
+  assert.deepEqual([done, omissions, length], [{ hit: 2, n: 3 }, 1, 40])
 })

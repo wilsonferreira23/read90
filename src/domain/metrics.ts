@@ -81,7 +81,16 @@ export type WeeklyMeasure = {
   stalled: boolean
 }
 
-/** Leitura: mediana de palavras por minuto. Acerto: porcentagem. Escrita: ajustes apontados pelo corretor a cada 100 palavras (menos é melhor). */
+export type ErrorRate = { /** Uma casa decimal. null: nenhum texto anotado por inteiro. */ rate: number | null; /** Só dos textos anotados por inteiro. */ words: number; annotated: number; texts: number }
+
+/** 100 × soma dos erros ÷ soma das palavras. `errors` null: a anotação não veio completa, e o texto só conta na cobertura. */
+export function errorRate(texts: readonly { words: number; errors: number | null }[]): ErrorRate {
+  const full = texts.filter(t => t.errors !== null)
+  const words = full.reduce((n, t) => n + t.words, 0), errors = full.reduce((n, t) => n + t.errors!, 0)
+  return { rate: words ? Math.round(1000 * errors / words) / 10 : null, words, annotated: full.length, texts: texts.length }
+}
+
+/** Leitura: mediana de palavras por minuto. Acerto: porcentagem. Escrita: conselhos mostrados a cada 100 palavras; são no máximo dois por texto, então texto maior dá taxa menor e a série não conclui nada. */
 export function weeklyMeasures(o: {
   reads: readonly { ordinal: number; words: number; ms: number }[]
   answers: readonly { ordinal: number; pass: boolean }[]
@@ -90,18 +99,18 @@ export function weeklyMeasures(o: {
   const week = (x: { ordinal: number }) => Math.floor((x.ordinal - 1) / 7)
   const weeks = Math.max(0, ...[...o.reads, ...o.answers, ...o.drafts].map(x => week(x) + 1))
   const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0)
-  function measure<T extends { ordinal: number }>(key: WeeklyMeasure['key'], xs: readonly T[], of: (own: T[]) => number, decimals: number, better: 1 | -1, best: number): WeeklyMeasure {
+  function measure<T extends { ordinal: number }>(key: WeeklyMeasure['key'], xs: readonly T[], of: (own: T[]) => number, decimals: number, better: 1 | -1, best: number | null): WeeklyMeasure {
     const by = Map.groupBy(xs, week)
     // Arredonda antes de comparar: a frase concorda com o que a tela mostra.
     const values = Array.from({ length: weeks }, (_, i) => { const own = by.get(i); return own ? Math.round(of(own) * 10 ** decimals) / 10 ** decimals : null })
     const [a, b, c] = values.filter(v => v !== null).slice(-3)
     // No melhor valor possível não há o que melhorar, e a frase não aparece.
-    return { key, values, stalled: c !== undefined && c !== best && (b! - a!) * better <= 0 && (c - b!) * better <= 0 }
+    return { key, values, stalled: best !== null && c !== undefined && c !== best && (b! - a!) * better <= 0 && (c - b!) * better <= 0 }
   }
   return [
     measure('read', o.reads.filter(r => r.ms > 0 && r.words > 0), own => median(own.map(r => r.words / (r.ms / 60_000)))!, 0, 1, Infinity),
     measure('accuracy', o.answers, own => 100 * own.filter(a => a.pass).length / own.length, 0, 1, 100),
-    measure('write', o.drafts.filter(d => d.words > 0), own => 100 * sum(own.map(d => d.issues)) / sum(own.map(d => d.words)), 1, -1, 0),
+    measure('write', o.drafts.filter(d => d.words > 0), own => 100 * sum(own.map(d => d.issues)) / sum(own.map(d => d.words)), 1, -1, null),
   ]
 }
 

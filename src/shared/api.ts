@@ -1,6 +1,6 @@
 // Contrato IPC (PRD §13.3). Único arquivo que renderer, preload e main compartilham.
 // Nada aqui pode carregar gabarito, rubrica, fatos privados ou método experimental.
-import type { WeeklyMeasure } from '../domain/metrics.ts'
+import type { ErrorRate, WeeklyMeasure } from '../domain/metrics.ts'
 import type { Cafe } from '../content/games/cafe.ts'
 import type { Detective } from '../content/games/detective.ts'
 import type { Mission } from '../content/games/robot.ts'
@@ -231,6 +231,11 @@ export type Rate = Fraction & { label: string; note: string | null }
 export type ProgressView = {
   /** Por semana do programa (ordinal do treino): leitura, acerto e escrita, nesta ordem. */
   measures: WeeklyMeasure[]
+  /**
+   * Erros de inglês nos textos livres: primeira tentativa, sem ajuda nem colagem. Mensagens do treino, medições da semana e provas, nesta ordem. Exercício dirigido fica fora.
+   * Descreve; não decide nada no treino.
+   */
+  errors: { kind: 'free' | 'check' | 'exam'; /** Índice 0 é a semana dos treinos 1 a 7. */ weeks: ErrorRate[]; total: ErrorRate; /** Pedido cumprido, entre os textos corrigidos. */ done: Fraction; /** Textos corrigidos com fato crítico ausente. */ omissions: number; /** Mediana de palavras por texto corrigido. */ length: number | null }[]
   completed: number
   calendarDays: number
   activeMinutes: number

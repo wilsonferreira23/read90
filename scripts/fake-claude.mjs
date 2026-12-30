@@ -37,7 +37,7 @@ function verdict(input) {
     version: '1', itemId: input.itemId, attemptId: input.attemptId, status: 'judged', targetObserved: true, meaningPreserved: true,
     factResults: input.rubric.facts.map((f) => ({ id: f.id, result: 'met' })), criticalError: null,
     levels: input.rubric.type === 'writing' ? { task: 4, clarity: 4, grammar: 3, vocabulary: 3, register: 3 } : null,
-    issues: [], feedbackPt: 'A mensagem cumpre o pedido.', suggestionEn: null,
+    issues: [], languageErrors: { coverage: 'complete', items: [] }, feedbackPt: 'A mensagem cumpre o pedido.', suggestionEn: null,
   }
 }
 

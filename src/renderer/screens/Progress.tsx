@@ -39,7 +39,12 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
   const exportAs = async (format: 'html' | 'csv') => setPath((await exporter.run('exportReport', { format }))?.path ?? null)
   const waiting = p.pending.waiting + p.pending.disputed + p.pending.inconclusive
 
-  const stalled = p.measures.filter((w) => w.stalled).map((w) => MEASURE[w.key].short)
+  const weekly = (['read', 'accuracy'] as const).flatMap((key) => p.measures.filter((w) => w.key === key).map((w) => ({ ...w, key })))
+  const stalled = weekly.filter((w) => w.stalled).map((w) => MEASURE[w.key].short)
+  const errors = p.errors.find((e) => e.kind === 'free')?.weeks ?? []
+  // A cobertura é da mesma semana que o número mostrado; sem número, da última com texto.
+  const covered = errors.findLast((w) => w.rate !== null) ?? errors.findLast((w) => w.texts > 0)
+  const shown = p.measures.find((w) => w.key === 'write')?.values ?? []
   const [milestone, ...earlier] = [...new Set(p.cases.map((c) => c.ordinal))].sort((a, b) => b - a)
   const situations = (o: number) => (
     <Table key={o} head={[dayLabel(o), 'Leitura', 'Escrita', 'Resultado']} rows={p.cases.filter((c) => c.ordinal === o).map((c) => [
@@ -59,7 +64,13 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
       </Section>
 
       <Section title="Sua semana">
-        <div className="groups week">{p.measures.map((w) => <Measure key={w.key} kind={w.key} values={w.values} />)}</div>
+        <div className="groups week">
+          {weekly.map((w) => <Measure key={w.key} kind={w.key} values={w.values} />)}
+          <Measure kind="errors" values={errors.map((w) => w.rate)}>
+            {covered?.rate == null && <p className="note">Dados insuficientes</p>}
+            {covered && <p className="note">{covered.annotated} de {plural(covered.texts, 'texto avaliado', 'textos avaliados')} integralmente{covered.words > 0 && `, ${covered.words} palavras`}</p>}
+          </Measure>
+        </div>
         {stalled.length > 0 && <p>Sem melhora há duas semanas em {new Intl.ListFormat('pt-BR').format(stalled)}.</p>}
       </Section>
 
@@ -185,6 +196,20 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
             </Section>
           )}
 
+          <Section title="Erros na escrita">
+            <Table head={['Textos sem ajuda', 'Erros por 100 palavras', 'Avaliados integralmente', 'Pedido cumprido', 'Sem um fato essencial']} rows={p.errors.map((e) => [
+              <>{WRITING[e.kind]}{e.length !== null && <small>Em geral, {Math.round(e.length)} palavras</small>}</>,
+              <>{e.total.rate === null ? 'Dados insuficientes' : e.total.rate.toLocaleString('pt-BR')}{e.total.words > 0 && <small>{e.total.words} palavras</small>}</>, `${e.total.annotated} de ${e.total.texts}`, `${e.done.hit} de ${e.done.n}`, e.omissions,
+            ])} />
+            <p className="note">Só textos livres, da primeira tentativa. Estilo e pontuação não contam.</p>
+          </Section>
+          {shown.some((v) => v !== null) && (
+            <Disclosure title="Ajustes exibidos por 100 palavras">
+              <Table head={['Semana', 'Ajustes']} rows={shown.flatMap((v, i) => (v === null ? [] : [[i + 1, v.toLocaleString('pt-BR')]]))} />
+              <p className="note">Cada texto mostra até dois ajustes, então texto maior dá número menor. Isto não mostra se você melhorou.</p>
+            </Disclosure>
+          )}
+
           <Section title="Velocidade com compreensão">
             <Table head={['', 'Mediana', 'Medições']} rows={p.speed.map((s) => [
               <>{modalityLabel[s.modality]}{s.note && <small>{s.note}</small>}</>, s.median === null ? '—' : `${Math.round(s.median)} ${s.unit}`, s.n,
@@ -218,10 +243,11 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
 const MEASURE = {
   read: { title: 'Palavras por minuto', short: 'leitura', unit: '', m: 'READ' },
   accuracy: { title: 'Acerto nos textos', short: 'acerto', unit: '%', m: 'READ' },
-  write: { title: 'Erros apontados a cada 100 palavras', short: 'escrita', unit: '', m: 'WRITE' },
+  errors: { title: 'Erros identificados por 100 palavras', short: 'erros', unit: '', m: 'WRITE' },
 } as const
+const WRITING = { free: 'Mensagens do treino', check: 'Medições da semana', exam: 'Provas' }
 
-function Measure({ kind, values }: { kind: keyof typeof MEASURE; values: (number | null)[] }) {
+function Measure({ kind, values, children }: { kind: keyof typeof MEASURE; values: (number | null)[]; children?: ReactNode }) {
   const { title, unit, m } = MEASURE[kind]
   const [prev, last] = [undefined, ...values.flatMap((v, i) => (v === null ? [] : [{ v, week: i + 1 }]))].slice(-2)
   const number = (v: number) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 })
@@ -231,6 +257,7 @@ function Measure({ kind, values }: { kind: keyof typeof MEASURE; values: (number
       <h3>{title}</h3>
       <p className="figure">{last ? `${number(last.v)}${unit}` : '—'}</p>
       {last && <p className="note">{delta === null ? `Semana ${last.week}` : delta === 0 ? `Igual à semana ${prev!.week}` : `${delta > 0 ? '+' : '−'}${number(Math.abs(delta))}${unit && (Math.abs(delta) === 1 ? ' ponto' : ' pontos')} desde a semana ${prev!.week}`}</p>}
+      {children}
       {last && <Spark m={m} values={values} label={`${title} por semana. ${values.map((v, i) => `Semana ${i + 1}: ${v === null ? 'sem dado' : number(v) + unit}`).join('; ')}.`} />}
     </div>
   )

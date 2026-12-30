@@ -52,6 +52,11 @@ export type Verdict = {
   criticalError: string | null
   levels: { task: number; clarity: number; grammar: number; vocabulary: number; register: number } | null
   issues: { code: string; quote: string | null; advicePt: string }[]
+  /** Todos os erros de inglês identificados, à parte dos dois conselhos. `occurrence`: qual das vezes em que o trecho aparece. Ausente nos pareceres até `read90-prompts.4`. */
+  languageErrors?: {
+    coverage: 'complete' | 'partial' | 'unavailable'
+    items: { category: 'verb' | 'noun' | 'article' | 'pronoun' | 'preposition' | 'word-order' | 'word-choice' | 'spelling' | 'missing-word' | 'extra-word' | 'other'; quote: string; occurrence: number }[]
+  }
   feedbackPt: string
   suggestionEn: string | null
 }

@@ -1,7 +1,8 @@
 // Evolução (§§10 e 11). Tudo é recalculado do histórico; nada aqui grava.
 import type { Assistance, EvidenceDetail, Feedback, ProgressView, Rate } from '../../shared/api.ts'
 import { addDays, daysBetween, localDate } from '../../domain/calendar.ts'
-import { delayedYield, readingIsValid, speedMedian, summarize, weeklyMeasures } from '../../domain/metrics.ts'
+import { looksPortuguese } from '../../domain/grading.ts'
+import { delayedYield, errorRate, median, readingIsValid, speedMedian, summarize, weeklyMeasures } from '../../domain/metrics.ts'
 import type { SpeedObservation, YieldPair } from '../../domain/metrics.ts'
 import type { AssessmentItem, CatalogItem, Item, ItemKind, Modality, Outcome, Verdict, VocabStore } from '../../domain/types.ts'
 import type { Adaptive, Ctx, Progress } from '../ports.ts'
@@ -239,6 +240,28 @@ export function createProgress(
     })
   }
 
+  /** Texto livre do aluno, escrito sozinho em inglês na primeira tentativa. Um por apresentação, com a nota vigente. */
+  function errors(rows: Row[], held: Map<string, string>): ProgressView['errors'] {
+    const own = rows.filter(r => r.modality === 'WRITE' && r.kind === 'day' && r.state !== 'INVALID' && (r.usage === 'practice' ? !held.has(r.presentationId) : delivered(r)) && r.attemptKind === 'answer' && r.slot !== 'rewrite'
+      && !r.guided && !r.pasted && r.assistanceAtSubmit === 'H0' && !!r.text?.trim() && looksPortuguese(r.text) !== 'pt' && (JSON.parse(r.content) as { item: Item }).item.private.rubric === 'writing')
+    const kindOf = (r: Row) => r.usage === 'assessment' ? 'exam' : r.slot === 'check' ? 'check' : 'free'
+    return (['free', 'check', 'exam'] as const).map(kind => {
+      const texts = own.filter(r => kindOf(r) === kind).map(r => {
+        const v = r.gradeStatus === 'judged' ? JSON.parse(r.result!) as Verdict : null
+        const critical = new Set((JSON.parse(r.content) as { item: Item }).item.private.facts.filter(f => f.critical).map(f => f.id))
+        return {
+          week: Math.floor((r.ordinal! - 1) / 7), words: words(r.text!), judged: !!v, pass: r.pass === 1, omitted: !!v?.factResults.some(f => f.result === 'missing' && critical.has(f.id)),
+          errors: v?.languageErrors?.coverage === 'complete' ? v.languageErrors.items.length : null,
+        }
+      })
+      const judged = texts.filter(t => t.judged)
+      return {
+        kind, weeks: Array.from({ length: Math.max(0, ...texts.map(t => t.week + 1)) }, (_, i) => errorRate(texts.filter(t => t.week === i))), total: errorRate(texts),
+        done: { hit: judged.filter(t => t.pass).length, n: judged.length }, omissions: judged.filter(t => t.omitted).length, length: median(judged.map(t => t.words)),
+      }
+    })
+  }
+
   /** §11.1: coortes semanais já fechadas, um alvo por habilidade em cada coorte. */
   function yields(programId: string, rows: Row[], held: Map<string, string>): ProgressView['yields'] {
     const now = ctx.clock.now()
@@ -345,7 +368,7 @@ export function createProgress(
     const weekly = st.get<{ facts: string }>('SELECT facts FROM weekly_pairs WHERE programId=? ORDER BY ordinal DESC LIMIT 1', programId)
     const marks = assessments(rows, tz), cs = cases(rows), held = heldProbes(programId), sk = skills(programId, rows, held)
     return {
-      measures: measures(rows),
+      measures: measures(rows), errors: errors(rows, held),
       completed: done.length, calendarDays: start ? Math.max(1, daysBetween(start, finished ?? today) + 1) : 0,
       activeMinutes: Math.round(sessions.reduce((n, s) => n + s.activeMs, 0) / MIN), reducedSessions: done.filter(s => s.stopReason === 'reduced').length,
       pending: { waiting: count.pending ?? 0, disputed: count.disputed ?? 0, inconclusive: count.inconclusive ?? 0 },

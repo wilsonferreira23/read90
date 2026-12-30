@@ -5,6 +5,7 @@ const MODALITY: Record<Modality, string> = { READ: 'Leitura', WRITE: 'Escrita' }
 const VERDICT: Record<EvidenceDetail['entries'][number]['verdict'], string> = {
   pass: 'Acerto', partial: 'Parcial', miss: 'Erro', pending: 'Aguardando correção', inconclusive: 'Inconclusivo',
 }
+const WRITING = { free: 'Mensagens do treino', check: 'Medições da semana', exam: 'Provas' } as const
 const HELP = { H0: 'Sem ajuda', H1: 'Pista 1', H2: 'Pista 2', H3: 'Pista 3', H4: 'Resposta mostrada' } as const
 const GROUP = { alone: 'Já faço sozinho', help: 'Ainda preciso de ajuda', next: 'Próxima revisão' } as const
 const REASON: Record<string, string> = { budget: 'Tempo do dia concluído', complete: 'Conteúdo do dia concluído', reduced: 'Carga reduzida', maintained: 'Manutenção', exhausted: 'Atividades do dia esgotadas' }
@@ -28,7 +29,7 @@ export function toCsv(header: string[], rows: Cell[][]): string {
 }
 
 /** Respostas, medições de leitura e totais de palavras na mesma planilha; a coluna `tipo` separa. */
-export function resultsCsv(evidence: EvidenceDetail[], vocabulary: ProgressView['vocabulary'], readings: ReadingRecord[]): string {
+export function resultsCsv(evidence: EvidenceDetail[], { vocabulary, errors, measures }: ProgressView, readings: ReadingRecord[]): string {
   return toCsv(
     ['dia', 'data', 'modalidade', 'tipo', 'enunciado', 'texto_lido', 'resposta', 'resultado', 'nota', 'ajuda', 'contestada', 'explicacao', 'tentativa_id', 'acertos', 'total'],
     [...evidence.flatMap(day => day.entries.map(e => [
@@ -36,6 +37,10 @@ export function resultsCsv(evidence: EvidenceDetail[], vocabulary: ProgressView[
       VERDICT[e.verdict], e.score, HELP[e.assistance], e.disputed, e.explanation, e.attemptId, null, null,
     ])),
     ...vocabulary.checks.map((c): Cell[] => [c.ordinal, c.date, MODALITY.READ, 'medição de leitura', `Texto de ${c.words} palavras`, ...Array<null>(8).fill(null), c.result.hit, c.result.n]),
+    // Acertos e total trazem a cobertura: textos avaliados integralmente, de quantos havia.
+    ...errors.flatMap(e => e.weeks.flatMap((w, i): Cell[][] => w.texts ? [[null, null, MODALITY.WRITE, 'erros identificados por 100 palavras', `${WRITING[e.kind]} na semana ${i + 1}: ${w.words} palavras em textos avaliados integralmente`,
+      null, null, w.rate === null ? 'Dados insuficientes' : null, w.rate, null, null, null, null, w.annotated, w.texts]] : [])),
+    ...(measures.find(m => m.key === 'write')?.values ?? []).flatMap((v, i): Cell[][] => v === null ? [] : [[null, null, MODALITY.WRITE, 'ajustes exibidos por 100 palavras', `Mensagens do treino na semana ${i + 1}`, null, null, null, v, ...Array<null>(6).fill(null)]]),
     ...readings.map((r): Cell[] => [null, r.date, MODALITY.READ, 'leitura extra', r.title, null, r.rating && RATING[r.rating], origin(r), null, null, null, r.url && `${r.source}: ${r.url}`, null, null, null]),
     [null, null, null, 'palavras consolidadas de apresentadas', ...Array<null>(9).fill(null), vocabulary.consolidated, vocabulary.introduced]],
   )
@@ -77,7 +82,7 @@ const table = (head: string[], rows: unknown[][], empty: string) => rows.length
 
 export function reportHtml(view: ProgressView, evidence: EvidenceDetail[], readings: ReadingRecord[], name: string, now: number, timezone: string): string {
   const date = new Date(now).toLocaleString('pt-BR', { timeZone: timezone, dateStyle: 'long', timeStyle: 'short' })
-  const { pending, vocabulary } = view, week = view.tutor.weeks[0]
+  const { pending, vocabulary } = view, week = view.tutor.weeks[0], shown = view.measures.find(m => m.key === 'write')?.values ?? []
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
@@ -104,6 +109,13 @@ ${table(['Modalidade', 'Medida', 'Resultado', 'Observação'], view.practice.fla
     ...[p.autonomy, p.h0, p.help, p.transfer, p.retention].map(r => [MODALITY[p.modality], r.label, fraction(r), r.note]),
     [MODALITY[p.modality], 'Unidades independentes', p.independentUnits, null],
   ]), 'Nenhuma prática registrada.')}
+<h2>Erros na escrita</h2>
+${table(['Textos', 'Erros identificados por 100 palavras', 'Palavras', 'Avaliados integralmente', 'Pedido cumprido sem ajuda', 'Sem um fato essencial'], view.errors.map(e => [WRITING[e.kind],
+    e.total.rate === null ? 'Dados insuficientes' : pt(e.total.rate), e.total.words, `${e.total.annotated} de ${e.total.texts}`, `${e.done.hit} de ${e.done.n}`, e.omissions]), 'Nenhum texto escrito.')}
+<p class="muted">Só textos livres dos treinos 1 a 90, da primeira tentativa, sem ajuda nem colagem. Estilo e pontuação não contam. Texto que não foi avaliado por inteiro não entra na conta.</p>
+${table(['Semana', 'Erros identificados por 100 palavras', 'Avaliados integralmente', 'Ajustes exibidos por 100 palavras'], (view.errors[0]?.weeks ?? []).map((w, i) => [i + 1,
+    w.rate === null ? 'Dados insuficientes' : pt(w.rate), `${w.annotated} de ${w.texts}`, shown[i] == null ? '–' : pt(shown[i])]), 'Nenhuma mensagem escrita.')}
+<p class="muted">Semanas das mensagens do treino. O corretor mostra no máximo dois ajustes por texto, então um texto maior dá um número menor na última coluna. Ela não mostra se você melhorou.</p>
 <h2>Habilidades</h2>
 ${table(['Situação', 'Habilidade', 'Modalidade', 'Exemplo seu'], view.skills.map(s => [GROUP[s.group], s.label, MODALITY[s.modality], s.example]), 'Nenhuma habilidade observada.')}
 <h2>Resultado por hora e velocidade</h2>
