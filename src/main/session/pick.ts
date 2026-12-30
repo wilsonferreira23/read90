@@ -1,4 +1,5 @@
 // Escolha e apresentação da próxima atividade (§8.2). O domínio decide a ordem; aqui ficam quotas, material e persistência.
+import { evidenceOf } from '../../content/evidence.ts'
 import { budgetFor, DAILY_CAP, isExam } from '../../domain/budget.ts'
 import { daysBetween, localDate } from '../../domain/calendar.ts'
 import { RUBRIC_VERSION } from '../../domain/grading.ts'
@@ -823,7 +824,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const made = h.session.length && s.planId && (mode === 'WRITE' || chosen.cat.evidence !== 'specific') ? ai.takeGenerated({ sessionId: s.id, planId: s.planId, skillId: chosen.skill, modality: mode }) : null
     const cat: CatalogItem | null = made && {
       item: made, role: chosen.slot === 'transfer' ? 'transfer' : mode === 'READ' ? 'read' : 'write', seconds: chosen.seconds, microTarget: `${made.skillId}/ai`, model: null,
-      explanationPt: '', passageGroup: null, context: 'personalizado', source: null,
+      explanationPt: '', passageGroup: null, context: 'personalizado', source: null, evidence: evidenceOf(made.id, made.private.rubric, ''),
     }
     if (cat && unseen(h, cat) && cat.item.familyId !== previous?.familyId) {
       s.state.cycle[mode]++

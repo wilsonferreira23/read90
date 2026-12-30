@@ -156,4 +156,6 @@ test('revisão e reparo de leitura usam pergunta que mede a habilidade, também 
   assert.ok(read.some(x => x.slot === 'repair') && read.some(x => x.slot === 'review'))
   // Trocada por pergunta que não mede, a revisão vencida voltaria todo dia e o reparo não provaria nada.
   assert.deepEqual(read.filter(x => ['review', 'repair', 'new'].includes(String(x.slot)) && x.ev !== 'specific'), [])
+  // Sem a classe gravada, a pergunta da IA passaria por uma das duas vezes em que o alvo é pedido.
+  assert.deepEqual([...new Set(read.filter(x => x.origin === 'ai').map(x => x.ev))], ['ambiguous'])
 })
