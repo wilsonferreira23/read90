@@ -180,6 +180,7 @@ export function createProgress(
   /** Parcela própria da prova. Trocada por problema técnico, vale só a última forma. */
   function tasks(rows: Row[]): ProgressView['tasks'] {
     const forms = Map.groupBy(rows.filter(r => r.examStatus !== 'open' && r.usage === 'assessment' && r.slot.startsWith('task-')), r => r.sessionId)
+    const passed = new Set<number>()
     const list = [...forms.values()].map(all => {
       const { caseId, caseTitle, task } = exam(all.at(-1)!)
       const own = all.filter(r => delivered(r) && exam(r).caseId === caseId)
@@ -199,18 +200,19 @@ export function createProgress(
         ...(write.pass === 1 ? [] : [`Escrita: ${criticalDetail(write) ?? (missing.length ? `faltou ${missing.join('; ')}` : 'o pedido ainda não foi cumprido')}.`]),
       ]
       const [min, max] = task!.words
+      if (write?.pass === 1) passed.add(ordinalOf(write))
       return {
         ordinal: ordinalOf(all[0]!), title: caseTitle ?? '', version: task!.version, read: { hit, n: judged.length }, write: write ? scoreOf(write) : null, facts: { hit: met.length, n: v ? critical.length : 0 },
         organization: v?.levels?.clarity ?? null, words: words(write?.text ?? ''), range: [min, max] as [number, number], extended: ownLength(write?.text ?? '', write ? exam(write).item.public.passageEn! : '') >= min,
         minutes: Math.round(own.reduce((n, r) => n + r.ms, 0) / MIN), assistance, pending, autonomy: lost || pending ? null : !reasons.length,
-        verdict: lost ? 'Sem conclusão' as const : pending ? 'Aguardando correção' as const : reasons.length ? 'Ainda em prática' as const : 'Fez sozinho' as const, reason: reasons.join(' ') || null, comparison: null as string | null, passed: write?.pass === 1,
+        verdict: lost ? 'Sem conclusão' as const : pending ? 'Aguardando correção' as const : reasons.length ? 'Ainda em prática' as const : 'Fez sozinho' as const, reason: reasons.join(' ') || null, comparison: null as string | null,
       }
     })
     const last = list.find(t => t.ordinal === FOLLOWUP_ORDINAL), base = list.find(t => t.ordinal === 90)
-    const line = (t: (typeof list)[number]) => `leitura ${t.read.hit} de 3 e pedido ${t.passed ? 'cumprido' : 'não cumprido'}`
+    const line = (t: (typeof list)[number]) => `leitura ${t.read.hit} de 3 e pedido ${passed.has(t.ordinal) ? 'cumprido' : 'não cumprido'}`
     if (last) last.comparison = !base || base.version !== last.version ? 'O dia 90 não teve esta tarefa. Sem base para comparar.'
       : base.autonomy === null || last.autonomy === null ? 'Ainda falta resultado para comparar com o dia 90.' : `Dia 90: ${line(base)}. Reteste: ${line(last)}.`
-    return list.map(({ passed: _, ...t }) => t)
+    return list
   }
 
   function skills(programId: string, rows: Row[], held: Map<string, string>): ProgressView['skills'] {
