@@ -2,6 +2,7 @@
 import { writeFileSync } from 'node:fs'
 import Ajv2020 from 'ajv/dist/2020.js'
 import type { CatalogItem, Evidence, Item } from '../src/domain/types.ts'
+import { EXAM_DAYS } from '../src/domain/budget.ts'
 import { gradeClosed, normalize } from '../src/domain/grading.ts'
 import { combos, generatedRead, generatedWrite, model, type DayCtx } from '../src/content/build.ts'
 import schema from '../src/content/data/item.schema.json' with { type: 'json' }
@@ -364,7 +365,21 @@ export function validateContent(): Report {
   for (let d = 1; d <= 90; d++) for (const l of content.ladders?.(d) ?? []) {
     climbs++
     for (const c of [...l.rungs, l.back, l.week]) { practice(c); for (const e of c.item.private.examples) trained.add(plain(e)) }
-    l.rungs.slice(1).forEach((c, i) => { let k = 0; const before = words(plain(l.rungs[i]!.item.public.stimulus!)); for (const w of words(plain(c.item.public.stimulus!))) if (w === before[k]) k++; if (k < before.length) bad(c.item.id, 'stimulus', 'o degrau não contém o anterior') })
+    l.rungs.slice(1).forEach((c, i) => { if (c.item.kind !== 'translate') return; let k = 0; const before = words(plain(l.rungs[i]!.item.public.stimulus!)); for (const w of words(plain(c.item.public.stimulus!))) if (w === before[k]) k++; if (k < before.length) bad(c.item.id, 'stimulus', 'o degrau não contém o anterior') })
+  }
+  // Do treino 19 ao 89, todo dia comum tem uma sequência e as duas voltas. O que falta aparece pelo número do treino.
+  const eligible = Array.from({ length: 71 }, (_, i) => i + 19).filter((d) => !EXAM_DAYS.includes(d)), covered: number[] = []
+  let returns = 0
+  for (const d of eligible) {
+    const xs = content.ladders!(d), { main, sister } = content.message!(d)!
+    if (!xs.length) bad(`treino ${d}`, 'escada', 'sem escada')
+    else covered.push(d)
+    for (const l of xs) {
+      returns += 2
+      const said = (c: CatalogItem) => grams(c.item.private.examples[0]!, 4), near4 = (a: CatalogItem, b: CatalogItem) => overlap(said(a), said(b)) > 0.3
+      if (near4(l.week, l.rungs.at(-1)!)) bad(l.week.item.id, 'examples', 'a volta repete a escada em vez de trazer situação nova')
+      for (const c of [...l.rungs, l.week]) for (const m of [main, sister]) if (near4(c, m)) bad(c.item.id, 'examples', `parecido com a mensagem ${m.item.id}`)
+    }
   }
   for (let n = 1; n <= CHECKS; n++) content.check!(n, 1).forEach((c, i) => {
     practice(c)
@@ -373,6 +388,7 @@ export function validateContent(): Report {
     if (c.item.private.examples.some((e) => trained.has(plain(e)))) bad(c.item.id, 'examples', 'frase da medição aparece no treino')
   })
   summary.push(`escadas: ${climbs}; medições: ${CHECKS}`)
+  summary.push(`escada do treino 19 ao 89: ${eligible.length} dias elegíveis, ${covered.length} cobertos, ${returns} voltas; sem escada por ser prova: ${EXAM_DAYS.filter((d) => d > 18 && d < 90).join(', ')}`)
 
   // Palavra que o treino manda escrever antes de ensinar (docs/VOCABULARIO.md). Aparecer em história não conta.
   const { early } = coverage(content)

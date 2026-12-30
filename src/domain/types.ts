@@ -85,9 +85,9 @@ export type CatalogItem = {
   source: { label: string; url: string } | null
   evidence?: Evidence
   /** Só na Escada de Frases. before: o português do degrau anterior, para mostrar o que cresceu. */
-  ladder?: { rung: number; before: string | null; gloss: { en: string; pt: string }[] }
+  ladder?: { rung: number; before: string | null; gloss: { en: string; pt: string }[]; /** Depois do treino 18: ver src/domain/ladder.ts. */ support?: 0 | 1 | 2 }
 }
-/** Uma frase que cresce em três degraus, volta inteira no dia seguinte e volta mudada na semana seguinte. */
+/** Uma frase que cresce em dois ou três degraus, volta no dia seguinte e volta mudada na semana seguinte. */
 export type Ladder = { family: string; rungs: CatalogItem[]; back: CatalogItem; week: CatalogItem }
 export type CurriculumDay = { ordinal: number; type: 'D' | 'A' | 'T' | 'F'; goal: string; context: string; production: string; transfer: string; skillId: string }
 export type Skill = {

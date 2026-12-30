@@ -1,4 +1,4 @@
-import type { AssessmentForm, CatalogItem, ContentStore, Modality } from '../domain/types.ts'
+import type { AssessmentForm, CatalogItem, ContentStore, Ladder, Modality } from '../domain/types.ts'
 import { assessmentForm, externalItems } from './assess.ts'
 import { arrange, authored, generatedRead, generatedWrite, timedItems, type DayCtx } from './build.ts'
 import { days } from './days/index.ts'
@@ -39,6 +39,7 @@ export function createContent(): ContentStore {
   const curriculum = curriculumFrom()
   const nodes = skillsFrom()
   const ctx = new Map<number, DayCtx>()
+  const climbs = new Map<number, Ladder[]>()
   for (const day of days) ctx.set(day.d, { day, skill: nodes[day.d - 1]!, practice: skillRows[day.d - 1]!.practice! })
   const bySkill = new Map([...ctx.values()].map((x) => [x.skill.id, x]))
 
@@ -76,7 +77,11 @@ export function createContent(): ContentStore {
     },
     longReads: (day) => { const x = ctx.get(day); return x ? longReads(x) : null },
     message: (day) => { const x = ctx.get(day); return x ? message(x) : null },
-    ladders: (day) => { const x = ctx.get(day); return x ? laddersOf(day, x.skill.id) : [] },
+    ladders: (day) => {
+      const x = ctx.get(day)
+      if (x && !climbs.has(day)) climbs.set(day, laddersOf(day, x.skill.id, x.skill.pattern))
+      return climbs.get(day) ?? []
+    },
     check: (n, day) => checkOf(n, day, ctx.get(day)!.skill.id),
     evidenceOf({ item, microTarget }) {
       const { id, day, skillId, modality, public: p } = item, x = ctx.get(day)

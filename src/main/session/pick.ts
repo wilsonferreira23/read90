@@ -9,6 +9,7 @@ import { type Candidate, chooseNext, type Slot } from '../../domain/select.ts'
 import type { PlanBlock } from '../../shared/api.ts'
 import type { AssessmentItem, CatalogItem, Item, ItemKind, Modality, Verdict } from '../../domain/types.ts'
 import type { Tutor } from '../../ai/tutor.ts'
+import { ladderSupport, type LadderSupport } from '../../domain/ladder.ts'
 import type { Adaptive, AiService } from '../ports.ts'
 import type { Grades } from './grades.ts'
 import { LONG_WRITING } from './view.ts'
@@ -42,6 +43,8 @@ const REREADS = 4
 const LEAST_S = 75
 /** Escada de Frases: tempo por treino; menos no dia da medição. */
 const LADDER_MS = 10 * MIN, LADDER_CHECK_MS = 5 * MIN
+/** Até este treino a escada abre a escrita e substitui as traduções soltas. Depois dele, ela e as voltas vêm atrás da mensagem e da situação parecida, no lugar da segunda redação do dia. */
+const EARLY_LADDERS = 18
 /** Uma escada inteira, até haver medida da pessoa. */
 const CLIMB_MS = 4 * MIN
 const CHECK_DAYS = 7
@@ -237,7 +240,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     return p.slot === 'check' ? content.check?.(Number(/^med(\d+)/.exec(item.id)?.[1]), item.day) ?? [] : p.slot === 'ladder' ? content.ladders?.(item.day).find(l => l.family === item.familyId)?.rungs ?? [] : []
   }
   /** Medição da semana primeiro; depois as frases que voltam; depois uma escada nova. Uma por vez, até o tempo da escada no treino. */
-  function climb(s: Session, h: History, left: number): Whole | null {
+  function climb(s: Session, h: History, left: number, late = false): Whole | null {
     if (s.kind !== 'day' || isExam(s.track) || s.state.overtime) return null
     const rows = st.all<{ id: string; slot: string; familyId: string; day: number; at: string; sessionId: string }>(
       `SELECT p.itemId id, p.slot, p.familyId, json_extract(p.content,'$.item.day') day, p.presentedAt at, p.sessionId FROM presentations p JOIN sessions s ON s.id=p.sessionId
@@ -250,19 +253,50 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     }
     const used = h.session.filter(p => isLadder(p.slot)).reduce((n, p) => n + p.activeMs, 0), limit = checks.some(r => r.sessionId === s.id) ? LADDER_CHECK_MS : LADDER_MS
     if (used >= limit) return null
-    for (const r of rows.filter(r => r.slot === 'ladder' && r.id.endsWith('-3'))) {
+    // A mesma habilidade não volta duas vezes no dia em situações irmãs.
+    const again = h.session.filter(p => p.slot === 'message-later' || p.slot === 'own-error').map(p => p.skillId)
+    for (const r of rows.filter(r => r.slot === 'ladder' && r.day > EARLY_LADDERS === late)) {
       const l = content.ladders?.(r.day).find(x => x.family === r.familyId), days = daysSince(r.at)
-      if (!l) continue
-      if (days >= 7 && !h.ids.has(l.week.item.id)) return { cat: l.week, slot: 'ladder-week', reason: 'frase da escada, com uma parte trocada' }
-      if (days >= 1 && days < 7 && !h.ids.has(l.back.item.id)) return { cat: l.back, slot: 'ladder-back', reason: 'frase da escada anterior, inteira e só com o português' }
+      if (!l || l.rungs.at(-1)!.item.id !== r.id || late && again.includes(l.week.item.skillId)) continue
+      // A situação irmã da mensagem volta com 7 dias; a da escada, um dia depois dela.
+      const soon = late ? 8 : 7
+      if (days >= soon && !h.ids.has(l.week.item.id)) return { cat: l.week, slot: 'ladder-week', reason: 'frase da escada, com uma parte trocada', hints: 0 }
+      if (days >= 1 && days < soon && !h.ids.has(l.back.item.id)) return { cat: l.back, slot: 'ladder-back', reason: 'frase da escada anterior, inteira e só com o português' }
     }
     const next = laddersOn(s).find(l => !h.ids.has(l.rungs[0]!.item.id))
-    if (!next || total(next.rungs) > left) return null
+    if (!next || dayOf(s) > EARLY_LADDERS !== late || total(next.rungs) > left) return null
+    if (late) {
+      // Quanto a pessoa leva em cada degrau, em vezes o previsto.
+      const times = latest(s, 12, id => st.all<{ x: number }>("SELECT activeMs/1000.0/json_extract(content,'$.seconds') x FROM presentations WHERE sessionId=? AND slot='ladder' AND state='DONE' ORDER BY seq DESC", id)).map(r => r.x).sort((a, b) => a - b)
+      const support = supportOf(s), pace = times.length < 3 ? 1 : times[times.length >> 1]!
+      return used + total(next.rungs) * 1000 * pace > limit ? null : { cat: supported(next.rungs[0]!, support), slot: 'ladder', reason: 'escada de frases', hints: Number(support === 2) }
+    }
     // Mediana do degrau nas últimas escadas, vezes três. A primeira do dia entra sempre.
     const pace = latest(s, 12, id => st.all<{ ms: number }>("SELECT activeMs ms FROM presentations WHERE sessionId=? AND slot='ladder' AND state='DONE' ORDER BY seq DESC", id)).map(r => r.ms).sort((a, b) => a - b)
     const cost = pace.length < 3 ? CLIMB_MS : pace[pace.length >> 1]! * 3
     if (h.session.some(p => p.slot === 'ladder') && used + cost > limit) return null
     return { cat: next.rungs[0]!, slot: 'ladder', reason: 'escada de frases' }
+  }
+
+  /** Apoio da próxima escada, pelas voltas em situação nova já corrigidas. */
+  const supportOf = (s: Session) => ladderSupport(dayOf(s), st.firstTries(s.programId).filter(e => e.slot === 'ladder-week')
+    .map(e => ({ family: e.familyId, date: localDate(Date.parse(e.at), s.timezone), outcome: e.outcome === 'pass' && e.targetObserved === 0 ? 'assisted' : e.outcome })))
+  /** Sem apoio na tela, o sentido das palavras novas vai para a primeira pista. */
+  function supported(c: CatalogItem, support: LadderSupport): CatalogItem {
+    const { item } = c, step = c.ladder!, [first, ...rest] = item.private.hints
+    const hints = support || !step.gloss.length ? item.private.hints : [`Palavras: ${step.gloss.map(g => `${g.en} = ${g.pt}`).join('; ')}. ${first}`, ...rest]
+    return { ...c, item: { ...item, private: { ...item.private, hints } }, ladder: { ...step, support } }
+  }
+  /** Registro da escada no fim do treino: o que foi oferecido, o que ficou de fora e que voltas ainda não têm janela. */
+  function ladderLog(s: Session): { reason: string; detail: object } | null {
+    if (!laddersOn(s).length) return null
+    const { ids, session } = history(s)
+    const today = laddersOn(s).map(l => {
+      const seen = session.filter(p => p.slot === 'ladder' && p.familyId === l.family), offered = seen.length, of = l.rungs.length
+      return { family: l.family, offered, of, state: !offered ? 'left-out' : offered === of && seen.at(-1)!.state === 'DONE' ? 'done' : 'partial', support: seen[0] ? catalogOf(seen[0]).ladder!.support ?? null : null }
+    })
+    const waiting = Array.from({ length: dayOf(s) }, (_, i) => content.ladders!(i + 1)).flat().filter(l => ids.has(l.rungs.at(-1)!.item.id) && !ids.has(l.week.item.id)).map(l => l.family)
+    return { reason: s.ordinal === 89 && waiting.length ? 'Ainda sem janela de retenção' : 'escada do treino', detail: { today, returns: session.filter(p => p.slot === 'ladder-back' || p.slot === 'ladder-week').map(p => p.itemId), waiting } }
   }
 
   /** Todas as perguntas do texto corrido desta apresentação; ele pode ser de outro dia. */
@@ -283,7 +317,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   function openText(s: Session): CatalogItem | null {
     const h = history(s), previous = h.session.at(-1), left = secondsLeft(s)
     const run = previous && previous.state !== 'INVALID' ? runOf(previous) : []
-    if (run.length) { const next = run[run.findIndex(c => c.item.id === previous!.itemId) + 1]; return next && !h.ids.has(next.item.id) && Math.max(LEAST_S, next.seconds) <= left ? next : null }
+    if (run.length) { const next = run[run.findIndex(c => c.item.id === previous!.itemId) + 1]; const support = catalogOf(previous!).ladder?.support; return next && !h.ids.has(next.item.id) && Math.max(LEAST_S, next.seconds) <= left ? support === undefined ? next : supported(next, support) : null }
     return previous && previous.state !== 'INVALID' ? splitText(textOf(previous)).now.find(c => unseen(h, c) && Math.max(LEAST_S, c.seconds) <= left) ?? null : null
   }
 
@@ -313,7 +347,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const text = openText(s)
     if (text) {
       const { slot } = history(s).session.at(-1)!
-      present(s, text, { slot, origin: text.source ? 'external' : 'local', reason: slot === 'long' ? 'mesmo texto' : 'mesma sequência' })
+      present(s, text, { slot, origin: text.source ? 'external' : 'local', reason: slot === 'long' ? 'mesmo texto' : 'mesma sequência', hints: Number(text.ladder?.support === 2) })
       return 'served'
     }
     const story = retell(s)
@@ -458,7 +492,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       if (p.modality !== mode) continue
       const { item } = catalogOf(p)
       all += p.activeMs
-      if (mode === 'WRITE' ? FREE.includes(item.kind) : wordsIn(item.public.passageEn) >= LONG_WORDS[at]!) whole += p.activeMs
+      if (mode === 'WRITE' ? FREE.includes(item.kind) && p.slot !== 'ladder' : wordsIn(item.public.passageEn) >= LONG_WORDS[at]!) whole += p.activeMs
     }
     return whole < all * SHARE[mode][at]!
   }
@@ -554,7 +588,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const today = h.session.filter(p => p.slot === 'own-error').map(p => p.itemId)
     const rows = st.all<{ id: string; text: string; result: string; content: string; at: string }>(
       `SELECT a.id, a.text, g.result, p.content, a.submittedAt at FROM presentations p JOIN sessions s ON s.id=p.sessionId JOIN attempts a ON a.presentationId=p.id AND a.attemptNo=1 AND a.kind='answer'
-       JOIN grades g ON g.attemptId=a.id AND g.current=1 AND g.status='judged' WHERE s.programId=? AND p.usage='practice' AND p.modality='WRITE' AND p.state<>'INVALID' AND a.submittedAt>=?
+       JOIN grades g ON g.attemptId=a.id AND g.current=1 AND g.status='judged' WHERE s.programId=? AND p.usage='practice' AND p.modality='WRITE' AND p.slot<>'ladder' AND p.state<>'INVALID' AND a.submittedAt>=?
        AND json_extract(p.content,'$.item.kind') IN ('compose','transfer') ORDER BY a.submittedAt DESC`, s.programId, iso(st.now() - 14 * DAY))
     for (const r of rows) {
       const days = daysBetween(localDate(Date.parse(r.at), s.timezone), st.today(s)), step = days >= 7 ? 'semana' : days >= 1 && days <= 3 ? 'seguinte' : null
@@ -610,6 +644,8 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
         if (when && fits(x.sister) && daysBetween(localDate(Date.parse(when), s.timezone), st.today(s)) >= SISTER_DAYS) return { cat: x.sister, slot: 'message-later', reason: 'situação parecida com uma mensagem anterior, sem ajuda', hints: 0 }
       }
     }
+    const step = more ? null : climb(s, h, left, true)
+    if (step) return step
     if (!more && !behind(h, mode, at)) return null
     const late = s.activeMs - s.state.practiceStartMs >= RETRY_MS && h.session.length >= RETRY_ITEMS
     const free = (xs: CatalogItem[]) => xs.filter(c => FREE.includes(c.item.kind) && (c.role === 'write' || (late && c.role === 'transfer'))).find(fits)
@@ -746,8 +782,8 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
 
     const elapsed = s.activeMs - s.state.practiceStartMs
     const start = Date.parse(s.startedAt)
-    // No dia que tem escada, ela substitui as traduções soltas.
-    const climbing = mode === 'WRITE' && laddersOn(s).length > 0
+    // Nas primeiras semanas a escada substitui as traduções soltas.
+    const climbing = mode === 'WRITE' && day <= EARLY_LADDERS && laddersOn(s).length > 0
     const options: Option[] = []
     for (const c of bank) {
       if (climbing && c.role === 'write' && c.item.kind === 'translate' && c.item.id.startsWith('d')) continue
@@ -853,7 +889,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   }
 
   return {
-    blocks, focusOf, dayOf, examItems, examLeft, swapExam, isCore, insertPresentation, secondsLeft, againFits, canSwap, leftover, openText, textPosition,
+    blocks, focusOf, dayOf, examItems, examLeft, swapExam, isCore, insertPresentation, secondsLeft, againFits, canSwap, ladderLog, leftover, openText, textPosition,
     /** No meio de um texto com mais perguntas, ou entre o exemplo e a primeira aplicação: não é hora de interromper. */
     capLeft,
     midway(s: Session): boolean {

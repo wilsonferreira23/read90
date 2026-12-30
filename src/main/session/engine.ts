@@ -285,6 +285,8 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
       st.log(s.id, 'finish', s.stopReason!, {
         blocks: picker.blocks(s).slice(0, s.state.block + 1).map(b => b.kind), pending: grades.pendingIn(s.id), carried: s.state.repairs.map(r => `${r.skillId}|${r.modality}`),
       })
+      const ladder = picker.ladderLog(s)
+      if (ladder) st.log(s.id, 'ladder', ladder.reason, ladder.detail)
       if (s.kind === 'day' && s.ordinal === 90) st.run("UPDATE programs SET status='FINISHED', finishedAt=? WHERE id=?", at, s.programId)
       summaries.refresh(s)
       if (s.kind === 'day' && s.ordinal! % 7 === 0) summaries.weekly(s)
@@ -394,7 +396,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
     const item = itemOf(p)
     const portuguese = p.usage === 'practice' && p.modality === 'WRITE' && a.kind !== 'unknown' && looksPortuguese(a.text) === 'pt'
     const known = a.kind === 'unknown' || a.kind === 'group-unknown' || portuguese ? unknownScore() : gradeClosed(item, a.text)
-    const step = known || !isLadder(p.slot) ? null : gradeStep(item, a.text)
+    const step = known || !isLadder(p.slot) || item.kind !== 'translate' ? null : gradeStep(item, a.text)
     const score = known ?? step?.score ?? null
     if (score) {
       const tip = step ? step.tip : portuguese ? 'Tente escrever em inglês. Se precisar, peça uma pista.' : score.pass || a.kind === 'unknown' || p.usage === 'assessment' ? '' : hintsOf(item)[0] ?? 'Releia o pedido e confira cada parte da sua resposta.'

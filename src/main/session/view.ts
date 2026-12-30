@@ -35,9 +35,11 @@ export function nextStep(p: Presentation, attempts: Attempt[], g: Grade, fits = 
   // Redação longa não se refaz inteira: o erro volta em frase curta, no reparo.
   if (p.modality === 'WRITE' && catalogOf(p).seconds >= LONG_WRITING) return 'advance'
   const tries = attempts.filter(a => a.kind !== 'reconstruct').length
-  if (last.kind !== 'unknown' && tries < MAX_TRIES && p.assistance !== 'H4') return 'retry'
+  const { item, ladder } = catalogOf(p), free = !!ladder && item.kind === 'compose'
+  // Degrau aberto: uma nova tentativa e segue, sem três redações iguais.
+  if (last.kind !== 'unknown' && tries < (free ? 2 : MAX_TRIES) && p.assistance !== 'H4') return 'retry'
   // O degrau seguinte já pede a mesma frase, maior.
-  if (p.slot === 'ladder' && catalogOf(p).ladder!.rung < 3) return 'advance'
+  if (free || p.slot === 'ladder' && ladder!.rung < 3) return 'advance'
   return p.modality === 'WRITE' ? 'reconstruct' : 'advance'
 }
 
@@ -54,7 +56,10 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
   /** A resposta anterior com só a parte errada aberta; null quando é melhor reescrever tudo. */
   function fixOf(p: Presentation, last: Attempt | undefined): PublicItem['fix'] {
     if (!last || p.state !== 'OPEN' || last.kind !== (st.session(p.sessionId)!.state.reconstructing ? 'reconstruct' : 'answer') || last.kind === 'answer' && !isLadder(p.slot)) return null
-    const g = st.grade(last.id)!, v = verdictOf(g), d = diff(last.text, v.suggestionEn ? [v.suggestionEn] : itemOf(p).private.examples)
+    const g = st.grade(last.id)!, v = verdictOf(g)
+    // Resposta aberta só se compara com a correção dela mesma, nunca com o modelo.
+    if (itemOf(p).private.rubric === 'writing' && !v.suggestionEn) return null
+    const d = diff(last.text, v.suggestionEn ? [v.suggestionEn] : itemOf(p).private.examples)
     if (!d.edits.length || d.edits.length > 4 || d.share < 0.5) return null
     return { note: v.issues[0]?.advicePt || v.feedbackPt || 'Conserte só as partes marcadas.', pieces: d.pieces }
   }
@@ -84,7 +89,7 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
     return {
       presentationId: p.id, seq: p.seq, kind: it.kind, modality: p.modality, mode: exposing ? 'exposure' : 'answer', assessment: exam || p.slot === 'check', check: p.slot === 'check',
       ladder: step && {
-        fresh: grew && it.public.stimulus!.startsWith(grew) ? it.public.stimulus!.slice(grew.length) : null, gloss: step.gloss,
+        fresh: grew && it.public.stimulus!.startsWith(grew) ? it.public.stimulus!.slice(grew.length) : null, gloss: step.support === 0 ? [] : step.gloss,
       },
       fix: fixOf(p, attempts.at(-1)),
       skillLabel: exam ? (p.modality === 'READ' ? 'Leitura' : 'Escrita') : content.skills.find(k => k.id === p.skillId)?.label ?? (p.modality === 'READ' ? 'Leitura' : 'Escrita'),
