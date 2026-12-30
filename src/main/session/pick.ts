@@ -322,7 +322,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       // A escrita vem por último e cai quase toda aqui: sem isto, o alvo atrasado perdia a vaga de novo.
       // A mensagem do dia e a passagem aberta continuam na frente.
       const h = history(s), wait = rest.cat.item.modality !== 'WRITE' || rest.slot === 'message' || rest.slot === 'check' || isLadder(rest.slot) || rest.reason === SAME_PASSAGE
-      const owed = wait ? null : serveOwed(s, h, 'WRITE', Math.min(secondsLeft(s), writingLeft(s, h)))
+      const owed = wait ? null : formOfDay(s, h, 'WRITE', secondsLeft(s)) ?? serveOwed(s, h, 'WRITE', Math.min(secondsLeft(s), writingLeft(s, h)))
       if (owed) {
         present(s, owed.cat, { slot: owed.slot, origin: 'local', reason: owed.reason })
         return 'served'
@@ -476,6 +476,14 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       if (c && c.seconds <= left) return c
     }
     return null
+  }
+
+  /** Uma questão que mede a forma do dia, antes que o texto e a escrita livre tomem o tempo: deixada para o fim, quem vai devagar nunca chegava a ela. */
+  function formOfDay(s: Session, h: History, mode: Modality, left: number): Whole | null {
+    const focus = focusOf(s), today = h.session.filter(p => p.modality === mode && !p.guided).map(p => catalogOf(p))
+    if (s.kind !== 'day' || today.length < 2 || today.some(c => c.evidence === 'specific' && c.item.skillId === focus)) return null
+    const cat = practiceOf(dayOf(s), seedOf(s)).find(c => c.item.modality === mode && c.item.skillId === focus && c.evidence === 'specific' && ['read', 'write', 'closed'].includes(c.role) && !c.passageGroup && c.seconds <= left && unseen(h, c))
+    return cat ? { cat: ask(s, cat), slot: 'focus', reason: 'a forma do dia, em questão que a mede' } : null
   }
 
   function serveOwed(s: Session, h: History, mode: Modality, left: number): Whole | null {
@@ -715,7 +723,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const external = !reserve && bank.find(c => c.role === 'external' && c.item.modality === mode && c.seconds <= left)
     if (external) return serve(external, { slot: 'external', reason: 'texto de fonte externa' })
 
-    const owed = regular && !reserve ? serveOwed(s, h, mode, left) : null
+    const owed = formOfDay(s, h, mode, left) ?? (regular && !reserve ? serveOwed(s, h, mode, left) : null)
     if (owed) return serve(owed.cat, owed)
 
     const x = s.kind === 'day' ? wholeTask(s, h, mode, left, bank) : null

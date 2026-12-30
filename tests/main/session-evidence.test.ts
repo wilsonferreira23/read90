@@ -159,3 +159,14 @@ test('revisão e reparo de leitura usam pergunta que mede a habilidade, também 
   // Sem a classe gravada, a pergunta da IA passaria por uma das duas vezes em que o alvo é pedido.
   assert.deepEqual([...new Set(read.filter(x => x.origin === 'ai').map(x => x.ev))], ['ambiguous'])
 })
+
+test('quem demora na escrita livre ainda responde, no próprio dia, uma questão que mede a forma do dia', async t => {
+  const r = rig({ ai: true })
+  t.after(() => r.dispose())
+  for (let i = 0; i < 6; i++) {
+    await day(r.app, r.clock, i ? { answer: q => ({ text: q.modality === 'WRITE' && !q.options.length && q.attemptNo === 1 ? wrong(r.app, q) : right(r.app, q) }) } : {})
+    tomorrow(r.clock)
+  }
+  const asked = all(r, "SELECT DISTINCT s.ordinal FROM presentations p JOIN sessions s ON s.id=p.sessionId WHERE p.usage='practice' AND p.modality='WRITE' AND p.guided=0 AND json_extract(p.content,'$.evidence')='specific' AND json_extract(p.content,'$.item.day')=s.ordinal ORDER BY 1").map(x => x.ordinal)
+  assert.deepEqual(asked, [1, 2, 3, 4, 5, 6])
+})
