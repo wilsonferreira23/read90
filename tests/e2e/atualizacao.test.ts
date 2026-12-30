@@ -14,7 +14,8 @@ import type { Page } from 'playwright'
 import { day17 } from '../fixtures/day17.ts'
 import { button, pause, quiet, root } from './apoio.ts'
 
-const work = mkdtempSync(join(tmpdir(), 'read90-atualizar-'))
+// Sempre no disco interno: o app reaberto pelo macOS não lê um disco externo sem permissão, e o teste esperaria por ela para sempre.
+const work = mkdtempSync(join(execFileSync('/usr/bin/getconf', ['DARWIN_USER_TEMP_DIR'], { encoding: 'utf8' }).trim(), 'read90-atualizar-'))
 const version = (JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { version: string }).version
 const next = version.replace(/\d+$/, n => String(Number(n) + 1))
 let current: string, newer: string

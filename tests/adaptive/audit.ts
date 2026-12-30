@@ -259,10 +259,11 @@ export async function audit(w: World, days: number): Promise<Check[]> {
     const opened = Date.parse(String(list[0]!.at)) - 7000, date = localDate(opened, zone)
     const late = [...tracks].filter(([, x]) => x.due <= opened && (!x.out || daysBetween(x.out, date) >= 14)).map(([id]) => id)
     // Cognato vencido não tira vaga de palavra; o limite dos cognatos conta todos (docs/VOCABULARIO.md).
-    const due = late.length, plain = late.filter(id => !id.startsWith('k-')).length
+    const due = late.length, plain = late.filter(id => !id.startsWith('k-') && !w.vocab.word(id)?.early).length
     const added = [...new Set(list.map(e => String(e.wordId)).filter(id => !tracks.has(id)))], cognates = added.filter(id => id.startsWith('k-')).length
     const cap = (n: number, all: number, half: number) => ordinal === null || n > 80 ? 0 : n > 40 ? half : all
-    const most = cap(plain, 12, 6), mostCognates = cap(due, 7, 3)
+    // Mais uma antecipada, que nem ocupa vaga nem conta como vencida (docs/VOCABULARIO.md).
+    const usual = cap(plain, 12, 6), most = usual && usual + 1, mostCognates = cap(due, 7, 3)
     if (added.length - cognates > most || cognates > mostCognates) wordFaults.push(`treino ${ordinal ?? 'manutenção'}: ${added.length - cognates} palavras e ${cognates} cognatos novos com ${plain} palavras e ${due - plain} cognatos vencidos`)
     for (const e of list) {
       const id = String(e.wordId), at = Date.parse(String(e.at)), day = localDate(at, zone)

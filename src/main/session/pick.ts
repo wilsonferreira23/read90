@@ -28,6 +28,8 @@ const SHARE: Record<Modality, [number, number, number]> = { WRITE: [0.45, 0.6, 0
 const LONG_WORDS = [40, 80, 80]
 /** Repetições do mesmo molde, ou reparos do mesmo alvo, em um treino. */
 const SAME = 2
+/** Reta final: o alvo que ainda deve um treino não pode esperar uma semana, porque ela não vem. */
+const CLOSING = 80
 /** Dias entre a mensagem e a situação parecida, sem ajuda. */
 const SISTER_DAYS = 7
 /** Questões soltas da mesma habilidade em um treino: cinco no total. Passou disso, o tempo vai para texto e mensagem. */
@@ -504,7 +506,9 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   function owedTarget(s: Session, h: History, mode: Modality, left: number): CatalogItem | null {
     const day = dayOf(s), here = h.session.filter(p => p.modality === mode)
     const used = here.filter(p => p.selectionReason === OWED).length
-    if (used >= SAME || here.length < 2 * (used + 1)) return null
+    // No fim do curso não há semana seguinte para devolver o que ficou: entram mais por treino, e mais cedo nele.
+    const closing = day >= CLOSING
+    if (used >= (closing ? 2 * SAME : SAME) || here.length < (closing ? 1 : 2) * (used + 1)) return null
     const seen = new Map(st.all<{ skillId: string; n: number; last: number }>(
       `SELECT p.skillId, COUNT(DISTINCT s.ordinal) n, MAX(s.ordinal) last FROM presentations p JOIN sessions s ON s.id=p.sessionId
        WHERE s.programId=? AND s.kind='day' AND p.usage='practice' AND p.modality=? AND COALESCE(json_extract(p.content,'$.evidence'),'specific')='specific' GROUP BY p.skillId`, s.programId, mode).map(r => [r.skillId, r]))
@@ -513,7 +517,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       const x = seen.get(k.id)
       // Com muita revisão vencida o limite do dia é zero; um alvo atrasado por treino entra mesmo assim, senão nunca seria pedido.
       // A segunda vez espera a revisão normal por uma semana, salvo no fim do curso.
-      return k.day < day && (x ? x.n < 2 && x.last < day && (day - x.last >= 7 || day >= 80) : s.state.newTargets.includes(k.id) || s.state.newTargets.length < Math.max(1, limits.newTargets))
+      return k.day < day && (x ? x.n < 2 && x.last < day && (day - x.last >= 7 || closing) : s.state.newTargets.includes(k.id) || s.state.newTargets.length < Math.max(1, limits.newTargets))
     }).sort((a, b) => (seen.get(a.id)?.n ?? 0) - (seen.get(b.id)?.n ?? 0) || a.day - b.day)
     for (const k of owed) {
       const c = reviewItem(s, h, k.id, mode)
@@ -764,12 +768,16 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     }
     const step = mode === 'WRITE' ? climb(s, h, left) : null
     if (step) { serve(step.cat, step); s.state.cycle.WRITE--; return 'served' }
+    const back = regular && !reserve ? () => serveOwed(s, h, mode, left) : () => null
+    // Na reta final ele vem antes da medida com tempo, que no último treino gastava a leitura toda.
+    const late = day >= CLOSING ? back() : null
+    if (late) return serve(late.cat, late)
     const timed = bank.find(c => c.role === (mode === 'READ' ? 'timed-read' : 'timed-write') && c.seconds <= left)
     if (timed) return serve(timed, { slot: timed.role, reason: 'medida semanal com tempo' })
     const external = !reserve && bank.find(c => c.role === 'external' && c.item.modality === mode && c.seconds <= left)
     if (external) return serve(external, { slot: 'external', reason: 'texto de fonte externa' })
 
-    const owed = formOfDay(s, h, mode, left) ?? (regular && !reserve ? serveOwed(s, h, mode, left) : null)
+    const owed = formOfDay(s, h, mode, left) ?? back()
     if (owed) return serve(owed.cat, owed)
 
     const x = s.kind === 'day' ? wholeTask(s, h, mode, left, bank) : null
