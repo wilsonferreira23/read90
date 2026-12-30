@@ -34,7 +34,7 @@ Uma escada é uma frase que cresce. Você vê só o português e escreve a frase
 Cada palavra e cada habilidade tem uma curva de esquecimento. O app usa o FSRS-6, um modelo de memória de código aberto, pela biblioteca [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 6.0.1. A chance de você lembrar depois de $t$ dias é:
 
 ```math
-R(t) = \left(1 + F \frac{t}{S}\right)^{-w_{20}} \qquad F = 0{,}9^{-1/w_{20}} - 1
+R(t) = \left(1 + F \frac{t}{S}\right)^{-w_{20}} \qquad F = \text{0,9}^{-1/w_{20}} - 1
 ```
 
 - $R$ é a chance de lembrar, de 0 a 1.
@@ -42,7 +42,7 @@ R(t) = \left(1 + F \frac{t}{S}\right)^{-w_{20}} \qquad F = 0{,}9^{-1/w_{20}} - 1
 - $S$ é a estabilidade: quantos dias leva para a chance cair a 90%.
 - $w_{20}$ é o quanto a curva achata com o tempo. O valor padrão é 0,1542, o que dá $F \approx 0{,}980$.
 
-Uma palavra nova que você acertou sem ajuda começa com $S = 2{,}31$ dias. Se você nunca mais a visse:
+Uma palavra nova que você acertou sem ajuda começa com $S$ de 2,31 dias. Se você nunca mais a visse:
 
 | Dias sem ver | 1 | 3 | 7 | 30 | 90 |
 |---|---|---|---|---|---|
