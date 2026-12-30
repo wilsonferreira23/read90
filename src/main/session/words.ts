@@ -24,8 +24,8 @@ const BATCH = 4
 const SECONDS = { present: 10, meaning: 12, recall: 20 }
 
 type Entry = { id: string; step: PublicWord['step']; /** escrita na terceira frase */ again?: true }
-/** Antecipadas por treino: quem já tem fila não recebe a lista toda de uma vez. */
-const EARLY_PER_DAY = 3
+/** Antecipadas por treino. Com duas ou três, a escrita subia mais e a leitura caía além do aceito (docs/METODO.md). */
+const EARLY_PER_DAY = 1
 
 const escaped = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /** null se a forma não estiver na frase: sem lacuna a resposta apareceria. */
@@ -79,9 +79,11 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
     const saved = ordinal === null ? [] : st.all<{ wordId: string }>('SELECT wordId FROM vocab_saved WHERE programId=? ORDER BY at, rowid', programId).flatMap(x => vocab!.word(x.wordId) ?? [])
     const listed = ordinal === null ? [] : Array.from({ length: ordinal }, (_, i) => vocab!.words(i + 1)).flat().sort((a, b) => a.rank - b.rank)
     const early = listed.filter(w => w.early && !known.has(w.id)).sort((a, b) => a.day - b.day).slice(0, EARLY_PER_DAY)
-    // Com a fila folgada, as antecipadas entram além das 12: dentro delas, tomavam o lugar das mais frequentes, e a leitura caía (docs/METODO.md).
-    const slots = newPerDay([...queue, ...again].filter(x => !isCognate(x.id)).length)
-    const fresh = [...new Map([...saved, ...early, ...listed].map(w => [w.id, w])).values()].filter(w => !known.has(w.id) && !isCognate(w.id)).slice(0, slots === 12 ? slots + early.length : slots)
+    // Vêm depois das vagas do dia, nunca no lugar delas: quando o tempo acaba, quem fica para outro treino é a antecipada, e a leitura não paga (docs/METODO.md).
+    // A revisão das antecipadas também não corta as vagas das comuns.
+    const slots = newPerDay([...queue, ...again].filter(x => !isCognate(x.id) && !vocab!.word(x.id)!.early).length)
+    const usual = [...new Map([...saved, ...listed].map(w => [w.id, w])).values()].filter(w => !known.has(w.id) && !isCognate(w.id)).slice(0, slots)
+    const fresh = slots ? [...new Set([...usual, ...early])] : []
     const due = queue.length + again.length
     const learn = [...again, ...fresh]
     for (let i = 0; i < learn.length; i += BATCH) {
@@ -96,13 +98,13 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
 
   /** Do que o treino oferece ao que ficou, para medir a fila sem chamar cartão apresentado de palavra aprendida. */
   function funnel(programId: string, ordinal: number, queue: Entry[]) {
-    const due = st.get<{ n: number }>("SELECT COUNT(*) n FROM vocab_cards WHERE programId=? AND dueAt<=? AND wordId NOT LIKE 'k-%'", programId, iso(st.now()))!.n
+    const late = st.all<{ wordId: string }>("SELECT wordId FROM vocab_cards WHERE programId=? AND dueAt<=? AND wordId NOT LIKE 'k-%'", programId, iso(st.now())), due = late.length, slots = newPerDay(late.filter(c => !vocab!.word(c.wordId)?.early).length)
     const cards = new Set(st.all<{ wordId: string }>('SELECT wordId FROM vocab_cards WHERE programId=?', programId).map(c => c.wordId))
     const eligible = Array.from({ length: ordinal }, (_, i) => vocab!.words(i + 1)).flat(), waiting = eligible.filter(w => w.early && !cards.has(w.id))
     const right = st.all<{ step: Entry['step']; first: string; last: string }>("SELECT step, MIN(at) first, MAX(at) last FROM vocab_events WHERE programId=? AND correct=1 AND wordId NOT LIKE 'k-%' GROUP BY wordId, step", programId)
     const written = right.filter(e => e.step === 'recall')
     return {
-      ordinal, due, slots: newPerDay(due), taken: 12 - newPerDay(due), queued: new Set(queue.filter(q => q.step === 'present' && !cards.has(q.id)).map(q => q.id)).size, eligible: eligible.length,
+      ordinal, due, slots, taken: 12 - slots, queued: new Set(queue.filter(q => q.step === 'present' && !cards.has(q.id)).map(q => q.id)).size, eligible: eligible.length,
       presented: [...cards].filter(id => !isCognate(id)).length, recognized: right.filter(e => e.step === 'meaning').length, written: written.length,
       retained: written.filter(e => Date.parse(e.last) - Date.parse(e.first) >= 7 * 24 * 60 * MIN).length, essentialLate: waiting.filter(w => w.day < ordinal).map(w => w.id),
     }

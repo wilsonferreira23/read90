@@ -144,9 +144,9 @@ function migrated(r: Rig, day: number, due: number, cognates = 0): Set<string> {
   return new Set(mine)
 }
 
-test('perfil migrado: três das palavras antecipadas por treino, além das 12 novas com a fila folgada e dentro das 6 ou 0, sem tocar nos cartões que já existem', async t => {
+test('perfil migrado: uma das palavras antecipadas por treino, depois das 12 ou 6 novas e nenhuma com a fila cheia, sem tocar nos cartões que já existem', async t => {
   const v = createVocab()
-  for (const cognates of [0, 21]) for (const [due, fresh] of [[40, 15], [41, 6], [80, 6], [81, 0]] as const) {
+  for (const cognates of [0, 21]) for (const [due, fresh] of [[40, 13], [41, 7], [80, 7], [81, 0]] as const) {
     const r = rig({ vocab: v }); t.after(() => r.dispose())
     reach(r, 50)
     const mine = migrated(r, 50, due, cognates), rows = () => all(r, 'SELECT wordId, dueAt, state, introducedAt FROM vocab_cards ORDER BY wordId')
@@ -156,14 +156,14 @@ test('perfil migrado: três das palavras antecipadas por treino, além das 12 no
     const name = `${due} vencidas, ${cognates} cognatos`
     assert.equal(news.length, fresh, name)
     const early = news.filter(id => v.word(id)!.early)
-    assert.equal(early.length, Math.min(3, fresh), name)
-    assert.ok(news.slice(0, early.length).every(id => early.includes(id)), 'as antecipadas vêm antes das outras novas')
+    assert.equal(early.length, Math.min(1, fresh), name)
+    assert.ok(news.slice(news.length - early.length).every(id => early.includes(id)), 'a antecipada vem depois das outras novas')
     assert.deepEqual(early, early.toSorted((a, b) => v.word(a)!.day - v.word(b)!.day))
     assert.deepEqual(rows(), before, name)
     // Uma palavra não entra duas vezes: nova só com cartão ausente.
     assert.equal(ids.length, due + fresh, name)
     const log = JSON.parse(String(all(r, "SELECT detail FROM change_log WHERE type='words'")[0]!.detail)) as { due: number; slots: number; taken: number; presented: number; written: number; essentialLate: string[] }
-    assert.deepEqual([log.due, log.slots, log.taken, log.presented, log.written], [due, Math.min(12, fresh), Math.max(0, 12 - fresh), mine.size, 0], name)
+    assert.deepEqual([log.due, log.slots, log.taken, log.presented, log.written], [due, fresh - early.length, 12 - fresh + early.length, mine.size, 0], name)
     assert.ok(log.essentialLate.includes('v-hungry') && !log.essentialLate.some(id => mine.has(id)), name)
   }
 })
@@ -184,9 +184,9 @@ test('palavra guardada na leitura continua à frente das antecipadas, e sorry n�
 
 test('depois do primeiro acerto na escrita, a palavra volta em outra frase, sem modelo, e a fila guarda qual', async t => {
   const r = rig({ vocab: createVocab() }); t.after(() => r.dispose())
-  await day(r.app, r.clock)
+  for (let i = 0; i < 3; i++) { if (i) tomorrow(r.clock); await day(r.app, r.clock) }
   const w = createVocab().word('v-sister')!, frames: string[] = []
-  assert.equal(count(r, "SELECT COUNT(*) n FROM vocab_cards WHERE wordId='v-sister'"), 1, 'entra no primeiro treino')
+  assert.equal(count(r, "SELECT COUNT(*) n FROM vocab_cards WHERE wordId='v-sister'"), 1, 'entra até o terceiro treino')
   for (let i = 0; i < 2; i++) {
     r.app.ctx.db.prepare("UPDATE vocab_cards SET dueAt=CASE wordId WHEN 'v-sister' THEN '2020-01-01T00:00:00.000Z' ELSE '2090-01-01T00:00:00.000Z' END").run()
     tomorrow(r.clock)

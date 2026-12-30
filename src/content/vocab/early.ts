@@ -1,7 +1,7 @@
 // Palavras que o treino pede cedo (docs/VOCABULARIO.md). A frequência geral as deixaria tarde demais, ou fora.
 // Posições da NGSL 1.2 (Browne, Culligan, Phillips), CC BY-SA 4.0; estes dados levam a mesma licença. 9999 = fora da NGSL, escolha editorial.
 
-/** Vão à frente da fila do dia, até três por treino. O dia vale só para estas: as outras seguem pela posição no arquivo. */
+/** Uma por treino, depois das vagas do dia. O dia vale só para estas: as outras seguem pela posição no arquivo. */
 export const DAY_OF: Record<string, number> = {
   'v-teacher': 1, 'v-sister': 1, 'v-brother': 1, 'v-neighbor': 2, 'v-tired': 2, 'v-bus': 2, 'v-phone': 3, 'v-chair': 3, 'v-table': 3, 'v-door': 4, 'v-blue': 4, 'v-quiet': 4,
   'v-bank': 5, 'v-wet': 5, 'v-cat': 5, 'v-breakfast': 6, 'v-box': 6, 'v-street': 6, 'v-room': 7, 'v-driver': 7, 'v-office': 7, 'v-coffee': 8, 'v-weekend': 8, 'f-lunch': 8,

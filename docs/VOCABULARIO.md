@@ -41,7 +41,7 @@ Objetivo: aumentar a compreensão de textos comuns. Limite de sempre: 110 min at
 A ordem por frequência deixava palavra do dia a dia para depois da primeira frase que a exigia (`yesterday` era pedida no treino 16 e tinha cartão no 53), e sete lemas básicos nem tinham cartão.
 
 - `src/content/vocab/early.ts` tem o dia explícito de 60 palavras: 21 novas (bread, breakfast, bathroom, hungry, tired, angry, coffee e outras 14 que as frases dirigidas pedem) e 39 antecipadas (sorry, bus, sister, yesterday, tomorrow…). O dia das outras continua saindo da posição no arquivo, e nenhum ID mudou.
-- Até três por treino vão à frente da fila. Com até 40 vencidas entram além das 12, até 15 novas; acima disso, dentro das 6 ou 0. Os 18 minutos são os mesmos. As guardadas na leitura continuam em primeiro. Quem já usava o app recebe as que faltam aos poucos, sem perder cartão, data nem palavra guardada.
+- Uma por treino, depois das 12 ou 6 novas do dia e nunca no lugar delas; com mais de 80 vencidas, nenhuma. A revisão delas não corta as vagas das outras. Os 18 minutos são os mesmos: se o tempo acaba, a antecipada fica para outro treino, e até lá a frase que a pede traz a pista. As guardadas na leitura continuam em primeiro. Quem já usava o app recebe as que faltam aos poucos, sem perder cartão, data nem palavra guardada.
 - As novas e sorry, bus e sister têm uma terceira frase: depois do primeiro acerto na escrita, a palavra volta em outra situação.
 - **Palavra pedida antes do cartão:** a primeira pista da frase traz o sentido (“Palavras: receipt = recibo.”). Só entra o que a pessoa ainda não estudou. Pedir a pista marca H1, e a resposta deixa de contar como independente. Prova e medição não têm pista.
 - **Relatório:** `node scripts/cobertura-vocabulario.ts docs/evidencias` grava a cobertura por palavra (primeiro contato, primeira exigência, uso opcional em modelo, dia do cartão, contextos) e a lista de exigências anteriores ao cartão. `validate:content` falha se alguma ficar sem pista nem glossário. O sentido é o do cartão ou do glossário: o relatório não separa dois sentidos da mesma palavra.
@@ -52,7 +52,6 @@ A ordem por frequência deixava palavra do dia a dia para depois da primeira fra
 |---|---|---|
 | Exigências em frases dirigidas e escadas antes do cartão | 804, de 315 palavras | 701, de 300 palavras, todas com pista ou glossário (as escadas do 19 ao 89 somaram 101) |
 | As mesmas, nos treinos 1 a 30 | 536 | 389 |
-| 40 treinos com aluno que acerta tudo: as dez palavras da auditoria | nenhuma apresentada | todas até o treino 13 |
-| Nesse aluno: cartões, escritas certas, minutos de palavras por treino | 683, 284, 12,2 | 681, 295, 12,2 |
+| 40 treinos com aluno que acerta tudo: as dez palavras da auditoria | nenhuma apresentada | todas até o treino 33: sister 3, bus 4, tired 6, breakfast 18, bread 26, hungry 27, egg 28, tea 29, milk 31, sorry 33 |
 
 O aluno que acerta tudo mede a fila, não a memória. O efeito na escrita e na leitura depende do teste com alunos simulados.
