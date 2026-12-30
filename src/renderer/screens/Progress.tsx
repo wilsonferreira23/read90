@@ -68,7 +68,7 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
           {weekly.map((w) => <Measure key={w.key} kind={w.key} values={w.values} />)}
           <Measure kind="errors" values={errors.map((w) => w.rate)}>
             {covered?.rate == null && <p className="note">Dados insuficientes</p>}
-            {covered && <p className="note">{covered.annotated} de {plural(covered.texts, 'texto avaliado', 'textos avaliados')} integralmente{covered.words > 0 && `, ${covered.words} palavras`}</p>}
+            {covered && <p className="note">Em {covered.annotated} de {plural(covered.texts, 'texto', 'textos')}{covered.words > 0 && `, ${covered.words} palavras`}</p>}
           </Measure>
         </div>
         {stalled.length > 0 && <p>Sem melhora há duas semanas em {new Intl.ListFormat('pt-BR').format(stalled)}.</p>}
@@ -110,18 +110,14 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
         {earlier.length > 0 && <Disclosure title="Dias anteriores">{earlier.map(situations)}</Disclosure>}
       </Section>
 
-      {(p.tasks.length > 0 || p.completed < 90) && (
+      {p.tasks.length > 0 && (
         <Section title="Ler e responder">
-          {p.tasks.length === 0 ? <p className="note">Nos dias 30, 60 e 90 você lê um texto maior e responde em inglês.</p> : (
-            <>
-              <Table head={['Dia', 'Leitura', 'Escrita', 'Resultado']} rows={p.tasks.map((t) => [
-                <>{dayLabel(t.ordinal)}{t.reason && <small>{t.reason}</small>}</>, t.read.n ? `${t.read.hit} de ${t.read.n}` : '—',
-                <>{t.write === null ? '—' : Math.round(t.write)}{t.facts.n > 0 && <small>{t.facts.hit} de {t.facts.n} pontos</small>}</>,
-                <>{t.verdict}{t.write !== null && !t.extended && <small>Extensão ainda não demonstrada: {t.words} de {t.range[0]} palavras.</small>}</>,
-              ])} />
-              {p.tasks.map((t) => t.comparison && <p className="note" key={t.ordinal}>{t.comparison}</p>)}
-            </>
-          )}
+          <Table head={['Dia', 'Leitura', 'Escrita', 'Resultado']} rows={p.tasks.map((t) => [
+            <>{dayLabel(t.ordinal)}{t.reason && <small>{t.reason}</small>}</>, t.read.n ? `${t.read.hit} de ${t.read.n}` : '—',
+            <>{t.write === null ? '—' : Math.round(t.write)}{t.facts.n > 0 && <small>{t.facts.hit} de {t.facts.n} pontos</small>}</>,
+            <>{t.verdict}{t.write !== null && !t.extended && <small>Extensão ainda não demonstrada: {t.words} de {t.range[0]} palavras.</small>}</>,
+          ])} />
+          {p.tasks.map((t) => t.comparison && <p className="note" key={t.ordinal}>{t.comparison}</p>)}
         </Section>
       )}
 
@@ -258,7 +254,7 @@ export function Progress({ onFollowup, starting, startError }: { onFollowup(): v
 const MEASURE = {
   read: { title: 'Palavras por minuto', short: 'leitura', unit: '', m: 'READ' },
   accuracy: { title: 'Acerto nos textos', short: 'acerto', unit: '%', m: 'READ' },
-  errors: { title: 'Erros identificados por 100 palavras', short: 'erros', unit: '', m: 'WRITE' },
+  errors: { title: 'Erros por 100 palavras', short: 'erros', unit: '', m: 'WRITE' },
 } as const
 const WRITING = { free: 'Mensagens do treino', check: 'Medições da semana', exam: 'Provas' }
 

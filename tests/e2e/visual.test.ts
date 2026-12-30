@@ -1362,7 +1362,7 @@ test('Evolução no dia 17 cabe em três janelas e meia, com o gráfico na prime
   assert.deepEqual(await page.locator('.groups:not(.week) > div').evaluateAll((all) => all.map((g) => g.querySelectorAll(':scope > ul > li').length)), [3, 1, 1])
   await page.click('text=Mais 3')
   await page.getByText('Descrever um problema').waitFor()
-  assert.deepEqual(await page.getByRole('columnheader', { name: /^Dia/ }).allInnerTexts(), ['Dia 90'])
+  assert.deepEqual(await page.getByRole('columnheader', { name: /^Dia \d/ }).allInnerTexts(), ['Dia 90'])
   await page.click('text=Dias anteriores')
   await page.getByRole('columnheader', { name: 'Dia 60' }).waitFor()
   await page.getByRole('button', { name: 'Exportar relatório' }).click()

@@ -19,6 +19,17 @@ test('AC47 partição 60/20 com pares inteiros e nenhum rótulo no pedido', () =
   assert.throws(() => checkSplit(samples.map((s, i) => (i === 0 ? { ...s, split: 'heldout' as const } : s))))
 })
 
+test('AC47 mensagens livres: metade cumpre o pedido, e o Claude recebe os fatos sem o rótulo', () => {
+  const free = JSON.parse(readFileSync('qa/calibracao-livre.json', 'utf8')) as Sample[]
+  assert.deepEqual([free.length, free.filter((s) => s.expectedTarget).length, new Set(free.map((s) => s.answer)).size], [24, 12, 24])
+  for (const s of free) {
+    const req = blind(s), sent = gradeInput(req)
+    assert.equal(req.item.private.rubric, 'writing')
+    for (const f of s.facts!) assert.ok(sent.includes(f.meaningPt), s.id)
+    for (const word of [s.id, s.dimension, 'expectedTarget', 'dimension', 'split']) assert.ok(!sent.includes(word), `${s.id} ${word}`)
+  }
+})
+
 test('AC51 mediana e p95 pelo posto mais próximo; sem amostra, não medido', () => {
   const v = Array.from({ length: 20 }, (_, i) => i + 1)
   assert.equal(percentile(v, 50), 10)

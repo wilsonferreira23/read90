@@ -1,0 +1,530 @@
+[
+  {
+    "id": "L01",
+    "task": "Escreva para uma colega de trabalho: avise que não vai conseguir ir à reunião de quinta, diga o motivo e proponha outro dia.",
+    "facts": [
+      {
+        "meaningPt": "Avisar que não vai à reunião de quinta",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o motivo",
+        "critical": true
+      },
+      {
+        "meaningPt": "Propor outro dia",
+        "critical": true
+      }
+    ],
+    "answer": "Hi Ana, I can't make it to Thursday's meeting because I have a doctor's appointment. Could we do it on Friday instead?",
+    "expectedTarget": true,
+    "dimension": "completa",
+    "split": "development"
+  },
+  {
+    "id": "L02",
+    "task": "Escreva para uma colega de trabalho: avise que não vai conseguir ir à reunião de quinta, diga o motivo e proponha outro dia.",
+    "facts": [
+      {
+        "meaningPt": "Avisar que não vai à reunião de quinta",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o motivo",
+        "critical": true
+      },
+      {
+        "meaningPt": "Propor outro dia",
+        "critical": true
+      }
+    ],
+    "answer": "Hi Ana! Sorry, I'll be at the dentist on Thursday, so I'm going to miss the meeting. Does Monday work for you?",
+    "expectedTarget": true,
+    "dimension": "pedido indireto",
+    "split": "development"
+  },
+  {
+    "id": "L03",
+    "task": "Escreva para uma colega de trabalho: avise que não vai conseguir ir à reunião de quinta, diga o motivo e proponha outro dia.",
+    "facts": [
+      {
+        "meaningPt": "Avisar que não vai à reunião de quinta",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o motivo",
+        "critical": true
+      },
+      {
+        "meaningPt": "Propor outro dia",
+        "critical": true
+      }
+    ],
+    "answer": "Hi Ana, unfortunately I won't be able to attend Thursday's meeting, as I have an important medical appointment that morning. Thank you so much for understanding.",
+    "expectedTarget": false,
+    "dimension": "omissão com ótimo inglês",
+    "split": "development"
+  },
+  {
+    "id": "L04",
+    "task": "Escreva para uma colega de trabalho: avise que não vai conseguir ir à reunião de quinta, diga o motivo e proponha outro dia.",
+    "facts": [
+      {
+        "meaningPt": "Avisar que não vai à reunião de quinta",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o motivo",
+        "critical": true
+      },
+      {
+        "meaningPt": "Propor outro dia",
+        "critical": true
+      }
+    ],
+    "answer": "Hi Ana, I won't be able to join the meeting on Thursday. Would Friday morning at ten suit you? I look forward to hearing from you.",
+    "expectedTarget": false,
+    "dimension": "omissão com ótimo inglês",
+    "split": "development"
+  },
+  {
+    "id": "L05",
+    "task": "Escreva para uma colega de trabalho: avise que não vai conseguir ir à reunião de quinta, diga o motivo e proponha outro dia.",
+    "facts": [
+      {
+        "meaningPt": "Avisar que não vai à reunião de quinta",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o motivo",
+        "critical": true
+      },
+      {
+        "meaningPt": "Propor outro dia",
+        "critical": true
+      }
+    ],
+    "answer": "Hi Ana, I'll be at the meeting on Thursday, but I have a doctor's appointment on Friday. Let's meet again on Monday.",
+    "expectedTarget": false,
+    "dimension": "contradição",
+    "split": "development"
+  },
+  {
+    "id": "L06",
+    "task": "O portão do prédio está quebrado. Escreva para a administração: diga o problema, desde quando, e peça uma solução.",
+    "facts": [
+      {
+        "meaningPt": "Dizer que o portão está quebrado",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer desde quando",
+        "critical": true
+      },
+      {
+        "meaningPt": "Pedir uma solução",
+        "critical": true
+      }
+    ],
+    "answer": "Hello, the front gate has been broken since Monday. Could someone take a look at it this week?",
+    "expectedTarget": true,
+    "dimension": "pedido indireto",
+    "split": "development"
+  },
+  {
+    "id": "L07",
+    "task": "O portão do prédio está quebrado. Escreva para a administração: diga o problema, desde quando, e peça uma solução.",
+    "facts": [
+      {
+        "meaningPt": "Dizer que o portão está quebrado",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer desde quando",
+        "critical": true
+      },
+      {
+        "meaningPt": "Pedir uma solução",
+        "critical": true
+      }
+    ],
+    "answer": "Hello. The gate is broken since two days. Please fix it soon.",
+    "expectedTarget": true,
+    "dimension": "erro de língua sem perda de sentido",
+    "split": "development"
+  },
+  {
+    "id": "L08",
+    "task": "O portão do prédio está quebrado. Escreva para a administração: diga o problema, desde quando, e peça uma solução.",
+    "facts": [
+      {
+        "meaningPt": "Dizer que o portão está quebrado",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer desde quando",
+        "critical": true
+      },
+      {
+        "meaningPt": "Pedir uma solução",
+        "critical": true
+      }
+    ],
+    "answer": "Good morning, I'm writing to let you know that the front gate has been broken since last Monday. It makes a loud noise and does not close properly. Best regards, Paulo.",
+    "expectedTarget": false,
+    "dimension": "omissão com ótimo inglês",
+    "split": "development"
+  },
+  {
+    "id": "L09",
+    "task": "O portão do prédio está quebrado. Escreva para a administração: diga o problema, desde quando, e peça uma solução.",
+    "facts": [
+      {
+        "meaningPt": "Dizer que o portão está quebrado",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer desde quando",
+        "critical": true
+      },
+      {
+        "meaningPt": "Pedir uma solução",
+        "critical": true
+      }
+    ],
+    "answer": "Hello, the front gate is broken and residents are worried about safety. Could you please send someone to repair it as soon as possible?",
+    "expectedTarget": false,
+    "dimension": "omissão com ótimo inglês",
+    "split": "development"
+  },
+  {
+    "id": "L10",
+    "task": "O portão do prédio está quebrado. Escreva para a administração: diga o problema, desde quando, e peça uma solução.",
+    "facts": [
+      {
+        "meaningPt": "Dizer que o portão está quebrado",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer desde quando",
+        "critical": true
+      },
+      {
+        "meaningPt": "Pedir uma solução",
+        "critical": true
+      }
+    ],
+    "answer": "Hello, the front gate was broken, but it has been working well since Monday. Could you please thank the technician?",
+    "expectedTarget": false,
+    "dimension": "contradição",
+    "split": "development"
+  },
+  {
+    "id": "L11",
+    "task": "Escreva para o hotel: diga quando chega, quantas pessoas são e pergunte se o café da manhã está incluído.",
+    "facts": [
+      {
+        "meaningPt": "Dizer quando chega",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer quantas pessoas são",
+        "critical": true
+      },
+      {
+        "meaningPt": "Perguntar se o café da manhã está incluído",
+        "critical": true
+      }
+    ],
+    "answer": "Hello! There will be three of us, and we'll get there on May 4 around noon. Is breakfast included?",
+    "expectedTarget": true,
+    "dimension": "completa",
+    "split": "development"
+  },
+  {
+    "id": "L12",
+    "task": "Escreva para o hotel: diga quando chega, quantas pessoas são e pergunte se o café da manhã está incluído.",
+    "facts": [
+      {
+        "meaningPt": "Dizer quando chega",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer quantas pessoas são",
+        "critical": true
+      },
+      {
+        "meaningPt": "Perguntar se o café da manhã está incluído",
+        "critical": true
+      }
+    ],
+    "answer": "Hello, we are three people and we arrive on May 4. I'd like to know if the price includes breakfast.",
+    "expectedTarget": true,
+    "dimension": "pedido indireto",
+    "split": "development"
+  },
+  {
+    "id": "L13",
+    "task": "Escreva para o hotel: diga quando chega, quantas pessoas são e pergunte se o café da manhã está incluído.",
+    "facts": [
+      {
+        "meaningPt": "Dizer quando chega",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer quantas pessoas são",
+        "critical": true
+      },
+      {
+        "meaningPt": "Perguntar se o café da manhã está incluído",
+        "critical": true
+      }
+    ],
+    "answer": "Hello! We're really excited about our stay. We'll be arriving on May 4 around noon. Could you tell me whether breakfast is included in the price?",
+    "expectedTarget": false,
+    "dimension": "omissão com ótimo inglês",
+    "split": "development"
+  },
+  {
+    "id": "L14",
+    "task": "Escreva para o hotel: diga quando chega, quantas pessoas são e pergunte se o café da manhã está incluído.",
+    "facts": [
+      {
+        "meaningPt": "Dizer quando chega",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer quantas pessoas são",
+        "critical": true
+      },
+      {
+        "meaningPt": "Perguntar se o café da manhã está incluído",
+        "critical": true
+      }
+    ],
+    "answer": "Hello, there will be three of us, and we'll arrive on May 4 in the early afternoon. We are looking forward to our stay at your lovely hotel.",
+    "expectedTarget": false,
+    "dimension": "omissão com ótimo inglês",
+    "split": "development"
+  },
+  {
+    "id": "L15",
+    "task": "Escreva para o hotel: diga quando chega, quantas pessoas são e pergunte se o café da manhã está incluído.",
+    "facts": [
+      {
+        "meaningPt": "Dizer quando chega",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer quantas pessoas são",
+        "critical": true
+      },
+      {
+        "meaningPt": "Perguntar se o café da manhã está incluído",
+        "critical": true
+      }
+    ],
+    "answer": "Hello, we arrive in May 4. We are three persons. The breakfast is included in the price?",
+    "expectedTarget": true,
+    "dimension": "mesmo tipo de erro repetido",
+    "split": "development"
+  },
+  {
+    "id": "L16",
+    "task": "Convide um amigo para jantar na sua casa: diga o dia e a hora, e conte o que vai cozinhar.",
+    "facts": [
+      {
+        "meaningPt": "Convidar para jantar em casa",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o dia e a hora",
+        "critical": true
+      },
+      {
+        "meaningPt": "Contar o que vai cozinhar",
+        "critical": false
+      }
+    ],
+    "answer": "Hey Leo! Want to come over for dinner on Saturday at eight? I'm making lasagna.",
+    "expectedTarget": true,
+    "dimension": "completa",
+    "split": "development"
+  },
+  {
+    "id": "L17",
+    "task": "Convide um amigo para jantar na sua casa: diga o dia e a hora, e conte o que vai cozinhar.",
+    "facts": [
+      {
+        "meaningPt": "Convidar para jantar em casa",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o dia e a hora",
+        "critical": true
+      },
+      {
+        "meaningPt": "Contar o que vai cozinhar",
+        "critical": false
+      }
+    ],
+    "answer": "Hey Leo! Come have dinner at my place this Saturday at eight. It'll be great to see you!",
+    "expectedTarget": true,
+    "dimension": "omissão de detalhe opcional",
+    "split": "development"
+  },
+  {
+    "id": "L18",
+    "task": "Convide um amigo para jantar na sua casa: diga o dia e a hora, e conte o que vai cozinhar.",
+    "facts": [
+      {
+        "meaningPt": "Convidar para jantar em casa",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o dia e a hora",
+        "critical": true
+      },
+      {
+        "meaningPt": "Contar o que vai cozinhar",
+        "critical": false
+      }
+    ],
+    "answer": "Hey Leo! I'd love to have you over for dinner. I'm going to make my grandmother's famous lasagna, and there will be plenty of dessert. Hope you can come!",
+    "expectedTarget": false,
+    "dimension": "omissão com ótimo inglês",
+    "split": "development"
+  },
+  {
+    "id": "L19",
+    "task": "Convide um amigo para jantar na sua casa: diga o dia e a hora, e conte o que vai cozinhar.",
+    "facts": [
+      {
+        "meaningPt": "Convidar para jantar em casa",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o dia e a hora",
+        "critical": true
+      },
+      {
+        "meaningPt": "Contar o que vai cozinhar",
+        "critical": false
+      }
+    ],
+    "answer": "Hey Leo! Let's have dinner at my place on Saturday at eight. I'll cook something nice for us.",
+    "expectedTarget": true,
+    "dimension": "omissão de detalhe opcional",
+    "split": "development"
+  },
+  {
+    "id": "L20",
+    "task": "Convide um amigo para jantar na sua casa: diga o dia e a hora, e conte o que vai cozinhar.",
+    "facts": [
+      {
+        "meaningPt": "Convidar para jantar em casa",
+        "critical": true
+      },
+      {
+        "meaningPt": "Dizer o dia e a hora",
+        "critical": true
+      },
+      {
+        "meaningPt": "Contar o que vai cozinhar",
+        "critical": false
+      }
+    ],
+    "answer": "Hey Leo! I'm coming to your place for dinner on Saturday at eight. What are you cooking?",
+    "expectedTarget": false,
+    "dimension": "contradição",
+    "split": "development"
+  },
+  {
+    "id": "L21",
+    "task": "Escreva para um cliente: diga que a entrega atrasou, informe a nova data e peça desculpas.",
+    "facts": [
+      {
+        "meaningPt": "Dizer que a entrega atrasou",
+        "critical": true
+      },
+      {
+        "meaningPt": "Informar a nova data",
+        "critical": true
+      },
+      {
+        "meaningPt": "Pedir desculpas",
+        "critical": false
+      }
+    ],
+    "answer": "Hello, your delivery is running late. It will arrive on June 12. We're sorry about that.",
+    "expectedTarget": true,
+    "dimension": "completa",
+    "split": "development"
+  },
+  {
+    "id": "L22",
+    "task": "Escreva para um cliente: diga que a entrega atrasou, informe a nova data e peça desculpas.",
+    "facts": [
+      {
+        "meaningPt": "Dizer que a entrega atrasou",
+        "critical": true
+      },
+      {
+        "meaningPt": "Informar a nova data",
+        "critical": true
+      },
+      {
+        "meaningPt": "Pedir desculpas",
+        "critical": false
+      }
+    ],
+    "answer": "Hello, your order is delayed, and the new delivery date is June 12. Thank you for your patience.",
+    "expectedTarget": true,
+    "dimension": "omissão de detalhe opcional",
+    "split": "development"
+  },
+  {
+    "id": "L23",
+    "task": "Escreva para um cliente: diga que a entrega atrasou, informe a nova data e peça desculpas.",
+    "facts": [
+      {
+        "meaningPt": "Dizer que a entrega atrasou",
+        "critical": true
+      },
+      {
+        "meaningPt": "Informar a nova data",
+        "critical": true
+      },
+      {
+        "meaningPt": "Pedir desculpas",
+        "critical": false
+      }
+    ],
+    "answer": "Dear customer, we sincerely apologize, but your delivery has been delayed because of heavy rain in the region. We truly appreciate your patience and your trust in our company.",
+    "expectedTarget": false,
+    "dimension": "omissão com ótimo inglês",
+    "split": "development"
+  },
+  {
+    "id": "L24",
+    "task": "Escreva para um cliente: diga que a entrega atrasou, informe a nova data e peça desculpas.",
+    "facts": [
+      {
+        "meaningPt": "Dizer que a entrega atrasou",
+        "critical": true
+      },
+      {
+        "meaningPt": "Informar a nova data",
+        "critical": true
+      },
+      {
+        "meaningPt": "Pedir desculpas",
+        "critical": false
+      }
+    ],
+    "answer": "Hello, your delivery will arrive earlier than expected, on June 12. We apologize for any confusion.",
+    "expectedTarget": false,
+    "dimension": "contradição",
+    "split": "development"
+  }
+]

@@ -1,6 +1,7 @@
 // Calibração do corretor (material/GUIA.md, AC47/AC51).
 //   node scripts/calibrate.ts                     ensaio com o processo falso, sem consumo
 //   node scripts/calibrate.ts --consinto-consumo  usa a assinatura; retoma de onde parou
+//   --livre                                       mensagens livres (qa/calibracao-livre.json) no lugar dos pares curtos, com o mesmo consentimento
 // Opções: --limite N (chamadas nesta execução, padrão 60) · --so development|heldout · --cli /caminho/do/claude
 import { randomUUID } from 'node:crypto'
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
@@ -16,7 +17,7 @@ import { gradeVerdict } from '../src/domain/grading.ts'
 import type { AiProvider, AiResult, GradeRequest, Verdict } from '../src/domain/types.ts'
 import { installFake } from './fake-claude.mjs'
 
-export type Sample = { id: string; task: string; answer: string; expectedTarget: boolean; dimension: string; split: 'development' | 'heldout' }
+export type Sample = { id: string; task: string; answer: string; expectedTarget: boolean; dimension: string; split: 'development' | 'heldout'; /** só nas mensagens livres */ facts?: { meaningPt: string; critical: boolean }[] }
 type Decision = 'accept' | 'reject' | 'inconclusive' | 'failure'
 type Entry = { key: string; split: Sample['split']; expected: boolean; decision: Decision; code: string | null; durations: number[]; timeouts: number }
 type Progress = { promptVersion: string; model: string; effort: string; entries: Entry[] }
@@ -25,13 +26,13 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 
 /** Só o pedido, a resposta e o critério. Rótulo, dimensão, partição e id original ficam aqui. */
 export function blind(s: Sample): GradeRequest {
-  const opaque = randomUUID()
+  const opaque = randomUUID(), facts = (s.facts ?? [{ meaningPt: s.task, critical: true }]).map((f, i) => ({ id: `f${i + 1}`, ...f }))
   return {
     attemptId: randomUUID(), text: s.answer, passageEn: null,
     item: {
-      version: '1', id: opaque, day: 1, usage: 'practice', familyId: opaque, skillId: opaque, modality: 'WRITE', difficulty: 2, kind: 'translate',
+      version: '1', id: opaque, day: 1, usage: 'practice', familyId: opaque, skillId: opaque, modality: 'WRITE', difficulty: 2, kind: s.facts ? 'compose' : 'translate',
       public: { instructionPt: `${s.task} Escreva em inglês.`, passageEn: null, stimulus: null, responseLocale: 'en-US', options: [] },
-      private: { rubric: 'directed', target: s.task, examples: [], facts: [{ id: 'f1', meaningPt: s.task, critical: true }], exhaustive: false, hints: [], criticalErrors: [] },
+      private: { rubric: s.facts ? 'writing' : 'directed', target: s.facts ? 'Cumprir o pedido com clareza.' : s.task, examples: [], facts, exhaustive: false, hints: [], criticalErrors: [] },
     },
   }
 }
@@ -81,7 +82,7 @@ async function judge(provider: AiProvider, s: Sample, key: string): Promise<{ en
 }
 
 const ratio = (a: number, b: number) => (b ? `${a}/${b}` : 'não medido')
-export function report(p: Progress, simulated: boolean): string {
+export function report(p: Progress, simulated: boolean, free = false): string {
   const first = p.entries.filter((e) => !e.key.startsWith('R:'))
   const block = (title: string, list: Entry[]) => {
     const n = (expected: boolean, d: Decision) => list.filter((e) => e.expected === expected && e.decision === d).length
@@ -101,27 +102,28 @@ export function report(p: Progress, simulated: boolean): string {
   return [
     simulated ? '# Ensaio da calibração (processo falso)\n\nNenhuma chamada ao Claude foi feita. O processo falso aprova tudo, então os números abaixo só provam que o roteiro funciona. AC47 e AC51 seguem não executados.' : '# Calibração do corretor',
     '', `Modelo solicitado ${p.model}, esforço ${p.effort}, instruções ${p.promptVersion}. Referência provisória: etiquetas sem revisão registrada de dois leitores.`, '',
-    block('Desenvolvimento', first.filter((e) => e.split === 'development')), block('Validação reservada', held),
+    block(free ? 'Mensagens livres' : 'Desenvolvimento', first.filter((e) => e.split === 'development')), ...(free ? [] : [block('Validação reservada', held)]),
     '## Estabilidade', '', `Decisões iguais na repetição: ${ratio(stable, repeats.length)}. Alvo: 9 de 10.`, '',
     '## Latência', '', `Mediana ${s(percentile(times, 50))}, p95 ${s(percentile(times, 95))}, pelo posto mais próximo, em ${times.length} chamadas de correção. Sem resposta no prazo: ${p.entries.reduce((n, e) => n + e.timeouts, 0)}.`,
     ...(times.length < 20 ? ['Amostra menor que 20 chamadas: insuficiente para AC51.'] : []), '',
     '## Critério provisório', '',
-    simulated ? 'Não se aplica a um ensaio.' : held.length < 20 || repeats.length < 10 ? 'Lote incompleto. Continue a execução para avaliar.'
+    free ? 'Sem limiar definido: nenhuma omissão crítica nem contradição deveria ser aceita. Conferir uma a uma.' : simulated ? 'Não se aplica a um ensaio.' : held.length < 20 || repeats.length < 10 ? 'Lote incompleto. Continue a execução para avaliar.'
       : `Limiares numéricos ${right >= 18 && valid >= 9 && stable >= 9 ? 'atingidos' : 'não atingidos'}: ${right}/20 corretas (alvo 18), ${valid}/10 variantes válidas aceitas (alvo 9), ${stable}/10 estáveis (alvo 9).`,
     ...(!simulated && wrongAccepts.length ? [`Conferir à mão se há inversão crítica entre as aceitas por engano: ${wrongAccepts.join(', ')}. Qualquer uma reprova o corretor.`] : []), '',
   ].join('\n')
 }
 
 async function main() {
-  const { values: o } = parseArgs({ options: { 'consinto-consumo': { type: 'boolean' }, limite: { type: 'string', default: '60' }, so: { type: 'string' }, cli: { type: 'string' } } })
+  const { values: o } = parseArgs({ options: { 'consinto-consumo': { type: 'boolean' }, limite: { type: 'string', default: '60' }, so: { type: 'string' }, livre: { type: 'boolean' }, cli: { type: 'string' } } })
   const real = o['consinto-consumo'] === true
   const limit = Number(o.limite)
   if (!Number.isInteger(limit) || limit < 2) throw new Error('--limite precisa ser um inteiro a partir de 2.')
   if (o.so && o.so !== 'development' && o.so !== 'heldout') throw new Error('--so aceita development ou heldout.')
-  const samples = JSON.parse(readFileSync(join(root, 'qa/calibracao.json'), 'utf8')) as Sample[]
-  checkSplit(samples)
+  const free = o.livre === true, name = free ? 'calibracao-livre' : 'calibracao'
+  const samples = JSON.parse(readFileSync(join(root, `qa/${name}.json`), 'utf8')) as Sample[]
+  if (!free) checkSplit(samples)
   const work = mkdtempSync(join(tmpdir(), 'read90-calibracao-'))
-  const progressFile = join(root, 'docs/calibracao-progresso.json')
+  const progressFile = join(root, `docs/${name}-progresso.json`)
 
   let progress: Progress = { promptVersion: PROMPT_VERSION, model: MODEL, effort: EFFORT, entries: [] }
   if (real && existsSync(progressFile)) {
@@ -153,8 +155,8 @@ async function main() {
     if (real) writeFileSync(progressFile, JSON.stringify(progress, null, 1))
     if (stop) { console.log(`Interrompido: ${stop}. O que já foi feito está salvo.`); break }
   }
-  const out = join(root, real ? 'docs/calibracao.md' : 'docs/calibracao-ensaio.md')
-  writeFileSync(out, report(progress, !real))
+  const out = join(root, `docs/${name}${real ? '' : '-ensaio'}.md`)
+  writeFileSync(out, report(progress, !real, free))
   console.log(`${calls} chamadas ${real ? 'ao Claude' : 'ao processo falso'}. Relatório: ${out}`)
 }
 
