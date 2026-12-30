@@ -196,6 +196,8 @@ export type VocabWord = {
   sentenceEn: string; sentencePt: string; /** forma usada na frase */ form: string
   /** segunda frase, outro contexto, para recall */ recallEn: string; recallForm: string; recallPt: string
   /** trecho da tradução que corresponde à palavra: go é ir, e na frase é "vou"; null quando não há um só */ formPt?: string | null; recallFormPt?: string | null
+  /** Vai à frente da fila do dia, com dia próprio: `added` não estava no acervo, `moved` foi antecipada (docs/VOCABULARIO.md). */ early?: 'added' | 'moved'
+  /** terceira frase, para a escrita depois do primeiro acerto */ again?: { en: string; form: string; pt: string; formPt: string | null }
   /** palavras da mesma família, para o cartão da palavra de origem */ family?: { form: string; meaningPt: string }[]
 }
 export type ReadingText = {

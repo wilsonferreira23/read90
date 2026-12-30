@@ -9,6 +9,7 @@ import d31 from './d31.ts'
 import d46 from './d46.ts'
 import d61 from './d61.ts'
 import d76 from './d76.ts'
+import { added, again, DAY_OF } from './early.ts'
 import { easy } from './easy/index.ts'
 import familyRows from './families.ts'
 import falseRows from './false-friends.ts'
@@ -20,15 +21,16 @@ import { readings as written } from './readings.ts'
 const PER_DAY = 12
 const marked = (s: string): [text: string, form: string] => [s.replace(/[[\]]/g, ''), /\[(.+?)\]/.exec(s)?.[1] ?? '']
 
-const words: VocabWord[] = [d01, d16, d31, d46, d61, d76].flatMap(t => t.split('\n')).map((line, i) => {
+const wordOf = (line: string, day: number): VocabWord => {
   const [rank, head, meaningPt, distractors, sentence, sentencePt, recall, recallPt] = line.split('|') as [string, string, string, string, string, string, string, string]
   const lemma = head.replace('*', '')
   const [sentenceEn, form] = marked(sentence), [recallEn, recallForm] = marked(recall)
   return {
-    id: `v-${lemma}`, lemma, rank: Number(rank), day: Math.floor(i / PER_DAY) + 1, cognate: head.endsWith('*'),
+    id: `v-${lemma}`, lemma, rank: Number(rank), day, cognate: head.endsWith('*'),
     meaningPt, distractorsPt: distractors.split(';'), sentenceEn, sentencePt, form, recallEn, recallForm, recallPt,
   }
-})
+}
+const listed = [d01, d16, d31, d46, d61, d76].flatMap(t => t.split('\n')).map((line, i) => wordOf(line, Math.floor(i / PER_DAY) + 1))
 
 /** As gramaticais entram além das 12 do dia, quatro por dia a partir do primeiro; sem segunda frase, porque não têm escrita. */
 const GRAMMAR_PER_DAY = 4
@@ -40,10 +42,13 @@ const functional: VocabWord[] = grammar.split('\n').map((line, i) => {
     meaningPt, distractorsPt: distractors.split(';'), sentenceEn, sentencePt, form, recallEn: sentenceEn, recallForm: form, recallPt: sentencePt,
   }
 })
+/** Contada antes de antecipar palavras, para os blocos e falsos cognatos não mudarem de lugar. */
+const ranks = Array.from({ length: 90 }, (_, d) => listed.filter(w => w.day === d + 1).map(w => w.rank).sort((a, b) => a - b)[PER_DAY / 2] ?? 1)
+const words = [...listed.map((w): VocabWord => DAY_OF[w.id] ? { ...w, day: DAY_OF[w.id]!, early: 'moved' } : w), ...added.split('\n').map((line): VocabWord => { const w = wordOf(line, 0); return { ...w, day: DAY_OF[w.id]!, early: 'added' } })]
 const every = [...functional, ...words]
 
 /** Blocos e falsos cognatos entram com a frequência do meio das palavras do dia, para passar à frente das mais raras. */
-const middle = (day: number) => words.filter(w => w.day === day).map(w => w.rank).sort((a, b) => a - b)[PER_DAY / 2] ?? 1
+const middle = (day: number) => ranks[day - 1]!
 /** Três sentidos de outras linhas da mesma lista, sempre os mesmos. */
 const others = (meanings: string[], i: number, n: number) => [7, 19, 31].slice(0, n).map(k => meanings[(i + k) % meanings.length]!)
 const chunkForm = (en: string, sentence: string) => { const f = en.replace(/…?\??$/, ''), at = sentence.toLowerCase().indexOf(f.toLowerCase()); return sentence.slice(at, at + f.length) }
@@ -58,8 +63,10 @@ const readOnly = (id: string, lemma: string, rank: number, day: number, cognate:
 }
 const falseSplit = falseRows.split('\n').map(l => l.split('|') as [string, string, string, string, string])
 /** Um a cada dois dias, a partir do 5. O sentido enganoso está sempre entre as opções. */
-const falseFriends = falseSplit.map(([lemma, meaningPt, trap, sentence, pt], i) =>
-  readOnly(`f-${lemma}`, lemma, middle(5 + 2 * i), 5 + 2 * i, false, meaningPt, [trap, ...others(falseSplit.map(x => x[1]), i, 2)], sentence, pt))
+const falseFriends = falseSplit.map(([lemma, meaningPt, trap, sentence, pt], i): VocabWord => {
+  const id = `f-${lemma}`, day = DAY_OF[id] ?? 5 + 2 * i
+  return { ...readOnly(id, lemma, middle(day), day, false, meaningPt, [trap, ...others(falseSplit.map(x => x[1]), i, 2)], sentence, pt), ...DAY_OF[id] ? { early: 'moved' as const } : {} }
+})
 const COGNATES_PER_DAY = 7
 /** Do dia 5 ao 89, sem os de prova. */
 const cognateDays = Array.from({ length: 85 }, (_, i) => i + 5).filter(d => d % 30)
@@ -69,6 +76,11 @@ const cognates = cognateSplit.map(([lemma, meaningPt, sentence, pt], i) =>
 const extras = [...blocks, ...falseFriends]
 
 for (const w of [...every, ...extras, ...cognates]) { w.formPt = pairPt(`${w.id}:sentence`, w.meaningPt, w.sentencePt); w.recallFormPt = pairPt(`${w.id}:recall`, w.meaningPt, w.recallPt) }
+
+for (const line of again.split('\n')) {
+  const [lemma, sentence, pt] = line.split('|') as [string, string, string], w = words.find(x => x.lemma === lemma)!, [en, form] = marked(sentence)
+  w.again = { en, form, pt, formPt: pairPt(`${w.id}:again`, w.meaningPt, pt) }
+}
 
 for (const l of familyRows.split('\n')) {
   const [form, origin, meaningPt] = l.split('|') as [string, string, string], w = words.find(x => x.lemma === origin) ?? every.find(x => x.lemma === origin)

@@ -66,7 +66,7 @@ export type State = {
   /** Primeira verificação de um par: a correção só aparece depois da resposta à segunda (`partner`). */
   held: { pid: string; aid: string; partner: string | null } | null
   /** null = ainda não abriu; ausente em sessões gravadas antes das palavras. */
-  words?: { queue: { id: string; step: 'present' | 'meaning' | 'recall' }[]; at: number; startMs: number; answer: { correct: boolean } | null; done: boolean; limitMs?: number; spentMs?: number } | null
+  words?: { queue: { id: string; step: 'present' | 'meaning' | 'recall'; again?: true }[]; at: number; startMs: number; answer: { correct: boolean } | null; done: boolean; limitMs?: number; spentMs?: number } | null
   /** Parte de `budgetMs` que é das palavras: previsão até elas fecharem, tempo real depois. */
   wordsMs?: number
   /** Jogos do treino. Ausente em sessões gravadas antes deles, que seguem sem jogo. */

@@ -23,7 +23,9 @@ const BATCH = 4
 /** Estimativa por passo, com o retorno: prevê a duração em Hoje e diz se a próxima palavra cabe. */
 const SECONDS = { present: 10, meaning: 12, recall: 20 }
 
-type Entry = { id: string; step: PublicWord['step'] }
+type Entry = { id: string; step: PublicWord['step']; /** escrita na terceira frase */ again?: true }
+/** Antecipadas por treino: quem já tem fila não recebe a lista toda de uma vez. */
+const EARLY_PER_DAY = 3
 
 const escaped = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /** null se a forma não estiver na frase: sem lacuna a resposta apareceria. */
@@ -33,14 +35,15 @@ function blank(w: VocabWord): string | null {
 }
 
 /** Situação de cada palavra desde a última apresentação, que zera a contagem de erros. */
-function progress(db: DatabaseSync, programId: string): Map<string, { tested: boolean; wrong: Set<string>; out: string | null }> {
-  const map = new Map<string, { tested: boolean; wrong: Set<string>; out: string | null }>()
+function progress(db: DatabaseSync, programId: string): Map<string, { tested: boolean; written: boolean; wrong: Set<string>; out: string | null }> {
+  const map = new Map<string, { tested: boolean; written: boolean; wrong: Set<string>; out: string | null }>()
   for (const e of db.prepare(
     'SELECT v.wordId, v.step, v.correct, v.at, s.timezone FROM vocab_events v JOIN sessions s ON s.id=v.sessionId WHERE v.programId=? ORDER BY v.at, v.rowid',
   ).all(programId) as { wordId: string; step: Entry['step']; correct: number | null; at: string; timezone: string }[]) {
     let w = map.get(e.wordId)
-    if (!w || e.step === 'present') map.set(e.wordId, (w = { tested: false, wrong: new Set(), out: null }))
+    if (!w || e.step === 'present') map.set(e.wordId, (w = { tested: false, written: false, wrong: new Set(), out: null }))
     if (e.step === 'meaning') w.tested = true
+    if (e.step === 'recall' && e.correct) w.written = true
     if (e.correct !== 0) continue
     const date = localDate(Date.parse(e.at), e.timezone)
     if (w.wrong.add(date).size === LEECH_DAYS) w.out ??= date
@@ -68,14 +71,15 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
       const w = c.dueAt <= now ? vocab!.word(c.wordId) : null
       if (!w) continue
       const p = seen.get(w.id)
-      if (!p?.out) queue.push({ id: w.id, step: !p?.tested || w.cognate || w.readOnly || !blank(w) ? 'meaning' : 'recall' })
+      if (!p?.out) queue.push(!p?.tested || w.cognate || w.readOnly || !blank(w) ? { id: w.id, step: 'meaning' } : { id: w.id, step: 'recall', ...p.written && w.again ? { again: true as const } : {} })
       else if (!rests(p.out, today)) again.push(w)
     }
     const known = new Set(cards.map(c => c.wordId))
     // As guardadas na leitura passam à frente, dentro das mesmas vagas, mesmo que o dia delas ainda não tenha chegado.
     const saved = ordinal === null ? [] : st.all<{ wordId: string }>('SELECT wordId FROM vocab_saved WHERE programId=? ORDER BY at, rowid', programId).flatMap(x => vocab!.word(x.wordId) ?? [])
     const listed = ordinal === null ? [] : Array.from({ length: ordinal }, (_, i) => vocab!.words(i + 1)).flat().sort((a, b) => a.rank - b.rank)
-    const fresh = [...new Map([...saved, ...listed].map(w => [w.id, w])).values()].filter(w => !known.has(w.id) && !isCognate(w.id)).slice(0, newPerDay([...queue, ...again].filter(x => !isCognate(x.id)).length))
+    const early = listed.filter(w => w.early && !known.has(w.id)).sort((a, b) => a.day - b.day).slice(0, EARLY_PER_DAY)
+    const fresh = [...new Map([...saved, ...early, ...listed].map(w => [w.id, w])).values()].filter(w => !known.has(w.id) && !isCognate(w.id)).slice(0, newPerDay([...queue, ...again].filter(x => !isCognate(x.id)).length))
     const due = queue.length + again.length
     const learn = [...again, ...fresh]
     for (let i = 0; i < learn.length; i += BATCH) {
@@ -86,6 +90,20 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
     // Os cognatos vêm no fim, com o tempo que sobrar: não ocupam vaga nem atrasam as outras palavras.
     const cognates = ordinal === null ? [] : Array.from({ length: ordinal }, (_, i) => vocab!.cognates?.(i + 1) ?? []).flat().filter(w => !known.has(w.id)).slice(0, cognatesPerDay(due))
     return [...queue.filter(q => !isCognate(q.id)), ...queue.filter(q => isCognate(q.id)), ...cognates.map(w => ({ id: w.id, step: 'meaning' as const }))]
+  }
+
+  /** Do que o treino oferece ao que ficou, para medir a fila sem chamar cartão apresentado de palavra aprendida. */
+  function funnel(programId: string, ordinal: number, queue: Entry[]) {
+    const due = st.get<{ n: number }>("SELECT COUNT(*) n FROM vocab_cards WHERE programId=? AND dueAt<=? AND wordId NOT LIKE 'k-%'", programId, iso(st.now()))!.n
+    const cards = new Set(st.all<{ wordId: string }>('SELECT wordId FROM vocab_cards WHERE programId=?', programId).map(c => c.wordId))
+    const eligible = Array.from({ length: ordinal }, (_, i) => vocab!.words(i + 1)).flat(), waiting = eligible.filter(w => w.early && !cards.has(w.id))
+    const right = st.all<{ step: Entry['step']; first: string; last: string }>("SELECT step, MIN(at) first, MAX(at) last FROM vocab_events WHERE programId=? AND correct=1 AND wordId NOT LIKE 'k-%' GROUP BY wordId, step", programId)
+    const written = right.filter(e => e.step === 'recall')
+    return {
+      ordinal, due, slots: newPerDay(due), taken: 12 - newPerDay(due), queued: new Set(queue.filter(q => q.step === 'present' && !cards.has(q.id)).map(q => q.id)).size, eligible: eligible.length,
+      presented: [...cards].filter(id => !isCognate(id)).length, recognized: right.filter(e => e.step === 'meaning').length, written: written.length,
+      retained: written.filter(e => Date.parse(e.last) - Date.parse(e.first) >= 7 * 24 * 60 * MIN).length, essentialLate: waiting.filter(w => w.day < ordinal).map(w => w.id),
+    }
   }
 
   const limitOf = (programId: string, short: boolean) =>
@@ -103,7 +121,7 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
     const q = s.state.words!.queue[s.state.words!.at]!
     const word = vocab?.word(q.id)
     if (!word) throw new Fail('CONTENT_MISSING', 'Esta palavra não foi encontrada. Seu progresso está salvo.', true)
-    return { word, step: q.step }
+    return { word: q.again && word.again ? { ...word, recallEn: word.again.en, recallForm: word.again.form, recallPt: word.again.pt, recallFormPt: word.again.formPt } : word, step: q.step }
   }
 
   /** No treino do dia o tempo das palavras fica fora dos blocos: os marcos da prática andam junto. Na manutenção, sai da revisão. */
@@ -142,6 +160,7 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
         // O que resta da prática tem prioridade no teto da data.
         const room = DAILY_CAP * MIN - st.activeOn(s.programId, st.today(s)) - Math.max(0, budget - active)
         x.words = { queue: build(s.programId, s.kind === 'day' ? s.ordinal : null), at: 0, startMs: s.activeMs, answer: null, done: false, limitMs: s.kind === 'day' ? Math.min(limitOf(s.programId, false), room) : SHORT_MS }
+        if (s.kind === 'day') st.log(s.id, 'words', 'Fila de palavras do treino.', funnel(s.programId, s.ordinal!, x.words.queue))
       }
       const w = x.words, spent = s.activeMs - w.startMs
       while (w.at < w.queue.length && !vocab.word(w.queue[w.at]!.id)) w.at++

@@ -9,6 +9,7 @@ import { chunks, chunksIn } from '../src/content/chunks.ts'
 import { days } from '../src/content/days/index.ts'
 import { createContent } from '../src/content/index.ts'
 import { gloss } from '../src/content/gloss.ts'
+import { coverage } from './cobertura-vocabulario.ts'
 import { skillRows, skillsFrom } from '../src/content/import.ts'
 import { longs, longReads } from '../src/content/long/index.ts'
 import { CHECK_WORDS, CHECKS } from '../src/content/ladders/index.ts'
@@ -361,6 +362,11 @@ export function validateContent(): Report {
     if (c.item.private.examples.some((e) => trained.has(plain(e)))) bad(c.item.id, 'examples', 'frase da medição aparece no treino')
   })
   summary.push(`escadas: ${climbs}; medições: ${CHECKS}`)
+
+  // Palavra que o treino manda escrever antes de ensinar (docs/VOCABULARIO.md). Aparecer em história não conta.
+  const { early } = coverage(content)
+  for (const e of early) if (e.treatment === 'none') bad(e.item, e.lemma, 'exigida antes do cartão, sem pista nem glossário')
+  summary.push(`vocabulário: ${early.length} exigências antes do cartão, todas com pista ou glossário; ${new Set(early.map((e) => e.lemma)).size} palavras`)
 
   return { problems: [...new Set(problems)], summary }
 }

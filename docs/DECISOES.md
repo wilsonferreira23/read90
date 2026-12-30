@@ -99,3 +99,6 @@
 | 2026-12-30 | 2.9: medição da semana e Escada de Frases, só nos treinos 2 a 18 (docs/ESCADA.md) | Aprovado pelo proprietário para testar antes do resto do plano 3.0 |
 | 2026-12-30 | O ganho de escrita da 2.8 passa a constar como inconclusivo | 16 pares: diferença de 0,3 com erro de 2,5 |
 | 2026-12-30 | Meditações em português com voz feminina, do IFCE (CC BY-NC 3.0 BR), reduzidas a 5 minutos, no lugar das três em inglês da UCLA | Pedido do proprietário |
+| 2026-12-30 | 60 palavras com dia explícito (`early.ts`), até três por treino à frente da fila, dentro das 12, 6 ou 0 novas | A frequência geral ensinava `yesterday` 37 treinos depois da primeira frase que a pedia; mudar a posição no arquivo deslocaria o acervo todo |
+| 2026-12-30 | Palavra pedida antes do cartão aparece na primeira pista, e não na tela | Mostrar sempre tiraria o crédito de independência de quem já sabe a palavra |
+| 2026-12-30 | As 21 palavras novas ficam fora da lista de palavras das provas simuladas (`plainWords`) | A lista precisa ser a mesma em todas as versões; com as novas nela, a comparação com a 2.9 mudaria de régua |
