@@ -8,11 +8,12 @@ import provas from '../../material/provas-reservadas.json' with { type: 'json' }
 import { tasks } from '../../src/content/tasks.ts'
 import { CASE_DAYS, DAILY_CAP, EXAM_DAYS, TASK_DAYS } from '../../src/domain/budget.ts'
 import { daysBetween, localDate } from '../../src/domain/calendar.ts'
+import { aboutSkill } from '../../src/domain/evidence.ts'
 import { newCard, ratingFor, replay, review } from '../../src/domain/scheduler.ts'
 import type { Assistance, Modality, Outcome, VocabStore } from '../../src/domain/types.ts'
 import type { App } from '../../src/main/ports.ts'
 import { createGrades } from '../../src/main/session/grades.ts'
-import { createStore } from '../../src/main/session/store.ts'
+import { createStore, type Presentation } from '../../src/main/session/store.ts'
 import type { SessionView } from '../../src/shared/api.ts'
 import type { World } from './journeys.ts'
 
@@ -200,19 +201,22 @@ export async function audit(w: World, days: number): Promise<Check[]> {
   check('vazamento em tela', `${w.counts.telas ?? 0} telas sem gabarito, pista ou resultado de prova`, [])
 
   // Domínio.
-  type Try = { id: string; skillId: string; modality: Modality; familyId: string; usage: string; slot: string; guided: number; kind: string; assistanceAtSubmit: Assistance; pasted: number; hesitated: number; at: string; status: string; pass: number | null; result: string; content: string; outcome: Outcome; timezone: string }
-  const tries = q(`SELECT p.id, p.skillId, p.modality, p.familyId, p.usage, p.slot, p.guided, a.kind, a.assistanceAtSubmit, a.pasted, a.hesitated, a.submittedAt at, g.status, g.pass, g.result, p.content, e.outcome, s.timezone
+  type Try = { id: string; skillId: string; modality: Modality; familyId: string; usage: string; slot: string; guided: number; kind: string; assistanceAtSubmit: Assistance; pasted: number; hesitated: number; at: string; status: string; pass: number | null; result: string; content: string; outcome: Outcome; timezone: string; aboutSkill: number }
+  const tries = q(`SELECT p.id, p.skillId, p.modality, p.familyId, p.usage, p.slot, p.guided, a.kind, a.assistanceAtSubmit, a.pasted, a.hesitated, a.submittedAt at, g.status, g.pass, g.result, p.content, e.outcome, e.aboutSkill, s.timezone
     FROM attempts a JOIN presentations p ON p.id=a.presentationId JOIN sessions s ON s.id=p.sessionId JOIN grades g ON g.attemptId=a.id AND g.current=1 JOIN evidence e ON e.gradeId=g.id AND e.current=1
     WHERE a.attemptNo=1 AND a.kind<>'reconstruct' ORDER BY a.submittedAt, p.id`) as unknown as Try[]
   const alone = (t: Try) => t.kind === 'answer' && t.assistanceAtSubmit === 'H0' && !t.pasted && !t.guided
   const honest = (t: Try) => alone(t) && t.status === 'judged' && t.pass === 1
   const program = String(q("SELECT id FROM programs WHERE status<>'ARCHIVED'")[0]!.id)
   const store = createStore(app.ctx)
+  // Refeito da classificação da pergunta e do parecer, sem olhar o que ficou gravado.
+  const about = (t: Try) => aboutSkill(store.evidenceOf(t as unknown as Presentation), t.outcome, t.status === 'judged' ? (JSON.parse(t.result) as { targetObserved: boolean | null }).targetObserved : null)
+  check('evidência da habilidade', `${tries.filter(about).length} de ${tries.length} respostas medem a habilidade`, tries.filter(t => about(t) !== !!t.aboutSkill).map(t => `${t.id}: gravado ${t.aboutSkill}`))
   const strong = store.skillStatus(program).filter(s => s.state === 'independent' || s.state === 'retained')
   check('sem domínio artificial', `${strong.length} alvos com autonomia, todos com dois acertos próprios em famílias e datas diferentes`, [
     ...tries.filter(t => (t.outcome === 'pass') !== honest(t)).map(t => `${t.id}: ${t.outcome} com ${t.assistanceAtSubmit}, ${t.status}, ${t.kind}`),
     ...strong.flatMap(s => {
-      const wins = tries.filter(t => t.skillId === s.skillId && t.modality === s.modality && honest(t))
+      const wins = tries.filter(t => t.skillId === s.skillId && t.modality === s.modality && honest(t) && about(t))
       const built = (t: Try) => !(JSON.parse(t.content) as { item: { public: { options: string[] } } }).item.public.options.length
       const gap = s.state === 'retained' ? 7 : 1
       return wins.some(a => wins.some(b => a.familyId !== b.familyId && (built(a) || built(b)) && Date.parse(b.at) - Date.parse(a.at) >= gap * 86_400_000)) ? [] : [`${s.skillId} ${s.modality} em ${s.state} sem base`]
@@ -227,8 +231,8 @@ export async function audit(w: World, days: number): Promise<Check[]> {
   ])
   check('camada adaptativa', `${q('SELECT count(*) n FROM method_decisions')[0]!.n} decisões, zero falhas isoladas`, q("SELECT reason, detail FROM change_log WHERE type='adaptive-error'").map(r => `${r.reason} ${r.detail}`))
 
-  // Todo alvo aparece na prática em dois treinos ou mais, em leitura e em escrita. O do dia 89 só tem um treino; o do dia 90 é a prova final.
-  const asked = new Map(q(`SELECT p.skillId||'|'||p.modality k, COUNT(DISTINCT s.ordinal) n FROM presentations p JOIN sessions s ON s.id=p.sessionId WHERE s.kind='day' AND p.usage='practice' GROUP BY 1`).map(r => [String(r.k), Number(r.n)]))
+  // Todo alvo aparece na prática em dois treinos ou mais, em pergunta que depende dele, em leitura e em escrita. O do dia 89 só tem um treino; o do dia 90 é a prova final.
+  const asked = new Map(q(`SELECT p.skillId||'|'||p.modality k, COUNT(DISTINCT s.ordinal) n FROM presentations p JOIN sessions s ON s.id=p.sessionId WHERE s.kind='day' AND p.usage='practice' AND COALESCE(json_extract(p.content,'$.evidence'),'specific')='specific' GROUP BY 1`).map(r => [String(r.k), Number(r.n)]))
   // Só o curso inteiro dá tempo de devolver os alvos atrasados: a segunda vez espera uma semana.
   const goals = w.app.ctx.content.skills.filter(k => days === 90 && k.day < 89).flatMap(k => ['READ', 'WRITE'].map(m => `${k.id}|${m}`))
   check('alvos pedidos', `${goals.filter(k => (asked.get(k) ?? 0) > 1).length} de ${goals.length} em dois treinos ou mais`, goals.filter(k => (asked.get(k) ?? 0) < 2).map(k => `${k}: ${asked.get(k) ?? 0}`))
@@ -312,10 +316,10 @@ export async function audit(w: World, days: number): Promise<Check[]> {
     // Reescrever a mensagem com a correção à vista é prática assistida, sem primeira tentativa.
     if (t.usage === 'assessment' || t.pasted || t.guided || t.slot === 'rewrite') return []
     const target = t.status === 'judged' ? (JSON.parse(t.result) as { targetObserved: boolean | null }).targetObserved : null
-    const prior = tries.filter(x => x.skillId === t.skillId && x.modality === t.modality && honest(x) && x.at < t.at).length
+    const prior = tries.filter(x => x.skillId === t.skillId && x.modality === t.modality && honest(x) && about(x) && x.at < t.at).length
     const rating = ratingFor({
       outcome: t.status === 'pending' ? 'pending' : t.status !== 'judged' ? 'invalid' : t.pass ? 'pass' : 'miss',
-      assisted: t.assistanceAtSubmit !== 'H0', hesitated: !!t.hesitated, easy: false, transfer: t.slot === 'transfer' || t.slot === 'message-later', priorIndependent: prior, targetObserved: target,
+      assisted: t.assistanceAtSubmit !== 'H0', hesitated: !!t.hesitated, easy: false, transfer: t.slot === 'transfer' || t.slot === 'message-later', priorIndependent: prior, targetObserved: target, aboutSkill: about(t),
     })
     return rating ? [{ ...t, rating }] : []
   })

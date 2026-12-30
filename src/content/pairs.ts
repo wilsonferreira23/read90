@@ -146,14 +146,14 @@ const RULES: { id: string; words: string; f: (r: Rule) => string }[] = [
   { id: 'neither', words: 'neither… nor', f: ({ act, x, y }) => `Neither ${y[0]} nor visitors can ${act[0]}. ${cap(x[0])} can.` },
 ]
 type Stim = { passage: string; ask: string; options: [string, string, string]; relate: string; facts: string[]; answer: string }
-function readTarget(micro: string, key: string, day: number, skillId: string, words: string, stims: [Stim, Stim, Stim]): MethodTarget {
+function readTarget(evidence: 'specific' | 'general', micro: string, key: string, day: number, skillId: string, words: string, stims: [Stim, Stim, Stim]): MethodTarget {
   const item = (suffix: 'a' | 'b' | 'p' | 'p30', s: Stim): CatalogItem => ({
     ...make({
       id: `${key}-${suffix}`, family: `${micro}.${suffix.startsWith('p') ? suffix : 'treino'}`, day, skillId, modality: 'READ', kind: suffix === 'b' ? 'read_meaning' : 'read_fact', role: suffix.startsWith('p') ? 'transfer' : 'read',
       seconds: suffix === 'b' ? 60 : 50, context: suffix === 'p' ? 'novo aviso' : suffix === 'p30' ? 'outro lugar' : 'aviso', passage: s.passage, locale: 'pt-BR',
       instruction: suffix === 'b' ? s.relate : s.ask, options: suffix === 'b' ? undefined : s.options.map(cap), rubric: 'facts', target: `Interpretar o sinal ${words}.`,
       examples: [suffix === 'b' ? s.answer : cap(s.options[0])], facts: suffix === 'b' ? s.facts : [cap(s.options[0])], exhaustive: suffix !== 'b',
-      hints: suffix.startsWith('p') ? [] : readHints(s.passage, s.passage), explanation: `O sinal é “${words}”.`, micro: suffix,
+      hints: suffix.startsWith('p') ? [] : readHints(s.passage, s.passage), explanation: `O sinal é “${words}”.`, micro: suffix, evidence,
     }), microTarget: micro,
   })
   return { microTarget: micro, skillId, familyId: micro, difficulty: difficultyOf(day), seconds: 50, a: item('a', stims[0]), b: item('b', stims[0]), probe: item('p', stims[1]), probe30: item('p30', stims[2]) }
@@ -168,7 +168,8 @@ function changeTarget(sig: Signal, d: Domain, day: number, shift: number): Metho
       facts: [`O que vale ${sig.when}: ${n[1]}`, `${wrong ? 'O que estava errado' : 'O que valia ou aparece como substituído'}: ${o[1]}`], answer: `As palavras são “${sig.words}”. ${wrong ? 'A informação errada era' : 'Antes era'} ${o[1]}. O que vale ${sig.when} é ${n[1]}.`,
     }
   }
-  return readTarget(`mp.${d.id}.${sig.id}`, `mp-R-${d.id}-${sig.id}-${shift}`, day, skillRows[(day < 13 ? 5 : 13) - 1]!.id, sig.words, [at(0), at(1), at(2)])
+  // O sinal de mudança não é a habilidade do dia 5 nem do 13, em que o par fica guardado: serve só para comparar os formatos.
+  return readTarget('general', `mp.${d.id}.${sig.id}`, `mp-R-${d.id}-${sig.id}-${shift}`, day, skillRows[(day < 13 ? 5 : 13) - 1]!.id, sig.words, [at(0), at(1), at(2)])
 }
 function ruleTarget(rule: (typeof RULES)[number], theme: number, day: number, shift: number): MethodTarget {
   const all = THEMES.flatMap((t) => t.rows), n = all.length, side = RULES.indexOf(rule) % 2
@@ -181,7 +182,7 @@ function ruleTarget(rule: (typeof RULES)[number], theme: number, day: number, sh
       facts: [`Pode: ${r.x[1]}`, `Não pode: ${no}`], answer: `A diferença aparece em “${rule.words}”. Podem: ${r.x[1]}. Não podem: ${no}.`,
     }
   }
-  return readTarget(`mp.${THEMES[theme]!.id}.${rule.id}`, `mp-R-${THEMES[theme]!.id}-${rule.id}-${shift}`, day, skillRows[52]!.id, rule.words, [at(0), at(1), at(2)])
+  return readTarget('specific', `mp.${THEMES[theme]!.id}.${rule.id}`, `mp-R-${THEMES[theme]!.id}-${rule.id}-${shift}`, day, skillRows[52]!.id, rule.words, [at(0), at(1), at(2)])
 }
 
 /** Um par novo por dia elegível (8–75, fora de avaliações). Nenhum microalvo se repete entre dias com a mesma seed. */

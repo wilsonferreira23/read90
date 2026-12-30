@@ -101,7 +101,7 @@ export function checkVerdict(raw: unknown, req: GradeRequest): VerdictCheck {
 }
 
 /** Parecer válido que ainda não decide: precisa de uma segunda leitura antes de virar inconclusivo. */
-export const undecided = (item: Item, v: Verdict): boolean => gradeVerdict(item, v).score === null
+export const undecided = (item: Item, v: Verdict, req?: GradeRequest): boolean => gradeVerdict(item, v, req).score === null
 
 // ---------- Itens gerados ----------
 export type ItemCheck = { status: 'ready' | 'quarantine' | 'rejected'; reason: string | null }

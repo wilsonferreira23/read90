@@ -10,7 +10,7 @@ import type { Picker } from './pick.ts'
 import type { Summaries } from './summary.ts'
 import type { Games } from './games.ts'
 import type { Words } from './words.ts'
-import { type Attempt, catalogOf, examOf, type Grade, isLadder, itemOf, MIN, type Presentation, type Session, type Store, verdictOf } from './store.ts'
+import { type Attempt, catalogOf, examOf, type Grade, isLadder, itemOf, MIN, omissionNote, type Presentation, type Session, type Store, verdictOf } from './store.ts'
 
 export const MAX_TRIES = 3
 /** Sem o exemplo: a frase inteira e, se ainda houver erro, só o pedaço errado. Mais que isso tirou tempo das frases novas na simulação (docs/METODO.md). */
@@ -104,8 +104,11 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
 
   /** Até dois ajustes da tentativa; o trecho só aparece se for literal. */
   function pointsOf(aid: string): Feedback['points'] {
-    const { text } = st.get<Attempt>('SELECT * FROM attempts WHERE id=?', aid)!, g = st.grade(aid)!, v = verdictOf(g)
+    const { text, presentationId } = st.get<Attempt>('SELECT * FROM attempts WHERE id=?', aid)!, g = st.grade(aid)!, v = verdictOf(g)
     const plain = (s: string) => s.replace(/\s+/g, ' ')
+    const lost = g.pass === 0 ? omissionNote(itemOf(st.presentation(presentationId)!), v) : null
+    // A parte que faltou vem antes dos ajustes de língua; ajuste sem trecho falaria da mesma falta.
+    if (lost) return [{ quote: null, advicePt: lost }, ...v.issues.filter(i => i.quote && plain(text).includes(plain(i.quote))).slice(0, 1).map(({ quote, advicePt }) => ({ quote, advicePt }))]
     const points = v.issues.slice(0, 2).map(i => ({ quote: i.quote && plain(text).includes(plain(i.quote)) ? i.quote : null, advicePt: i.advicePt }))
     return points.length || g.pass || !v.feedbackPt ? points : [{ quote: null, advicePt: v.feedbackPt }]
   }
@@ -134,7 +137,7 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
     const points = pointsOf(aid)
     return {
       ...base, verdict: pass ? 'pass' : (g.score ?? 0) >= 50 || (v.meaningPreserved === true && a.kind !== 'unknown') ? 'partial' : 'miss',
-      title: pass && rewrite ? (points.length ? 'Dá para entender. Reescreva com estes ajustes.' : 'Certo. Reescreva e tente melhorar uma frase.') : missedTarget ? 'Você se fez entender. A forma pedida fica para outra frase.' : pass ? (!points.length ? 'Certo.' : p.modality === 'READ' ? 'Certo. Só repare nisto.' : points.length > 1 ? 'Faltam dois ajustes.' : 'Falta só um ajuste.') : a.kind === 'unknown' ? 'Tudo bem. Veja um exemplo.' : (g.score ?? 0) >= 50 || v.meaningPreserved ? 'Quase lá.' : 'Ainda não.',
+      title: pass && rewrite ? (points.length ? 'Dá para entender. Reescreva com estes ajustes.' : 'Certo. Reescreva e tente melhorar uma frase.') : missedTarget ? 'Você se fez entender. A forma pedida fica para outra frase.' : pass ? (!points.length ? 'Certo.' : p.modality === 'READ' ? 'Certo. Só repare nisto.' : points.length > 1 ? 'Faltam dois ajustes.' : 'Falta só um ajuste.') : a.kind === 'unknown' ? 'Tudo bem. Veja um exemplo.' : omissionNote(it, v) ? 'Falta completar o pedido.' : (g.score ?? 0) >= 50 || v.meaningPreserved ? 'Quase lá.' : 'Ainda não.',
       points, suggestionEn: model && model.trim() !== a.text.trim() ? model : null,
       explanationPt: revealed ? (!pass && p.modality === 'READ' ? `Resposta: ${it.private.examples[0]} ${cat.explanationPt}` : (pass && !points.length && v.feedbackPt) || cat.explanationPt) || null : null,
     }

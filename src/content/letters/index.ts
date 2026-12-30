@@ -1,5 +1,5 @@
 // Mensagens em texto simples. `@dia.main contexto` abre a mensagem do dia; `@dia.sister contexto`, a situação irmã.
-// `> ` é a mensagem recebida (opcional), depois o pedido em uma linha, `- ` os pontos a cobrir (vão para a tela), `= ` os fatos exigidos, `~ ` as expressões do texto do dia a reaproveitar (vão para a tela) e `+ ` cada exemplo.
+// `> ` é a mensagem recebida (opcional), depois o pedido em uma linha, `- ` os pontos a cobrir (vão para a tela), `= ` os fatos exigidos (com `?` na frente, detalhe que não reprova quando falta), `~ ` as expressões do texto do dia a reaproveitar (vão para a tela) e `+ ` cada exemplo.
 import type { W } from '../authoring.ts'
 import m01 from './m01.ts'
 import m31 from './m31.ts'

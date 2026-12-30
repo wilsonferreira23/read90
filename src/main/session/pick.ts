@@ -1,7 +1,9 @@
 // Escolha e apresentação da próxima atividade (§8.2). O domínio decide a ordem; aqui ficam quotas, material e persistência.
+import { evidenceOf } from '../../content/evidence.ts'
 import { budgetFor, DAILY_CAP, isExam } from '../../domain/budget.ts'
 import { daysBetween, localDate } from '../../domain/calendar.ts'
 import { withWords } from '../../content/needs.ts'
+import { RUBRIC_VERSION } from '../../domain/grading.ts'
 import type { SkillStatus } from '../../domain/plan.ts'
 import { type Candidate, chooseNext, type Slot } from '../../domain/select.ts'
 import type { PlanBlock } from '../../shared/api.ts'
@@ -170,7 +172,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const body = withWords(served, id => !!st.get('SELECT 1 FROM vocab_cards WHERE programId=? AND wordId=?', s.programId, id)), { item } = body
     const id = ctx.newId()
     const seq = st.get<{ n: number }>('SELECT COALESCE(MAX(seq),0)+1 n FROM presentations WHERE sessionId=?', s.id)!.n
-    const text = JSON.stringify(body)
+    const text = JSON.stringify({ ...body, rubricVersion: RUBRIC_VERSION })
     const group = (body as Partial<CatalogItem>).passageGroup
     const hintsShown = Math.min(o.hints ?? 0, item.private.hints.length)
     const guided = ['demo', 'ladder', 'check'].includes(o.slot) || !!o.expose || (body as Partial<CatalogItem>).role === 'guided'
@@ -330,7 +332,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       // A escrita vem por último e cai quase toda aqui: sem isto, o alvo atrasado perdia a vaga de novo.
       // A mensagem do dia e a passagem aberta continuam na frente.
       const h = history(s), wait = rest.cat.item.modality !== 'WRITE' || rest.slot === 'message' || rest.slot === 'check' || isLadder(rest.slot) || rest.reason === SAME_PASSAGE
-      const owed = wait ? null : serveOwed(s, h, 'WRITE', Math.min(secondsLeft(s), writingLeft(s, h)))
+      const owed = wait ? null : formOfDay(s, h, 'WRITE', secondsLeft(s)) ?? serveOwed(s, h, 'WRITE', Math.min(secondsLeft(s), writingLeft(s, h)))
       if (owed) {
         present(s, owed.cat, { slot: owed.slot, origin: 'local', reason: owed.reason })
         return 'served'
@@ -431,7 +433,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   /** Depois do segundo acerto com opções, o alvo é digitado. Dois erros seguidos digitando devolvem as opções. */
   function ask(s: Session, c: CatalogItem): CatalogItem {
     if (!c.item.public.options.length) return c
-    const own = st.firstTries(s.programId).filter(e => e.skillId === c.item.skillId && e.modality === c.item.modality && e.usage === 'practice' && !e.guided && e.outcome !== 'pending' && e.outcome !== 'invalid')
+    const own = st.firstTries(s.programId).filter(e => e.skillId === c.item.skillId && e.modality === c.item.modality && e.usage === 'practice' && e.aboutSkill && !e.guided && e.outcome !== 'pending' && e.outcome !== 'invalid')
     const open = own.filter(e => !e.selectionOnly).slice(-2)
     if (own.filter(e => e.selectionOnly && e.outcome === 'pass').length < (dayOf(s) > 30 ? 1 : 2) || (open.length === 2 && open.every(e => e.outcome !== 'pass'))) return c
     return typed(c) ?? c
@@ -462,7 +464,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   }
 
   /**
-   * Alvo de um dia anterior que ainda não foi pedido em dois treinos nesta modalidade; o nunca pedido vem antes.
+   * Alvo de um dia anterior que ainda não foi pedido em dois treinos nesta modalidade; o nunca pedido vem antes. Só vale a pergunta que depende do alvo.
    * O banco do dia só oferece um alvo na data dele: sem isto, o que perdia a vaga naquele dia não voltava mais, porque sem resposta não há revisão.
    */
   function owedTarget(s: Session, h: History, mode: Modality, left: number): CatalogItem | null {
@@ -471,7 +473,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     if (used >= SAME || here.length < 2 * (used + 1)) return null
     const seen = new Map(st.all<{ skillId: string; n: number; last: number }>(
       `SELECT p.skillId, COUNT(DISTINCT s.ordinal) n, MAX(s.ordinal) last FROM presentations p JOIN sessions s ON s.id=p.sessionId
-       WHERE s.programId=? AND s.kind='day' AND p.usage='practice' AND p.modality=? GROUP BY p.skillId`, s.programId, mode).map(r => [r.skillId, r]))
+       WHERE s.programId=? AND s.kind='day' AND p.usage='practice' AND p.modality=? AND COALESCE(json_extract(p.content,'$.evidence'),'specific')='specific' GROUP BY p.skillId`, s.programId, mode).map(r => [r.skillId, r]))
     const limits = JSON.parse(st.get<{ limits: string }>('SELECT limits FROM plans WHERE id=?', s.planId!)!.limits) as { newTargets: number }
     const owed = content.skills.filter(k => {
       const x = seen.get(k.id)
@@ -484,6 +486,14 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       if (c && c.seconds <= left) return c
     }
     return null
+  }
+
+  /** Uma questão que mede a forma do dia, antes que o texto e a escrita livre tomem o tempo: deixada para o fim, quem vai devagar nunca chegava a ela. */
+  function formOfDay(s: Session, h: History, mode: Modality, left: number): Whole | null {
+    const focus = focusOf(s), today = h.session.filter(p => p.modality === mode && !p.guided).map(p => catalogOf(p))
+    if (s.kind !== 'day' || today.length < 2 || today.some(c => c.evidence === 'specific' && c.item.skillId === focus)) return null
+    const cat = practiceOf(dayOf(s), seedOf(s)).find(c => c.item.modality === mode && c.item.skillId === focus && c.evidence === 'specific' && ['read', 'write', 'closed'].includes(c.role) && !c.passageGroup && c.seconds <= left && unseen(h, c))
+    return cat ? { cat: ask(s, cat), slot: 'focus', reason: 'a forma do dia, em questão que a mede' } : null
   }
 
   function serveOwed(s: Session, h: History, mode: Modality, left: number): Whole | null {
@@ -522,7 +532,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     if (!q || !open(q) || !said || dayOf(s) < RETELL_DAY || band(s, 'WRITE').weak) return null
     const { item } = q
     return {
-      ...q, role: 'write', seconds: 60 + wordsIn(said) * 4, model: null, microTarget: `${item.skillId}/contar`,
+      ...q, role: 'write', seconds: 60 + wordsIn(said) * 4, model: null, microTarget: `${item.skillId}/contar`, evidence: 'general',
       item: {
         ...item, id: `${item.id}/em-ingles`, familyId: `conta.${item.familyId}`, kind: 'compose', modality: 'WRITE',
         public: { ...item.public, passageEn: null, stimulus: null, options: [], responseLocale: 'en-US', instructionPt: `Agora sem o texto: conte a um amigo, em inglês, o que você acabou de ler. Duas ou três frases, com a resposta a esta pergunta: ${item.public.instructionPt}` },
@@ -555,7 +565,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       if (!fixed) continue
       const base = JSON.parse(r.content) as CatalogItem, again = step === 'semana'
       const cat: CatalogItem = {
-        ...base, role: 'write', seconds: 60 + wordsIn(fixed) * 4, model: null, passageGroup: null, source: null, explanationPt: '', microTarget: `${base.item.skillId}/erro`,
+        ...base, role: 'write', seconds: 60 + wordsIn(fixed) * 4, model: null, passageGroup: null, source: null, explanationPt: '', microTarget: `${base.item.skillId}/erro`, evidence: 'general',
         item: {
           ...base.item, id, familyId: `erro.${r.id}`, kind: 'transform',
           public: { ...base.item.public, passageEn: null, options: [], stimulus: again ? null : own, instructionPt: again ? `Escreva uma frase nova, sobre outro assunto, com atenção a este ajuste de uma mensagem sua: ${issue.advicePt} Escreva em inglês.` : `Você escreveu isto numa mensagem. Escreva a frase do jeito certo. ${issue.advicePt}` },
@@ -723,7 +733,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const external = !reserve && bank.find(c => c.role === 'external' && c.item.modality === mode && c.seconds <= left)
     if (external) return serve(external, { slot: 'external', reason: 'texto de fonte externa' })
 
-    const owed = regular && !reserve ? serveOwed(s, h, mode, left) : null
+    const owed = formOfDay(s, h, mode, left) ?? (regular && !reserve ? serveOwed(s, h, mode, left) : null)
     if (owed) return serve(owed.cat, owed)
 
     const x = s.kind === 'day' ? wholeTask(s, h, mode, left, bank) : null
@@ -756,8 +766,8 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       if (r.modality !== mode || seq - r.seq < RETRY_ITEMS || s.activeMs - r.activeMs < RETRY_MS) continue
       if (h.session.filter(p => p.slot === 'repair' && p.skillId === r.skillId && p.modality === mode).length >= SAME) continue
       const want = st.get<{ decision: string }>('SELECT decision FROM diagnostic_probes WHERE programId=? AND skillId=? AND modality=? AND count>=2 ORDER BY count DESC LIMIT 1', s.programId, r.skillId, mode)?.decision
-      const pool = [...bank.filter(c => c.item.skillId === r.skillId && c.item.modality === mode && c.item.familyId !== r.familyId && ['read', 'write', 'closed', 'transfer'].includes(c.role)), reviewItem(s, h, r.skillId, mode, [r.familyId])].filter(c => c !== null)
-      const fits = (c: CatalogItem) => want === 'vary_context' ? c.role === 'transfer' : want === 'teach_base_form' || want === 'teach_structure' ? c.item.private.rubric === 'directed' : c.role !== 'transfer'
+      const pool = [...bank.filter(c => c.item.skillId === r.skillId && c.item.modality === mode && c.item.familyId !== r.familyId && ['read', 'write', 'closed', 'transfer'].includes(c.role)), reviewItem(s, h, r.skillId, mode, [r.familyId])].filter(c => c !== null).filter(c => mode === 'WRITE' || c.evidence === 'specific')
+      const fits = (c: CatalogItem) => want === 'vary_context' ? c.role === 'transfer' : want === 'teach_base_form' || want === 'teach_structure' ? c.item.private.rubric === 'directed' : c.role !== 'transfer' && c.evidence !== 'optional'
       const c = pool.find(fits) ?? pool[0]
       if (c) options.push({ ...option(h, c, 'repair', 'repair', start, find(r.skillId, mode), costs), family: c.item.familyId })
     }
@@ -828,10 +838,11 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const reason = choice.reason + (choice.exception ? ` (${choice.exception})` : '')
 
     // Alvo e vaga já decididos: o exercício personalizado pronto vence o do banco. A primeira questão é sempre local.
-    const made = h.session.length && s.planId ? ai.takeGenerated({ sessionId: s.id, planId: s.planId, skillId: chosen.skill, modality: mode }) : null
+    // Na leitura ele só substitui pergunta geral: o da IA não mede a habilidade, e a revisão vencida voltaria todo dia.
+    const made = h.session.length && s.planId && (mode === 'WRITE' || chosen.cat.evidence !== 'specific') ? ai.takeGenerated({ sessionId: s.id, planId: s.planId, skillId: chosen.skill, modality: mode }) : null
     const cat: CatalogItem | null = made && {
       item: made, role: chosen.slot === 'transfer' ? 'transfer' : mode === 'READ' ? 'read' : 'write', seconds: chosen.seconds, microTarget: `${made.skillId}/ai`, model: null,
-      explanationPt: '', passageGroup: null, context: 'personalizado', source: null,
+      explanationPt: '', passageGroup: null, context: 'personalizado', source: null, evidence: evidenceOf(made.id, made.private.rubric, ''),
     }
     if (cat && unseen(h, cat) && cat.item.familyId !== previous?.familyId) {
       s.state.cycle[mode]++

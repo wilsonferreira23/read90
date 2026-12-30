@@ -49,6 +49,12 @@ n: Regina | My cousin=Meu primo | The teacher=O professor
 a: get married=se casar | start a course=começar um curso | travel to Peru=viajar para o Peru
 t: month=no mês que vem | year=no ano que vem | summer=no próximo verão
 gap is / are / will
+R On {d}, I'm going to {a}. I'm not going to {b}, because {n} is going to do it.
+a+b: cook+clean=cozinhar+limpar | clean+drive=limpar+dirigir | drive+cook=dirigir+cozinhar
+d: Saturday=no sábado | Monday=na segunda | Friday=na sexta
+n: Rita | Caio | Olga | Leo
+? a: O que quem escreve pretende fazer {d}?
+? b: O que quem escreve não vai fazer {d}?
 #24
 R Don't worry about the {o}. I'll {a} by {t}, and {m} will {b}.
 o: wedding=casamento | school party=festa da escola | family lunch=almoço de família
@@ -197,6 +203,11 @@ W I spend less {o} than {n}. == Eu gasto menos {o} que {n}.
 o: money=dinheiro | time=tempo | water=água | gas=gasolina
 n: my brother=meu irmão | you=você | our neighbors=nossos vizinhos
 gap less / fewer / little
+R {n} has more {k} than {m}, but fewer than {w}.
+n+m+w: Rita+Ivo+Olga=Rita+Ivo+Olga | Ivo+Olga+Rita=Ivo+Olga+Rita | Olga+Rita+Ivo=Olga+Rita+Ivo
+k: books=livros | photos=fotos | plants=plantas | keys=chaves
+? w: Quem tem mais {k}?
+? m: Quem tem menos {k}?
 #30
 R Yesterday {n} {a}. {t}, {he} is going to {b}, and I will {c}.
 n: Tales | Marisa | Abel
@@ -435,6 +446,11 @@ W I chose the {o} because it is {a} than the {k}. == Escolhi o {o} porque é {a}
 o+k: bus+train=ônibus+trem | first plan+second one=primeiro plano+segundo | small hotel+big one=hotel pequeno+grande
 a: cheaper=mais barato | safer=mais seguro | more practical=mais prático | more comfortable=mais confortável
 gap because / so / but
+R For {n}, the {a} is better than the {b} because it is {c}. For {m}, the {b} is better than the {a}.
+a+b: train+bus=o trem+o ônibus | bus+car=o ônibus+o carro | car+train=o carro+o trem
+n+m: Rita+Ivo=Rita+Ivo | Hugo+Lara=Hugo+Lara | Olga+Bento=Olga+Bento
+c: faster=mais rápido | cheaper=mais barato | safer=mais seguro
+? a: Que transporte {n} prefere?
 #40
 R {n} has {a} for {t}. {he} has lived in {c} since {y}. Before that, {he} worked {k}.
 n: Amélia | Júnior | Selma
@@ -490,6 +506,12 @@ W We {a} in {y}. == Nós {a} em {y}.
 a: went to Egypt=fomos ao Egito | bought this house=compramos esta casa | met at school=nos conhecemos na escola | sold the farm=vendemos a fazenda
 y: 2014 | 1999 | March=março | 2020
 gap in / since / for
+R {n} has been to {a} many times. {he} has never been to {b}, but {his} {w} lives there.
+a+b: Chile+Japan=Chile+Japão | Japan+Canada=Japão+Canadá | Canada+Chile=Canadá+Chile
+n: Clara | Hugo | Lara | Raul
+w: sister=irmã | brother=irmão | cousin=primo ou prima
+? a: Que país {n} já visitou?
+? b: Que país {n} ainda não visitou?
 #42
 R {n} has already {a}. {he} hasn't {b} yet. The {o} is still {c}.
 n: Ciro | Valéria | Nair
@@ -540,6 +562,16 @@ gap Although / However / Because
 W The {o} is {a}. However, it {b}. == O {o} é {a}. No entanto, {b}.
 o+a+b: course+expensive+teaches a lot=curso+caro+ensina muito | book+long+is easy to read=livro+longo+é fácil de ler | game+simple+is a lot of fun=jogo+simples+é muito divertido | car+old+never breaks down=carro+velho+nunca quebra | hotel+cheap+has a great breakfast=hotel+barato+tem um ótimo café da manhã | phone+new+is already slow=celular+novo+já está lento | job+difficult+pays well=trabalho+difícil+paga bem | park+small+is always clean=parque+pequeno+está sempre limpo
 gap However / Although / Because
+R Although it was {a}, {n} went out. {he} took the car because it was {b}.
+a+b: late+cold=estar tarde+estar frio | cold+dark=estar frio+estar escuro | dark+late=estar escuro+estar tarde
+n: Clara | Hugo | Lara | Raul
+? a: O que era um problema, mas não impediu {n} de sair?
+? b: Por que {n} foi de carro?
+R {n} didn't answer my call because {he} was {b}. However, {he} finished the {o}, although {he} was {a}.
+a+b: tired+sick=o cansaço+a doença | sick+in a hurry=a doença+a pressa | in a hurry+tired=a pressa+o cansaço
+n: Rosa | Caio | Olívia | Ivan
+o: report=o relatório | homework=a lição | presentation=a apresentação
+? a: O que não impediu {n} de terminar {o}?
 #44
 R The person who {a} is {n}. The {o} that {b} is {p}. People who {c} should wait outside.
 a: sells the tickets=vende os ingressos | has the keys=tem as chaves | speaks Italian=fala italiano | drives the van=dirige a van

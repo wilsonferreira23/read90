@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { gradeClosed, gradeVerdict, looksPortuguese, normalize, VerdictError } from '../../src/domain/grading.ts'
+import { gradeClosed, gradeVerdict, looksPortuguese, normalize, omissions, RUBRIC_VERSION, VerdictError } from '../../src/domain/grading.ts'
 import type { Item, Verdict } from '../../src/domain/types.ts'
 import { createContent } from '../../src/content/index.ts'
 
@@ -141,4 +141,52 @@ test('AC15 toda resposta da chave do acervo real é aceita e nenhuma opção err
     const right = i.public.options.filter(o => pass(i, o))
     if (i.public.options.length) assert.equal(right.length, 1, `${i.id}: ${i.public.options.join(' | ')}`)
   }
+})
+
+// ---------- Pedido funcional: omissão, incerteza e forma opcional ----------
+const letter31 = createContent().message!(31)!.main.item
+/** Nota bruta de 91,25: cumpre quase tudo e escreve bem. */
+const good = { task: 3, clarity: 4, grammar: 4, vocabulary: 4, register: 4 }
+type Result = Verdict['factResults'][number]['result']
+const letter = (results: Result[], over: Partial<Verdict> = {}): Verdict => ({
+  ...verdict17, itemId: letter31.id, issues: [], levels: good, meaningPreserved: true, targetObserved: true, factResults: letter31.private.facts.map((f, i) => ({ id: f.id, result: results[i]! })), ...over,
+})
+test('escrita: fato crítico ausente reprova com nota de 91,25, com ou sem a forma do dia, e não é contradição', () => {
+  assert.deepEqual(letter31.private.facts.map(f => f.critical), [true, true])
+  for (const targetObserved of [true, false]) {
+    const v = letter(['met', 'missing'], { targetObserved })
+    assert.deepEqual(gradeVerdict(letter31, v), { score: 91.25, pass: false, targetObserved, critical: false })
+    assert.deepEqual(omissions(letter31, v), ['Pedir uma solução ou uma resposta'])
+  }
+  assert.deepEqual(gradeVerdict(letter31, letter(['met', 'met'])), { score: 91.25, pass: true, targetObserved: true, critical: false })
+})
+test('escrita: forma opcional ausente aprova sem crédito da forma; detalhe não crítico ausente não reprova', () => {
+  assert.deepEqual(gradeVerdict(letter31, letter(['met', 'met'], { targetObserved: false })), { score: 91.25, pass: true, targetObserved: false, critical: false })
+  const [a, b] = letter31.private.facts
+  const detail: Item = { ...letter31, private: { ...letter31.private, facts: [a!, { ...b!, critical: false }] } }
+  assert.equal(gradeVerdict(detail, letter(['met', 'missing'])).pass, true)
+  assert.deepEqual(omissions(detail, letter(['met', 'missing'])), [])
+})
+test('escrita: a contradição vence a omissão, a omissão vence a dúvida, e a dúvida decisiva não vira zero', () => {
+  assert.deepEqual(gradeVerdict(letter31, letter(['contradicted', 'missing'])), { score: 91.25, pass: false, targetObserved: true, critical: true })
+  assert.equal(gradeVerdict(letter31, letter(['missing', 'uncertain'])).pass, false)
+  assert.equal(gradeVerdict(letter31, letter(['missing', 'uncertain'])).score, 91.25)
+  assert.equal(gradeVerdict(letter31, letter(['met', 'uncertain'])).score, null)
+})
+test('escrita: apresentação anterior à regra continua com a regra que mostrou ao aluno', () => {
+  const v = letter(['met', 'missing']), before = { attemptId: v.attemptId, text: '', rubricVersion: 'rubric-1' }
+  assert.equal(gradeVerdict(letter31, v, before).pass, true)
+  assert.equal(gradeVerdict(letter31, v, { ...before, rubricVersion: RUBRIC_VERSION }).pass, false)
+})
+test('escrita: resposta igual ao exemplo passa, mas a forma opcional não é creditada sem leitura', () => {
+  assert.deepEqual(gradeClosed(letter31, letter31.private.examples[0]!), { score: 100, pass: true, targetObserved: null, critical: false })
+})
+test('escrita: pedido indireto claro cumpre o pedido; níveis e fatos em desacordo não aprovam', () => {
+  const text = "Hi, there's a leak in the kitchen and the floor is wet. Could someone take a look this week?"
+  assert.equal(gradeClosed(letter31, text), null, 'quem lê é o Claude')
+  const v = letter(['met', 'met'], { targetObserved: false })
+  assert.equal(gradeVerdict(letter31, v, { attemptId: v.attemptId, text }).pass, true)
+  const top = { task: 4, clarity: 4, grammar: 4, vocabulary: 4, register: 4 }
+  assert.deepEqual(gradeVerdict(letter31, letter(['met', 'missing'], { levels: top })), { score: 100, pass: false, targetObserved: true, critical: false })
+  assert.equal(gradeVerdict(letter31, letter(['met', 'met'], { levels: { ...top, task: 2 } })).pass, false)
 })

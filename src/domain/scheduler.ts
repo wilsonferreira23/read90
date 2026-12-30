@@ -59,10 +59,12 @@ export type RatingInput = {
   priorIndependent: number
   /** false = resposta válida que contornou a estrutura-alvo: não agenda. */
   targetObserved?: boolean | null
+  /** false = a resposta não diz nada sobre a habilidade: nem acerto nem erro agendam. */
+  aboutSkill?: boolean
 }
 
 export function ratingFor(e: RatingInput): RatingName | null {
-  if (e.outcome === 'pending' || e.outcome === 'invalid') return null
+  if (e.outcome === 'pending' || e.outcome === 'invalid' || e.aboutSkill === false) return null
   if (e.outcome !== 'pass') return 'Again'
   if (e.targetObserved === false) return null
   if (e.assisted || e.hesitated) return 'Hard'

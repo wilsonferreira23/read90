@@ -120,6 +120,16 @@ gap please / thanks / pleased
 W Hey, thanks for {a}! {b} == Oi, valeu {a}! {b}
 a+b: the ride+See you tomorrow.=pela carona+Até amanhã. | the help+I owe you one.=pela ajuda+Fico te devendo uma. | the cake+It was great.=pelo bolo+Estava ótimo. | the call+Talk to you soon.=pela ligação+A gente se fala em breve. | the tickets+I can't wait.=pelos ingressos+Mal posso esperar. | the book+I love it.=pelo livro+Adorei.
 gap for / by / to
+R {x} wrote, “I would appreciate it if you could {c}.” {y} wrote, “Can you {c}?” {z} wrote, “Just {c}, OK?”
+x+y+z: Rita+Ivo+Olga=Rita+Ivo+Olga | Ivo+Olga+Rita=Ivo+Olga+Rita | Olga+Rita+Ivo=Olga+Rita+Ivo
+c: send the file=mandar o arquivo | check the date=conferir a data | call the client=ligar para o cliente
+? x: Quem fez o pedido do jeito mais formal?
+? z: Quem fez o pedido do jeito mais informal?
+R {x} started the email with “Hey!” {y} started with “Hi, {l}.” {z} started with “Dear Mr. {l}.”
+x+y+z: Hugo+Lara+Bento=Hugo+Lara+Bento | Lara+Bento+Hugo=Lara+Bento+Hugo | Bento+Hugo+Lara=Bento+Hugo+Lara
+l: Lima | Prado | Nunes
+? z: Quem abriu o e-mail do jeito certo para um cliente que ainda não conhece?
+? x: Quem abriu o e-mail como quem fala com um amigo próximo?
 #76
 R The {o} is open every day except {a}. Entry is free unless {b}. You can bring anything except {c}. If you have a question, look for {d}.
 o: castle=castelo | botanical garden=jardim botânico | science center=centro de ciências
@@ -445,6 +455,12 @@ gap send / sending / sends
 W The {o} is in {p}, not {b}. == {o} está {p}, e não {b}.
 o+p+b: passport+the top drawer+on the desk=O passaporte+na gaveta de cima+em cima da mesa | contract+room 9+at my house=O contrato+na sala 9+na minha casa | map+my blue bag+on the wall=O mapa+na minha bolsa azul+na parede | meeting+the library+at the hotel=A reunião+na biblioteca+no hotel | milk+the small fridge+on the table=O leite+na geladeira pequena+na mesa
 gap in / into / to
+R {x} wrote, “We will fix it soon.” {y} wrote, “{n} will fix the {o} by {t}.” {z} wrote, “Someone will fix the {o}.”
+x+y+z: Rita+Ivo+Olga=Rita+Ivo+Olga | Ivo+Olga+Rita=Ivo+Olga+Rita | Olga+Rita+Ivo=Olga+Rita+Ivo
+n: Hugo | Lara | Bento
+o: login page=a página de login | printer=a impressora | report=o relatório
+t: noon=meio-dia | Friday=sexta | 5 pm=17h
+? y: Quem deixou claro quem faz, o que faz e até quando?
 #88
 R Dear {n}, your {o} is confirmed. I'll send you {a} by {t}. We still need one thing from you: {b}. When you come, please {c}.
 n: Mr. Weber=senhor Weber | Ms. Okafor=senhora Okafor | Mrs. Lima=senhora Lima

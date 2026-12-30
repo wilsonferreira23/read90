@@ -1,12 +1,13 @@
 // Validação do conteúdo: `node scripts/validate-content.ts [--audit]`. Nunca imprime chave de prova.
 import { writeFileSync } from 'node:fs'
 import Ajv2020 from 'ajv/dist/2020.js'
-import type { CatalogItem, Item } from '../src/domain/types.ts'
+import type { CatalogItem, Evidence, Item } from '../src/domain/types.ts'
 import { gradeClosed, normalize } from '../src/domain/grading.ts'
 import { combos, generatedRead, generatedWrite, model, type DayCtx } from '../src/content/build.ts'
 import schema from '../src/content/data/item.schema.json' with { type: 'json' }
 import { chunks, chunksIn } from '../src/content/chunks.ts'
 import { days } from '../src/content/days/index.ts'
+import { dayMarks, longMarks } from '../src/content/evidence.ts'
 import { createContent } from '../src/content/index.ts'
 import { gloss } from '../src/content/gloss.ts'
 import { coverage } from './cobertura-vocabulario.ts'
@@ -18,6 +19,7 @@ import { message, messageLength } from '../src/content/messages.ts'
 import { senseSkills } from '../src/content/senses.ts'
 import { timed } from '../src/content/timed.ts'
 import { expand, sentences, words } from '../src/content/util.ts'
+import { typed } from '../src/main/session/pick.ts'
 import { createVocab } from '../src/content/vocab/index.ts'
 import { casual, SLANG } from '../src/content/vocab/casual.ts'
 import { readings } from '../src/content/vocab/readings.ts'
@@ -221,6 +223,7 @@ export function validateContent(): Report {
       if (families.has(c.item.familyId)) bad(id, 'familyId', 'família de prova na prática')
       if (n < min || n > max) bad(id, 'examples', `${n} palavras, pedidas de ${min} a ${max}`)
       if (key.facts.length < 2 || key.facts.length > 4) bad(id, 'facts', `${key.facts.length} informações`)
+      if (!key.facts.some((f) => f.critical)) bad(id, 'facts', 'nenhuma parte obrigatória')
       if (key.hints.length !== (c === m.main ? 3 : 0)) bad(id, 'hints', 'pistas só na primeira mensagem')
       passages.push({ id, day: d, g: grams(en, 5) })
       english.add(en)
@@ -375,6 +378,59 @@ export function validateContent(): Report {
   const { early } = coverage(content)
   for (const e of early) if (e.treatment === 'none') bad(e.item, e.lemma, 'exigida antes do cartão, sem pista nem glossário')
   summary.push(`vocabulário: ${early.length} exigências antes do cartão, todas com pista ou glossário; ${new Set(early.map((e) => e.lemma)).size} palavras`)
+  // O que cada pergunta prova (src/content/evidence.ts). Só a específica credita ou debita; a ambígua não conta nada e fica à vista aqui.
+  const kinds = new Map<string, Record<Evidence, number>>(), doubts: string[] = []
+  const proof = new Map<string, { families: Set<string>; typed: number }>()
+  const count = (group: string, c: CatalogItem) => {
+    // O exemplo é só leitura guiada: não prova nada.
+    if (c.role === 'demo') return
+    const { item } = c, k = c.evidence!, key = `${item.skillId}|${item.modality}`
+    const row = kinds.get(group) ?? { specific: 0, general: 0, optional: 0, ambiguous: 0 }
+    row[k]++
+    kinds.set(group, row)
+    if (k === 'ambiguous') doubts.push(item.id)
+    if ((k === 'optional') !== (item.private.rubric === 'writing' && !item.id.startsWith('med'))) bad(item.id, 'evidence', `${k} não combina com a correção ${item.private.rubric}`)
+    if (k !== 'specific' || c.role === 'guided') return
+    const x = proof.get(key) ?? { families: new Set<string>(), typed: 0 }
+    x.families.add(item.familyId.replace(/^(g\d+\.[rw]\d+)\..*/, '$1'))
+    if (!item.public.options.length || typed(c)) x.typed++
+    proof.set(key, x)
+  }
+  const fits = (id: string, letters: string | undefined, n: number) => { if (letters?.length !== n || /[^egx]/.test(letters)) bad(id, 'evidence', `${letters?.length ?? 0} classificações para ${n} perguntas`) }
+  for (const day of days) {
+    const d = day.d, x: DayCtx = { day, skill: nodes[d - 1]!, practice: skillRows[d - 1]!.practice! }, marks = dayMarks.get(d), t = timed.find((e) => e.d === d)
+    fits(`d${d}-a`, marks?.a, day.a.q.length); fits(`d${d}-b`, marks?.b, day.b.q.length); fits(`d${d}-timed`, marks?.timed, t?.q.length ?? 0)
+    for (const c of content.practice(d, 'inventario')) if (!/^(?:g|SRC|s-)/.test(c.item.id)) count(c.item.modality === 'READ' ? 'textos do dia' : c.item.private.rubric === 'writing' ? 'escrita livre' : 'exercícios de escrita', c)
+      else if (c.item.id.startsWith('SRC')) count('trechos autênticos', c)
+    for (const l of longs.filter((e) => e.day === d)) fits(`l${d}-${l.part}`, longMarks.get(`${d}-${l.part}`), l.q.length)
+    const long = longReads(x)
+    for (const c of [...long?.main.flat() ?? [], ...long?.easy.flat() ?? []]) count('textos corridos', c)
+    const letter = content.message?.(d)
+    for (const c of letter ? [letter.main, letter.sister] : []) count('mensagens', c)
+    // Uma combinação de cada molde e lacuna basta: a classe é a mesma em todas.
+    let at = 0
+    for (const g of day.r) { for (let way = 0; way < g.q.length; way++) count('moldes de leitura', generatedRead(x, at + way, 'read')); at += combos([g]) }
+    at = 0
+    for (const g of day.g) { count('moldes de escrita', generatedWrite(x, at, 'write')); count('moldes de escrita', generatedWrite(x, at + 1, 'write')); at += combos([g]) }
+    for (const l of content.ladders?.(d) ?? []) for (const c of [...l.rungs, l.back, l.week]) count('escadas e medições', c)
+  }
+  for (let n = 1; n <= CHECKS; n++) for (const c of content.check!(n, 1)) count('escadas e medições', c)
+  for (const k of senseSkills) for (const m of ['READ', 'WRITE'] as const) for (let n = 0; n < 6; n++) count('sentidos de verbos', content.review(k.id, m, 'inventario', n)!)
+  for (const k of content.skills) for (const m of ['READ', 'WRITE'] as const) {
+    if (k.day === 90) continue
+    const x = proof.get(`${k.id}|${m}`)
+    if ((x?.families.size ?? 0) < 2) bad(k.id, m, `${x?.families.size ?? 0} situações que dependem da habilidade, mínimo 2`)
+    if (!x?.typed) bad(k.id, m, 'nenhuma pergunta que dependa da habilidade pode ser respondida sem opções')
+    for (let n = 0; n < 12; n++) if (content.review(k.id, m, 'inventario', n)?.evidence !== 'specific' && !(m === 'WRITE')) bad(k.id, m, 'revisão com pergunta que não mede a habilidade')
+  }
+  const total = (k: Evidence) => [...kinds.values()].reduce((n, r) => n + r[k], 0)
+  const line = (r: Record<Evidence, number>) => `${r.specific} específicas, ${r.general} gerais, ${r.optional} opcionais, ${r.ambiguous} ambíguas`
+  summary.push(
+    `O que as respostas provam: ${line({ specific: total('specific'), general: total('general'), optional: total('optional'), ambiguous: total('ambiguous') })}.`,
+    ...[...kinds].map(([group, r]) => `  ${group}: ${line(r)}`),
+    `  ambíguas, que nunca contam: ${doubts.join(', ') || 'nenhuma'}`,
+    `  cobertura: ${['READ', 'WRITE'].map((m) => { const n = [...proof].filter(([k]) => k.endsWith(m)).map(([, x]) => x.families.size); return `${n.length} habilidades em ${m === 'READ' ? 'leitura' : 'escrita'}, de ${Math.min(...n)} a ${Math.max(...n)} situações` }).join('; ')}`,
+  )
 
   return { problems: [...new Set(problems)], summary }
 }

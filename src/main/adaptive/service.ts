@@ -11,6 +11,7 @@ import { tx } from '../db/open.ts'
 import type { Adaptive, Ctx, ExperimentSlot } from '../ports.ts'
 
 const BASE_POLICY = 'plan-2.1'
+const UNRELATED = 'pergunta que não mede a habilidade'
 const METHODS: Record<Modality, string> = { WRITE: 'intencao-x-reconstrucao', READ: 'fato-x-relacao' }
 const MODALITIES: Modality[] = ['READ', 'WRITE']
 const METHOD_LABEL: Record<Modality, { A: string; B: string }> = {
@@ -167,7 +168,7 @@ export function createAdaptive(ctx: Ctx): Adaptive {
 
   function targetHistory(programId: string, skillId: string, modality: Modality) {
     const rows = all<{ outcome: Outcome }>(
-      `SELECT outcome FROM evidence WHERE programId=? AND skillId=? AND modality=? AND current=1 AND firstTry=1 AND outcome IN ('pass','miss','assisted') ORDER BY occurredAt DESC, id DESC`, programId, skillId, modality)
+      `SELECT outcome FROM evidence WHERE programId=? AND skillId=? AND modality=? AND current=1 AND firstTry=1 AND aboutSkill=1 AND outcome IN ('pass','miss','assisted') ORDER BY occurredAt DESC, id DESC`, programId, skillId, modality)
     const exposures = get<{ n: number }>('SELECT COUNT(*) n FROM presentations p JOIN sessions s ON s.id=p.sessionId WHERE s.programId=? AND p.skillId=? AND p.modality=?', programId, skillId, modality)!.n
     return {
       exposures, evidence: rows.length ? 'seen' : 'none',
@@ -395,7 +396,7 @@ export function createAdaptive(ctx: Ctx): Adaptive {
     })
   }
 
-  function onOutcome(input: { presentationId: string; gradeRevision: number; outcome: Outcome; targetObserved: boolean | null; respondedAt: number }): void {
+  function onOutcome(input: { presentationId: string; gradeRevision: number; outcome: Outcome; targetObserved: boolean | null; respondedAt: number; aboutSkill?: boolean }): void {
     guarded('onOutcome', undefined, () => {
       const p = presentation(input.presentationId)
       if (!p) return
@@ -422,7 +423,7 @@ export function createAdaptive(ctx: Ctx): Adaptive {
   }
 
   /** Uma observação vigente por apresentação e habilidade (§8.5). */
-  function observe(p: PresentationRow, input: { gradeRevision: number; outcome: Outcome; targetObserved: boolean | null; respondedAt: number }, first?: { kind: string; pasted: number; assistanceAtSubmit: string }): void {
+  function observe(p: PresentationRow, input: { gradeRevision: number; outcome: Outcome; targetObserved: boolean | null; respondedAt: number; aboutSkill?: boolean }, first?: { kind: string; pasted: number; assistanceAtSubmit: string }): void {
     if (p.usage !== 'practice') return
     const prior = get<{ gradeRevision: number }>('SELECT gradeRevision FROM diagnostic_observations WHERE presentationId=? AND skillId=? AND current=1', p.id, p.skillId)
     if (prior && input.gradeRevision <= prior.gradeRevision) return
@@ -431,7 +432,7 @@ export function createAdaptive(ctx: Ctx): Adaptive {
     const observed = input.outcome === 'pass' ? (item.private.rubric === 'facts' ? input.targetObserved !== false : input.targetObserved === true)
       : item.private.rubric === 'facts' || input.targetObserved !== null
     const why = input.outcome === 'pending' ? 'parecer pendente' : input.outcome === 'invalid' ? 'resultado inválido'
-      : !first || first.kind !== 'answer' ? 'sem resposta própria' : first.pasted ? 'colagem'
+      : input.aboutSkill === false ? UNRELATED : !first || first.kind !== 'answer' ? 'sem resposta própria' : first.pasted ? 'colagem'
         : input.outcome === 'assisted' || first.assistanceAtSubmit !== 'H0' || p.guided ? 'com ajuda ou modelo'
           : item.public.options.length ? 'questão de escolha' : repeated ? 'repetição imediata' : !observed ? 'alvo não observado' : null
     const eligible = why === null
@@ -480,13 +481,22 @@ export function createAdaptive(ctx: Ctx): Adaptive {
     return knowledge(observations(programId, modality, 'bktEligible', skillId), skillId, modality).signal as 'unknown' | 'repair' | 'ordinary' | 'probe'
   }
 
+  /** Tira a observação vigente da estimativa e refaz as seguintes. */
+  function discard(p: PresentationRow, reason: string): void {
+    run('UPDATE diagnostic_observations SET bktEligible=0, memoryEligible=0, reason=? WHERE presentationId=? AND current=1', reason, p.id)
+    const seen = get<{ eventAt: string }>('SELECT eventAt FROM diagnostic_observations WHERE presentationId=? AND current=1', p.id)
+    if (seen) estimate(p, seen.eventAt)
+  }
+
+  function onUnrelated(presentationId: string): void {
+    guarded('onUnrelated', undefined, () => { const p = presentation(presentationId); if (p) discard(p, UNRELATED) })
+  }
+
   function onDispute(attemptId: string): void {
     guarded('onDispute', undefined, () => {
       const p = presentation(get<{ presentationId: string }>('SELECT presentationId FROM attempts WHERE id=?', attemptId)?.presentationId ?? '')
       if (!p) return
-      run("UPDATE diagnostic_observations SET bktEligible=0, memoryEligible=0, reason='correção contestada' WHERE presentationId=? AND current=1", p.id)
-      const seen = get<{ eventAt: string }>('SELECT eventAt FROM diagnostic_observations WHERE presentationId=? AND current=1', p.id)
-      if (seen) estimate(p, seen.eventAt)
+      discard(p, 'correção contestada')
       const o = get<OutcomeRow>('SELECT * FROM method_outcomes WHERE presentationId=?', p.id)
       if (!o || o.result === 'disputed') return
       run("UPDATE method_outcomes SET result='disputed' WHERE id=?", o.id)
@@ -600,5 +610,5 @@ export function createAdaptive(ctx: Ctx): Adaptive {
     return { ok: true as const, data: { revision: settings(program.id)!.revision } }
   })
 
-  return { onSessionStart, next, onPresented, onOutcome, addCost, extraReview, knowledgeSignal, onDispute, summary, decisionEvidence, setEnabled }
+  return { onSessionStart, next, onPresented, onOutcome, addCost, extraReview, knowledgeSignal, onUnrelated, onDispute, summary, decisionEvidence, setEnabled }
 }

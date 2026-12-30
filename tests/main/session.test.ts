@@ -238,7 +238,7 @@ test('AC14 pista, colagem, modelo e reescrita não viram acerto independente', a
   const r = open(t, { ai: true })
   // A mensagem do dia tem a própria regra de reescrita (session-message.test.ts).
   const graded = async (x: SessionView) => { for (let i = 0; i < 50 && x.screen.type === 'waiting'; i++) { await turn(); x = again(r, x) } return x }
-  let v = await reach(r, begin(r.app), x => writes(x) && !!r.app.ctx.db.prepare("SELECT 1 FROM presentations WHERE id=? AND guided=0 AND slot<>'message'").get(itemOf(x).presentationId))
+  let v = await reach(r, begin(r.app), x => writes(x) && !!r.app.ctx.db.prepare("SELECT 1 FROM presentations WHERE id=? AND guided=0 AND slot<>'message' AND json_extract(content,'$.evidence')='specific'").get(itemOf(x).presentationId))
   const p = itemOf(v)
   const h4 = r.app.engine.requestHint({ ...cmd(v), presentationId: p.presentationId, grade: 4 })
   assert.equal(!h4.ok && h4.errorCode, 'NOT_ALLOWED', 'modelo só depois de tentar')

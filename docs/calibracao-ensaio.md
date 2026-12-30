@@ -2,7 +2,7 @@
 
 Nenhuma chamada ao Claude foi feita. O processo falso aprova tudo, então os números abaixo só provam que o roteiro funciona. AC47 e AC51 seguem não executados.
 
-Modelo solicitado claude-sonnet-5-6, esforço medium, instruções read90-prompts.4. Referência provisória: etiquetas sem revisão registrada de dois leitores.
+Modelo solicitado claude-sonnet-5-6, esforço medium, instruções read90-prompts.5. Referência provisória: etiquetas sem revisão registrada de dois leitores.
 
 ## Desenvolvimento
 
@@ -32,7 +32,7 @@ Decisões iguais na repetição: 10/10. Alvo: 9 de 10.
 
 ## Latência
 
-Mediana 0.51 s, p95 1.43 s, pelo posto mais próximo, em 90 chamadas de correção. Sem resposta no prazo: 0.
+Mediana 0.14 s, p95 0.16 s, pelo posto mais próximo, em 90 chamadas de correção. Sem resposta no prazo: 0.
 
 ## Critério provisório
 

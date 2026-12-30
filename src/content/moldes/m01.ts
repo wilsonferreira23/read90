@@ -21,6 +21,17 @@ gap I'm / I / I is
 W I'm {p} and I'm {a}. == Estou {p} e estou {a}.
 p+a: at home+calm=em casa+calmo(a) | at work+tired=no trabalho+cansado(a) | at the park+happy=no parque+feliz | at school+hungry=na escola+com fome | at the hospital+worried=no hospital+preocupado(a)
 gap at / to / the
+R This is my friend {n}. {he} is {b}, and I'm {a}. We are {p}.
+a+b: a cook+a driver=cozinha+dirige | a driver+an artist=dirige+faz arte | an artist+a cook=faz arte+cozinha
+n: Rosa | Caio | Lara | Hugo
+p: at the station=na estação | in the park=no parque | on a bus=em um ônibus
+? a: O que faz quem escreve?
+? b: O que {n} faz?
+R Hello! I'm in {a} today. My sister is in {b}. {n} is with me.
+a+b: Recife+Lima=Recife+Lima | Lima+Natal=Lima+Natal | Natal+Recife=Natal+Recife
+n: Noemi | Davi | Bia | Leo
+? a: Em que cidade está quem escreve?
+? b: Em que cidade está a irmã de quem escreve?
 #2
 R {n} is my {r}. {he} is {j}. We are {t}.
 n: Helena | Joana | Yara
@@ -46,6 +57,17 @@ a: Ravi and Leo=Ravi e Leo | Caio and Rui=Caio e Rui | Paulo and Ana=Paulo e Ana
 j: friends=amigos | musicians=músicos | cousins=primos
 p: at home=em casa | at the beach=na praia | in Lima=em Lima | at school=na escola
 gap They / He / Them
+R {n} and {m} are my friends. He is {a}, and she is {b}. They live near me.
+a+b: kind+strong=gentil+forte | strong+smart=forte+inteligente | smart+kind=inteligente+gentil
+n+m: Helena+Davi=Helena+Davi | Yara+Hugo=Yara+Hugo | Laura+Caio=Laura+Caio
+? a: Que qualidade {m} tem?
+? b: Que qualidade {n} tem?
+R {n} is not with my {r} today. They are {a}, and {he} is {b}.
+a+b: at home+at work=em casa+no trabalho | at work+at school=no trabalho+na escola | at school+at home=na escola+em casa
+r: parents=os pais | brothers=os irmãos | friends=os amigos
+n: Joana | Marcos | Clara | Leo
+? a: Onde estão {r} de quem escreve?
+? b: Onde {n} está?
 #3
 R {n} has {a} and {b}. {he} needs {k} for the {f}.
 n: Selma | Otto | Lívia
@@ -68,6 +90,16 @@ gap an / a / two
 W We need {a} and {b} for the {e}. == Precisamos de {a} e {b} para a {e}.
 e+a+b: party+a table+six cups=festa+uma mesa+seis copos | trip+a camera+two backpacks=viagem+uma câmera+duas mochilas | class+a map+ten pens=aula+um mapa+dez canetas | race+a clock+eight bikes=corrida+um relógio+oito bicicletas | show+a guitar+two chairs=apresentação+um violão+duas cadeiras
 gap a / an / two
+R On the table, I see {a} and {b}. {n} is in the kitchen.
+a+b: a cup+plates=copo+pratos | a plate+forks=prato+garfos | a fork+cups=garfo+copos
+n: Rita | Caio | Lara | Davi
+? a: Que objeto aparece uma vez só na mesa?
+? b: Que objeto aparece mais de uma vez na mesa?
+R {n} has {a}, {b} and some water in {his} bag.
+a+b: an apple+eggs=maçã+ovos | an egg+oranges=ovo+laranjas | an orange+apples=laranja+maçãs
+n: Alba | Hugo | Joana | Raul
+? a: De que alimento {n} leva só uma unidade?
+? b: De que alimento {n} leva mais de uma unidade?
 #4
 R Hi, {n}. Sorry! Your {o} is with me. It is {p}. Is my {k} {q}?
 n: Dora | Lucas | Sam
@@ -107,6 +139,11 @@ gap is / are / be
 W The {a} are {x} and {y}. == As {a} estão {x} e {y}.
 a+x+y: bottles+clean+empty=garrafas+limpas+vazias | boxes+full+heavy=caixas+cheias+pesadas | streets+wet+dark=ruas+molhadas+escuras | rooms+clean+ready=salas+limpas+prontas | stores+open+full=lojas+abertas+cheias
 gap are / is / be
+R Are you {a}? No, I'm not. I'm {b}. {n} is here too. {he} is {c}.
+a+b+c: hungry+thirsty+cold=com fome+com sede+com frio | thirsty+cold+hungry=com sede+com frio+com fome | cold+hungry+thirsty=com frio+com fome+com sede
+n: Rosa | Hugo | Lara | Davi
+? b: Como está quem responde à pergunta?
+? c: Como {n} está?
 #6
 R Hi! I'm {q}, but my {o} is at home. It is {p}.
 o: coat=casaco | money=dinheiro | passport=passaporte | book=livro
@@ -130,6 +167,20 @@ W I'm at the {a} and my {o} is in the {p}. == Estou {a} e meu {o} está {p}.
 a: bank=no banco | airport=no aeroporto | bus stop=no ponto de ônibus | theater=no teatro
 o+p: phone+car=celular+no carro | umbrella+kitchen=guarda-chuva+na cozinha | passport+bag=passaporte+na bolsa
 gap in / on / at
+R The {o} is {a} the {t}. The {k} is {b} it.
+a+b: on+under=em cima+embaixo | under+in=embaixo+dentro | in+on=dentro+em cima
+o: key=a chave | card=o cartão | photo=a foto
+k: book=o livro | hat=o chapéu | phone=o celular
+t: box=a caixa | bag=a bolsa | basket=a cesta
+? a: Olhando para {t}, em que posição está {o}?
+? b: Olhando para {t}, em que posição está {k}?
+R The bank is {a} the {s}. The {k} is {b} the {s}. {n} is at the bank now.
+a+b: next to+behind=ao lado+atrás | behind+in front of=atrás+em frente | in front of+next to=em frente+ao lado
+s: hotel=o hotel | park=o parque | market=o mercado
+k: school=a escola | bus stop=o ponto de ônibus | hospital=o hospital
+n: Lia | Caio | Dora
+? a: Olhando para {s}, onde fica o banco?
+? b: Olhando para {s}, onde fica {k}?
 #7
 R Hello. I'm {n}, your {j}. I'm {p}. The {o} are {q}.
 n: Gil | Nadia | Otto
@@ -155,6 +206,12 @@ W {n} is a {j}. She is {p}. == {n} é {j}. Ela está {p}.
 n: Carol | Inês | Vera
 j+p: student+in the classroom=estudante+na sala de aula | singer+at the theater=cantora+no teatro | doctor+at the clinic=médica+na clínica | cook+in the kitchen=cozinheira+na cozinha
 gap She / He / Her
+R This isn't my {o}. My {o} is {a}. This is {n}'s {o}, and {his} desk is {b}.
+a+b: near the door+by the window=perto da porta+ao lado da janela | by the window+on the second floor=ao lado da janela+no segundo andar | on the second floor+near the door=no segundo andar+perto da porta
+o: bag=a bolsa | phone=o celular | cup=o copo
+n: Clara | Raul | Dora | Davi
+? a: Onde está {o} de quem escreve?
+? b: Onde fica a mesa de {n}?
 #8
 R On {d}, I {a} in the morning. In the evening, I {b}. I go to bed at {t}.
 d: Mondays=segunda | Thursdays=quinta | Sundays=domingo
@@ -178,6 +235,17 @@ W We {a} on {d}. == Nós {a} {d}.
 a: play soccer=jogamos futebol | study English=estudamos inglês | have dinner early=jantamos cedo | swim=nadamos
 d: Tuesdays=às terças | weekdays=nos dias úteis | Saturdays=aos sábados | Fridays=às sextas
 gap on / in / at
+R I {a} every day. I {b} only on {d}. {n} works with me.
+a+b: cook+walk=cozinha+caminha | walk+read=caminha+lê | read+cook=lê+cozinha
+d: Saturdays=aos sábados | Mondays=às segundas | Fridays=às sextas
+n: Lia | Hugo | Dora
+? a: O que a pessoa faz todos os dias?
+? b: O que a pessoa só faz {d}?
+R We {a} every morning and {b} every night. On {d}, we {c}.
+a+b+c: clean the house+watch TV+play music=limpam a casa+veem TV+tocam música | watch TV+play music+clean the house=veem TV+tocam música+limpam a casa | play music+clean the house+watch TV=tocam música+limpam a casa+veem TV
+d: Sundays=aos domingos | Wednesdays=às quartas | holidays=nos feriados
+? b: O que essas pessoas fazem toda noite?
+? c: O que essas pessoas fazem {d}?
 #9
 R {n} is a {j}. {he} works {t} and {a} after work. I live with {him}, and I {b}.
 n: Gabi | Milton | Rosa
@@ -205,6 +273,12 @@ W {n} {a} every {d}. == {n} {a} {d}.
 n: Flávio | Irene | Nico
 a+d: goes to the beach+Sunday=vai à praia+todo domingo | washes the car+week=lava o carro+toda semana | studies math+day=estuda matemática+todos os dias | cooks fish+Friday=faz peixe+toda sexta | takes the bus+morning=pega o ônibus+toda manhã
 gap every / many / these
+R On {d}, my parents {a}, but my {w} {b}.
+a+b: cook at home+eats out=cozinham em casa+come fora | eat out+orders pizza=comem fora+pede pizza | order pizza+cooks at home=pedem pizza+cozinha em casa
+w: sister=a irmã | brother=o irmão | aunt=a tia
+d: Fridays=às sextas | Sundays=aos domingos | holidays=nos feriados
+? a: O que os pais de quem escreve fazem {d}?
+? b: O que {w} de quem escreve faz {d}?
 #10
 R {n} likes {a}, but {he} doesn't {b}. At home, we don't {c}.
 n: Lara | Félix | Cecília
@@ -249,6 +323,17 @@ gap Do / Does / Are
 W Does the {o} {a}? == {o} {a}?
 o+a: gym+open on Sundays=A academia+abre aos domingos | library+have computers=A biblioteca+tem computadores | clinic+close at noon=A clínica+fecha ao meio-dia | café+offer Wi-Fi=A cafeteria+oferece Wi-Fi | bakery+accept cards=A padaria+aceita cartão | school+have a pool=A escola+tem piscina
 gap Does / Do / Is
+R Hi, {n}! Do you {a} on {d}? I {b} on {d}.
+a+b: work+study=se trabalha+estuda | study+cook=se estuda+cozinha | cook+work=se cozinha+trabalha
+d: Saturdays=aos sábados | Tuesdays=às terças | holidays=nos feriados
+n: Rita | Caio | Olga
+? a: O que quem escreve quer saber sobre {n}?
+? b: O que quem escreve já conta sobre si?
+R Does {n} {a}? {m} {b}, but I don't know about {n}.
+a+b: drive+swims=se dirige+nada | swim+speaks Spanish=se nada+fala espanhol | speak Spanish+drives=se fala espanhol+dirige
+n+m: Hugo+Rita=Hugo+Rita | Lara+Ivo=Lara+Ivo | Bento+Olga=Bento+Olga
+? a: Qual é a dúvida sobre {n}?
+? b: O que a pessoa já sabe sobre {m}?
 #12
 R Who runs the {o}? {m} does. When does the {k} open? {t}. Where is the {l}? {p}.
 o+k+l: art club+club+door=clube de arte+clube+a porta | flower market+market+entrance=mercado de flores+mercado+a entrada | chess school+school+main room=escola de xadrez+escola+a sala principal | small museum+museum+ticket office=pequeno museu+museu+a bilheteria
@@ -277,6 +362,16 @@ W Who {a} on {d}? == Quem {a} {d}?
 a: cooks=cozinha | works=trabalha | cleans the office=limpa o escritório | drives the van=dirige a van
 d: Mondays=às segundas | Sundays=aos domingos | Fridays=às sextas
 gap Who / Where / When
+R Hi, {n}. {a} is the {e}? I don't see it in your message.
+a: Where=o lugar | When=a data | How much=o preço
+e: class=a aula | show=o show | lunch=o almoço | tour=o passeio
+n: Rita | Leo | Dora
+? a: O que quem escreve quer saber sobre {e}?
+R {n} has a question for you: {a} do you {b} with {m}? Please answer today.
+a: Where=o lugar | When=o horário | Why=o motivo
+b: work=trabalha | study=estuda | cook=cozinha
+n+m: Clara+Ivo=Clara+Ivo | Hugo+Rosa=Hugo+Rosa | Dora+Leo=Dora+Leo
+? a: Que informação {n} quer receber?
 #13
 R The {o} leaves on {d} at {t}. It arrives at {u}.
 o: boat=barco | tour bus=ônibus de turismo | night train=trem noturno
@@ -331,6 +426,17 @@ W I work until {t} and I can {a} at {u}. == Trabalho até as {t} e posso {a} às
 t+u: five+six=cinco+seis | six+eight=seis+oito | four+five=quatro+cinco
 a: call you=ligar para você | meet you=encontrar você | help Rui=ajudar o Rui | pick up the cake=buscar o bolo
 gap and / but / or
+R {n} likes {a} and {b}, but not {c}. {he} is at the {p} now.
+a+b+c: coffee+tea+milk=café+chá+leite | tea+milk+coffee=chá+leite+café | milk+coffee+tea=leite+café+chá
+n: Clara | Hugo | Lara | Raul
+p: market=mercado | office=escritório | hotel=hotel
+? c: De que bebida {n} não gosta?
+R Let's go to the {p}! {n} is free on {a} and {b}, but not on {c}. I work on {b}.
+a+b+c: Monday+Tuesday+Friday=segunda+terça+sexta | Tuesday+Friday+Monday=terça+sexta+segunda | Friday+Monday+Tuesday=sexta+segunda+terça
+n: Rosa | Caio | Olívia | Ivan
+p: beach=praia | museum=museu | park=parque
+? c: Em que dia {n} não pode ir?
+? a: Em que dia as duas pessoas podem ir?
 #15
 R {a} first. Then {b}. Don't {c}. {d} at the end.
 a+b+c+d: Wash your hands+mix the eggs and the sugar+add salt+Wait one hour=lavar as mãos+misturar os ovos e o açúcar+pôr sal+esperar uma hora | Read the label+put the powder in warm water+use hot water+Close the box=ler o rótulo+pôr o pó em água morna+usar água quente+fechar a caixa | Clean the glass+cut the paper+touch the glue+Take a photo=limpar o vidro+cortar o papel+tocar na cola+tirar uma foto | Check the size+open the bag+throw away the receipt+Wash the shirt=conferir o tamanho+abrir o saco+jogar fora o recibo+lavar a camisa
@@ -381,6 +487,17 @@ W She worked {p} and {b} {t}. == Ela trabalhou {p} e {b} {t}.
 p+b: at a hotel+learned Spanish=em um hotel+aprendeu espanhol | at the market+saved some money=no mercado+guardou dinheiro | in a kitchen+cooked for tourists=em uma cozinha+cozinhou para turistas | at the museum+helped the visitors=no museu+ajudou os visitantes
 t: last year=no ano passado | last summer=no verão passado | last month=no mês passado
 gap worked / work / working
+R My name is {n}. I worked at {a}. I work at {b}, and I like the people there.
+a+b: a bank+a school=em um banco+em uma escola | a school+a hotel=em uma escola+em um hotel | a hotel+a bank=em um hotel+em um banco
+n: Rita | Caio | Olga | Leo
+? a: Onde {n} trabalhou antes?
+? b: Onde {n} trabalha hoje?
+R {n} and {his} friends played {a}. They play {b}, and they practice near {p}.
+a+b: tennis+soccer=tênis+futebol | soccer+chess=futebol+xadrez | chess+tennis=xadrez+tênis
+n: Clara | Hugo | Lara | Raul
+p: my house=a minha casa | the station=a estação | the beach=a praia
+? a: Que jogo ficou no passado do grupo?
+? b: O que o grupo joga hoje?
 #17
 R {t}, {n} went to the {p} with {w}. They saw {s} and had {f} after that.
 t: Yesterday | Last Friday | On Tuesday
@@ -409,6 +526,16 @@ t: Yesterday=Ontem | Last Monday=Na segunda passada | On Thursday=Na quinta
 f: breakfast=tomamos café da manhã | lunch=almoçamos | dinner=jantamos
 p: a small café=em um café pequeno | Leo's house=na casa do Leo | the airport=no aeroporto | the hotel=no hotel
 gap had / have / has
+R I go to {a} with {n}. I went to {b} with {m}.
+a+b: the beach+the movies=ir à praia+ir ao cinema | the movies+the park=ir ao cinema+ir ao parque | the park+the beach=ir ao parque+ir à praia
+n+m: Rita+Ivo=Rita+Ivo | Hugo+Lara=Hugo+Lara | Olga+Bento=Olga+Bento
+? a: Que passeio faz parte da rotina de quem escreve?
+? b: Que passeio já aconteceu?
+R This is {n}'s store. It had {b}. It has {a}, and I like it.
+a+b: books+toys=livros+brinquedos | toys+plants=brinquedos+plantas | plants+books=plantas+livros
+n: Rosa | Raul | Lara | Hugo
+? a: O que a loja tem hoje?
+? b: O que a loja teve no passado?
 #18
 R {n} went to the {p} yesterday but didn't {a}. {he} also {b}. In the end, {c}.
 n: Joel | Aline | Kátia
@@ -481,6 +608,18 @@ gap were / was / are
 W I was {a} because {k} were {b}. == Eu estava {a} porque {k} estavam {b}.
 a+k+b: worried+the kids+quiet=preocupado(a)+as crianças+em silêncio | sad+my friends+far away=triste+meus amigos+longe | nervous+the stairs+wet=nervoso(a)+as escadas+molhadas | late+the buses+full=atrasado(a)+os ônibus+cheios | happy+my parents+here=feliz+meus pais+aqui | cold+the windows+open=com frio+as janelas+abertas | surprised+the tickets+free=surpreso(a)+os ingressos+de graça | angry+my things+on the floor=com raiva+minhas coisas+no chão
 gap was / were / is
+R The {o} was {a}. It is {b}, and {n} is there.
+a+b: closed+full=fechado+cheio | full+empty=cheio+vazio | empty+closed=vazio+fechado
+o: restaurant=o restaurante | museum=o museu | market=o mercado
+n: Rita | Caio | Olga
+? a: Como {o} estava no passado?
+? b: Como {o} está agora?
+R {n} and {m} were in {a}. They are in {b}. I was at home with {w}.
+a+b: Chile+Portugal=Chile+Portugal | Portugal+Canada=Portugal+Canadá | Canada+Chile=Canadá+Chile
+n+m: Rosa+Hugo=Rosa+Hugo | Raul+Dora=Raul+Dora | Lara+Leo=Lara+Leo
+w: my mother=a mãe | my dog=o cachorro | my sister=a irmã
+? a: Em que país {n} e {m} estavam?
+? b: Em que país {n} e {m} estão?
 #21
 R First, {n} {a}. Then {he} {b}. Finally, {he} {c}.
 n: Bento | Sônia | Ravi

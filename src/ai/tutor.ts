@@ -18,7 +18,7 @@ const CODE = /^[A-Z][A-Z0-9_]{1,39}$/
 type Row = {
   id: string; ordinal: number | null; skillId: string; modality: Modality; familyId: string; difficulty: number; exposed: number; presentedAt: string; pub: string
   text: string | null; kind: string | null; result: string | null; source: string | null; assistance: Assistance | null
-  outcome: Outcome | null; guided: number; targetObserved: number | null; selectionOnly: number; revision: number; at: string
+  outcome: Outcome | null; guided: number; targetObserved: number | null; selectionOnly: number; aboutSkill: number | null; revision: number; at: string
 }
 type Review = { sessionId: string; ordinal: number; status: string; priorities: string; messagePt: string | null; weeklyPt: string | null; createdAt: string }
 type Session = { id: string; programId: string; ordinal: number }
@@ -81,7 +81,7 @@ export function createTutor(ctx: Ctx) {
   /** Só prática comum: nada de prova, caso, fonte externa ou item de comparação de formatos. */
   const practice = (programId: string) => db.prepare(
     `SELECT p.id, s.ordinal, p.skillId, p.modality, p.familyId, p.difficulty, (p.guided=1 OR p.assistance IN ('H3','H4')) exposed, p.presentedAt, json_extract(p.content,'$.item.public') pub,
-       a.text, a.kind, a.assistanceAtSubmit assistance, g.result, g.source, e.outcome, COALESCE(e.guided,0) guided, e.targetObserved, COALESCE(e.selectionOnly,0) selectionOnly, COALESCE(e.revision,0) revision, e.occurredAt at
+       a.text, a.kind, a.assistanceAtSubmit assistance, g.result, g.source, e.outcome, COALESCE(e.guided,0) guided, e.targetObserved, COALESCE(e.selectionOnly,0) selectionOnly, e.aboutSkill, COALESCE(e.revision,0) revision, e.occurredAt at
      FROM presentations p JOIN sessions s ON s.id=p.sessionId LEFT JOIN attempts a ON a.presentationId=p.id AND a.attemptNo=1
      LEFT JOIN grades g ON g.attemptId=a.id AND g.current=1 LEFT JOIN evidence e ON e.gradeId=g.id AND e.current=1 AND e.firstTry=1
      WHERE s.programId=? AND p.usage='practice' AND p.origin IN ('local','ai') AND p.assignmentId IS NULL AND p.state<>'INVALID' ORDER BY p.presentedAt, p.seq`).all(programId) as Row[]
@@ -91,7 +91,7 @@ export function createTutor(ctx: Ctx) {
       const base = { skill: skillId, mode: modality, family: r.familyId }
       return [
         ...(r.exposed ? [{ ...base, key: `${r.id}/x`, time: Date.parse(r.presentedAt), state: 'assisted' as const, primary: false, guided: true, revision: 1 }] : []),
-        ...(r.outcome ? [{
+        ...(r.outcome && r.aboutSkill ? [{
           ...base, key: r.id, time: Date.parse(r.at), primary: true, guided: !!r.guided, revision: r.revision, selectionOnly: !!r.selectionOnly,
           state: r.outcome === 'pass' && r.targetObserved === 0 ? 'invalid' as const : r.outcome,
         }] : []),
@@ -125,7 +125,7 @@ export function createTutor(ctx: Ctx) {
 
     const seen = [...Map.groupBy(rows, target).values()].map((own) => {
       const { skillId, modality, difficulty } = own[0]!
-      const tries = own.filter(judged)
+      const tries = own.filter((r) => judged(r) && r.aboutSkill)
       return {
         skillId, label: skillOf.get(skillId)?.label ?? skillId, modality, state: stateOf(own, skillId, modality), difficulty: difficultyOf(s.programId, modality, difficulty),
         autonomy: { hit: tries.filter((r) => r.assistance === 'H0' && r.outcome === 'pass').length, n: tries.length }, at: own.at(-1)!.presentedAt,
@@ -162,7 +162,7 @@ export function createTutor(ctx: Ctx) {
       skills, samples,
       errors: [...errors.values()].filter((e) => e.occurrences > 1).sort((a, b) => b.occurrences - a.occurrences).slice(0, ERRORS),
       interests: (JSON.parse(interests) as string[]).map((i) => line(i).slice(0, 40).trim()).filter(Boolean).slice(0, 10),
-      previous: last ? plansOf(last).filter((p) => p.strategyPt).map((priority) => ({ priority, ...rate(rows.filter((r) => target(r) === target(priority) && r.presentedAt >= last.createdAt)) })) : [],
+      previous: last ? plansOf(last).filter((p) => p.strategyPt).map((priority) => ({ priority, ...rate(rows.filter((r) => r.aboutSkill && target(r) === target(priority) && r.presentedAt >= last.createdAt)) })) : [],
       words: words(s.programId, timezone), formats: laterByFormat(db, s.programId, timezone).map(({ label, later }) => ({ label, ...later })), target: goal(s.programId),
     }
     const hide = withoutName(name)
@@ -175,7 +175,7 @@ export function createTutor(ctx: Ctx) {
     const no = (field: string, reason: string) => { rejected.push({ field: line(field).slice(0, 80), reason }); return null }
     const fit = (field: string, raw: string, max: number, value = line(raw)) =>
       !value ? no(field, 'vazio') : value.length > max ? no(field, 'longo demais') : PRIVATE_DATA.test(value) ? no(field, 'dado pessoal') : value
-    const met = new Set((db.prepare("SELECT DISTINCT skillId FROM evidence WHERE programId=? AND current=1 AND firstTry=1 AND outcome NOT IN ('pending','invalid')").all(s.programId) as { skillId: string }[]).map((r) => r.skillId))
+    const met = new Set((db.prepare("SELECT DISTINCT skillId FROM evidence WHERE programId=? AND current=1 AND firstTry=1 AND aboutSkill=1 AND outcome NOT IN ('pending','invalid')").all(s.programId) as { skillId: string }[]).map((r) => r.skillId))
     const priorities: TutorPriority[] = []
     for (const p of plan.priorities) {
       const skill = skillOf.get(p.skillId)

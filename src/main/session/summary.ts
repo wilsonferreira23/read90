@@ -12,13 +12,13 @@ export function createSummaries(st: Store, grades: Grades, vocab: VocabStore | n
   const label = (skillId: string) => st.ctx.content.skills.find(s => s.id === skillId)?.label ?? 'o que você treinou'
 
   function highlight(s: Session): string {
-    type Row = { skillId: string; modality: Modality; familyId: string; outcome: Outcome; firstTry: number; pass: number | null; text: string; at: string; target: number | null }
+    type Row = { skillId: string; modality: Modality; familyId: string; outcome: Outcome; firstTry: number; pass: number | null; text: string; at: string; target: number | null; about: number }
     const rows = st.all<Row>(
-      `SELECT e.skillId, e.modality, e.familyId, e.outcome, e.firstTry, e.communicationPass pass, a.text, a.submittedAt at, e.targetObserved target FROM evidence e JOIN grades g ON g.id=e.gradeId
+      `SELECT e.skillId, e.modality, e.familyId, e.outcome, e.firstTry, e.communicationPass pass, a.text, a.submittedAt at, e.targetObserved target, e.aboutSkill about FROM evidence e JOIN grades g ON g.id=e.gradeId
        JOIN attempts a ON a.id=g.attemptId JOIN presentations p ON p.id=e.presentationId WHERE p.sessionId=? AND e.current=1 AND a.kind IN ('answer','reconstruct') ORDER BY a.submittedAt, a.id`, s.id)
     const wins = rows.filter(r => r.modality === 'WRITE' && r.outcome === 'pass' && r.target !== 0)
     for (const win of wins.toReversed()) {
-      const miss = rows.find(r => r.modality === 'WRITE' && r.skillId === win.skillId && r.familyId !== win.familyId && r.firstTry && r.pass === 0 && r.at < win.at)
+      const miss = win.about && rows.find(r => r.about && r.modality === 'WRITE' && r.skillId === win.skillId && r.familyId !== win.familyId && r.firstTry && r.pass === 0 && r.at < win.at)
       if (miss) return `Você corrigiu “${short(miss.text)}” e depois escreveu “${short(win.text)}” sem pista.`
     }
     const win = wins.findLast(w => w.text.trim().split(/\s+/).length >= 3) ?? wins.at(-1)
@@ -95,6 +95,7 @@ export function createSummaries(st: Store, grades: Grades, vocab: VocabStore | n
       const rows = st.all<{ attemptId: string; at: string; modality: Modality; skillId: string; content: string; difficulty: number; familyId: string; assistance: Assistance; answer: string; pass: number }>(
         `SELECT a.id attemptId, a.submittedAt at, p.modality, p.skillId, p.content, p.difficulty, p.familyId, a.assistanceAtSubmit assistance, a.text answer, g.pass
          FROM attempts a JOIN presentations p ON p.id=a.presentationId JOIN sessions s ON s.id=p.sessionId JOIN grades g ON g.attemptId=a.id AND g.current=1
+           JOIN evidence e ON e.gradeId=g.id AND e.current=1 AND e.aboutSkill=1
          WHERE s.programId=? AND p.usage='practice' AND p.guided=0 AND p.slot<>'rewrite' AND a.attemptNo=1 AND a.kind='answer' AND a.pasted=0 AND g.status='judged' AND a.submittedAt>=?`,
         s.programId, iso(st.now() - 35 * DAY))
       const pair = weeklyPair(rows.flatMap((r): WeeklyCandidate[] => {

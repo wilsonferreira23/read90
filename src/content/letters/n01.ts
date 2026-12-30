@@ -73,7 +73,7 @@ A pessoa do farol contou a rotina dela e quer saber da sua: responda como é um 
 Você leu sobre um casal que quase não se vê: conte a um amigo sobre alguém com horário diferente do seu.
 - quem é e quando essa pessoa trabalha ou estuda
 - como vocês conversam
-= Falar do horário de outra pessoa; Falar do próprio horário ou de quando se encontram; Dizer como conversam
+= Falar do horário de outra pessoa; ?Falar do próprio horário ou de quando se encontram; Dizer como conversam
 ~ during the day | at night | gets home
 + My brother works at night, and I work during the day. He is at home most of the time in the morning. We talk on the phone at lunch.
 + My partner is a teacher. She leaves at six and gets home at four. I finish at nine, so we talk at dinner.
@@ -100,7 +100,7 @@ Alguém da vizinhança mandou um convite cheio de mistério: responda a essa pes
 - se você vai
 - uma pergunta sobre a hora ou o lugar
 - o que você quer levar
-= Aceitar ou recusar; Perguntar a hora ou o lugar; Citar algo para levar
+= Aceitar ou recusar; Perguntar a hora ou o lugar; ?Citar algo para levar
 ~ When is it | the door next to | What do you bring
 + Yes, I love secrets! Is it the door next to mine? What time does it start? How about some bread? I have a chair too.
 + Hi, neighbor! When is it, at eight or at nine? Who is the other guest? I have two spoons and a big cake.
@@ -118,7 +118,7 @@ Uma amizade chamou você para ver um filme no terraço na quinta às oito, como 
 - se você vai
 - quando está livre ou por que não pode
 - o que leva ou combina
-= Aceitar ou recusar; Dizer quando está livre ou por que não pode; Citar algo para levar ou combinar
+= Aceitar ou recusar; Dizer quando está livre ou por que não pode; ?Citar algo para levar ou combinar
 ~ Bring a blanket | for free | Every week
 + Thanks for inviting me! I'm free on Thursday, and I love old films. Do I bring a blanket? I have popcorn too.
 + Sorry, I can't go, because I work late on Thursday. I'm free on Saturday. How about lunch at my house at one?
@@ -127,7 +127,7 @@ Uma amizade chamou você para ver um filme no terraço na quinta às oito, como 
 Um parente pediu ajuda para criar uma senha boa: explique como fazer.
 - o que fazer
 - o que evitar
-= Dar pelo menos um passo com imperativo; Dizer algo que a pessoa não deve fazer ou usar
+= Dar pelo menos um passo; Dizer algo que a pessoa não deve fazer ou usar
 ~ password manager | put the words together | silly scene
 + First, imagine a silly scene. Then put the words together and add a number. Don't use your birthday again. Let me know if it works.
 + Get a password manager. Choose one long password for it, and don't forget to keep it in your head, not on your screen.
@@ -154,7 +154,7 @@ Você comprou um teclado e ele não chegou: explique ao suporte.
 - o que aconteceu
 - o que você já verificou
 - o que quer agora
-= Dizer que não recebeu; Contar algo que verificou ou tentou; Pedir uma solução
+= Dizer que não recebeu; ?Contar algo que verificou ou tentou; Pedir uma solução
 ~ I didn't get it | with a neighbor | my bell
 + Hello. I didn't get it. The driver didn't leave it with a neighbor. I tried your phone number, but it didn't work. Please send a new keyboard.
 + No, it didn't arrive. I did not go out on Wednesday, and nobody rang my bell. I want my money back, please.
@@ -164,7 +164,7 @@ Bia, do seu trabalho, não acha a caneca de café: responda o que você sabe.
 - se você foi à cozinha
 - o que viu ou não viu
 - uma pergunta para Bia
-= Dizer se esteve na cozinha; Contar o que viu ou não viu; Fazer uma pergunta
+= Dizer se esteve na cozinha; Contar o que viu ou não viu; ?Fazer uma pergunta
 ~ I didn't see | Did you go to | Not me
 + Not me, Bia! I went there at ten, but I didn't see your mug. What happened? Did you ask the boss about it?
 + Yes, I did. I made tea at four, and I saw a blue mug near the window. Did you look there?

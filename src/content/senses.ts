@@ -43,7 +43,7 @@ const skill = new Map(senseSkills.map((k) => [k.id, k]))
 /** Tarefa n do cartão do sentido. As frases da modalidade se alternam. */
 export function senseItem(id: string, modality: Modality, n: number): CatalogItem {
   const s = S[id]!, k = skill.get(id)!, all = { r: [...s.r, ...MORE[id]!.r], w: [...s.w, ...MORE[id]!.w] }, i = n % all.r.length
-  const base = { id: `s-${id}-${modality[0]}${i + 1}`, family: `sense.${id}.${i + 1}`, day: s.day, skillId: id, role: 'review' as const, context: 'sentidos de um verbo', micro: `sense.${i + 1}`, explanation: `${k.pattern} pode significar “${k.sense}”. O mesmo verbo tem outros sentidos em outras combinações.` }
+  const base = { id: `s-${id}-${modality[0]}${i + 1}`, family: `sense.${id}.${i + 1}`, day: s.day, skillId: id, role: 'review' as const, evidence: 'specific' as const, context: 'sentidos de um verbo', micro: `sense.${i + 1}`, explanation: `${k.pattern} pode significar “${k.sense}”. O mesmo verbo tem outros sentidos em outras combinações.` }
   if (modality === 'READ') {
     const [en, right, ...wrong] = all.r[i]!
     return make({ ...base, modality, kind: 'read_meaning', seconds: 30, instruction: 'Qual é o sentido desta frase?', passage: en, locale: 'pt-BR', options: [right, ...wrong], rubric: 'facts', target: `Reconhecer ${k.pattern} como “${k.sense}”.`, examples: [right], facts: [right], exhaustive: true, hints: ['Leia as palavras que vêm depois do verbo. Elas mudam o sentido.', s.hint, `Aqui, ${k.pattern} tem o sentido de “${k.sense}”.`] })

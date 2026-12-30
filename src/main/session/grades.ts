@@ -1,11 +1,12 @@
 // Nota, evidência, evento FSRS, investigação de erros e observação adaptativa, sempre na mesma transação.
 import { localDate } from '../../domain/calendar.ts'
-import { gradeVerdict, RUBRIC_VERSION } from '../../domain/grading.ts'
+import { gradeVerdict } from '../../domain/grading.ts'
+import { aboutSkill, EVIDENCE_RULE } from '../../domain/evidence.ts'
 import { ratingFor, recall, replay, SCHEDULER_VERSION, type RatingName } from '../../domain/scheduler.ts'
 import { diagnose, type Probe } from '../../domain/select.ts'
 import type { Item, Modality, Outcome, PracticeRequest, Score, Verdict } from '../../domain/types.ts'
 import type { Adaptive } from '../ports.ts'
-import { type Attempt, type Grade, iso, isTransfer, itemOf, type Presentation, type Store, verdictOf } from './store.ts'
+import { type Attempt, type Grade, iso, isTransfer, itemOf, rubricOf, type Presentation, type Store, verdictOf } from './store.ts'
 
 type Entry = { status: Grade['status']; source: 'local' | 'ai' | 'dispute'; score: Score | null; verdict: Verdict; model?: string | null; promptVersion?: string | null }
 
@@ -37,13 +38,13 @@ export function createGrades(st: Store, adaptive: Adaptive) {
       programId, skillId, modality, card.state, iso(card.dueAt), SCHEDULER_VERSION)
   }
 
-  function schedule(programId: string, p: Presentation, a: Attempt, outcome: Outcome, targetObserved: boolean | null): void {
+  function schedule(programId: string, p: Presentation, a: Attempt, outcome: Outcome, targetObserved: boolean | null, about: boolean): void {
     const copied = !!a.pasted || !!p.guided || a.kind === 'reconstruct'
     const prior = st.get<{ n: number }>(
-      `SELECT COUNT(*) n FROM evidence WHERE programId=? AND skillId=? AND modality=? AND current=1 AND firstTry=1 AND outcome='pass' AND occurredAt<?`,
+      `SELECT COUNT(*) n FROM evidence WHERE programId=? AND skillId=? AND modality=? AND current=1 AND firstTry=1 AND aboutSkill=1 AND outcome='pass' AND occurredAt<?`,
       programId, p.skillId, p.modality, a.submittedAt)!.n
     const rating = p.usage === 'assessment' || copied ? null : ratingFor({
-      outcome, assisted: a.assistanceAtSubmit !== 'H0', hesitated: !!a.hesitated, easy: false, transfer: isTransfer(p.slot), priorIndependent: prior, targetObserved,
+      outcome, assisted: a.assistanceAtSubmit !== 'H0', hesitated: !!a.hesitated, easy: false, transfer: isTransfer(p.slot), priorIndependent: prior, targetObserved, aboutSkill: about,
     })
     const old = st.get<{ id: string; rating: RatingName }>('SELECT id, rating FROM review_events WHERE presentationId=? AND skillId=? AND current=1', p.id, p.skillId)
     if ((old?.rating ?? null) === rating) return
@@ -65,11 +66,27 @@ export function createGrades(st: Store, adaptive: Adaptive) {
         const a = st.attempts(presentationId)[0]!
         const e = st.get<{ outcome: Outcome; targetObserved: number | null; pass: number | null }>(
           'SELECT e.outcome, e.targetObserved, g.pass FROM grades g JOIN evidence e ON e.gradeId=g.id AND e.current=1 WHERE g.attemptId=? AND g.current=1', a.id)!
-        schedule(c.programId, st.presentation(presentationId)!, a, e.pass ? 'pass' : e.outcome === 'assisted' ? 'miss' : e.outcome, e.targetObserved === null ? null : !!e.targetObserved)
+        schedule(c.programId, st.presentation(presentationId)!, a, e.pass ? 'pass' : e.outcome === 'assisted' ? 'miss' : e.outcome, e.targetObserved === null ? null : !!e.targetObserved, true)
       }
       // `schedule` sai cedo quando a avaliação não muda.
       rebuildCard(c.programId, c.skillId, c.modality)
     }
+  }
+
+  /** Uma vez por regra: o que uma versão anterior contou para a habilidade sem prova sai do cartão, do domínio e da estimativa. A nota fica. */
+  function reclassify(): void {
+    if (st.get("SELECT 1 FROM meta WHERE key='evidence-rule' AND value=?", EVIDENCE_RULE)) return
+    const touched = new Map<string, { programId: string; skillId: string; modality: Modality }>()
+    for (const e of st.all<{ id: string; programId: string; presentationId: string; skillId: string; modality: Modality; outcome: Outcome; targetObserved: number | null }>(
+      'SELECT id, programId, presentationId, skillId, modality, outcome, targetObserved FROM evidence WHERE current=1 AND aboutSkill=1')) {
+      if (aboutSkill(st.evidenceOf(st.presentation(e.presentationId)!), e.outcome, e.targetObserved === null ? null : !!e.targetObserved)) continue
+      st.run('UPDATE evidence SET aboutSkill=0 WHERE id=?', e.id)
+      st.run('UPDATE review_events SET current=0 WHERE presentationId=? AND skillId=?', e.presentationId, e.skillId)
+      adaptive.onUnrelated(e.presentationId)
+      touched.set(`${e.programId}|${e.skillId}|${e.modality}`, e)
+    }
+    for (const { programId, skillId, modality } of touched.values()) { rebuildCard(programId, skillId, modality); refreshProbes(programId, skillId) }
+    st.run("INSERT INTO meta(key,value) VALUES('evidence-rule',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", EVIDENCE_RULE)
   }
 
   /** Recalcula as hipóteses de erro do alvo (§8.3) a partir das evidências vigentes. */
@@ -77,7 +94,7 @@ export function createGrades(st: Store, adaptive: Adaptive) {
     type Row = { modality: Modality; outcome: Outcome; result: string; content: string; slot: string; at: string }
     const rows = st.all<Row>(
       `SELECT e.modality, e.outcome, g.result, p.content, p.slot, e.occurredAt at FROM evidence e JOIN grades g ON g.id=e.gradeId JOIN presentations p ON p.id=e.presentationId
-       WHERE e.programId=? AND e.skillId=? AND e.current=1 AND e.firstTry=1 AND e.guided=0 AND p.usage='practice' AND e.outcome IN ('pass','miss') ORDER BY e.occurredAt, e.presentationId`, programId, skillId)
+       WHERE e.programId=? AND e.skillId=? AND e.current=1 AND e.firstTry=1 AND e.aboutSkill=1 AND e.guided=0 AND p.usage='practice' AND e.outcome IN ('pass','miss') ORDER BY e.occurredAt, e.presentationId`, programId, skillId)
       .map(r => ({ ...r, item: (JSON.parse(r.content) as { item: Item }).item, code: (JSON.parse(r.result) as Verdict).issues[0]?.code ?? (r.modality === 'READ' ? 'MEANING' : 'FORM') }))
     const found = new Map<string, { modality: Modality; code: string; count: number; since: string }>()
     for (const r of rows) {
@@ -115,24 +132,25 @@ export function createGrades(st: Store, adaptive: Adaptive) {
     const judged = e.status === 'judged'
     st.insert('grades', {
       id: gradeId, attemptId: a.id, revision, status: e.status, source: e.source, score: judged ? e.score!.score : null, pass: judged ? Number(e.score!.pass) : null,
-      rubricVersion: RUBRIC_VERSION, model: e.model ?? null, promptVersion: e.promptVersion ?? null, result: JSON.stringify(e.verdict), replacesId: old?.id ?? null, createdAt: iso(st.now()),
+      rubricVersion: rubricOf(p), model: e.model ?? null, promptVersion: e.promptVersion ?? null, result: JSON.stringify(e.verdict), replacesId: old?.id ?? null, createdAt: iso(st.now()),
     })
     const firstTry = a.attemptNo === 1 && a.kind !== 'reconstruct' && p.slot !== 'rewrite'
     const independent = firstTry && a.assistanceAtSubmit === 'H0' && !a.pasted && !p.guided
     const outcome: Outcome = e.status === 'pending' ? 'pending' : !judged ? 'invalid' : !independent ? 'assisted' : e.score!.pass ? 'pass' : 'miss'
     const target = judged ? e.score!.targetObserved : null
+    const about = aboutSkill(st.evidenceOf(p), outcome, target)
     st.run('UPDATE evidence SET current=0 WHERE presentationId=? AND current=1 AND gradeId IN (SELECT id FROM grades WHERE attemptId=?)', p.id, a.id)
     st.insert('evidence', {
       id: ctx.newId(), gradeId, programId, presentationId: p.id, skillId: p.skillId, modality: p.modality, familyId: p.familyId, outcome, firstTry: Number(firstTry), independent: Number(independent),
       guided: p.guided, targetObserved: target === null ? null : Number(target), communicationPass: judged ? Number(e.score!.pass) : null, selectionOnly: Number(itemOf(p).public.options.length > 0),
-      valid: Number(judged), revision, occurredAt: a.submittedAt,
+      valid: Number(judged), revision, occurredAt: a.submittedAt, aboutSkill: Number(about),
     })
     if (firstTry) {
       // Um erro real continua erro; a pista anterior só impede o crédito.
-      schedule(programId, p, a, judged && e.score!.pass ? 'pass' : outcome === 'assisted' ? 'miss' : outcome, target)
+      schedule(programId, p, a, judged && e.score!.pass ? 'pass' : outcome === 'assisted' ? 'miss' : outcome, target, about)
       if (p.usage === 'practice') {
         refreshProbes(programId, p.skillId)
-        adaptive.onOutcome({ presentationId: p.id, gradeRevision: revision, outcome: a.pasted ? 'invalid' : outcome, targetObserved: target, respondedAt: Date.parse(a.submittedAt) })
+        adaptive.onOutcome({ presentationId: p.id, gradeRevision: revision, outcome: a.pasted ? 'invalid' : outcome, targetObserved: target, respondedAt: Date.parse(a.submittedAt), aboutSkill: about })
       }
     }
     if (p.usage === 'assessment') {
@@ -147,7 +165,7 @@ export function createGrades(st: Store, adaptive: Adaptive) {
   }
 
   return {
-    record, refreshProbes, reschedule,
+    record, refreshProbes, reclassify, reschedule,
     preRecall(programId: string, skillId: string, modality: Modality): number | null {
       const card = st.get<{ state: string }>('SELECT state FROM cards WHERE programId=? AND skillId=? AND modality=?', programId, skillId, modality)
       return card ? recall(card.state, st.now()) : null
@@ -158,7 +176,7 @@ export function createGrades(st: Store, adaptive: Adaptive) {
       if (cur && source !== 'dispute' && cur.status !== 'pending') return false
       if (cur && source === 'dispute' && cur.status !== 'disputed') return false
       if (p.state === 'INVALID') return false
-      const score = gradeVerdict(itemOf(p), verdict, { attemptId: a.id, text: a.text })
+      const score = gradeVerdict(itemOf(p), verdict, { attemptId: a.id, text: a.text, rubricVersion: rubricOf(p) })
       record(a, p, { status: score.score === null ? 'inconclusive' : 'judged', source, score: score.score === null ? null : score, verdict, ...meta })
       return true
     },

@@ -80,7 +80,9 @@ export type Adaptive = {
   next(input: { sessionId: string; modality: Modality; leftSeconds: number }): ExperimentSlot | null
   /** Chamar ao apresentar e ao avaliar qualquer item (inclusive não experimental, para detectar contaminação). */
   onPresented(presentationId: string, assignmentId: string | null): void
-  onOutcome(input: { presentationId: string; gradeRevision: number; outcome: Outcome; targetObserved: boolean | null; respondedAt: number }): void
+  onOutcome(input: { presentationId: string; gradeRevision: number; outcome: Outcome; targetObserved: boolean | null; respondedAt: number; aboutSkill?: boolean }): void
+  /** A resposta, de versão anterior, não prova nada sobre a habilidade: sai da estimativa. */
+  onUnrelated(presentationId: string): void
   addCost(input: { segmentId: string; assignmentId: string; activeMs: number; category: 'practice' | 'attempt' | 'correction' | 'probe' }): void
   /** Vagas de novidade a trocar por revisão vencida (§8.5): 0 ou 1. */
   extraReview(programId: string, modality: Modality): 0 | 1
