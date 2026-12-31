@@ -72,7 +72,7 @@ test('AC04 do diagnóstico ao treino só com teclado, em 200% e 900 × 620', { t
   assert.deepEqual(p.query("SELECT count(*) n, sum(state='OPEN') abertas FROM presentations WHERE usage='assessment'"), [{ n: 20, abertas: 0 }])
   if (await page.getByRole('textbox').isVisible()) assert.ok(await page.getByRole('textbox').evaluate(el => el === document.activeElement), 'o campo recebe o foco ao abrir a questão')
   // Pista, resposta errada, correção, pausa por Esc e retomada.
-  if (await button(page, 'Travei').isVisible()) { await press(button(page, 'Travei')); await page.locator('.hints li').first().waitFor(); await whole(page, 'pista') }
+  if (await button(page, 'Ver pista').isVisible()) { await press(button(page, 'Ver pista')); await page.locator('.hints li').first().waitFor(); await whole(page, 'pista') }
   await answer(page, p, 'wrong', press)
   await page.locator('.verdict').waitFor()
   await whole(page, 'correção')

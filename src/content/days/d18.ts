@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 18,
-    h: ['Algo não aconteceu. Em que palavra o passado vai aparecer?', 'O auxiliar já marca o passado e a negação. O verbo depois dele volta à forma básica.'],
-    ex: 'Did já marca o passado. Por isso usamos go, e não went, depois de didn’t. A forma é igual para todas as pessoas.',
+    h: ['O passado fica na palavra da negação, não no verbo.', 'Depois da negação, o verbo volta à forma simples.'],
     a: {
       c: 'chamado de entrega', p: "Order 4471. The driver arrived at 3:10 but didn't find the building. He called twice, and the customer didn't answer. He didn't leave the box with a neighbor because it needed a signature. He took it back to the depot. The customer called at five and asked for a new delivery on Wednesday.",
       q: [
@@ -35,8 +34,7 @@ export const days: DayText[] = [
   },
   {
     d: 19,
-    h: ['Você quer confirmar algo que já passou.', 'O auxiliar no passado abre a pergunta. Depois da pessoa, o verbo fica na forma básica.'],
-    ex: 'Did abre a pergunta no passado e já carrega o tempo. Depois dele, use see, e não saw: Did you see…?',
+    h: ['O passado fica na palavra que abre a pergunta, não no verbo.', 'A ordem é auxiliar no passado, pessoa e verbo simples.'],
     a: {
       c: 'relato de incidente', p: "Security report, Sunday. At 9 pm, a guard saw an open window on the first floor. Did someone enter the building? We don't think so. Nothing was missing, and the alarm didn't ring. Did the cleaning team open the window? They left at six and closed everything. We are asking the painters now, because they worked until eight.",
       q: [
@@ -67,8 +65,7 @@ export const days: DayText[] = [
   },
   {
     d: 20,
-    h: ['Você descreve como algo estava, e não uma ação.', 'Uma coisa ou pessoa pede uma forma. Mais de uma, e também you, pede a outra.'],
-    ex: 'Was combina com I, he, she, it e uma coisa só. Were combina com you, we, they e várias coisas.',
+    h: ['Conte: a frase fala de um ou de mais de um?', 'No passado, be tem duas formas: uma para um só, outra para vários e para you.'],
     a: {
       c: 'avaliação de hospedagem', p: "We stayed at Casa Azul for three nights. The house was old but very clean, and the beds were comfortable. The owners were friendly and gave us a map of the town. Breakfast was simple. The only problem was the street: it was noisy until midnight. The photos on the website were from the garden, not from our room, so I was a little surprised.",
       q: [
@@ -99,8 +96,7 @@ export const days: DayText[] = [
   },
   {
     d: 21,
-    h: ['O que aconteceu antes e o que veio depois?', 'Abra cada frase com uma palavra de ordem e mantenha todos os verbos no passado.'],
-    ex: 'First abre a sequência, then ou after that continua e finally fecha. O tempo dos verbos continua no passado.',
+    h: ['O que veio primeiro, depois e por último?', 'Comece cada frase com uma palavra de ordem e ponha os verbos no passado.'],
     a: {
       c: 'história curta', p: "Last winter, my grandfather decided to make cheese. First, he bought ten liters of milk from a farm. Then he heated it slowly and added lemon juice. After that, he forgot it on the stove and fell asleep. The smell woke up the whole house. Finally, he opened the windows, laughed and ordered a cheese pizza.",
       q: [
@@ -131,8 +127,7 @@ export const days: DayText[] = [
   },
   {
     d: 22,
-    h: ['Isso acontece sempre ou só hoje, neste momento?', 'Para o que está em curso, junte be e o verbo com -ing. Para o costume, use o presente simples.'],
-    ex: 'Usually pede o presente simples: I walk. Right now, today e this week pedem be mais -ing: I’m walking.',
+    h: ['Separe o que acontece sempre do que acontece agora.', 'O que acontece agora pede be e -ing. O costume pede o verbo simples.'],
     a: {
       c: 'status de colegas', p: "Good morning, team. Here is today's status. Heitor usually answers the phone, but he is helping the new intern this week. Mei is working from home because her daughter is sick. I normally write the newsletter on Tuesdays, but today I'm fixing the price list. If you need the phone line, Sandra is covering it until Friday.",
       q: [
@@ -163,8 +158,7 @@ export const days: DayText[] = [
   },
   {
     d: 23,
-    h: ['É um plano que já existe, e não uma decisão de agora.', 'Use a forma de be que combina com a pessoa, depois going to e o verbo na forma básica.'],
-    ex: 'Going to mostra um plano já feito. O verbo be muda com a pessoa: I’m, she’s, they’re going to travel.',
+    h: ['O verbo be muda com a pessoa. Veja quem tem o plano.', 'A ordem é be, a expressão de plano e o verbo simples.'],
     a: {
       c: 'roteiro de viagem', p: "Here is our plan for Chile. On Monday, we're going to land in Santiago and rest. On Tuesday, we're going to visit the central market, and Beto is going to take a cooking class. We aren't going to rent a car, because the subway is good. On Thursday, we're going to take a bus to the coast. I'm going to book the hotel tonight.",
       q: [

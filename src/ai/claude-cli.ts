@@ -6,7 +6,7 @@ import { delimiter, dirname, join } from 'node:path'
 import type { AiErrorCode, AiMeta, AiProvider, AiResult, Item, ReaderProvider, TutorProvider } from '../domain/types.ts'
 import { EFFORT, inferenceArgs, MODEL, PINNED_ENV, REQUIRED_FLAGS } from './args.ts'
 import { CONNECTION, EVALUATOR, GENERATOR, gradeInput, practiceInput, SECOND, solveInput, SOLVER, TUTOR, tutorInput } from './prompts.ts'
-import { DOUBT, doubtInput, EASY, EASY_SCHEMA, easyInput, EXPLAIN, explainInput, isEasy, isSearch, NOTE_SCHEMA, readNote, SEARCH, SEARCH_SCHEMA } from './reader.ts'
+import { DOUBT, DOUBT_SCHEMA, doubtInput, EASY, EASY_SCHEMA, easyInput, EXPLAIN, explainInput, isEasy, isSearch, NOTE_SCHEMA, readDoubt, readNote, SEARCH, SEARCH_SCHEMA } from './reader.ts'
 import { checkVerdict, isItem, isPlan, isSolution, ITEMS_SCHEMA, OK_SCHEMA, PLAN_SCHEMA, SOLUTION_SCHEMA, VERDICT_SCHEMA } from './validate.ts'
 
 type Route = Awaited<ReturnType<AiProvider['checkRoute']>>
@@ -242,7 +242,7 @@ export function createClaudeProvider(o: ClaudeOptions): AiProvider & TutorProvid
     searchNews: (req, signal) =>
       infer(SEARCH, SEARCH_SCHEMA, JSON.stringify(req), signal, (raw) => (isSearch(raw) ? { ok: true, value: raw } : { ok: false, detail: 'Notícias fora do formato.' }), 300_000, 'WebSearch'),
     explainExcerpt: (req, signal) => infer(EXPLAIN, NOTE_SCHEMA, explainInput(req), signal, toNote),
-    answerDoubt: (req, signal) => infer(DOUBT, NOTE_SCHEMA, doubtInput(req), signal, toNote),
+    answerDoubt: (req, signal) => infer(DOUBT, DOUBT_SCHEMA, doubtInput(req), signal, raw => { const value = readDoubt(raw); return value ? { ok: true, value } : { ok: false, detail: 'Explicação fora do formato.' } }),
     testConnection: (signal) =>
       infer(CONNECTION, OK_SCHEMA, 'Teste de conexão.', signal, (raw) =>
         (raw as { ok?: unknown } | null)?.ok === true ? { ok: true, value: { ok: true as const } } : { ok: false, detail: 'Resposta inesperada ao teste.' }),

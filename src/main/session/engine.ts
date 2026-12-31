@@ -4,10 +4,11 @@ import { addDays, localDate } from '../../domain/calendar.ts'
 import { gradeClosed, looksPortuguese, normalize, unknownScore } from '../../domain/grading.ts'
 import { diff, sureMiss } from '../../domain/words-diff.ts'
 import { POLICY_VERSION } from '../../domain/plan.ts'
+import { EXPLAIN_VERSION } from '../../content/explain/index.ts'
 import { named } from '../../content/names.ts'
 import type { Tutor } from '../../ai/tutor.ts'
 import type { DoubtRequest, Item, Score, VocabStore } from '../../domain/types.ts'
-import { MAX_ANSWER, type Commands, type Result, type SessionView } from '../../shared/api.ts'
+import { MAX_ANSWER, type Commands, type Explanation, type Result, type Seen, type SessionView } from '../../shared/api.ts'
 import { tx } from '../db/open.ts'
 import type { Adaptive, AiService, Ctx, Engine, News } from '../ports.ts'
 import { createGrades, localVerdict } from './grades.ts'
@@ -23,6 +24,7 @@ import { createGames } from './games.ts'
 import { createWords } from './words.ts'
 
 const PROTOCOL = 'parallel.2'
+const said = (e: Explanation) => [e.note.map(n => n.text).join(''), ...e.lines.map(l => `${l.en.map(t => t.parts.map(p => p.text).join('')).join(' ')} = ${l.pt}`)]
 /** O rascunho aceita mais que o envio: quem passou do limite pausa e volta sem perder o texto. */
 const MAX_DRAFT = 1_000_000
 const OPEN_COLLECTION = "SELECT 1 FROM assessments WHERE sessionId=? AND status='open'"
@@ -423,7 +425,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
     if (p.usage !== 'practice' || g.status !== 'judged') return
     const missed = !g.pass
     if (missed && last.kind !== 'unknown' && last.kind !== 'reconstruct' && p.assistance === 'H0' && hintsOf(itemOf(p)).length && JSON.parse(g.result).feedbackPt === hintsOf(itemOf(p))[0]) {
-      // A orientação do erro local é a própria H1: fica registrada antes de aparecer.
+      // A orientação do erro local é a própria primeira pista: fica registrada antes de aparecer.
       st.run("UPDATE presentations SET assistance='H1', hintsShown=MAX(hintsShown,1) WHERE id=?", p.id)
     }
     const late = p.slot === 'message' && last.attemptNo === 1 && !rewriteFits(s, p)
@@ -453,6 +455,18 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
     s.state.screen = 'feedback'
     s.state.waitingAt = null
     if ((p.slot === 'long' || isLadder(p.slot)) && !itemOf(p).public.options.length) st.run("UPDATE presentations SET assistance='H4' WHERE id=?", p.id)
+  }
+
+  /** O conceito que apareceu nesta questão e o que a pessoa fez com a explicação. Não toca em evidência nem em revisão: ver não é acertar. */
+  function record(s: Session, p: Presentation, seen: Seen[]): void {
+    const { screen } = views.session(s)
+    const shown = screen.type === 'feedback' ? [screen.feedback.explain] : screen.type === 'item' ? screen.item.model?.scenes ?? [] : []
+    for (const e of shown) {
+      if (!e?.concept) continue
+      const x = seen.find(y => y.concept === e.concept) ?? { ms: 0, replays: 0, more: false, asked: false, cut: false }
+      st.run('INSERT OR REPLACE INTO explanations VALUES(?,?,?,?,?,?,?,?,?,?,?)', p.id, e.concept, EXPLAIN_VERSION, e.frames.length > 1 ? 'transform' : e.lines.length ? 'compare' : 'static', e.level,
+        Math.round(Math.min(x.ms, 600_000)), Math.min(x.replays, 99), Number(x.more), Number(x.asked), Number(x.cut), iso(st.now()))
+    }
   }
 
   function markDone(p: Presentation): void {
@@ -653,7 +667,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
       return command('submitAnswer', input, (s, i) => {
         const p = openItem(s, i.presentationId)
         if (s.state.exposing) throw new Fail('NOT_ALLOWED', 'Leia o exemplo e continue para responder.')
-        if (p.usage === 'practice' && catalogOf(p).role === 'timed-read' && s.state.reading?.group !== catalogOf(p).passageGroup) throw new Fail('NOT_ALLOWED', 'Toque em “Terminei de ler” antes de responder.')
+        if (p.usage === 'practice' && catalogOf(p).role === 'timed-read' && s.state.reading?.group !== catalogOf(p).passageGroup) throw new Fail('NOT_ALLOWED', 'Leia o texto antes de responder.')
         const kind: Attempt['kind'] = i.unknown ? 'unknown' : s.state.reconstructing ? 'reconstruct' : 'answer'
         const a = addAttempt(p, { ...i, kind, payloadHash: answerHash(i) })
         st.run("UPDATE presentations SET state='SUBMITTED', draft=? WHERE id=?", a.text, p.id)
@@ -722,7 +736,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
           activity: f ? 'Palavra do vocabulário, já respondida' : 'Palavra nova do vocabulário', stimulus: `${w.lemma}: ${w.meaningPt}`,
           text: [w.sentenceEn.replace(/_{2,}/, f?.answer ?? '$&'), w.sentencePt].filter(Boolean).join('\n'), answer: said || null,
           correction: f ? [f.correct ? 'Certo' : 'A rever', ...(f.family ?? []).map(d => `Da mesma família: ${d.form}, ${d.meaningPt}`)] : [],
-          example: null, canRetry: false, ...asked,
+          example: null, past: [], canRetry: false, ...asked,
         }
       }
       const item = screen && (screen.type === 'feedback' || (screen.type === 'item' && screen.item.mode === 'exposure' && !screen.item.reread)) ? screen.item : null
@@ -730,8 +744,9 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
       const f = screen!.type === 'feedback' ? screen!.feedback : null
       return {
         activity: item.instructionPt, stimulus: item.stimulus, text: item.passageHidden ? null : item.passageEn?.slice(0, 3000) ?? null, answer: f?.answer ?? null,
-        correction: f ? [f.title, ...f.points.map(p => (p.quote ? `${p.quote}: ${p.advicePt}` : p.advicePt)), f.explanationPt, f.suggestionEn].filter(x => x !== null) : [],
-        example: item.model ? `${item.model.en}\n${item.model.note.map(n => n.text).join('')}` : null,
+        correction: f ? [f.title, ...f.points.map(p => (p.quote ? `${p.quote}: ${p.advicePt}` : p.advicePt)), f.explanationPt, f.suggestionEn, f.explain && [f.explain.after, ...said(f.explain)].join('\n')].filter(x => x !== null) : [],
+        example: item.model ? [item.model.en, item.model.note.map(n => n.text).join(''), ...item.model.scenes.flatMap(said)].filter(Boolean).join('\n') : null,
+        past: f?.explain?.concept ? views.mistakes(st.presentation(item.presentationId)!, f.explain.concept) : [],
         canRetry: !!f && f.next !== 'advance', ...asked,
       }
     }),
@@ -775,6 +790,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
       if (x.screen === 'words') { words.pass(s); return advance(s, true) }
       const p = x.pid ? st.presentation(x.pid)! : null
       if (!p) throw new Fail('NOT_ALLOWED', 'Responda antes de continuar.')
+      record(s, p, i.seen ?? [])
       if (x.screen === 'item' && x.exposing) {
         x.exposing = false
         if (!['demo', 'reread', 'long-again'].includes(p.slot)) return

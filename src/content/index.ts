@@ -13,7 +13,7 @@ import { methodPairs } from './pairs.ts'
 import { senseItem, senseOf, sensesOn, senseSkills } from './senses.ts'
 import { timed } from './timed.ts'
 
-export const CONTENT_VERSION = 'read90-content.2.6.0'
+export const CONTENT_VERSION = 'read90-content.2.7.0'
 /** Variações que já entram na prática do dia, por modalidade. `extra` começa depois delas. */
 const IN_PRACTICE = 4
 const PER_EXTRA = 3

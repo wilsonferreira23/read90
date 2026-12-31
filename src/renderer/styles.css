@@ -659,6 +659,37 @@ button.sprite:hover:enabled { filter: brightness(1.08); translate: 0 -2%; }
 .menu .sprite { width: 48px; }
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::details-content { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; } }
+/* Explicação: a frase é a protagonista; em azul o que muda, sublinhada a pista. Os quadros ocupam a mesma célula. */
+.frames { display: grid; font-size: var(--subtitle); line-height: 1.5; }
+.frames > p { grid-area: 1 / 1; letter-spacing: -0.01em; text-wrap: wrap; }
+.frames:not(.quiet) > p:not([data-on]) { visibility: hidden; }
+.frames.quiet > p { grid-area: auto; }
+.frames .was { color: var(--muted); }
+.w { display: inline-block; white-space: nowrap; transition: opacity 240ms; }
+.frames.dimmed .w:not(.hot) { opacity: 0.38; }
+.w > span { display: inline-block; }
+:is(.w, .hot) .new { color: var(--blue); font-weight: 600; }
+.w .why { text-decoration: underline 2px var(--blue); text-underline-offset: 5px; }
+.w .blank { width: 0.7em; height: 1em; border-bottom: 2px solid var(--blue); vertical-align: baseline; }
+.why-note { min-height: 1lh; margin-top: var(--s3); transition: opacity 180ms; }
+.why-note.later-on { opacity: 0; }
+.why-note b { font-weight: 600; }
+.lines { display: grid; gap: var(--s2); margin-bottom: var(--s3); font-size: var(--study); }
+.lines.paired { gap: var(--s3); }
+.lines.paired .pt { display: block; margin: 0; }
+.frames + .wish { margin-top: var(--s3); color: var(--muted); animation: arrive 180ms 200ms both; }
+.frames + .wish + .why-note { margin-top: calc(-1lh); }
+.lines .pt { margin-left: var(--s3); color: var(--muted); font-size: var(--note); }
+.again { display: flex; align-items: center; gap: var(--s6); margin-top: var(--s1); color: var(--muted); font-size: var(--note); }
+.again .btn { min-height: var(--hit); }
+.again .speak { margin: 0 -8px; }
+.draw { display: block; width: 320px; max-width: 100%; margin: var(--s4) 0; overflow: visible; fill: none; stroke: var(--faint); stroke-width: 2; stroke-linecap: round; }
+.draw.place { width: 240px; }
+.draw .on { stroke: var(--blue); stroke-dasharray: 1 2; transition: stroke-dashoffset 500ms var(--ease); }
+.draw circle.on { fill: var(--blue); stroke: none; transition: transform 600ms cubic-bezier(0.3, 0, 0.2, 1); }
+.draw .front { fill: var(--paper); }
+.draw text { fill: var(--muted); stroke: none; font-size: 14px; }
+::highlight(evidence) { text-decoration: underline 2px var(--blue); background-color: var(--tint); }
 /* Dúvida sobre a correção: conversa curta embaixo dos botões. */
 .talk { flex: 1 0 100%; margin-top: var(--s2); padding-top: var(--s6); border-top: 1px solid var(--line); }
 .talk [role='log'] > div { margin-bottom: var(--s6); }

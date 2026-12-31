@@ -123,7 +123,7 @@ test('acabamento: uma coluna, um topo e só as escalas de texto e espaço, em to
     for (const name of Object.keys(scenarios)) {
       await show(name, w, h)
       const m = await page.evaluate(() => {
-        const visible = [...document.querySelectorAll<HTMLElement>('#root *')].filter((e) => e.checkVisibility() && !e.closest('.sr, svg'))
+        const visible = [...document.querySelectorAll<HTMLElement>('#root *')].filter((e) => e.checkVisibility({ visibilityProperty: true }) && !e.closest('.sr, svg'))
         const box = (e: Element) => e.getBoundingClientRect()
         const text = visible.filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()))
         const spaces = new Set<string>()
@@ -265,7 +265,7 @@ test('AC04 texto longo: Enter cria linha, IME não envia, Esc fecha diálogo e d
   await page.keyboard.type('Bye')
   assert.equal(await page.inputValue('#answer'), 'Hi\nBye')
   assert.equal(await page.getAttribute('#answer', 'spellcheck'), 'false')
-  assert.equal(await page.locator('text=Travei').count(), 0)
+  assert.equal(await page.locator('text=Ver pista').count(), 0)
   await show('escrita')
   await page.keyboard.type('Go')
   await page.evaluate(() => document.querySelector('#answer')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true })))
@@ -375,10 +375,10 @@ test('AC14 colagem não é bloqueada, é sinalizada e sobrevive a recarregar; ap
   assert.equal((await calls('submitAnswer'))[0].pasted, false)
 })
 
-test('AC14 pista, Travei e palavra pelo teclado mantêm o texto digitado', async () => {
+test('AC14 pista, Ver pista e palavra pelo teclado mantêm o texto digitado', async () => {
   await show('leitura')
   await page.keyboard.type('Porque')
-  await page.click('text=Travei')
+  await page.click('text=Ver pista')
   await page.waitForSelector('.hints')
   assert.equal((await calls('requestHint'))[0].grade, 1)
   await page.locator('.passage').focus()
@@ -726,7 +726,7 @@ test('narração do exemplo: começa sozinha, uma voz por língua, e quem para n
     await page.waitForFunction(() => (window as any).calls.filter((c: any) => c.name === 'speak').length >= 6)
     const said = (await calls('speak')).map((c: any) => [c.lang, c.text])
     assert.deepEqual(said, [
-      ['pt-BR', 'Leia o exemplo com atenção'], ['en-US', 'She went home after the meeting.'], ['en-US', 'Went'], ['pt-BR', 'é o passado de'], ['en-US', 'go'], ['pt-BR', 'A forma é a mesma para todas as pessoas.'],
+      ['en-US', 'I had lunch at noon yesterday.'], ['pt-BR', 'No passado,'], ['en-US', 'have'], ['pt-BR', 'vira'], ['en-US', 'had'], ['pt-BR', 'para todas as pessoas.'],
     ])
     await page.getByRole('button', { name: 'Ouvir narração' }).waitFor()
     await page.getByRole('button', { name: 'Ouvir narração' }).click()

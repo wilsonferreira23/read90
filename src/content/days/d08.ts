@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 8,
-    h: ['Você está contando algo que se repete, e não algo de agora.', 'Diga quem faz, depois a ação na forma básica e, no fim, quando isso se repete.'],
-    ex: 'Para rotina, use o verbo na forma básica com I, you, we e they. Expressões como every day e on weekdays mostram a repetição.',
+    h: ['É um hábito. O verbo fica simples, sem -ing.', 'A ordem é quem faz, a ação e, no fim, a hora ou o dia.'],
     a: {
       c: 'agenda de trabalho', p: 'I start work at eight. In the morning, I answer emails and call clients. I have lunch at noon with my team. In the afternoon, we write reports. On Fridays, I work from home and finish early.',
       q: [
@@ -34,8 +33,7 @@ export const days: DayText[] = [
   },
   {
     d: 9,
-    h: ['Quem faz a ação: eu ou outra pessoa sozinha?', 'Com uma terceira pessoa sozinha, o verbo ganha um som a mais no fim. Com I, ele fica na forma básica.'],
-    ex: 'No presente, he, she e it pedem -s ou -es no verbo: I work, he works, she goes. Have vira has.',
+    h: ['Quem faz a ação: eu ou outra pessoa sozinha?', 'Com he, she ou um nome, o verbo ganha -s. Com I, não.'],
     a: {
       c: 'perfis de profissionais', p: 'Lena is a photographer. She works at night and sleeps in the morning. Her brother Iago teaches history. He gets up at five and goes to school by bike. On Sundays, they cook together, and I bring the dessert.',
       q: [
@@ -65,8 +63,7 @@ export const days: DayText[] = [
   },
   {
     d: 10, model: "I don't use sugar. She doesn't like garlic.",
-    h: ['A frase diz que algo não acontece.', 'O auxiliar carrega a negação e muda com a pessoa. O verbo depois dele fica na forma básica.'],
-    ex: 'Use don’t com I, you, we e they, e doesn’t com he, she e it. Depois deles, o verbo não leva -s: she doesn’t like.',
+    h: ['Quem não faz? Outra pessoa sozinha pede uma negação diferente.', 'Depois da negação, o verbo volta à forma simples, sem -s.'],
     a: {
       c: 'preferências de comida', p: "Dinner is on Saturday. Tânia doesn't eat cheese. Hugo eats everything, but he doesn't like spicy food. The twins don't drink soda. I don't cook very well, so my husband makes the pasta.",
       q: [
@@ -96,8 +93,7 @@ export const days: DayText[] = [
   },
   {
     d: 11,
-    h: ['Você quer uma informação que não tem. A frase precisa virar pergunta.', 'O auxiliar vem antes da pessoa. Ele muda com a pessoa, e o verbo principal fica na forma básica.'],
-    ex: 'A pergunta no presente começa com do ou does: Do you…? Does she…? Com does, o verbo perde o -s.',
+    h: ['A pergunta precisa de uma palavra extra antes da pessoa.', 'A ordem é auxiliar, pessoa e verbo simples, sem -s.'],
     a: {
       c: 'perguntas frequentes de uma escola', p: 'Do you offer evening classes? Yes, on Tuesdays and Thursdays. Does the course include a book? No, but the teacher sends free texts. Do students need a computer? No, they can use our lab. Does the school open on holidays? No, it doesn’t.',
       q: [
@@ -127,8 +123,7 @@ export const days: DayText[] = [
   },
   {
     d: 12,
-    h: ['Que informação falta: a pessoa, o lugar ou o momento?', 'A palavra que pede a informação abre a pergunta. Depois vem o auxiliar, quando houver, e a pessoa.'],
-    ex: 'Who pergunta por pessoa, where por lugar e when por tempo. Com verbos comuns, use do ou does depois de where e when.',
+    h: ['O que falta saber: a pessoa, o lugar ou a hora?', 'A palavra da pergunta vem primeiro. Depois, o auxiliar e a pessoa.'],
     a: {
       c: 'convite por mensagem', p: "Hey! We have a surprise party for Júlio on Friday. It starts at eight. Please don't tell him! Can you bring some music? Text me if you have questions. See you there! Dani",
       q: [
@@ -158,8 +153,7 @@ export const days: DayText[] = [
   },
   {
     d: 13,
-    h: ['Separe o que é hora e o que é dia da semana ou data.', 'A hora pede uma preposição e o dia pede outra. Em geral, a hora vem primeiro.'],
-    ex: 'Use at para horas (at nine), on para dias e datas (on Monday, on May 3) e in para meses (in May).',
+    h: ['Separe a hora do dia. Cada um leva uma palavra diferente antes.', 'Escreva primeiro a hora e depois o dia.'],
     a: {
       c: 'horários de ônibus', p: 'Bus to Campinas. On weekdays, the first bus leaves at 5:30 and arrives at 7:15. On Saturday, the first bus leaves at 7:00. On Sunday, there is only one bus, at noon. Tickets cost nine dollars.',
       q: [
@@ -189,8 +183,7 @@ export const days: DayText[] = [
   },
   {
     d: 14,
-    h: ['São duas ideias completas. Elas se somam ou se opõem?', 'Escreva cada ideia com sujeito e verbo e ligue as duas com uma palavra curta.'],
-    ex: 'And soma ideias e but mostra oposição. Cada parte precisa de um verbo. Mantenha a hora perto da ação a que ela pertence.',
+    h: ['As duas ideias se somam ou uma contraria a outra?', 'Cada ideia tem sujeito e verbo. Entre as duas vai uma palavra curta.'],
     a: {
       c: 'anúncio de um evento', p: 'Open Music Night! It is on Friday at eight, and entry is free. Bring your guitar or just listen. We have tea and cake, but we don’t sell dinner. The room is small, so please confirm by Wednesday.',
       q: [
@@ -220,8 +213,7 @@ export const days: DayText[] = [
   },
   {
     d: 15,
-    h: ['Você está dizendo o que o leitor deve fazer, passo a passo.', 'Não escreva quem faz. Cada passo começa direto pela ação. Para proibir, use don’t antes da ação.'],
-    ex: 'A instrução em inglês começa pelo verbo na forma básica, sem you. Para dizer o que não fazer, use don’t.',
+    h: ['Cada passo começa pela ação, sem dizer quem faz.', 'Para proibir, ponha a negação antes da ação.'],
     a: {
       c: 'técnico · guia de cadastro', p: "Open the website and select “New account.” Type your name and email. Choose a strong password, but don't use your birthday. Check your inbox and click the link. Don't close the page before you see the green message.",
       q: [

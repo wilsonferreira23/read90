@@ -522,7 +522,7 @@ p: the park=ao parque | the airport=ao aeroporto | the market=ao mercado | a par
 s: my old teacher=meu antigo professor | your sister=sua irmã | a black cat=um gato preto | two police cars=dois carros de polícia
 gap went / go / gone
 W {t}, we had {f} at {p}. == {t}, {f} {p}.
-t: Yesterday=Ontem | Last Monday=Na segunda passada | On Thursday=Na quinta
+t: Yesterday=Ontem | Last Monday=Na segunda passada | Last Thursday=Na quinta passada
 f: breakfast=tomamos café da manhã | lunch=almoçamos | dinner=jantamos
 p: a small café=em um café pequeno | Leo's house=na casa do Leo | the airport=no aeroporto | the hotel=no hotel
 gap had / have / has

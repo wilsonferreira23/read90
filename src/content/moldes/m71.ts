@@ -270,7 +270,7 @@ a+b: left+the rain started=saí+que a chuva começasse | hid the gift+she arrive
 gap before / later / until
 W Two {t} later, {a}. == Dois {t} depois, {a}.
 t+a: days+the phone rang=dias+o telefone tocou | months+she came back=meses+ela voltou | years+he sold the farm=anos+ele vendeu a fazenda | days+we found the ring=dias+achamos o anel | years+they met again=anos+eles se encontraram de novo | months+the baby was born=meses+o bebê nasceu | days+the package arrived=dias+a encomenda chegou | years+the school closed=anos+a escola fechou
-gap later / ago / until
+gap later / during / until
 #81
 R This is how you {a}. Take {b} and {c}. Then {d}. If you see {e}, it worked.
 a+b+c+d+e: make a paper boat+a sheet of newspaper+put it on the table+fold it in half twice+a small triangle=fazer um barco de papel+uma folha de jornal+pôr na mesa+dobrar ao meio duas vezes+um triângulo pequeno | clean a silver ring+a soft cloth+put a little toothpaste on it+rub the ring slowly+the metal shining again=limpar um anel de prata+um pano macio+pôr um pouco de pasta de dente nele+esfregar o anel devagar+o metal brilhar de novo | grow beans+a clean glass+fill it with wet cotton+put three beans inside+a tiny leaf after a few days=plantar feijão+um copo limpo+encher de algodão molhado+pôr três feijões dentro+uma folhinha depois de alguns dias | open a coconut+a heavy knife+find the three dark spots+hit the middle of the shell+a thin line all around=abrir um coco+uma faca pesada+achar as três manchas escuras+bater no meio da casca+uma linha fina em volta

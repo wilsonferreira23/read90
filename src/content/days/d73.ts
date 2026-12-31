@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 73,
-    h: ['Qual é a sua posição e que caso concreto ajuda o leitor a entendê-la?', 'Primeiro a posição, em uma frase. Depois o motivo, com sujeito e verbo. Por fim, um exemplo real.'],
-    ex: 'Uma opinião fica mais forte com um motivo e um exemplo. I think apresenta a posição, because dá o motivo e for example abre o caso concreto.',
+    h: ['Diga a sua posição primeiro e o motivo depois.', 'O motivo leva a palavra que significa “porque”, com sujeito e verbo.'],
     a: {
       c: 'debate sobre trabalho remoto', p: "Should our company let people work from home every day? Two colleagues answered.\n\nDenise: “I think we should. I used to spend three hours a day on the bus. For example, last year I missed eleven of my son's dinners in one month. Now I have dinner with him, and I finish more work, because nobody interrupts me. The company also pays less rent.”\n\nEvandro: “I don't think every day is a good idea. New employees learn by watching others. When I started, I sat next to Marta, and I learned more from her phone calls than from any course. I support two days at home and three in the office. For people like Denise, who live far away, we could make an exception.”",
       q: [
@@ -35,8 +34,7 @@ export const days: DayText[] = [
   },
   {
     d: 74,
-    h: ['Que parte da crítica é justa? E o que ela não considera?', 'Aceite primeiro o ponto verdadeiro. Depois vire a frase com uma palavra de contraste e apresente a sua resposta.'],
-    ex: 'I agree that aceita um ponto da crítica. However ou but apresenta a resposta. Quem reconhece um limite de verdade convence mais.',
+    h: ['Aceite primeiro a parte justa da crítica.', 'Depois de aceitar a crítica, vão uma palavra de contraste e a sua resposta.'],
     a: {
       c: 'proposta com crítica', p: "Proposal: a shared tool room for our building. Each family would pay $5 a month, and we'd buy a ladder, a drill and a vacuum cleaner that everyone could use.\n\nComment from Mr. Pacheco, apartment 12: “People will break things and nobody will pay. We tried this with the barbecue in 2016, and it was a disaster.”\n\nReply: “I agree that the barbecue was a disaster, and I understand your concern. However, there was no list of users then, so we never knew who had broken it. This time, each tool will have a card with names and dates. It's true that accidents will still happen, but we'd have $120 a month for repairs. If more than two tools are lost in the first six months, I'll be the first to vote against the room.”",
       q: [
@@ -68,8 +66,7 @@ export const days: DayText[] = [
   },
   {
     d: 75,
-    h: ['Quem vai ler: um amigo ou alguém que você não conhece?', 'Mantenha os mesmos fatos. O que muda é a saudação, a forma do pedido e a despedida.'],
-    ex: 'O registro muda com o leitor. Entre amigos, frases curtas e thanks bastam. Com clientes, use could you please, frases completas e uma despedida.',
+    h: ['Quem vai ler: um amigo ou alguém que você não conhece?', 'Os fatos ficam iguais. Mudam a saudação, o pedido e a despedida.'],
     a: {
       c: 'pedido informal e e-mail formal', p: "Message 1 (chat, 9:12)\nHey Lu! The band's van broke down, ugh. No way we'll get there by 6. Can we play at 8 instead? Also, any chance of a parking spot near the back door? Our drummer hurt his back. Sorry!! Call me.\n\nMessage 2 (email, 9:40)\nDear Mr. Vilhena,\n\nI'm writing about tonight's concert. The band has had a problem with its van and will not be able to arrive by six. Would it be possible to move the start from six to eight o'clock? In addition, one of the musicians has a back injury. Could you please reserve a parking space close to the back entrance?\n\nI apologize for the short notice. Please confirm by noon so that we can inform the audience.\n\nKind regards,\nLuana Freitas\nEvent coordinator",
       q: [

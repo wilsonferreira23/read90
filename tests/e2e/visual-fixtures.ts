@@ -1,4 +1,5 @@
 // Dados sintéticos da prévia de interface. Nunca entram no build nem no perfil do aluno.
+import { dayScenes, explain } from '../../src/content/explain/index.ts'
 import { makeCafe } from '../../src/content/games/cafe.ts'
 import { makeDetective } from '../../src/content/games/detective.ts'
 import { MISSIONS } from '../../src/content/games/robot.ts'
@@ -46,9 +47,9 @@ const reading: PublicItem = { ...item, kind: 'read_meaning', modality: 'READ', s
 const exam: PublicItem = { ...item, kind: 'compose', assessment: true, skillLabel: 'Mensagem curta', instructionPt: 'Responda à mensagem em inglês. Confirme o novo horário e pergunte onde será a reunião.', passageEn: 'Hi! Our meeting is not at 2 p.m. today. Can we meet at 4 p.m. instead? Please confirm.', stimulus: null, position: { index: 3, total: 12 }, hintsLeft: 0 }
 const missed: Feedback = {
   presentationId: 'q1', attemptId: 'a1', verdict: 'miss', answer: 'Yesterday I go to the office.', title: 'Quase lá.',
-  points: [{ quote: 'go', advicePt: 'A ação aconteceu ontem. Como fica go no passado?' }], suggestionEn: null, explanationPt: 'A ideia está clara e a ordem da frase funciona.', next: 'retry', canDispute: true, canFix: false,
+  points: [{ quote: 'go', advicePt: 'A ação aconteceu ontem. Como fica go no passado?' }], suggestionEn: null, explanationPt: 'A ideia está clara e a ordem da frase funciona.', explain: null, evidence: null, next: 'retry', canDispute: true, canFix: false,
 }
-const passed: Feedback = { ...missed, attemptId: 'a2', verdict: 'pass', answer: 'Yesterday I went to the office.', title: 'Certo.', points: [], suggestionEn: 'I went to the office yesterday.', explanationPt: 'Went é o passado de go e não muda com a pessoa.', next: 'advance' }
+const passed: Feedback = { ...missed, attemptId: 'a2', verdict: 'pass', answer: 'Yesterday I went to the office.', title: 'Certo.', points: [], suggestionEn: 'I went to the office yesterday.', explanationPt: null, explain: explain({ day: 17, from: null, right: 'Yesterday I went to the office.' }, () => 1), next: 'advance' }
 
 const settings: SettingsView = {
   version: '2.3.0', name: 'Wilson', timezone: 'America/Sao_Paulo', interests: ['tecnologia', 'viagens'],
@@ -219,7 +220,7 @@ export const scenarios: Record<string, Scenario> = {
   'hoje-final-atualizar': { today: { ...closed, tutorMessage }, on: { getUpdate: () => ({ version: '2.7.2', notice: null }) } },
   recuperacao: { today: { ...dia17, state: 'recovery', title: 'Seus dados precisam de atenção', recoveryMessage: 'O banco de dados não passou na verificação. O arquivo original foi preservado. Restaure um backup para continuar.' } },
   concluido: { today: finished, progress: { ...progress, completed: 90, calendarDays: 104, followup: { available: true, availableOn: '2026-09-10', status: 'none' }, report: { firstOrdinal: 1, lastOrdinal: 90, lines: ['Leitura: de 33 para 83 pontos.', 'Escrita: de 11 para 71 pontos.', 'Ainda em prática: comparar duas propostas.'] } } },
-  exposicao: inSession({ type: 'item', item: { ...item, mode: 'exposure', instructionPt: 'Leia o exemplo com atenção', stimulus: null, model: { en: 'She went home after the meeting.', note: [{ text: 'Went', en: true }, { text: ' é o passado de ', en: false }, { text: 'go', en: true }, { text: '. A forma é a mesma para todas as pessoas.', en: false }] } } }),
+  exposicao: inSession({ type: 'item', item: { ...item, mode: 'exposure', instructionPt: 'Leia o exemplo com atenção', stimulus: null, model: { en: 'She went home after the meeting.', note: [], scenes: dayScenes(17) } } }),
   escrita: inSession({ type: 'item', item }),
   'escrita-pistas': inSession({ type: 'item', item: { ...item, assistance: 'H2', hints: ['A ação já terminou.', 'O passado de go é irregular.'], hintsLeft: 1, attemptNo: 2, draft: 'Yesterday I go to the office.', reread: null, draftRevision: 3 } }, { activeMs: 52 * 60000 }),
   leitura: inSession({ type: 'item', item: reading }, { blockLabel: 'Leitura' }),

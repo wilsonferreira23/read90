@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 86,
-    h: ['Entre as opções, qual atende melhor quem vai decidir? Que dois fatos do texto mostram isso?', 'Comece pela recomendação. Depois do motivo, ligue dois fatos concretos com and.'],
-    ex: 'I recommend vem seguido do nome da opção. O motivo entra com because, apoiado em dois fatos que o leitor possa conferir. Diga também o que se perde.',
+    h: ['Comece pela sua escolha.', 'Depois da escolha, dê o motivo e ligue dois fatos.'],
     a: {
       c: 'relato com alternativas', p: "Report for the residents of Edifício Aurora: what should we do about the elevator?\n\nThe elevator is 34 years old. It stopped nine times last year, and twice someone was trapped inside. We have asked three companies for their opinion.\n\nOption A is to keep repairing it. Each repair costs about $400. The parts are becoming hard to find, and the last one took three weeks to arrive. During that time, Mrs. Yamada, who is 88, didn't leave the fifth floor.\n\nOption B is to replace only the motor and the doors. It would cost $11,000 and take two weeks. The company promises ten years without serious problems, but the cabin would still be too narrow for a wheelchair.\n\nOption C is a new elevator. It would cost $29,000 and take three months, and we'd have to use the stairs until it was ready. It would use half the energy, and any wheelchair would fit.\n\nWe have $14,000 in the building's account. The bank would lend us the rest, and each apartment would pay $45 more per month for two years. The city requires wheelchair access in all buildings by 2031, so Option B would only delay a bigger expense.",
       q: [
@@ -36,8 +35,7 @@ export const days: DayText[] = [
   },
   {
     d: 87,
-    h: ['Se alguém de fora ler, vai saber quem faz, o quê e quando?', 'Procure it, this, someone, soon e thing. Para cada palavra vaga, escreva o nome ou a data que ela esconde.'],
-    ex: 'Revisar é procurar uma coisa por vez: quem, o quê, quando. “Someone should send it soon” vira “Rita, please send the contract by Friday”.',
+    h: ['Troque cada palavra vaga por um nome, uma coisa ou uma hora.', 'A ordem é quem, o quê e até quando.'],
     a: {
       c: 'rascunho e versão revisada', p: "How I edit my own messages\n\nThis is a draft that I almost sent to my choir last week:\n\n“Hi everyone, about the thing on Saturday, it changed, so please bring it with you and be there early. Someone should call her and tell her about it. Thanks!”\n\nIt was perfectly clear to me. I had just spent two hours on the phone about it. To anybody else, it was fog. So I read it again and asked four questions. Who? What? When? Where?\n\nHere's the version that I sent:\n\n“Hi, everyone. Saturday's concert has moved from the square to the library, because of the rain. It still begins at five, but please arrive at four, with your black folder. Regina, could you call Dona Alba today? She doesn't use email.”\n\nThe second message isn't much longer, and it isn't more elegant. But nobody wrote back to ask me anything, and that's how I measure a good message.\n\nI don't try to fix everything at once. The first time I read, I look only for words that hide something, such as “it,” “thing” and “someone.” The second time, I check dates and names. Grammar comes last. A small mistake rarely sends thirty singers to the wrong building.",
       q: [
@@ -69,8 +67,7 @@ export const days: DayText[] = [
   },
   {
     d: 88,
-    h: ['Quantas coisas o cliente pediu? Cada uma precisa de uma resposta.', 'Dê uma frase ou um parágrafo para cada pedido: o que está confirmado, o que você vai fazer e o que ainda precisa saber.'],
-    ex: 'Uma resposta completa segue os pedidos na ordem em que vieram: confirme, prometa com prazo o que depende de você e pergunte só o que falta.',
+    h: ['Responda um pedido por vez.', 'Diga o que está confirmado, o que você vai fazer e o que ainda falta saber.'],
     a: {
       c: 'caso simulado de cliente', p: "Dear Pedra Alta Guesthouse,\n\nMy name is Tomasz Nowak, and I have a reservation for two rooms from July 3 to July 8. I have three requests.\n\nFirst, one of our friends can't travel anymore, so we'll be five people and not six. Could we change one of the double rooms to a single? If the price is the same, we'd rather keep the double, because it has a view of the valley.\n\nSecond, my wife uses a wheelchair. Your website says that the guesthouse is “mostly accessible.” What does “mostly” mean? She can manage one or two steps, but not a staircase. Please tell us before Friday, because until then we can still cancel for free.\n\nThird, we'd like to walk to the waterfall on the 5th, except for my wife, who'd prefer the cheese farm that day. Is there a guide who speaks English or Polish? We don't need one for the farm.\n\nBy the way, we'll arrive late on the 3rd, at about eleven at night, unless our train is delayed again. Will someone be there to open the door?\n\nThank you for your help.\n\nBest regards,\nTomasz Nowak",
       q: [
@@ -88,7 +85,7 @@ export const days: DayText[] = [
       ],
     },
     cl: [
-      ['gap', 'Your room is confirmed. I ___ the address tonight.', "will send you", 'sent you', 'send you'],
+      ['gap', 'Your room is confirmed. I ___ the address tomorrow.', "will send you", 'sent you', 'send you'],
       ['gap', 'We still need one answer: how many people ___?', 'are coming', 'is coming', 'comes'],
       ['fix', "I'll to send you the map tomorrow.", "I'll send you the map tomorrow."],
       ['turn', 'Junte à confirmação uma promessa com prazo: send the ticket, by tonight.', 'Your seat is booked.', "Your seat is booked, and I'll send the ticket by tonight.", "Your seat is booked. I'll send the ticket by tonight.", "Your seat is booked. I'll send you the ticket by tonight."],
@@ -102,8 +99,7 @@ export const days: DayText[] = [
   },
   {
     d: 89,
-    h: ['Quem precisa agir, sobre o quê e em que ordem?', 'Escreva sem modelo. Depois confira uma coisa por vez: sujeito, tempo do verbo, detalhe crítico e ordem das ações.'],
-    ex: 'Depois de before e after, use o verbo com -ing quando a pessoa é a mesma: before signing. Escreva primeiro para ser entendido e só depois revise a forma.',
+    h: ['O que vem primeiro e o que depende disso?', 'Confira uma coisa por vez: sujeito, tempo do verbo e ordem das ações.'],
     a: {
       c: 'carta de uma vizinha idosa', p: "Dear new neighbors,\n\nWelcome to number 18! I've lived at number 20 since 1974, and I've seen five families come and go in your house. I'd like to save you some trouble.\n\nThe house is good, but it has habits. The kitchen window won't open unless you lift it first. The noise in the wall at night isn't a ghost. It's the water pipe, and it stops after about ten minutes. Before turning on the heating in winter, open the little valve behind the boiler, or you'll wake up with water on the floor. The last family didn't know that. They found out on Christmas morning.\n\nThe pear tree is on your side, but half of its branches are on mine. For fifty years, the rule has been simple: you keep what falls on your grass, and I keep what falls on my roof. I make jam in March and leave a jar for everyone on the street except Mr. Coelho, who once called my jam “interesting.”\n\nMy hearing isn't what it was, so ring the bell twice. If I don't come, I'm probably in the garden. I might not answer the phone at all. My grandson says that I should carry it with me. I'd rather carry pears.\n\nYours,\nAdelina",
       q: [

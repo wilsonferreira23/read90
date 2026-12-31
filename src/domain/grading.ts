@@ -54,7 +54,7 @@ function times(s: string): string {
     })
 }
 
-function contractions(s: string): string {
+export function contractions(s: string): string {
   return s.replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/\bshan't\b/g, 'shall not')
     .replace(/n't\b/g, ' not').replace(/\blet's\b/g, 'let us').replace(/\bi'm\b/g, 'i am')
     .replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will')

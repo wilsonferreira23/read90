@@ -222,7 +222,7 @@ export async function shown(page: Page): Promise<Shown> {
   if (await has(/^Marcar .Ainda não sei.$/)) return 'group'
   if (await has('Concluir')) return 'summary'
   if (await page.locator('.word').isVisible()) return 'word'
-  if (await has('Terminei de ler')) return 'reading'
+  if (await has('Esconder o texto e responder')) return 'reading'
   if (await has(/^(Verificar|Enviar resposta)$/)) return 'item'
   if (await page.locator('.verdict').isVisible()) return 'feedback'
   if (await page.locator('.journey').isVisible()) return 'today'
@@ -238,7 +238,7 @@ export async function walk(page: Page, p: Profile, o: Walk): Promise<Shown> {
     await o.onScreen?.(screen)
     if (await o.until(screen, page)) return screen
     if (screen === 'item') await answer(page, p, o.reply?.(current(p)) ?? 'right', press)
-    else if (screen === 'reading') await press(button(page, 'Terminei de ler'))
+    else if (screen === 'reading') await press(button(page, 'Esconder o texto e responder'))
     else if (screen === 'break' || screen === 'paused') await press(button(page, 'Retomar'))
     else if (screen === 'idle') await press(button(page, 'Sim, continuar'))
     else if (screen === 'fatigue') await press(button(page, 'Prefiro não responder'))
@@ -249,7 +249,7 @@ export async function walk(page: Page, p: Profile, o: Walk): Promise<Shown> {
       const next = button(page, 'Continuar')
       if (await next.isVisible()) await press(next)
       else await press(button(page, 'Ainda não sei'))
-    } else if (screen === 'exposure' || screen === 'feedback') await press(button(page, /^(Continuar|Completar resposta|Tentar de novo|Reescrever|Reconstruir sem o exemplo)$/))
+    } else if (screen === 'exposure' || screen === 'feedback') await press(button(page, /^(Continuar|Completar resposta|Tentar de novo|Reescrever|Agora (?:escreva|escolha) você)$/))
     else assert.fail(`parou em ${screen}: ${await mainText(page)}`)
   }
   assert.fail(`não chegou ao ponto esperado: ${await mainText(page)}`)

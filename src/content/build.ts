@@ -1,6 +1,8 @@
 import type { CatalogItem, Evidence, Item, ItemKind, ItemRole, Skill } from '../domain/types.ts'
 import type { C, Day, Form, GenRead, GenWrite, Q, Slots, Text, Timed, W } from './authoring.ts'
+import { dayNote, ruleOf } from './explain/index.ts'
 import { evidenceOf } from './evidence.ts'
+import { starts } from './starts.ts'
 import { cap, hash, permute, sentences, shuffle, variants, words } from './util.ts'
 
 export type SkillSource = { day: number; id: string; practice?: { model: string; instructionPt: string; exampleEn: string; explanationPt: string } }
@@ -40,11 +42,15 @@ export function readHints(passage: string, evidence: string): string[] {
   const at = passage.indexOf(evidence)
   let pos = 0, n = 0
   for (const [i, s] of all.entries()) { const k = passage.indexOf(s, pos); if (k <= at) n = i; pos = k + s.length }
-  const start = evidence.split(' ').slice(0, evidence.split(' ').length > 5 ? 3 : 1).join(' ')
+  if (all.length === 1) {
+    const list = passage.split(' '), comma = list.findLastIndex((w) => w.endsWith(',')), half = list.slice(comma < 0 ? list.length >> 1 : comma + 1)
+    return ['É uma frase só: veja quem aparece e o que vem depois.', `Olhe também a parte ${quote(half.slice(0, 3).join(' ').replace(/[.,!?]$/, '') + '…')}.`, `A resposta está neste trecho: ${quote(evidence)}.`]
+  }
+  const start = evidence.split(' ').slice(0, evidence.split(' ').length > 5 ? 3 : 2).join(' ')
   return [
-    all.length > 1 ? `A resposta está na ${n + 1}ª frase do texto.` : 'Leia a pergunta outra vez e veja que informação ela pede: pessoa, lugar, tempo ou motivo.',
+    `A resposta está na ${n + 1}ª frase do texto.`,
     `Releia a partir de ${quote(start.replace(/[.,!?]$/, '') + '…')}.`,
-    `O trecho decisivo é ${quote(evidence)}. Diga em português o que ele informa e responda.`,
+    `A resposta está neste trecho: ${quote(evidence)}.`,
   ]
 }
 export function question(c: { id: string; family: string; day: number; skillId: string; context: string; role: ItemRole; group: string | null; micro: string; first: boolean; critical?: boolean; source?: CatalogItem['source'] }, passage: string, q: Q): CatalogItem {
@@ -60,29 +66,36 @@ function text(x: DayCtx, key: 'a' | 'b', t: Text): CatalogItem[] {
   return t.q.map((q, i) => question({ id: `d${x.day.d}-${key}${i + 1}`, family, day: x.day.d, skillId: x.skill.id, context: t.c, role: 'read', group: family, micro: `read.${key}${i + 1}`, first: i === 0 }, t.p, q))
 }
 
-const analog = (x: DayCtx, form?: Form) => (form && !form[1].test(model(x)) ? `Lembre: ${x.day.ex}` : `Exemplo parecido: ${quote(model(x))}. ${x.day.ex}`)
+const analog = (x: DayCtx, form: Form | undefined, right: string) => {
+  const rule = form && !form[1].test(model(x)) ? ruleOf({ day: x.day.d, right, from: null }) : null
+  return rule ? `Lembre: ${rule.home}` : `Exemplo parecido: ${quote(model(x))}.`
+}
 /** Primeira forma do dia presente em todas as respostas dadas. */
 export const formOf = (day: Day, answers: string[]): Form | undefined => day.u.find(([, seen]) => answers.every((a) => seen.test(a)))
 export const model = (x: DayCtx) => x.day.model ?? x.practice.model
-export function writing(x: DayCtx, w: W, o: { id: string; family: string; role: ItemRole; kind: ItemKind; length: boolean; micro: string }): CatalogItem {
+export function writing(x: DayCtx, w: W, o: { id: string; family: string; role: ItemRole; kind: ItemKind; length: boolean; micro: string; /** chave em starts.ts; sem ela, sem pistas */ start?: string }): CatalogItem {
   const len = o.length ? lengthOf(x.day.d) : null
-  const first = w.x[0]!.split(/[\s,]+/)[0]!
+  const start = o.start && starts.get(o.start)
+  if (o.start && !start) throw new Error(`sem começo para ${o.start}`)
+  const form = formOf(x.day, [w.x[0]!])
   return make({
     ...o, day: x.day.d, skillId: x.skill.id, modality: 'WRITE', seconds: 60 + Math.round(words(w.x[0]!).length * 4), context: w.c,
-    instruction: `${w.i}${/ingl[eê]s/i.test(w.i) ? '' : ' Escreva em inglês.'}${len ? ` Referência de extensão: ${len[0]} a ${len[1]} palavras.` : ''}`,
+    instruction: `${w.i}${/ingl[eê]s/i.test(w.i) ? '' : ' Escreva em inglês.'}${len ? ` Cerca de ${len[0]} a ${len[1]} palavras.` : ''}`,
     stimulus: w.s ?? null, locale: 'en-US', rubric: 'writing', target: `Cumprir o pedido com clareza. Forma de apoio do dia, opcional: ${x.skill.pattern}.`,
     examples: w.x.flatMap(variants), facts: w.f, exhaustive: false,
-    hints: [w.f.length > 1 ? `O pedido tem ${w.f.length} partes. Marque cada uma antes de escrever.` : 'Diga primeiro, em português, a única informação que o leitor precisa receber.', `Você pode começar com ${quote(first + '…')}. ${x.day.h[1]}`, analog(x)],
-    explanation: x.day.ex,
+    hints: start ? [...start, analog(x, form, w.x[0]!)] : [],
+    explanation: '',
   })
 }
 function directed(x: DayCtx, o: { id: string; family: string; kind: ItemKind; role: ItemRole; seconds: number; instruction: string; stimulus: string | null; answers: string[]; meaning: string; options?: string[]; exhaustive?: boolean; micro: string; context: string; ask?: true }): CatalogItem {
   const answers = o.options ? o.answers : o.answers.flatMap(variants)
+  const right = o.stimulus?.includes('___') ? o.stimulus.replace('___', o.answers[0]!) : o.answers[0]!
+  const rule = ruleOf({ day: x.day.d, right, from: o.options || o.kind === 'correct' ? o.stimulus : null, ...o.options ? { rivals: o.options.filter((a) => a !== o.answers[0]) } : {} })
   const form = formOf(x.day, o.options && o.stimulus ? [o.stimulus.replace('___', o.answers[0]!)] : answers)
   return make({
     ...o, instruction: o.ask && form ? `${o.instruction} ${form[0]}` : o.instruction, day: x.day.d, skillId: x.skill.id, modality: 'WRITE', locale: 'en-US', rubric: 'directed',
     target: form ? `${form[0]}${x.day.u.length === 1 ? ` Padrão: ${x.skill.pattern}.` : ''}` : 'Seguir a instrução do exercício e manter o sentido.',
-    examples: answers, facts: [o.meaning], exhaustive: o.exhaustive ?? false, hints: [x.day.h[0], x.day.h[1], analog(x, form)], explanation: x.day.ex,
+    examples: answers, facts: [o.meaning], exhaustive: o.exhaustive ?? false, hints: x.day.own?.[o.id] ?? (rule ? [rule.ask, x.day.h[1], `Exemplo parecido: ${quote(rule.example)}. ${rule.home}`] : [x.day.h[0], x.day.h[1], analog(x, form, o.answers[0]!)]), explanation: rule?.own ?? '',
   })
 }
 const DIRECTIVES = new Set([46, 47, 48, 57, 59, 61, 62, 73, 74, 75, 76, 77, 78, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89])
@@ -99,11 +112,11 @@ function closed(x: DayCtx, c: C, i: number): CatalogItem {
 
 /** Tudo o que foi escrito à mão para o dia, em ordem didática. */
 export function authored(x: DayCtx): CatalogItem[] {
-  const { day: d } = x, n = d.d, m = model(x)
+  const { day: d } = x, n = d.d, m = model(x), note = dayNote(n)
   const demo = make({
     id: `d${n}-demo`, family: `d${n}.demo`, skillId: x.skill.id, day: n, modality: 'WRITE', kind: 'reconstruct', role: 'demo', seconds: 40, context: 'exemplo', micro: 'demo',
-    instruction: 'Leia o exemplo e a explicação. Depois eles somem e você escreve.', locale: 'en-US', rubric: 'directed', target: `Padrão: ${x.skill.pattern}.`,
-    examples: [m], facts: ['Ler o exemplo antes de produzir'], exhaustive: false, hints: [], explanation: d.ex, model: { en: m, notePt: d.ex },
+    instruction: 'Veja como funciona. Depois você escreve.', locale: 'en-US', rubric: 'directed', target: `Padrão: ${x.skill.pattern}.`,
+    examples: [m], facts: ['Ler o exemplo antes de produzir'], exhaustive: false, hints: [], explanation: note, model: { en: m, notePt: note },
   })
   const dir = DIRECTIVES.has(n) && !d.guided, [intent, answer] = d.guided ?? [x.practice.instructionPt, x.practice.exampleEn]
   const guided = directed(x, {
@@ -115,9 +128,9 @@ export function authored(x: DayCtx): CatalogItem[] {
     demo, guided, ...text(x, 'a', d.a), ...d.cl.map((c, i) => closed(x, c, i)),
     ...d.tl.map(([pt, ...en], i) => directed(x, { id: `d${n}-w${i + 1}`, family: `d${n}.w${i + 1}`, kind: 'translate', role: 'write', seconds: 60, context: 'frase dirigida', micro: `write.${i + 1}`, ask: true, instruction: 'Escreva em inglês.', stimulus: pt, answers: en, meaning: pt })),
     ...text(x, 'b', d.b),
-    writing(x, d.w, { id: `d${n}-compose`, family: `d${n}.compose`, role: 'write', kind: 'compose', length: true, micro: 'compose' }),
-    writing(x, t1, { id: `d${n}-t1`, family: `d${n}.t1`, role: 'transfer', kind: 'transfer', length: false, micro: 'transfer.1' }),
-    writing(x, t2, { id: `d${n}-t2`, family: `d${n}.t2`, role: 'transfer', kind: 'transfer', length: false, micro: 'transfer.2' }),
+    writing(x, d.w, { id: `d${n}-compose`, family: `d${n}.compose`, role: 'write', kind: 'compose', length: true, micro: 'compose', start: `${n}w` }),
+    writing(x, t1, { id: `d${n}-t1`, family: `d${n}.t1`, role: 'transfer', kind: 'transfer', length: false, micro: 'transfer.1', start: `${n}t1` }),
+    writing(x, t2, { id: `d${n}-t2`, family: `d${n}.t2`, role: 'transfer', kind: 'transfer', length: false, micro: 'transfer.2', start: `${n}t2` }),
   ]
 }
 
@@ -125,7 +138,7 @@ export function timedItems(x: DayCtx, t: Timed): CatalogItem[] {
   const family = `d${t.d}.timed`
   return [
     ...t.q.map((q, i) => question({ id: `d${t.d}-timed${i + 1}`, family, day: t.d, skillId: x.skill.id, context: t.c, role: 'timed-read', group: family, micro: `timed.${i + 1}`, first: i === 0, critical: i === 0 }, t.p, q)),
-    writing(x, t.w, { id: `d${t.d}-timedw`, family: `d${t.d}.timedw`, role: 'timed-write', kind: 'compose', length: false, micro: 'timed.write' }),
+    writing(x, t.w, { id: `d${t.d}-timedw`, family: `d${t.d}.timedw`, role: 'timed-write', kind: 'compose', length: false, micro: 'timed.write', start: `${t.d}k` }),
   ]
 }
 

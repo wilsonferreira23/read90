@@ -141,7 +141,9 @@ async function train(): Promise<void> {
       if (m && shown !== i.presentationId) {
         shown = i.presentationId
         // O que a explicação em português cita da frase é o assunto da aula: atenção de estudo, não de leitura.
-        const cited = new Set(units('note' in m ? m.note.map((p) => p.text).join('') : m.notePt))
+        // Até a 2.13 a explicação era uma nota só; desde a 2.14 são cenas, com uma linha e palavras destacadas em cada uma. Vale o mesmo nas duas: o inglês citado na explicação.
+        const scenes = ('scenes' in m ? m.scenes : null) ?? []
+        const cited = new Set(units('note' in m ? [m.note.map((p) => p.text).join(''), ...scenes.flatMap((e) => [e.note.map((p) => p.text).join(''), ...e.frames.flat().filter((t) => t.parts.some((p) => p.mark)).map((t) => t.parts.map((p) => p.text).join(''))])].join(' ') : m.notePt))
         for (const u of new Set(units(m.en))) if (cited.has(u) && !brain.knows('rec', u, now())) brain.study('rec', u, now())
         brain.explain(m.en, now())
         hand.show(m.en, now())

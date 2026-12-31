@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 39,
-    h: ['Quais são as duas opções e que fato sustenta a sua escolha?', 'Primeiro a comparação, com a segunda opção no lugar certo. Depois o motivo, com sujeito e verbo.'],
-    ex: 'Use a forma em -er com adjetivos curtos e more com os longos, sempre com than antes da segunda opção. O motivo vem com because.',
+    h: ['Diga primeiro qual opção ganha e depois o motivo.', 'A comparação pede a palavra que significa “do que”. O motivo pede a que significa “porque”.'],
     a: {
       c: 'técnico · ficha de dois notebooks', p: "Which laptop is better for my mother? The Lumo is lighter than the Vega, and its battery lasts eleven hours, three more than the Vega's. The Vega has a larger screen and a louder speaker. It's also $90 cheaper. My mother is 71. She keeps the computer on the kitchen table, always plugged in, and she complains about small letters. So the Vega is more useful than the Lumo for her, even though the reviews prefer the Lumo.",
       q: [
@@ -35,8 +34,7 @@ export const days: DayText[] = [
   },
   {
     d: 40,
-    h: ['Você está dando a duração ou o ponto de partida?', 'O verbo liga o passado ao agora. Para duração, uma palavra. Para o momento em que começou, a outra.'],
-    ex: 'For vem antes de uma duração: for two years. Since vem antes do início: since 2020. Os dois pedem have ou has com o particípio, porque a situação continua.',
+    h: ['A frase diz quanto tempo durou ou quando começou?', 'Duração e começo pedem palavras diferentes antes do tempo.'],
     a: {
       c: 'biografia profissional', p: "Luzia Barros has repaired violins since 1998. She learned the work from her uncle in Recife and opened her own shop when she was 26. She has lived in Curitiba for twelve years, and she has taught at the music school since 2016. Her son Davi has worked with her for two years. “I've had the same tools since the first day,” she says. “I've changed the light bulbs, but not the hammer.”",
       q: [
@@ -67,8 +65,7 @@ export const days: DayText[] = [
   },
   {
     d: 41,
-    h: ['A frase diz quando aconteceu ou só que já aconteceu?', 'Sem data, use have e o particípio. Se aparecer uma data ou um momento encerrado, mude para o passado simples.'],
-    ex: 'I’ve been to Peru conta uma experiência, sem dizer quando. I went to Peru in May conta um episódio com data. Have não combina com yesterday ou in 2020.',
+    h: ['A frase diz quando aconteceu?', 'Sem data, use have e o particípio. Com data, use o passado simples.'],
     a: {
       c: 'entrevista escrita', p: "— You've traveled a lot, Mr. Okada. — Yes, I've been to thirty countries, but I've never been to Africa. — Have you ever been really scared? — Once. In 1987, I got lost in the Andes for two days. I found a small house, and an old man gave me potato soup. I've eaten in famous restaurants since then, but I've never had a better meal. — Have you gone back there? — I went back in 2005. The house wasn't there anymore.",
       q: [
@@ -99,8 +96,7 @@ export const days: DayText[] = [
   },
   {
     d: 42,
-    h: ['A ação já terminou, falta acontecer ou continua acontecendo?', 'Uma palavra fica no meio e mostra que terminou. Outra vai ao fim da negativa. A terceira mostra que nada mudou.'],
-    ex: 'Already mostra que algo está feito. Yet fecha a negativa ou a pergunta: not yet, ainda não. Still mostra que a situação continua.',
+    h: ['Já terminou, ainda falta ou continua?', '“Já” fica antes do particípio. “Ainda não” leva uma palavra no fim.'],
     a: {
       c: 'atualização de pedido', p: "Order update. We've already packed your books, and the painting has already left our store. The lamp hasn't arrived from the factory yet, so we can't send it this week. Have you received the painting? If you haven't, don't worry: the driver is still in your city. We still need your apartment number for the second delivery. You haven't paid for the lamp yet, and you don't have to until it leaves the factory.",
       q: [
@@ -131,8 +127,7 @@ export const days: DayText[] = [
   },
   {
     d: 43,
-    h: ['Há uma objeção e uma ideia principal. Qual é qual?', 'Uma palavra une as duas ideias em uma frase só. A outra abre uma nova frase, seguida de vírgula.'],
-    ex: 'Although une duas orações na mesma frase e dispensa but. However costuma abrir a frase seguinte, com vírgula depois.',
+    h: ['Qual é a ideia principal e qual é a ressalva?', '“Embora” une as duas ideias em uma frase. “No entanto” abre uma frase nova, com vírgula.'],
     a: {
       c: 'opiniões sobre um produto', p: "Review: the Brisa fan. Although it looks cheap, this fan is very well made. I've used it every night for two months. It's strong and almost silent. However, the remote control stopped working after three weeks. The company answered quickly, although I had to send them a video first. They mailed me a new one for free. The cord is too short; however, that's easy to solve with an extension. Four stars.",
       q: [
@@ -163,8 +158,7 @@ export const days: DayText[] = [
   },
   {
     d: 44,
-    h: ['De que pessoa ou coisa exatamente você está falando?', 'Depois do nome, coloque a palavra que liga a descrição e, em seguida, o verbo que combina com esse nome.'],
-    ex: 'Who liga uma descrição a uma pessoa e that liga a uma coisa. O verbo concorda com o nome anterior: a woman who speaks, people who speak.',
+    h: ['A descrição é de uma pessoa ou de uma coisa?', 'Logo depois do nome vão a palavra de ligação e o verbo.'],
     a: {
       c: 'catálogo de serviços', p: "Who can help you? Marta is the person who repairs clothes, but she doesn't work with leather. For shoes and bags that need new leather, talk to Mr. Pinho. We also have a tailor who makes suits, and he needs three weeks. The service that most customers choose is the express repair: small jobs that take less than an hour. People who leave their items for more than sixty days pay a storage fee.",
       q: [
@@ -195,8 +189,7 @@ export const days: DayText[] = [
   },
   {
     d: 45,
-    h: ['A recomendação depende do que a pessoa precisa. Qual é essa necessidade?', 'Declare a condição, ponha vírgula e só então indique a escolha.'],
-    ex: 'Em uma recomendação condicional, diga primeiro a necessidade e depois a escolha: If you need speed, take the train. Assim o leitor decide pelo próprio caso.',
+    h: ['Diga primeiro a necessidade e depois a escolha.', 'A necessidade leva a palavra que significa “se”. A escolha começa pelo verbo.'],
     a: {
       c: 'técnico · comparativo de ferramentas', p: "Which note-taking tool should you choose? If you write long texts, choose Pena, because it has the best editor. If you work with a team, Pena isn't ideal: only one person can edit at a time. In that case, choose Grupo. If you're often without internet, avoid Grupo and use Pena or plain paper. If price is your main concern, both have free versions, but Grupo's allows only three projects. We use Grupo at work and paper at home.",
       q: [

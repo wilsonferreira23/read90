@@ -154,7 +154,7 @@ test('AC39 leitura, dica, erro, escrita e pausa', { timeout: 90_000 }, async t =
   await press(page.locator('.passage [data-w]').first())
   // Sem arquivo na pasta Musica, não há controle (jornada de música em musica.test.ts).
   assert.equal(await button(page, 'Música de fundo').count() + await button(page, 'Parar música').count(), 0)
-  await press(button(page, 'Travei'))
+  await press(button(page, 'Ver pista'))
   await look(page, 'dica')
   if (await button(page, 'Ver outra pista').isVisible()) await press(button(page, 'Ver outra pista'))
   assert.equal(await button(page, 'Problema com a questão').count(), 0)
@@ -164,7 +164,7 @@ test('AC39 leitura, dica, erro, escrita e pausa', { timeout: 90_000 }, async t =
   // A contestação fica dentro da dúvida.
   await press(button(page, 'Tirar uma dúvida'))
   if (await button(page, 'Rever correção').isVisible()) await press(button(page, 'Rever correção'))
-  await press(button(page, /^(Continuar|Completar resposta|Tentar de novo|Reconstruir sem o exemplo)$/))
+  await press(button(page, /^(Continuar|Completar resposta|Tentar de novo|Agora (?:escreva|escolha) você)$/))
   await press(button(page, 'Pausar'))
   await look(page, 'pausa')
   await press(button(page, 'Hoje tenho pouco tempo'))
@@ -260,7 +260,7 @@ test('AC39 prova do dia 30, sem ajuda na tela', { timeout: 420_000 }, async t =>
   await walk(page, p, { press, until: s => s === 'item' })
   await look(page, 'prova')
   assert.equal(current(p).usage, 'assessment')
-  assert.equal(await button(page, 'Travei').count(), 0)
+  assert.equal(await button(page, 'Ver pista').count(), 0)
   await page.getByText('Prova sem ajuda. A correção aparece no fim.').waitFor()
   await answer(page, p, 'right', press)
   assert.equal(await page.locator('.verdict').count(), 0, 'a prova não mostra correção antes da entrega')

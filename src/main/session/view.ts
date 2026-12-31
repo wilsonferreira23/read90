@@ -1,7 +1,9 @@
 // Única projeção que sai do processo principal. Campos escolhidos um a um: nada privado passa por espalhamento.
-import type { Feedback, PublicItem, SessionView } from '../../shared/api.ts'
+import type { Explanation, Feedback, PublicItem, SessionView } from '../../shared/api.ts'
 import { breakPoints, isExam } from '../../domain/budget.ts'
 import { situation, spokenParts } from '../../content/spoken.ts'
+import { type Case, changedSentence, concepts, dayScenes, explain, explainParts } from '../../content/explain/index.ts'
+import { levelFor, type Past } from '../../domain/explain.ts'
 import { looksPortuguese } from '../../domain/grading.ts'
 import { diff } from '../../domain/words-diff.ts'
 import type { CatalogItem, Item } from '../../domain/types.ts'
@@ -10,7 +12,7 @@ import type { Picker } from './pick.ts'
 import type { Summaries } from './summary.ts'
 import type { Games } from './games.ts'
 import type { Words } from './words.ts'
-import { type Attempt, catalogOf, examOf, type Grade, isLadder, itemOf, MIN, omissionNote, type Presentation, type Session, type Store, verdictOf } from './store.ts'
+import { type Attempt, catalogOf, DAY, examOf, type Grade, isLadder, itemOf, MIN, omissionNote, type Presentation, sealed, type Session, type Store, verdictOf } from './store.ts'
 
 export const MAX_TRIES = 3
 /** Sem o exemplo: a frase inteira e, se ainda houver erro, só o pedaço errado. Mais que isso tirou tempo das frases novas na simulação (docs/METODO.md). */
@@ -76,6 +78,8 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
     const hidden = read && p.reopened === 0
     const hints = hintsOf(it)
     const alone = p.slot === 'long-again'
+    // Na hora de responder o exemplo já saiu da tela: sobra só o pedido.
+    const askPt = exposing ? it.public.instructionPt : it.public.instructionPt.replace(/^Leia o exemplo\. .*? em inglês esta outra ideia\./, 'Escreva em inglês.')
     let position = exam ? null : picker.textPosition(p)
     const open = Number(p.state === 'OPEN')
     const before = rewriteOf(p) ?? (p.slot === 'message' && attempts[0]?.kind === 'answer' && attempts.length + open === 2 ? attempts[0].id : null)
@@ -93,11 +97,11 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
       },
       fix: fixOf(p, attempts.at(-1)),
       skillLabel: exam ? (p.modality === 'READ' ? 'Leitura' : 'Escrita') : content.skills.find(k => k.id === p.skillId)?.label ?? (p.modality === 'READ' ? 'Leitura' : 'Escrita'),
-      instructionPt: s.state.reconstructing && s.state.pid === p.id ? `Agora sem o exemplo: ${it.public.instructionPt}` : it.public.instructionPt,
+      instructionPt: s.state.reconstructing && s.state.pid === p.id ? `Agora sem o exemplo: ${askPt}` : askPt,
       passageEn: hidden ? null : it.public.passageEn, stimulus: it.public.stimulus,
       stimulusLocale: it.kind === 'translate' || looksPortuguese(it.public.stimulus ?? '') === 'pt' ? 'pt-BR' : 'en-US', responseLocale: it.public.responseLocale, options: [...it.public.options],
       reread: alone ? 'alone' : p.slot === 'reread' ? 'listen' : null,
-      model: exposing && cat?.model ? { en: cat.model.en, note: spokenParts(cat.model.notePt) } : null,
+      model: exposing && cat?.model ? { en: cat.model.en, note: cat.role === 'demo' ? [] : spokenParts(cat.model.notePt), scenes: cat.role === 'demo' ? dayScenes(it.day) : [] } : null,
       situation: exam || exposing || before || it.public.responseLocale !== 'en-US' || it.public.passageEn || it.public.stimulus || it.public.options.length ? null : situation(it.public.instructionPt, w => content.gloss(w, it)),
       source: exam ? sourceOf(examOf(p).source) : sourceOf(cat!.source), timedReading: timed, passageHidden: hidden, position,
       assistance: p.assistance, hints: exam ? [] : hints.slice(0, p.hintsShown), hintsLeft: exam || exposing || (alone && !attempts.length) ? 0 : Math.max(0, hints.length - p.hintsShown) + Number(attempts.length > 0 && p.assistance !== 'H4'),
@@ -118,6 +122,50 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
     return points.length || g.pass || !v.feedbackPt ? points : [{ quote: null, advicePt: v.feedbackPt }]
   }
 
+  /** Práticas anteriores do conceito. Antes de haver registro dele, vale o histórico da habilidade do dia que o ensina. */
+  function pastOf(p: Presentation, concept: string): Past[] {
+    const { programId } = st.session(p.sessionId)!, days = (at: string) => (st.ctx.clock.now() - Date.parse(at)) / DAY
+    type Row = { level: 0 | 1 | 2 | 3 | null; lost: number; at: string; familyId: string; outcome: string | null; hesitated: number | null; communicationPass: number | null }
+    const past = (rows: Row[]) => rows.map((r): Past => ({
+      pass: r.outcome === null || r.outcome === 'pending' || r.outcome === 'invalid' ? null : r.outcome === 'pass' || r.communicationPass === 1,
+      alone: r.outcome === 'pass' && !r.hesitated, familyId: r.familyId, level: r.level, lost: !!r.lost, daysAgo: days(r.at),
+    }))
+    const tried = 'LEFT JOIN evidence v ON v.presentationId=p.id AND v.current=1 AND v.firstTry=1 LEFT JOIN attempts a ON a.presentationId=p.id AND a.attemptNo=1'
+    const own = st.all<Row>(`SELECT x.level, x.another OR x.asked lost, x.shownAt at, p.familyId, v.outcome, a.hesitated, v.communicationPass FROM explanations x JOIN presentations p ON p.id=x.presentationId
+      JOIN sessions q ON q.id=p.sessionId ${tried} WHERE x.conceptId=? AND q.programId=? AND p.id<>? ORDER BY x.shownAt DESC LIMIT 12`, concept, programId, p.id)
+    if (own.length) return past(own.reverse())
+    const day = concepts.find(c => c.id === concept)?.days[0]
+    return day ? past(st.all<Row>(`SELECT NULL level, 0 lost, v.occurredAt at, p.familyId, v.outcome, a.hesitated, v.communicationPass FROM presentations p
+      JOIN sessions q ON q.id=p.sessionId ${tried} WHERE v.programId=? AND v.skillId=? AND v.modality='WRITE' AND p.id<>? ORDER BY v.occurredAt DESC LIMIT 12`, programId, content.skills[day - 1]!.id, p.id).reverse()) : []
+  }
+
+  /** Até três respostas erradas anteriores na mesma ideia, para o professor partir da dificuldade da pessoa. */
+  const mistakes = (p: Presentation, concept: string): string[] => st.all<{ text: string }>(`SELECT DISTINCT a.text FROM explanations x JOIN presentations p ON p.id=x.presentationId JOIN sessions q ON q.id=p.sessionId
+    JOIN attempts a ON a.presentationId=p.id AND a.kind='answer' JOIN grades g ON g.attemptId=a.id AND g.current=1 AND g.pass=0
+    WHERE x.conceptId=? AND q.programId=? AND p.id<>? AND p.usage='practice' ORDER BY a.submittedAt DESC LIMIT 3`, concept, st.session(p.sessionId)!.programId, p.id).map(r => r.text.slice(0, 200))
+
+  /** A frase que explica o resultado: a da pessoa virando a certa, ou a lacuna sendo preenchida. */
+  function explanation(p: Presentation, a: Attempt, pass: boolean, suggestion: string | null, quote: string | null): Explanation | null {
+    const it = itemOf(p), { stimulus, options } = it.public, examples = it.private.examples, blank = !!stimulus?.includes('___')
+    if (sealed(p) || p.modality === 'READ') return null
+    const level = (concept: string | null) => concept ? levelFor(pastOf(p, concept), { pass, alone: p.assistance === 'H0' && !a.hesitated && a.attemptNo === 1 }) : 1
+    const base = { day: it.day }
+    let k: Case | null = null
+    if (blank) {
+      const right = examples[0]!, wrong = options.filter(o => o !== right)
+      k = { ...base, from: stimulus, right: stimulus!.replace('___', right), said: wrong.find(o => o === a.text), rivals: pass ? wrong : [...wrong.filter(o => o === a.text), ...wrong.filter(o => o !== a.text)] }
+    } else {
+      const near = examples.toSorted((x, y) => diff(a.text, [y]).share - diff(a.text, [x]).share)[0]
+      const fixed = pass ? suggestion : suggestion ?? near ?? null
+      if (a.kind === 'unknown') k = near ? { ...base, from: it.kind === 'correct' ? stimulus : null, right: examples[0]! } : null
+      else if (fixed && (!pass || quote)) { const c = changedSentence(a.text, fixed, quote); k = c && (c.from || it.private.rubric === 'directed') ? { ...base, ...c } : null }
+      else if (pass && it.private.rubric === 'directed') k = { ...base, sound: it.kind === 'transform', from: it.kind === 'correct' || it.kind === 'transform' ? stimulus : null, right: near && !diff(a.text, [near]).edits.length ? near : a.text }
+    }
+    // Sem frase da pessoa para corrigir, a resposta se monta pelas partes do pedido.
+    const parts = !pass && it.private.rubric === 'writing' && (a.kind === 'unknown' || !k) ? explainParts({ ...base, id: it.id, right: examples[0]!, asks: it.private.facts.map(f => f.meaningPt) }, level) : null
+    return parts ?? (k && explain(k, level))
+  }
+
   function feedback(s: Session, p: Presentation, aid: string): Feedback {
     const it = itemOf(p), cat = catalogOf(p)
     const attempts = st.attempts(p.id)
@@ -125,7 +173,7 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
     const g = st.grade(aid)!
     const v = verdictOf(g)
     const next = nextStep(p, attempts, g, picker.againFits(s, p))
-    const base = { presentationId: p.id, attemptId: aid, answer: a.text, next, canDispute: g.status === 'judged' && a.kind !== 'unknown' && a.kind !== 'group-unknown', canFix: canFix(s, p, aid) }
+    const base = { presentationId: p.id, attemptId: aid, answer: a.text, next, canDispute: g.status === 'judged' && a.kind !== 'unknown' && a.kind !== 'group-unknown', canFix: canFix(s, p, aid), explain: null, evidence: null }
     if (g.status === 'pending') return { ...base, verdict: 'pending', title: 'Resposta salva. A correção fica para depois.', points: p.slot === 'message' ? SELF_CHECK.map(advicePt => ({ quote: null, advicePt })) : [], suggestionEn: isLadder(p.slot) ? it.private.examples[0]! : null,
       explanationPt: p.modality === 'READ' && p.assistance === 'H4' ? `Resposta possível: ${it.private.examples[0]} ${cat.explanationPt}`.trim() : null }
     if (g.status === 'inconclusive' || g.status === 'invalid') {
@@ -140,11 +188,17 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
     const model = !revealed || p.modality === 'READ' ? null : pass ? v.suggestionEn : v.suggestionEn ?? it.private.examples[0] ?? null
     // Passar não apaga o que o Claude escreveu: o ajuste aparece mesmo com nota suficiente.
     const points = pointsOf(aid)
+    // A frase de sentido já traz a própria explicação; a do dia não fala dela.
+    const shown = revealed && a.kind !== 'group-unknown' ? explanation(p, a, pass, v.suggestionEn, points.find(x => x.quote)?.quote ?? null) : null
+    const sense = !!content.skills.find(k => k.id === p.skillId)?.sense, scene = sense && !shown?.before ? null : shown
+    const evidence = p.modality === 'READ' && revealed && it.public.passageEn && !item(s, p).passageHidden ? /^O texto diz: “(.+)”$/s.exec(cat.explanationPt)?.[1] ?? null : null
+    const seen = evidence && it.public.passageEn!.split(/\n+/).some(x => x.includes(evidence)) ? evidence : null
     return {
       ...base, verdict: pass ? 'pass' : (g.score ?? 0) >= 50 || (v.meaningPreserved === true && a.kind !== 'unknown') ? 'partial' : 'miss',
       title: pass && rewrite ? (points.length ? 'Dá para entender. Reescreva com estes ajustes.' : 'Certo. Reescreva e tente melhorar uma frase.') : missedTarget ? 'Você se fez entender. A forma pedida fica para outra frase.' : pass ? (!points.length ? 'Certo.' : p.modality === 'READ' ? 'Certo. Só repare nisto.' : points.length > 1 ? 'Faltam dois ajustes.' : 'Falta só um ajuste.') : a.kind === 'unknown' ? 'Tudo bem. Veja um exemplo.' : omissionNote(it, v) ? 'Falta completar o pedido.' : (g.score ?? 0) >= 50 || v.meaningPreserved ? 'Quase lá.' : 'Ainda não.',
       points, suggestionEn: model && model.trim() !== a.text.trim() ? model : null,
-      explanationPt: revealed ? (!pass && p.modality === 'READ' ? `Resposta: ${it.private.examples[0]} ${cat.explanationPt}` : (pass && !points.length && v.feedbackPt) || cat.explanationPt) || null : null,
+      explain: scene, evidence: seen,
+      explanationPt: !revealed || scene ? null : (!pass && p.modality === 'READ' ? `Resposta: ${it.private.examples[0]} ${seen ? '' : cat.explanationPt}`.trim() : (pass && !points.length && v.feedbackPt) || (seen ? '' : cat.explanationPt)) || null,
     }
   }
 
@@ -192,6 +246,7 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
 
   return {
     canFix,
+    mistakes,
     groupOffer,
     session: (s: Session): SessionView => ({
       sessionId: s.id, revision: s.revision, ordinal: s.ordinal ?? 0, track: s.track, status: s.status, blockLabel: blockLabel(s), activeMs: s.activeMs, budgetMs: s.budgetMs, screen: screen(s),

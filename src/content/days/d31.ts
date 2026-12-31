@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 31,
-    h: ['Você está dizendo o que existe em um lugar, e não quem possui.', 'Conte primeiro: é um item ou são vários? A forma do verbo segue o número do que vem depois.'],
-    ex: 'There is apresenta uma coisa só e there are apresenta várias. Não use have para dizer que algo existe em um lugar.',
+    h: ['Conte o que existe: um ou vários?', 'Para dizer “há”, o verbo be muda com o que vem depois dele.'],
     a: {
       c: 'anúncio de imóvel', p: "House for rent in Santa Teresa. There are three bedrooms upstairs, and there is a small office next to the kitchen. There's one full bathroom, plus a toilet near the garage. There isn't a pool, but there are two public beaches within walking distance. There's space for one car only. The owner lives next door, so there is always someone to help. No fridge or stove included.",
       q: [
@@ -35,8 +34,7 @@ export const days: DayText[] = [
   },
   {
     d: 32,
-    h: ['Dá para contar uma a uma ou é uma quantidade em bloco?', 'Coisas contáveis pedem uma palavra e coisas em bloco pedem outra. Para dizer que basta, a palavra vem antes do nome.'],
-    ex: 'Many vai com o que se conta: many chairs. Much vai com o que não se conta: much water. Enough antes do nome quer dizer suficiente.',
+    h: ['Dá para contar um a um ou é uma quantidade só, como água?', 'Veja se o nome se conta em unidades. A palavra de “suficiente” vem antes dele.'],
     a: {
       c: 'lista de suprimentos', p: "Hi, Gil. I checked the supplies for the summer camp. We have enough tents, but there aren't many blankets: only twelve for thirty kids. There's plenty of rice, and we don't need much oil. How many bottles of sunscreen did you buy? I found two, and that isn't enough for a week. We also have too many plastic cups, so please don't buy more. How much money is left?",
       q: [
@@ -67,8 +65,7 @@ export const days: DayText[] = [
   },
   {
     d: 33,
-    h: ['Não é uma escolha. É uma exigência para quem faz a ação.', 'A forma muda com he, she e it. Depois dela, o verbo fica na forma básica.'],
-    ex: 'Have to indica obrigação. Com he, she e it, use has to. O verbo seguinte não muda: she has to bring.',
+    h: ['Quem tem a obrigação? Outra pessoa sozinha muda a forma.', 'Depois da obrigação, o verbo fica simples.'],
     a: {
       c: 'política de devolução', p: "Returns. You have thirty days to return an item. You have to bring the receipt, and the item has to be clean. If you paid by card, you have to show the same card. Shoes have to be in their original box. Gift cards can't be returned. If the item was a gift, the person who bought it has to come with you, because we only refund the original buyer.",
       q: [
@@ -99,8 +96,7 @@ export const days: DayText[] = [
   },
   {
     d: 34,
-    h: ['Se a pessoa fizer isso, ela quebra uma regra ou só faz algo desnecessário?', 'Uma forma fecha a porta. A outra diz que não há exigência. Escolha pela consequência.'],
-    ex: 'Must not proíbe. Do not have to diz que não é necessário, mas a pessoa pode fazer se quiser. Trocar um pelo outro muda a regra.',
+    h: ['Fazer isso quebra uma regra ou só não é necessário?', 'Uma forma significa “é proibido”. A outra significa “não precisa”.'],
     a: {
       c: 'regras de acesso', p: "Laboratory rules. You must not eat or drink inside the lab. You don't have to wear a white coat in the computer area, but you must wear one near the chemicals. Visitors don't have to book a time, but they must not enter alone. You must not open the yellow cabinet: only Dr. Sá has permission. You don't have to clean the machines. Our team does that every evening.",
       q: [
@@ -131,8 +127,7 @@ export const days: DayText[] = [
   },
   {
     d: 35,
-    h: ['É um conselho, e não uma ordem.', 'O verbo do conselho não muda com a pessoa. Depois dele, use a forma básica, sem to. Acrescente o motivo.'],
-    ex: 'Should dá um conselho e vale para todas as pessoas. O verbo seguinte vem sem to: you should save. Um motivo com because ajuda o leitor a decidir.',
+    h: ['A palavra do conselho é igual para todas as pessoas.', 'Depois da palavra do conselho, o verbo fica simples, sem to.'],
     a: {
       c: 'técnico · dúvida de um usuário', p: "Question: My phone gets very hot when I play games. Should I worry? — Answer: A little heat is normal, but you shouldn't play while the phone is charging, because that makes it hotter. You should also take off the case during long games. If the screen shows a temperature warning, stop immediately. You shouldn't put the phone in the fridge! Fast cooling can create water inside it. If it happens every day, a technician should look at the battery.",
       q: [
@@ -163,8 +158,7 @@ export const days: DayText[] = [
   },
   {
     d: 36,
-    h: ['Qual parte é a condição e qual é a consequência?', 'A condição fica no presente, mesmo falando do futuro. A consequência leva o auxiliar de futuro.'],
-    ex: 'Depois de if, use o presente: if it rains. O resultado leva will: we’ll cancel. Se o if abre a frase, separe as partes com vírgula.',
+    h: ['Separe a condição da consequência.', 'A condição fica no presente. Só a consequência vai para o futuro.'],
     a: {
       c: 'condições de cancelamento', p: "Cooking class: cancellation rules. If you cancel five days before the class, you'll get all your money back. If you cancel two to four days before, we'll give you a credit for another class. If you cancel later than that, you won't get anything, but you can send a friend in your place. If fewer than four people sign up, we will cancel the class and call everyone. If you're late, we'll wait ten minutes.",
       q: [
@@ -195,8 +189,7 @@ export const days: DayText[] = [
   },
   {
     d: 37,
-    h: ['Qual é o resultado normal e o que faria isso mudar?', 'A palavra da exceção já traz a negação dentro dela. O verbo que vem depois fica afirmativo.'],
-    ex: 'Unless quer dizer a menos que, ou se não. O verbo depois dele fica afirmativo: unless you cancel, e não unless you don’t cancel.',
+    h: ['Em que caso o resultado muda?', 'A palavra que significa “a menos que” já é negativa. O verbo depois dela fica afirmativo.'],
     a: {
       c: 'regra de renovação', p: "Magazine subscription. Your plan renews on the first day of each month unless you cancel before the 25th. We won't charge you more unless you choose a bigger plan. Unless you tell us your new address, we'll keep sending the magazine to the old one. You can pause the plan for two months. Unless you start it again, it will end after that, and you won't receive any more emails.",
       q: [
@@ -227,8 +220,7 @@ export const days: DayText[] = [
   },
   {
     d: 38,
-    h: ['Qual ação vem primeiro na vida real, mesmo que apareça depois na frase?', 'Depois da palavra de ordem, use sujeito e verbo ou o verbo com -ing. Confira se a sequência continua a mesma.'],
-    ex: 'Before e after ligam duas ações. Trocar as partes de lugar não muda a ordem real, desde que a palavra continue junto da ação certa.',
+    h: ['Qual das duas ações acontece primeiro?', 'Depois da palavra de ordem, use sujeito e verbo, ou o verbo com -ing.'],
     a: {
       c: 'manual de instalação', p: "Installing your ceiling fan. Before you start, turn off the power in the room. After opening the box, count the screws: there should be eight. Attach the metal base to the ceiling before you connect the wires. After connecting them, check that the blue wire touches nothing else. Put the blades on last. Don't turn on the power before every screw is tight. After an hour of use, stop the fan and check the screws again.",
       q: [

@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 1,
-    h: ['Você está dizendo quem você é.', 'Depois de “I”, o verbo be tem uma forma própria, diferente de is e are.'],
-    ex: 'Para dizer quem você é, use I am ou I’m. Antes de uma profissão no singular, use a ou an. A idade também usa be: I’m 40.',
+    h: ['Em inglês, a palavra “sou” não pode sumir.', 'Depois de “I”, o verbo be tem uma forma própria, diferente de is e are.'],
     a: {
       c: 'perfil de um colega', p: "Hi! I'm Marta. I'm a nurse. I'm from Belém.",
       q: [
@@ -34,8 +33,7 @@ export const days: DayText[] = [
   },
   {
     d: 2, guided: ['Tom é músico. Ele é de Natal.', 'Tom is a musician. He is from Natal.'],
-    h: ['Pense em quem você já citou: uma mulher, um homem ou mais de uma pessoa?', 'Primeiro diga o nome. Na segunda frase, troque o nome pelo pronome.'],
-    ex: 'She retoma uma mulher, he retoma um homem e they retoma mais de uma pessoa. Com she e he, use is. Com they, use are.',
+    h: ['Veja de quem se fala: um homem, uma mulher ou mais de uma pessoa?', 'Na segunda frase, troque o nome pelo pronome.'],
     a: {
       c: 'equipe de trabalho', p: 'This is my team. Bruna is a designer. She is from Recife. Otto and Lee are writers. They are from Canada.',
       q: [
@@ -65,8 +63,7 @@ export const days: DayText[] = [
   },
   {
     d: 3,
-    h: ['É uma coisa só ou mais de uma?', 'Para uma coisa, coloque a ou an antes do nome, conforme o som inicial. Para várias, use o número e o plural.'],
-    ex: 'Use a antes de som de consoante e an antes de som de vogal. Com dois ou mais, tire o artigo e coloque -s no nome.',
+    h: ['Conte: é uma coisa só ou mais de uma?', 'Uma só pede artigo, conforme o som da palavra seguinte. Várias pedem -s no nome.'],
     a: {
       c: 'mochila', p: 'This is my backpack. I have a notebook, an umbrella, two pens and three keys. I need a bottle of water.',
       q: [
@@ -97,7 +94,6 @@ export const days: DayText[] = [
   {
     d: 4,
     h: ['De quem é a coisa: de quem fala ou de quem ouve?', 'O possessivo vem antes do objeto, sem artigo. Para perguntar, comece por “Is”.'],
-    ex: 'My indica o que é de quem fala. Your indica o que é de quem ouve. Os dois vêm antes do nome e dispensam o artigo.',
     a: {
       c: 'celular esquecido', p: 'Hi, Paulo. There is a black phone on my desk. My phone is white. Is this your phone?',
       q: [
@@ -127,8 +123,7 @@ export const days: DayText[] = [
   },
   {
     d: 5,
-    h: ['Você está dizendo como a coisa está agora.', 'Diga primeiro a coisa, depois is ou are, depois o adjetivo.'],
-    ex: 'O estado vem depois de is ou are. O adjetivo em inglês não muda no plural: the stores are open.',
+    h: ['Conte: a frase fala de uma coisa ou de várias?', 'A ordem é coisa, verbo be e adjetivo. O adjetivo não ganha -s.'],
     a: {
       c: 'lojas do bairro', p: 'The bakery is open today. The bookstore is closed. The two restaurants are open, but they are full.',
       q: [
@@ -158,8 +153,7 @@ export const days: DayText[] = [
   },
   {
     d: 6, guided: ['Estou no aeroporto. Meu passaporte está na mala.', "I'm at the airport. My passport is in the suitcase."],
-    h: ['A coisa está dentro, em cima ou em um ponto da cidade?', 'Dentro pede uma preposição, superfície pede outra e ponto de encontro pede a terceira.'],
-    ex: 'In indica o interior, on indica a superfície e at indica um ponto, como at the station.',
+    h: ['A coisa está dentro, em cima ou em um ponto, como uma porta?', 'São três palavras: uma para dentro, uma para em cima e uma para um ponto.'],
     a: {
       c: 'mapa em texto', p: "You are at the main gate. The café is on Lake Street. My office is in the blue building. The key is in a box on the wall.",
       q: [
@@ -189,8 +183,7 @@ export const days: DayText[] = [
   },
   {
     d: 7,
-    h: ['São duas informações: quem é a pessoa e onde ela está.', 'Use uma frase para cada informação. As duas podem começar igual.'],
-    ex: 'O mesmo I’m serve para a identidade e para o lugar. Para o interior de uma sala, use in.',
+    h: ['Separe em duas frases: quem é e onde está.', 'Cada frase começa com a pessoa e o verbo be.'],
     a: {
       c: 'recado de recepção', p: "Good morning. I'm Teresa, the receptionist. Your doctor is in room 6. The restroom is on the second floor. I'm at the front desk.",
       q: [

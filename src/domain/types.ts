@@ -1,4 +1,5 @@
 // Tipos internos compartilhados pelas camadas do processo principal.
+import type { Frame } from './explain.ts'
 import type { Assistance, Modality, NewsTopic, Track } from '../shared/api.ts'
 
 export type { Assistance, Modality, Track }
@@ -192,10 +193,14 @@ export type EasyRequest = { title: string; paragraphs: string[]; words: { min: n
 /** Só o que está na tela, mais a conversa. canRetry: a pessoa ainda vai refazer, então a resposta pronta não pode aparecer. */
 export type DoubtRequest = {
   activity: string; stimulus: string | null; text: string | null; answer: string | null; correction: string[]; example: string | null
+  /** Respostas erradas anteriores na mesma ideia, da mais nova para a mais antiga. */
+  past: string[]
   canRetry: boolean; history: { question: string; answer: string }[]; question: string
 }
+/** `frames`: a frase que muda, quando ajuda a explicar. */
+export type DoubtNote = { notePt: string; frames: Frame[] | null }
 export type ReaderProvider = {
-  answerDoubt(req: DoubtRequest, signal: AbortSignal): Promise<AiResult<{ notePt: string }>>
+  answerDoubt(req: DoubtRequest, signal: AbortSignal): Promise<AiResult<DoubtNote>>
   rewriteEasy(req: EasyRequest, signal: AbortSignal): Promise<AiResult<EasyText>>
   explainExcerpt(req: { text: string; context: string }, signal: AbortSignal): Promise<AiResult<{ notePt: string }>>
   searchNews(req: NewsSearch, signal: AbortSignal): Promise<AiResult<{ articles: FoundArticle[] }>>

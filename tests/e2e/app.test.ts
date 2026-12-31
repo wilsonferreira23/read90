@@ -14,9 +14,9 @@ const electronBin = createRequire(import.meta.url)('electron') as unknown as str
 
 /** Responde “Ainda não sei” até chegar a uma questão de treino com pista disponível. */
 async function reachPractice(page: Page): Promise<void> {
-  const steps = [/^Marcar .Ainda não sei.$/, 'Sim, continuar', 'Retomar', 'Prefiro não responder', 'Continuar', 'Terminei de ler', 'Ainda não sei', /^(Tentar|Próxim|Reescrever|Seguir)/]
+  const steps = [/^Marcar .Ainda não sei.$/, 'Sim, continuar', 'Retomar', 'Prefiro não responder', 'Continuar', 'Esconder o texto e responder', 'Ainda não sei', /^(Tentar|Próxim|Reescrever|Seguir)/]
   for (let i = 0; i < 80; i++) {
-    if (await button(page, 'Travei').isVisible() && await page.getByRole('textbox').isVisible()) return
+    if (await button(page, 'Ver pista').isVisible() && await page.getByRole('textbox').isVisible()) return
     for (const name of steps) {
       const target = button(page, name).first()
       if (!await target.isVisible() || !await target.isEnabled()) continue
@@ -49,7 +49,7 @@ test('AC06 AC07 SIGKILL depois do checkpoint: recupera texto, item, pista e sald
   await reachPractice(first.page)
   const { page } = first
   const question = await page.getByRole('heading', { level: 1 }).innerText()
-  await button(page, 'Travei').click()
+  await button(page, 'Ver pista').click()
   const hint = await page.locator('.hints li').first().innerText()
   await page.getByRole('textbox').fill('Yesterday I go to the "office"')
   await page.getByText('Rascunho salvo').waitFor()
@@ -82,7 +82,7 @@ test('AC06 encerrar logo depois de digitar grava o rascunho antes de sair', asyn
   await button(page, /Começar diagnóstico/).click()
   await button(page, 'Ainda não sei').waitFor()
   for (let i = 0; i < 20 && !await page.getByRole('textbox').isVisible(); i++) {
-    await button(page, 'Ainda não sei').or(button(page, 'Terminei de ler')).first().click()
+    await button(page, 'Ainda não sei').or(button(page, 'Esconder o texto e responder')).first().click()
     await page.waitForTimeout(200)
   }
   await page.getByRole('textbox').fill('última frase')

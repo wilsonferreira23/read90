@@ -46,7 +46,6 @@ As outras linhas são metas de projeto, não números de estudo. Aluno sem base 
 - Habilidade errada: censo como condition.if (36); noun.article testando have (66).
 - Português artificial: "que lugar vale hoje?", "que pessoa é a certa segundo o aviso?", "Que outra regra vale para quem lê?", "Talvez hoje eu decida medir a mesa, sem certeza".
 - Montar frase: a maiúscula entrega o começo.
-- Conferir na tela: "Leia o exemplo. Ele será ocultado" (18, 71) mostra mesmo o exemplo?
 
 ## Como aceitar uma mudança
 Mesmas pessoas e sementes, antes e depois. Metas acima, mais as medidas do laboratório. Provas C e D só na conferência final. Quem escreve conteúdo não lê docs/evidencias/cerebro/provas.json. Tempo do dia, provas do app, medições e cota de 15% não mudam.

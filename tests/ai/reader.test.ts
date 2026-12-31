@@ -203,8 +203,8 @@ test('um pedido de versão fácil na fila basta, mesmo noutra data', t => {
 test('dúvida: envia só o que está na tela, com o modelo fixo, e recusa resposta fora do formato', async t => {
   const f = fake({ steps: [{ note: { notePt: 'Artigo é a palavrinha antes do nome.' } }, { note: { notePt: 'Veja https://example.com para aprender.' } }] })
   const w = world(t, f.provider)
-  const ask = { activity: 'Apresente-se.', stimulus: null, text: null, answer: 'I am developer', correction: ['Falta o artigo.'], example: null, canRetry: true, history: [], question: 'O que é artigo?' }
-  assert.deepEqual(await w.ai.doubt(ask), { status: 'ready', notePt: 'Artigo é a palavrinha antes do nome.' })
+  const ask = { activity: 'Apresente-se.', stimulus: null, text: null, answer: 'I am developer', correction: ['Falta o artigo.'], example: null, past: [], canRetry: true, history: [], question: 'O que é artigo?' }
+  assert.deepEqual(await w.ai.doubt(ask), { status: 'ready', notePt: 'Artigo é a palavrinha antes do nome.', frames: null })
   const [call] = f.calls()
   assert.deepEqual(JSON.parse(call!.stdin!), ask)
   assert.equal(call!.argv[call!.argv.indexOf('--model') + 1], 'claude-sonnet-5-6')

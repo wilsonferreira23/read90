@@ -181,9 +181,9 @@ export function checkTray(order: Order, tray: Partial<Record<Item, number>>): { 
   const ids = (t: Partial<Record<Item, number>>) => ITEMS.map(x => x.id).filter(id => (t[id] ?? 0) > 0)
   const have = ids(tray), want = ids(order.tray)
   const extra = have.some(i => !want.includes(i)), missing = want.some(i => !have.includes(i))
-  const note = have.some(i => order.soldOut.includes(i)) ? 'Há um item esgotado na bandeja.'
-    : extra && missing ? 'Tem item trocado na bandeja.'
-    : extra ? 'Há um item a mais na bandeja.'
+  const note = have.some(i => order.soldOut.includes(i)) ? 'Há um item esgotado no balcão.'
+    : extra && missing ? 'Tem item trocado no balcão.'
+    : extra ? 'Há um item a mais no balcão.'
     : missing ? 'Falta alguma coisa.'
     : want.some(i => tray[i] !== order.tray[i]) ? 'Confira a quantidade.' : ''
   return note ? { ok: false, note } : { ok: true, note: 'Pedido certo.' }

@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 80,
-    h: ['O que aconteceu primeiro, mesmo que apareça no fim do texto?', 'Procure horas e datas. Depois una os dois fatos no passado com a palavra que mostra a ordem.'],
-    ex: 'Uma troca de mensagens nem sempre segue a ordem dos fatos. Use before, after e later para mostrar o que veio primeiro, com os verbos no passado.',
+    h: ['Qual dos dois fatos aconteceu primeiro?', 'Os dois verbos vão no passado. A palavra de ordem mostra qual veio antes.'],
     a: {
       c: 'troca de mensagens fora de ordem', p: "Messages about the lost violin, as they appeared on Dona Lourdes's phone on Monday morning\n\n8:40, Theo: Forget my last message! I have it. I'll explain at lunch.\n\n8:15, Theo: Mom, the violin isn't in the car. I think I left it on the train last night. The concert is TODAY.\n\n8:22, Station office: Good morning. A black case was handed in yesterday at 10:50 pm by a cleaner. Please bring an ID to pick it up.\n\n7:55, Bia: Did Theo tell you? He came home without the violin. He was asleep on the train, and he almost missed his stop.\n\n8:31, Theo: I'm at the station. The case is mine, but there's a trumpet in it!!!\n\n8:36, Unknown number: Hello, my name is Rafael. I think your son has my trumpet, because I have his violin. Your number was on the case. I'm at the station café.\n\nLourdes read all of this at nine, after her shower. She laughed, sat down and made herself a very strong coffee.",
       q: [
@@ -23,7 +22,7 @@ export const days: DayText[] = [
     },
     cl: [
       ['gap', 'She locked the door ___ she left the house.', 'before', 'later', 'during'],
-      ['gap', 'We met in 2010. Two years ___, we got married.', 'later', 'before', 'ago'],
+      ['gap', 'We met in 2010. Two years ___, in 2012, we got married.', 'later', 'before', 'ago'],
       ['fix', 'After I have finished dinner yesterday, I called you.', 'After I finished dinner yesterday, I called you.', 'After I had finished dinner yesterday, I called you.'],
       ['turn', 'Reescreva com before, mantendo a ordem real.', 'The bus left. Then I arrived.', 'The bus left before I arrived.', 'Before I arrived, the bus left.', 'The bus had left before I arrived.'],
     ],
@@ -36,8 +35,7 @@ export const days: DayText[] = [
   },
   {
     d: 81,
-    h: ['Quem lê nunca fez isso. Que palavra essa pessoa não conheceria?', 'Uma ação por frase, com o verbo no começo. Diga o que a pessoa vai ver depois de cada passo.'],
-    ex: 'Para quem começa, dê uma ação por vez, descreva o que aparece e troque o termo técnico por algo que a pessoa vê: the round button at the top.',
+    h: ['Escreva uma ação por frase.', 'Cada passo começa pelo verbo. Depois, diga o que a pessoa vai ver.'],
     a: {
       c: 'fluxo de uma ferramenta', p: "How to make a photo book with Albinho (no experience needed)\n\n1. Open Albinho and choose “New book.” You'll see an empty white page with a gray line around it. Anything outside the line will be cut, so keep faces inside it.\n\n2. Touch the plus sign and choose your photos. You can take as many as you like now and remove some later. A small yellow triangle on a photo means that it's too small to print well. You can still use it, but it won't look sharp.\n\n3. Touch “Arrange for me.” Albinho puts the photos in order by date. If you don't like the result, hold your finger on a photo and move it to another page.\n\n4. Write a title. Don't worry about the size of the letters: it changes by itself.\n\n5. Choose “See my book” and look at every page slowly. This is the last moment when changes are free.\n\n6. Touch “Order.” You'll get an email within five minutes. If you don't, check your junk folder before you order again. Many people end up with two books!",
       q: [
@@ -69,8 +67,7 @@ export const days: DayText[] = [
   },
   {
     d: 82,
-    h: ['Como alguém vai verificar se ficou certo? O que precisa acontecer e em que momento?', 'Escreva cada critério como uma regra testável: o comportamento e, depois, a situação em que ele aparece.'],
-    ex: 'Um critério útil pode ser testado. Em vez de “make it nice”, escreva Show an error when the field is empty: alguém consegue verificar.',
+    h: ['Diga o que deve acontecer e em que situação.', 'Primeiro o comportamento, depois a palavra que significa “quando” e a situação.'],
     a: {
       c: 'requisito de interface fictício', p: "Request for an AI tool: a “lost pet” form\n\nGoal: a worried person should be able to report a lost pet in less than two minutes, on a phone, with one hand.\n\nBuild one page with four fields: the pet's name, a photo, the place where it was last seen and a phone number. Only the place and the phone number are required.\n\nBehavior:\n- When a required field is empty, show a message under that field. Don't use a pop-up window.\n- The “Send” button must stay gray until both required fields are filled in.\n- When the photo is bigger than 10 MB, make it smaller. Don't ask the person to do it.\n- After the form is sent, show the text “We're looking with you” and a number for the case.\n\nLimits: don't ask for an account, an email or a birthday. Don't add ads or animations. Use the colors from the attached file only.\n\nIt's done when: a person who has never seen the page can finish it in two minutes; it works with a slow connection; and someone who can't see the screen can fill it in with a screen reader.\n\nIf anything is unclear, ask me before you write the code.",
       q: [
@@ -102,8 +99,7 @@ export const days: DayText[] = [
   },
   {
     d: 83,
-    h: ['O que mudou, e o que você oferece no lugar?', 'Diga a nova opção primeiro e a antiga depois da expressão de troca. Feche com uma pergunta curta de confirmação.'],
-    ex: 'Instead of vem antes do que sai: Friday instead of Monday. Would that work? convida a outra pessoa a aceitar ou a propor outra opção.',
+    h: ['Diga a opção nova antes da antiga.', 'Entre a opção nova e a antiga vai a expressão que significa “em vez de”.'],
     a: {
       c: 'alteração de agenda', p: "Dear Ms. Uchoa,\n\nI'm sorry to tell you that I have to change our plans for Thursday. The judge has moved another case to that morning, and I'm not allowed to miss it.\n\nCould we meet on Wednesday at four instead of Thursday at ten? I know that's sooner than you expected, but there's a good reason not to wait until next week: the deadline for your documents is Friday at noon, and it can't be moved. If Wednesday doesn't work for you, we could talk by video on Thursday evening after seven. That would leave us very little time to correct mistakes, though.\n\nWhichever you choose, please bring the original contract instead of a copy. The office accepted copies until last month, but the rule has changed. You won't need the two photos anymore.\n\nWould Wednesday work for you? Please let me know by tomorrow morning, because I'd have to reserve a room.\n\nI apologize for the change, and I'll reduce your next bill by one hour.\n\nBest regards,\nDr. Celso Anjos",
       q: [
@@ -135,8 +131,7 @@ export const days: DayText[] = [
   },
   {
     d: 84,
-    h: ['Qual é o prazo e qual é o único caso em que a regra não vale?', 'Escreva a regra, marque o limite de tempo com a palavra que quer dizer “dentro de” e só então abra a exceção.'],
-    ex: 'Within ten days quer dizer em até dez dias. Except for apresenta o que fica de fora. Em documentos longos, a exceção costuma ficar na nota do fim.',
+    h: ['Separe a regra, o prazo e o caso em que ela não vale.', 'O prazo leva a palavra que significa “dentro de”. A exceção vem por último.'],
     a: {
       c: 'FAQ com notas de rodapé', p: "Ponte Alta Cooking School: questions and answers\n\nCan I change the date of my class?\nYes. You can change it once, free of charge, up to three days before the class.¹\n\nWhat if I'm ill?\nCall us before the class begins. You can come to another class within sixty days. You don't need a letter from a doctor.\n\nWhat's included?\nIngredients, an apron and a printed recipe. Wine is not included, except for the Friday classes.²\n\nCan my child come with me?\nChildren over ten are welcome in all classes except for “Knives and Fish.” They pay half price.³\n\nCan I take the food home?\nOf course. Bring your own box, or buy one from us for $1.\n\nDo you accept people with allergies?\nYes, but tell us when you book. We can't promise a kitchen that's free of nuts.\n\nNotes\n1. Except for classes in December, which can't be changed or refunded.\n2. For guests over 18 only.\n3. The half price applies when an adult pays the full price for the same class. One child per adult.",
       q: [
@@ -168,8 +163,7 @@ export const days: DayText[] = [
   },
   {
     d: 85,
-    h: ['O que você sabe com certeza e o que está só imaginando?', 'Pergunte pelo dado concreto. Evite incluir na pergunta uma causa que ninguém confirmou.'],
-    ex: 'Which e could you specify pedem um dado sem inventar a causa. “Why did you cancel?” já supõe que a pessoa cancelou. Pergunte primeiro o que aconteceu.',
+    h: ['Pergunte só o dado que falta, sem sugerir a causa.', 'Entre opções, comece pela palavra que significa “qual”. Para pedir um dado, comece pelo pedido educado.'],
     a: {
       c: 'descrição incompleta de problema', p: "From: Heloise Prado\nSubject: It happened again!!!\n\nHello, it happened again this morning. I followed the instructions from last time, but now it's even worse, and my mother can't use it either. This is the third time! We need it before the weekend. Please do something.\n\nInternal note from Damião, support team:\n\nBefore anyone answers, let's be careful. We don't know what “it” is. She has two products from us, a hearing aid and a water filter, and she has written about both. “My mother can't use it” makes me think of the hearing aid, but that's only a guess, since the filter is also in her mother's kitchen.\n\nWe also don't know which instructions she followed. Two different people answered her in the past, and they said different things. And “worse” can mean anything.\n\nLast month, someone guessed, sent the wrong part, and she lost a week. So please ask her three things: which product it is, what exactly happens when she uses it, and what date is on the email with the instructions. Don't ask her to repeat the whole story. And don't promise the weekend until we know.",
       q: [

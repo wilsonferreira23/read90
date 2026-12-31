@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 46,
-    h: ['O que a pessoa precisa fazer depois de ler? Isso tem de aparecer logo.', 'Abra com um assunto de duas ou três palavras. Depois use please, o verbo da ação e o prazo.'],
-    ex: 'Um bom assunto diz o tema em poucas palavras. O pedido vem com please e um verbo de ação, para o leitor saber o que fazer.',
+    h: ['Comece pelo que a pessoa precisa fazer.', 'O assunto tem duas ou três palavras. O pedido tem o verbo da ação e o prazo.'],
     a: {
       c: 'caixa de entrada fictícia', p: "Subject: Friday's photo session — reply needed by Wednesday\n\nHi, all. The photographer will be here on Friday from ten to twelve. We'll take one group picture in the garden and then individual pictures for the website. Please reply with the time you prefer. If I don't hear from you by Wednesday, I'll choose a time for you. You don't need special clothes, but avoid green, because the background is green. If you're away on Friday, tell me, and we'll use your old photo.",
       q: [
@@ -35,8 +34,8 @@ export const days: DayText[] = [
   },
   {
     d: 47,
-    h: ['Que informações faltam para você decidir? Liste antes de pedir.', 'Abra com uma pergunta educada, seguida do verbo e dos dois itens ligados por and.'],
-    ex: 'Quote é o orçamento, um preço por escrito. Junte os dois itens no mesmo pedido, sem inventar um prazo que ninguém combinou.',
+    h: ['Faça o pedido como pergunta educada.', 'A ordem é auxiliar, you, verbo e o que você precisa.'],
+    own: { 'd47-w2': ['Diga quem precisa, do quê e até quando.', 'É uma afirmação. A ordem é pessoa, verbo simples, coisa e prazo.', 'Exemplo parecido: “They want the keys by Monday”.'] },
     a: {
       c: 'troca com fornecedor', p: "Hello, Ms. Prates. We make wooden toys and need 400 small boxes with our logo. Could you send us a quote for two options, plain cardboard and white cardboard? Please include delivery to Joinville. We'd also like to know how long the boxes take to make. Our store opens on September 1, so we need everything at least one week before that. If you can't print logos, please tell us, and we'll buy plain boxes and use stickers instead. Kind regards, Otto",
       q: [
@@ -67,8 +66,7 @@ export const days: DayText[] = [
   },
   {
     d: 48,
-    h: ['O que você entendeu e o que ainda pode estar errado?', 'Anuncie que está confirmando, ponha vírgula e faça a pergunta. A palavra de limite fica perto daquilo que ela restringe.'],
-    ex: 'Just to confirm avisa que você está checando o que entendeu. Only fica perto do que limita: you only need two copies, só duas.',
+    h: ['Diga primeiro que está confirmando.', 'Depois da vírgula, faça a pergunta completa, com auxiliar.'],
     a: {
       c: 'briefing incompleto', p: "— We'd like a poster for the jazz night. — Great. Just to confirm, do you need only the poster, or also posts for social media? — Only the poster. Oh, and maybe a small version for tables. — So, two sizes, same design. What about the date? Your message says June 14, but the ticket page says June 15. — It's the 15th. Sorry! — No problem. One more thing: you wrote “bright colors,” but the example you sent is black and white. Which one do you want? — I'll ask Neide and tell you tomorrow.",
       q: [
@@ -99,8 +97,7 @@ export const days: DayText[] = [
   },
   {
     d: 49,
-    h: ['O que precisa ser verdade antes da ação principal?', 'Peça a verificação com um verbo no imperativo e ligue a ação que depende dela com a palavra de ordem.'],
-    ex: 'Make sure pede uma verificação. Before introduz a ação que só vem depois. Inverter as duas partes muda a instrução.',
+    h: ['O que precisa estar pronto antes da ação principal?', 'Peça a verificação primeiro. Depois vai a palavra que significa “antes”.'],
     a: {
       c: 'técnico · guia de instalação', p: "Installing the scanner app. Before you begin, make sure your computer has at least 2 GB of free space and that you know the administrator password. Don't connect the scanner yet. Download the installer from the support page and close all other programs before you open it. When the installer asks for the serial number, look under the scanner. Restart the computer, and only then connect the cable. If you connect it before restarting, the computer won't recognize the device, and you'll have to remove the app and start again.",
       q: [
@@ -131,8 +128,7 @@ export const days: DayText[] = [
   },
   {
     d: 50,
-    h: ['O que impede a pessoa de continuar se faltar? E o que ela pode deixar em branco?', 'Diga cada item em uma frase curta, com be e o adjetivo que mostra se ele é obrigatório ou não.'],
-    ex: 'Required quer dizer obrigatório e optional quer dizer opcional. Deixe claro a qual campo cada palavra se refere.',
+    h: ['Separe o que não pode faltar do que pode ficar em branco.', 'Escreva um item por frase: o campo, o verbo be e o adjetivo.'],
     a: {
       c: 'técnico · documentação fictícia de serviço', p: "Creating a contact. Two fields are required: “name” and “email.” The name can have up to 60 characters. The “phone” field is optional, but if you send it, it must include the country code. “Birthday” is also optional. If you leave it out, the contact won't get a birthday message. The “group” field is required only for business accounts; personal accounts can't use groups at all. If a required field is missing, the service returns an error and doesn't save anything.",
       q: [
@@ -163,8 +159,7 @@ export const days: DayText[] = [
   },
   {
     d: 51,
-    h: ['O que deveria ter acontecido e o que aconteceu de verdade?', 'Os dois fatos ficam no passado. Primeiro a expectativa, depois a palavra de contraste e o resultado real.'],
-    ex: 'I expected apresenta o que deveria acontecer. Instead abre a frase seguinte, com vírgula, e apresenta o que ocorreu no lugar.',
+    h: ['Separe o que você esperava do que aconteceu.', 'Os dois verbos vão no passado. Entre eles vai uma palavra de contraste.'],
     a: {
       c: 'técnico · relato de erro', p: "Title: Wrong currency in the invoice. What I did: I opened order 512, clicked “Print invoice” and chose Portuguese. What I expected: an invoice in Brazilian reais, like the one on the screen. What happened instead: the paper showed the same numbers, but with a dollar sign. So a customer who owes R$ 80 thinks the price is $80! It happens every time in Portuguese, but never in English. I tried another browser and got the same result. For now, I'm writing the correct symbol by hand.",
       q: [
@@ -195,8 +190,7 @@ export const days: DayText[] = [
   },
   {
     d: 52, model: 'The old bridge was repaired.',
-    h: ['O que importa aqui é o que aconteceu com a coisa, e não quem fez.', 'Coloque a coisa no início, depois be no passado e o verbo no particípio.'],
-    ex: 'Na voz passiva, a coisa afetada vem primeiro: The road was closed. Use was para uma coisa e were para várias.',
+    h: ['Comece pela coisa, não por quem fez.', 'Depois da coisa vão be no passado e o verbo no particípio.'],
     a: {
       c: 'técnico · histórico de alterações', p: "Changes in version 3.2. The search box was moved to the top of the page. Two spelling mistakes in the Spanish menu were corrected. The “Share” button was removed because it was used by less than 1% of visitors. Photos are now saved in a smaller size; the ones you uploaded before May 6 were not changed. The night theme was tested, but it wasn't included in this version. A problem with long names was found by one of our users, Pilar, and was fixed the same day. Thank you, Pilar!",
       q: [

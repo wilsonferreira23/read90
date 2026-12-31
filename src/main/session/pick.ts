@@ -400,12 +400,12 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     return planned ? Math.max(0, planned - used) : Infinity
   }
 
-  type History = { ids: Set<string>; hashes: Map<string, number>; lastSeen: Map<string, number>; session: Presentation[] }
+  type History = { ids: Map<string, number>; hashes: Map<string, number>; lastSeen: Map<string, number>; session: Presentation[] }
   const history = (s: Session) => once(s, 'history', (): History => {
-    const ids = new Set<string>(), hashes = new Map<string, number>(), lastSeen = new Map<string, number>()
+    const ids = new Map<string, number>(), hashes = new Map<string, number>(), lastSeen = new Map<string, number>()
     for (const r of st.all<{ itemId: string; contentHash: string; familyId: string; at: string }>(
       'SELECT p.itemId, p.contentHash, p.familyId, p.presentedAt at FROM presentations p JOIN sessions s ON s.id=p.sessionId WHERE s.programId=? ORDER BY p.presentedAt', s.programId)) {
-      ids.add(r.itemId); hashes.set(r.contentHash, Date.parse(r.at)); lastSeen.set(r.familyId, Date.parse(r.at))
+      ids.set(r.itemId, Date.parse(r.at)); hashes.set(r.contentHash, Date.parse(r.at)); lastSeen.set(r.familyId, Date.parse(r.at))
     }
     const session = st.all<Presentation>("SELECT * FROM presentations WHERE sessionId=? AND usage='practice' ORDER BY seq", s.id)
     return { ids, hashes, lastSeen, session }
@@ -566,7 +566,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       item: {
         ...item, id: `${item.id}/em-ingles`, familyId: `conta.${item.familyId}`, kind: 'compose', modality: 'WRITE',
         public: { ...item.public, passageEn: null, stimulus: null, options: [], responseLocale: 'en-US', instructionPt: `Agora sem o texto: conte a um amigo, em inglês, o que você acabou de ler. Duas ou três frases, com a resposta a esta pergunta: ${item.public.instructionPt}` },
-        private: { ...item.private, rubric: 'writing', target: 'Contar em inglês, com as próprias palavras e sem contradizer, o que o texto diz. passageEn é o texto lido; a pessoa responde de memória.', examples: [said], exhaustive: false, hints: ['Diga primeiro quem aparece no texto e o que acontece.', `Você pode começar com “${said.split(/\s+/).slice(0, 2).join(' ')}…”.`] },
+        private: { ...item.private, rubric: 'writing', target: 'Contar em inglês, com as próprias palavras e sem contradizer, o que o texto diz. passageEn é o texto lido; a pessoa responde de memória.', examples: [said], exhaustive: false, hints: [`Você pode começar com “${said.split(/\s+/).slice(0, 2).join(' ')}…”.`, 'Diga quem aparece no texto e, depois, o que acontece.'] },
       },
     }
   }
@@ -655,7 +655,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   /** Material esgotado: a variação vista há mais tempo, se já passou o intervalo. A família repetida não conta como retenção. */
   function seenReview(s: Session, h: History, skillId: string, modality: Modality): CatalogItem | null {
     const seen = Array.from({ length: 12 }, (_, n) => content.review(skillId, modality, seedOf(s), n))
-      .flatMap(c => { const open = c && typed(c), at = c && (h.hashes.get(sha(c.item.public)) ?? (open ? h.hashes.get(sha(open.item.public)) : undefined)); return c && at !== undefined && at !== null && st.now() - at >= REUSE_MS ? [{ c, at }] : [] })
+      .flatMap(c => { const at = c && (h.hashes.get(sha(c.item.public)) ?? h.ids.get(c.item.id)); return c && at !== undefined && at !== null && st.now() - at >= REUSE_MS ? [{ c, at }] : [] })
     const oldest = seen.sort((a, b) => a.at - b.at)[0]?.c
     return oldest ? ask(s, oldest) : null
   }

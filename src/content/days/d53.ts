@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 53,
-    h: ['A frase fala de saber fazer ou de estar autorizado?', 'Nomeie o grupo e o que ele pode fazer. Se só um grupo pode, a palavra de limite vem antes desse grupo.'],
-    ex: 'Can mostra permissão ou capacidade. May é a permissão mais formal. Only antes do grupo limita quem pode: Only members can vote.',
+    h: ['O que é permitido, e para quem?', 'Diga quem pode e o que pode. A palavra que significa “só” vem antes do grupo.'],
     a: {
       c: 'técnico · regras de equipe', p: "Who can do what in our shared calendar? Everyone on the team can see all events. Only managers can create events for the whole company, but anyone may create one for their own group. You can invite people from outside; however, they can't see the list of guests. Interns may edit events only during their first project, with a manager in copy. Rui can speak Mandarin, so he may join the calls with Shanghai, even when he isn't on the list. Nobody can delete an event that has already happened.",
       q: [
@@ -35,8 +34,7 @@ export const days: DayText[] = [
   },
   {
     d: 54,
-    h: ['O que precisa ser feito e o que não pode mudar?', 'Dê a ação primeiro. Depois una a restrição com a palavra que indica ausência, seguida do verbo com -ing.'],
-    ex: 'Without pede o verbo com -ing: without changing. Keep mantém algo como está: keep the title short.',
+    h: ['Diga primeiro a ação e depois o limite.', 'Depois da palavra que significa “sem”, o verbo termina em -ing.'],
     a: {
       c: 'técnico · instrução para uma IA', p: "Rewrite the text below for ten-year-old readers. Keep it under 120 words, and use short sentences. Don't change the names of the planets or any of the numbers. Explain “gravity” with an everyday example, without using the words “force” or “mass.” Keep the friendly tone of the original, but remove the joke about the teacher. If a fact in the text seems wrong, don't correct it: put a question mark after it, so that I can check. Give me only the final text, without a title or an introduction.",
       q: [
@@ -67,8 +65,7 @@ export const days: DayText[] = [
   },
   {
     d: 55,
-    h: ['O que você já terminou e de quem depende o resto?', 'Separe em duas partes: o que está concluído e o que ainda espera. O verbo da espera pede uma preposição.'],
-    ex: 'Use waiting for com aquilo que falta chegar: waiting for approval. Dizer quem ou o que bloqueia ajuda o leitor a agir.',
+    h: ['Separe o que está pronto do que ainda espera.', 'O verbo de esperar termina em -ing e pede uma preposição.'],
     a: {
       c: 'técnico · notas de projeto', p: "Museum audio guide: notes from Thursday. The texts for rooms 1 to 4 are done, and Amparo has recorded three of them. We're still waiting for the photos of room 5; the photographer promised them for Monday. The app works on Android, but we can't publish it for iPhone yet because we're waiting for Apple's approval. That usually takes two or three days, and there's nothing we can do about it. Meanwhile, Sílvio is testing the map. The biggest risk is room 6: it's closed for repairs, and nobody knows when it will open.",
       q: [
@@ -99,8 +96,7 @@ export const days: DayText[] = [
   },
   {
     d: 56,
-    h: ['Você sabe a causa ou está supondo?', 'Troque a certeza por um auxiliar de possibilidade. Depois dele, o verbo fica na forma básica: be, e não is.'],
-    ex: 'Might e could apresentam uma possibilidade, e não um diagnóstico. Depois deles vem a forma básica: it might be the battery.',
+    h: ['É uma hipótese. A frase não pode soar como certeza.', 'A palavra de possibilidade vem antes do verbo simples.'],
     a: {
       c: 'técnico · falha intermitente', p: "Problem: the front door camera stops recording two or three times a week, always at night. What we know: the camera is new, the videos stop at different times, and the red light stays on. What we don't know: the cause. It might be the internet connection, because the router is far from the door. It could also be the cold; last night it was three degrees, and the camera stopped twice. The memory card isn't the problem: we changed it on Tuesday, and nothing improved. Tonight we'll move the router closer. If the camera still stops, we'll look at the temperature.",
       q: [
@@ -131,8 +127,7 @@ export const days: DayText[] = [
   },
   {
     d: 57,
-    h: ['Que fato a pessoa consegue ver e contar para você?', 'Comece pela palavra que pergunta “o quê”, ponha o verbo no presente e ligue a situação com when.'],
-    ex: 'What happens when…? pede um fato que a pessoa pode observar. É mais útil que perguntar a causa, que ela talvez não saiba.',
+    h: ['Pergunte algo que a pessoa consiga ver ou ouvir.', 'Comece pela palavra que significa “o que”. A situação leva a que significa “quando”.'],
     a: {
       c: 'técnico · relato vago de usuário', p: "— Hi, the program doesn't work. Can you fix it? — I'm sorry about that. What happens when you open it? — It opens, but my drawings are gone. — I see. What do you see in the middle of the screen? — A white page and the word “Untitled.” — Good, that helps. When did you last see your drawings? — Yesterday, on my old computer. — Ah! Are you using a new computer now? — Yes, since this morning. — Then your drawings are probably safe. They're saved on the old one. Can you turn it on?",
       q: [
@@ -163,8 +158,7 @@ export const days: DayText[] = [
   },
   {
     d: 58,
-    h: ['Qual é o caminho principal e o que fazer se ele não der certo?', 'Escreva a primeira ação. Depois abra a segunda frase com a condição de falha e uma vírgula.'],
-    ex: 'If that fails quer dizer se isso não funcionar. Otherwise quer dizer caso contrário. Os dois abrem o plano alternativo.',
+    h: ['Diga a primeira ação e depois o que fazer se ela falhar.', 'A segunda frase começa pela condição e uma vírgula.'],
     a: {
       c: 'técnico · guia de integração', p: "Connecting your store to the delivery service. Open Settings, choose Delivery and paste your code. If the light turns green, you're ready. Otherwise, wait one minute and paste the code again. If that fails, ask for a new code: each one works for only 24 hours. Orders are sent every ten minutes. If the service is down, your orders wait in a line and go out later, so you don't have to send them again. However, urgent orders don't wait. In that case, call the driver directly, or the order will be canceled after one hour.",
       q: [
@@ -195,8 +189,7 @@ export const days: DayText[] = [
   },
   {
     d: 59,
-    h: ['Quem é a pessoa responsável, qual é a ação e quando termina o prazo?', 'Chame a pessoa pelo nome ou diga quem age, use um verbo de ação e termine com o prazo.'],
-    ex: 'Um próximo passo claro tem pessoa, ação e prazo: Ana will call the hotel by Friday. By marca o limite, e não o dia exato.',
+    h: ['Diga quem faz, o quê e até quando.', 'O prazo vai no fim, com a palavra que significa “até”.'],
     a: {
       c: 'negociação simples', p: "Hi, Mr. Quadros. Thank you for meeting us yesterday. We're happy with the price of $3,400 for the garden, and we understand that it doesn't include the lights. To move forward, we agreed on the next steps. You'll send the contract by Tuesday. My wife, Aída, will check it and sign by Thursday. I'll pay the first half on the day you start, and the rest when the work is finished. You said that you could start on the 14th; could you confirm that date by tomorrow? We need to tell the neighbors about the noise.",
       q: [
@@ -227,8 +220,7 @@ export const days: DayText[] = [
   },
   {
     d: 60,
-    h: ['Qual é o primeiro teste e que resultado manda para o segundo?', 'Dê uma ação que a pessoa possa verificar. Depois ligue a condição de “continua igual” ao próximo passo.'],
-    ex: 'If it’s still cobre o caso em que nada mudou depois do primeiro passo. Peça algo verificável e não prometa que vai resolver.',
+    h: ['Diga o teste e depois o que fazer se nada mudar.', 'A palavra que significa “ainda” mostra que o problema continua.'],
     a: {
       c: 'técnico · manual de produto fictício', p: "Aurora lamp: solving common problems.\n\nThe lamp doesn't turn on. First, check that the cable is pushed all the way in. If it's still off, try another outlet. If the lamp works there, the problem is in your wall, not in the lamp.\n\nThe light blinks. This happens when the battery is below 10%. Charge the lamp for two hours. If it still blinks after a full charge, the battery is old. You can order a new one, but don't open the lamp yourself: the warranty ends if the seal is broken.\n\nThe color doesn't change. Color is available only on the Aurora Plus. Look at the label under the base.",
       q: [

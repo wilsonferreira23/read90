@@ -23,7 +23,7 @@ test('treino 2: medição sem ajuda, escada com conserto, fechar no meio, volta 
   for (let i = 1; i <= 6; i++) {
     assert.equal(slot(), 'check')
     assert.match(await mainText(page), /Medição da semana, sem ajuda/)
-    assert.equal(await button(page, 'Travei').count() + await page.getByRole('checkbox').count(), 0)
+    assert.equal(await button(page, 'Ver pista').count() + await page.getByRole('checkbox').count(), 0)
     if (i === 1) await shot(page, 'medicao-semana')
     await answer(page, p, i === 2 ? 'unknown' : 'right', press(page))
   }

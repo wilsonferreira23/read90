@@ -8,7 +8,7 @@ export const composing = (e: KeyboardEvent) => e.nativeEvent.isComposing || e.ke
 let kept = { text: '', top: 0 }
 
 /** Palavras clicáveis; no teclado, um único ponto de Tab e setas para percorrer. */
-export function Passage({ text, scroll = false, onWord, busy = false, hint, onSave, onExcerpt, listen = false, learned }: {
+export function Passage({ text, scroll = false, onWord, busy = false, hint, onSave, onExcerpt, listen = false, learned, evidence = null }: {
   text: string; scroll?: boolean; busy?: boolean; hint: string
   /** Busca o sentido, mostrado junto da palavra; null quando falhou. */
   onWord: ((word: string) => Promise<{ word: string; notePt: string } | null>) | null
@@ -20,6 +20,8 @@ export function Passage({ text, scroll = false, onWord, busy = false, hint, onSa
   listen?: boolean
   /** Formas sublinhadas na primeira vez em que aparecem. */
   learned?: string[]
+  /** Trecho que responde à pergunta, sublinhado. */
+  evidence?: string | null
 }) {
   const [at, setAt] = useState(-1)
   const [near, setNear] = useState<{ index: number; word: string; notePt: string } | null>(null)
@@ -64,6 +66,23 @@ export function Passage({ text, scroll = false, onWord, busy = false, hint, onSa
       window.removeEventListener('pointercancel', up)
     }
   }, [selecting])
+  useEffect(() => {
+    const p = evidence && [...box.current!.children].find((x) => x.textContent!.includes(evidence))
+    if (!p) return
+    let at = p.textContent!.indexOf(evidence)
+    const range = document.createRange(), nodes = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
+    for (let left = at + evidence.length, set = false; nodes.nextNode();) {
+      const t = nodes.currentNode, size = t.textContent!.length
+      if (!set && at < size) { range.setStart(t, at); set = true }
+      if (left <= size) { range.setEnd(t, left); break }
+      at -= size; left -= size
+    }
+    CSS.highlights.set('evidence', new Highlight(range))
+    const b = box.current!, r = range.getBoundingClientRect(), v = b.getBoundingClientRect()
+    // Texto que rola: o trecho sobe para a parte visível.
+    if (scroll && (r.top < v.top || r.bottom > v.bottom)) b.scrollTop += r.top - v.top - 32
+    return () => { CSS.highlights.delete('evidence') }
+  }, [evidence, text])
   let n = 0
   const paragraphs = text.split(/\n+/).map((p) => p.split(/([\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*)/u).map((part, i) => ({ part, index: i % 2 ? n++ : -1 })))
   const mine = new Set<number>(), left = new Set(learned)

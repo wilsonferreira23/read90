@@ -1,4 +1,5 @@
 import { FOLLOWUP_ORDINAL } from './progress.ts'
+import type { Explained } from '../ports.ts'
 import type { ReadingRecord } from '../session/reading.ts'
 import type { AdaptiveSummary, EvidenceDetail, Fraction, Modality, ProgressView } from '../../shared/api.ts'
 
@@ -32,7 +33,7 @@ export function toCsv(header: string[], rows: Cell[][]): string {
 }
 
 /** Respostas, medições de leitura e totais de palavras na mesma planilha; a coluna `tipo` separa. */
-export function resultsCsv(evidence: EvidenceDetail[], { vocabulary, errors, measures, tasks }: ProgressView, readings: ReadingRecord[]): string {
+export function resultsCsv(evidence: EvidenceDetail[], { vocabulary, errors, measures, tasks }: ProgressView, readings: ReadingRecord[], explained: Explained[] = []): string {
   return toCsv(
     ['dia', 'data', 'modalidade', 'tipo', 'enunciado', 'texto_lido', 'resposta', 'resultado', 'nota', 'ajuda', 'contestada', 'explicacao', 'tentativa_id', 'acertos', 'total'],
     [...evidence.flatMap(day => day.entries.map(e => [
@@ -51,6 +52,9 @@ export function resultsCsv(evidence: EvidenceDetail[], { vocabulary, errors, mea
       null, null, w.rate === null ? 'Dados insuficientes' : null, w.rate, null, null, null, null, w.annotated, w.texts]] : [])),
     ...(measures.find(m => m.key === 'write')?.values ?? []).flatMap((v, i): Cell[][] => v === null ? [] : [[null, null, MODALITY.WRITE, 'ajustes exibidos por 100 palavras', `Mensagens do treino na semana ${i + 1}`, null, null, null, v, ...Array<null>(6).fill(null)]]),
     ...readings.map((r): Cell[] => [null, r.date, MODALITY.READ, 'leitura extra', r.title, null, r.rating && RATING[r.rating], origin(r), null, null, null, r.url && `${r.source}: ${r.url}`, null, null, null]),
+    // Resposta sem ajuda depois de ver a explicação: conta o que houve, sem dizer que foi por causa dela.
+    ...explained.flatMap((e): Cell[][] => ([['resposta seguinte', e.next], ['outra situação', e.other], ['depois de sete dias', e.week]] as const).map(([when, f]) => [null, null, MODALITY.WRITE, `depois da explicação: ${when}`, `${e.concept} (${e.version}, ${e.kind})`, null, null, null, null, null, null,
+      `Vista ${e.shown} vezes, ${e.seconds} s, revista ${e.replays}, outra forma ${e.more}, professor ${e.asked}, interrompida ${e.cut}`, null, f.hit, f.n])),
     [null, null, null, 'palavras consolidadas de apresentadas', ...Array<null>(9).fill(null), vocabulary.consolidated, vocabulary.introduced]],
   )
 }

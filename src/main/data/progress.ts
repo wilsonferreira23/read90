@@ -1,11 +1,11 @@
 // Evolução (§§10 e 11). Tudo é recalculado do histórico; nada aqui grava.
-import type { Assistance, EvidenceDetail, Feedback, ProgressView, Rate } from '../../shared/api.ts'
+import type { Assistance, EvidenceDetail, Feedback, Fraction, ProgressView, Rate } from '../../shared/api.ts'
 import { addDays, daysBetween, localDate } from '../../domain/calendar.ts'
 import { looksPortuguese } from '../../domain/grading.ts'
 import { delayedYield, errorRate, median, ownLength, readingIsValid, speedMedian, summarize, weeklyMeasures } from '../../domain/metrics.ts'
 import type { SpeedObservation, YieldPair } from '../../domain/metrics.ts'
 import type { AssessmentItem, CatalogItem, Item, ItemKind, Modality, Outcome, Verdict, VocabStore } from '../../domain/types.ts'
-import type { Adaptive, Ctx, Progress } from '../ports.ts'
+import type { Adaptive, Ctx, Explained, Progress } from '../ports.ts'
 import { createStore, DAY, MIN, omissionNote, verdictOf } from '../session/store.ts'
 import type { Grade } from '../session/store.ts'
 import { restingWords } from '../session/words.ts'
@@ -454,5 +454,25 @@ export function createProgress(
     }
   }
 
-  return { getProgress, getEvidence }
+  function getExplained(): Explained[] {
+    const program = st.program()
+    if (!program) return []
+    const held = heldProbes(program.id)
+    type Row = { conceptId: string; version: string; kind: string; level: number; presentationId: string; exposureMs: number; replays: number; another: number; asked: number; interrupted: number; shownAt: string; familyId: string; outcome: string | null }
+    const rows = st.all<Row>(`SELECT x.*, p.familyId, v.outcome FROM explanations x JOIN presentations p ON p.id=x.presentationId JOIN sessions s ON s.id=p.sessionId
+      LEFT JOIN evidence v ON v.presentationId=p.id AND v.current=1 AND v.firstTry=1 WHERE s.programId=? ORDER BY x.shownAt, p.seq`, program.id).filter(r => !held.has(r.presentationId))
+    const sum = (list: Row[], f: (r: Row) => number) => list.reduce((n, r) => n + f(r), 0)
+    return [...Map.groupBy(rows, r => `${r.conceptId} ${r.version} ${r.kind}`).values()].map(list => {
+      const seen = list.filter(r => r.exposureMs > 0), answered = (r: Row) => r.outcome === 'pass' || r.outcome === 'miss' || r.outcome === 'assisted'
+      const after = (fits: (then: Row, first: Row) => boolean): Fraction => {
+        const found = seen.flatMap(r => rows.find(n => n.conceptId === r.conceptId && n.shownAt > r.shownAt && answered(n) && fits(n, r)) ?? [])
+        return { hit: found.filter(r => r.outcome === 'pass').length, n: found.length }
+      }
+      const { conceptId: concept, version, kind } = list[0]!
+      return { concept, version, kind, shown: seen.length, seconds: Math.round(sum(seen, r => r.exposureMs) / 1000), replays: sum(seen, r => r.replays), more: sum(seen, r => r.another), asked: sum(seen, r => r.asked), cut: sum(seen, r => r.interrupted),
+        next: after(() => true), other: after((n, r) => n.familyId !== r.familyId), week: after((n, r) => Date.parse(n.shownAt) - Date.parse(r.shownAt) >= 7 * DAY) }
+    }).filter(e => e.shown)
+  }
+
+  return { getProgress, getEvidence, getExplained }
 }

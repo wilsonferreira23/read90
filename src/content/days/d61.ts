@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 61,
-    h: ['Quem lê vai se sentir mandado ou convidado a ajudar?', 'Comece com a fórmula que pergunta se a pessoa se incomoda. O verbo depois dela termina em -ing.'],
-    ex: 'Would you mind…? pergunta se a pessoa se incomoda, por isso “No, not at all” quer dizer que ela aceita. Depois de mind, use -ing.',
+    h: ['Em vez de mandar, pergunte se a pessoa se incomoda.', 'Depois de perguntar se a pessoa se incomoda, o verbo termina em -ing.'],
     a: {
       c: 'duas respostas ao cliente', p: "A customer wrote: “My sofa arrived with a scratch.” Two employees answered.\n\nAnswer A: “You have to send photos. We can't do anything without them. The scratch probably happened in your house.”\n\nAnswer B: “I'm sorry to hear that. Would you mind sending us two photos of the scratch? They help us find out where it happened. If it was our fault, we'll repair it at no cost to you.”\n\nBoth ask for the same thing. However, the customer who got answer A wrote a one-star review, and the one who got answer B sent the photos in five minutes.",
       q: [
@@ -35,8 +34,7 @@ export const days: DayText[] = [
   },
   {
     d: 62,
-    h: ['A pergunta está dentro de outra pergunta. Qual é a parte educada e qual é a informação?', 'Depois da abertura educada, a parte de dentro volta à ordem da afirmação: primeiro a pessoa ou coisa, depois o verbo.'],
-    ex: 'Na pergunta indireta, a parte de dentro usa a ordem afirmativa, sem do ou did: Could you tell me when the store opens?',
+    h: ['Comece pela parte educada e só depois ponha a dúvida.', 'A parte de dentro segue a ordem normal: pessoa ou coisa, depois o verbo.'],
     a: {
       c: 'mensagem de um gestor', p: "Hi, Norma,\n\nI was looking at the shared kitchen this morning, and I noticed that there are eleven dirty cups in the sink. The cleaning team comes only on Mondays and Thursdays, and today is Tuesday. We have visitors from the bank at three.\n\nCould you let me know who was in charge of the kitchen this week? I couldn't find the list on the door. I also wonder whether we need a new list at all, since people don't seem to read it.\n\nBy the way, your report was excellent. I'd love to know how you made those maps. Maybe you could show the team one day.\n\nThanks,\nFrancisco",
       q: [
@@ -67,8 +65,7 @@ export const days: DayText[] = [
   },
   {
     d: 63,
-    h: ['Se outra pessoa ler, ela vai saber de quem ou do que você fala?', 'Conte: é uma coisa ou são várias? Se dois nomes cabem no mesmo pronome, repita o nome.'],
-    ex: 'It retoma uma coisa e they retoma várias coisas ou pessoas. Se houver dois candidatos possíveis, repita o nome para evitar dúvida.',
+    h: ['A palavra se refere a um nome ou a vários?', 'Se dois nomes cabem no mesmo pronome, repita o nome.'],
     a: {
       c: 'técnico · artigo sobre ferramentas', p: "Cordless drills have changed small repairs at home. They're lighter than the old models, and they don't need an outlet. The battery, however, is still the weak point. It costs almost half the price of the drill, and it loses strength after about three years. Some companies now sell drills without batteries. They say this is better for customers who already own one from the same brand. Critics disagree: they point out that each company uses its own shape, so a battery from one brand never fits another. A group of European companies has promised a common battery by the end of the decade. If it arrives, it will save people a lot of money.",
       q: [
@@ -99,8 +96,7 @@ export const days: DayText[] = [
   },
   {
     d: 64,
-    h: ['O que você viu e o que você conclui a partir disso?', 'Escreva primeiro a pista. Depois use um verbo que mostra conclusão, e não certeza, e só então a hipótese.'],
-    ex: 'Suggests liga uma pista a uma conclusão possível. Seems mostra uma impressão. Nos dois casos, deixe a pista visível para o leitor julgar.',
+    h: ['Separe o que você viu do que você conclui.', 'O verbo da conclusão não afirma com certeza. Com uma pista só, ele ganha -s.'],
     a: {
       c: 'discussão em fórum', p: "Mona: I found this photo in my grandmother's drawer. Where and when was it taken? There's nothing written on the back.\n\nHilário: The car behind them was made only from 1958 to 1961, so the photo can't be older than that.\n\nQuitéria: Everyone is wearing coats, but the trees are full of leaves. That suggests the south of Brazil, maybe in early fall.\n\nHilário: Good point. The sign on the shop seems to be in German, which also suggests the south.\n\nMona: My grandmother never told us that she had lived there! But look at her hand. She isn't wearing a ring, and she got married in 1960.\n\nQuitéria: Then we have a small window of time.",
       q: [
@@ -131,8 +127,7 @@ export const days: DayText[] = [
   },
   {
     d: 65,
-    h: ['A palavra parece com uma do português. O sentido na frase é mesmo esse?', 'Procure a pista ao redor: a frase corrige algo, conta um desfecho, fala de fingir ou fala de um lugar com livros?'],
-    ex: 'Actually é na verdade e eventually é por fim, depois de um tempo. Pretend é fingir e library é biblioteca. Para atualmente, use currently. Para pretender, intend.',
+    h: ['A palavra parece com uma do português, mas o sentido é outro.', 'O que a frase faz: corrige, conta um desfecho, fala de fingir ou de um lugar com livros?'],
     a: {
       c: 'nota com actually e eventually', p: "People think that I grew up surrounded by books. Actually, there were only two in our house: a Bible and a book about chickens. When I was nine, I used to pretend that I was sick so that I could stay home from school. My mother actually knew the truth, but she never said anything. Instead, she took me to the public library every time I was “sick.” I found it boring at first. Eventually, after five or six visits, I opened a book about pirates and forgot to go home.\n\nI currently work in that same library. I don't intend to leave soon. And when a child tells me, “I can't go to school today; I have a terrible headache,” I pretend to believe it, and I show them the pirates.",
       q: [
@@ -164,8 +159,7 @@ export const days: DayText[] = [
   },
   {
     d: 66,
-    h: ['A pessoa obteve uma informação ou abandonou uma tentativa?', 'São verbos de duas palavras. Só a primeira muda no passado, e a partícula fica igual.'],
-    ex: 'Find out é descobrir uma informação e give up é desistir. No passado, found out e gave up: a partícula não muda.',
+    h: ['A pessoa descobriu algo ou parou de tentar?', 'São verbos de duas palavras. Só a primeira muda no passado.'],
     a: {
       c: 'relato com find out e give up', p: "Two years ago, I found out that my grandfather had written songs. I came across a box of papers in his closet, and there were twenty-three songs inside, all without music. I decided to learn the guitar so that I could play them for him on his ninetieth birthday.\n\nIt was a disaster. My fingers hurt, and my dog left the room every time I started. After three months, I almost gave up. Then I ran into an old friend, Tobias, who plays in a wedding band. He looked at the papers and pointed out something that I hadn't noticed: little numbers above the words. They were notes! Grandpa hadn't left out the music after all.\n\nOn his birthday, I played only four songs, and badly. He sang all of them without looking at the paper.",
       q: [
@@ -197,8 +191,7 @@ export const days: DayText[] = [
   },
   {
     d: 67,
-    h: ['A ação é ligar algo ou deixar tudo preparado para uso?', 'O verbo tem duas palavras. A coisa pode vir depois das duas ou entre elas. Se for um pronome, fica no meio.'],
-    ex: 'Turn on é ligar e set up é montar ou configurar. Com pronome, a partícula vai para o fim: turn it on. Setup, junto, é o nome.',
+    h: ['É ligar ou é preparar para o uso?', 'O verbo tem duas palavras. O pronome fica no meio delas.'],
     a: {
       c: 'guia com turn on e set up', p: "Setting up your projector for movie night\n\nPick a white wall and set up the small table about three meters away from it. Plug in the projector, but don't turn it on yet: the lamp gets hot quickly, and you still have work to do. Connect the speaker first. If you turn the projector on before the speaker, the sound will come from the projector itself, and it's terrible.\n\nNow turn off the lights and turn on the speaker, then the projector. Pick up the remote and choose “Wall” as the screen type. You only have to set this up once; the projector will remember it.\n\nWhen the movie ends, don't unplug anything right away. Turn off the lamp, wait until the fan stops, and only then put everything away.",
       q: [

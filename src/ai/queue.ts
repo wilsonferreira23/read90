@@ -496,7 +496,7 @@ export function createAiService(ctx: Ctx, provider: AiProvider & Partial<TutorPr
     kick()
   }
   /** O aluno está esperando: vai assim que a chamada em curso terminar, sem passar pela fila. */
-  async function direct(type: 'explain' | 'doubt', call: ((signal: AbortSignal) => Promise<AiResult<{ notePt: string }>>) | undefined): Promise<{ status: 'ready' | 'unavailable'; notePt: string }> {
+  async function direct<T extends { notePt: string }>(type: 'explain' | 'doubt', call: ((signal: AbortSignal) => Promise<AiResult<T>>) | undefined): Promise<{ status: 'unavailable'; notePt: string } | { status: 'ready' } & T> {
     const no = (notePt: string) => ({ status: 'unavailable' as const, notePt })
     const blocked = () => {
       const p = profile()
@@ -516,7 +516,7 @@ export function createAiService(ctx: Ctx, provider: AiProvider & Partial<TutorPr
       if (!db.isOpen) return no('O app está fechando.')
       if (!r.ok && SUSPENDS.includes(r.code)) suspend({ code: r.code, detail: r.detail })
       await afterCall(r)
-      return r.ok ? { status: 'ready', notePt: r.value.notePt } : no(blocked() ?? 'O Claude não respondeu agora. Tente de novo.')
+      return r.ok ? { status: 'ready', ...r.value } : no(blocked() ?? 'O Claude não respondeu agora. Tente de novo.')
     } catch (e) {
       console.error(`[ia] ${type} interrompido:`, e instanceof Error ? e.name : 'erro')
       return no('O Claude não respondeu agora. Tente de novo.')

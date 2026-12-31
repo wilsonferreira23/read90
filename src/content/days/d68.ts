@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 68,
-    h: ['Isso é real agora ou é só imaginação?', 'A condição imaginada usa uma forma que parece passado. O resultado leva o auxiliar hipotético.'],
-    ex: 'If I had fala de algo que não é verdade agora, embora use a forma do passado. O resultado leva would, e nunca vem depois de if.',
+    h: ['É só imaginação. Nada disso aconteceu.', 'A parte do “se” leva o verbo no passado. O resultado leva o auxiliar que vira “-ria”.'],
     a: {
       c: 'dilema de orçamento', p: "Our community garden has $900 left for this year, and we can't agree on how to use it. If we bought a water tank, we would save about $40 a month, and the plants would survive the dry season. However, we'd have nothing left for tools, and half of ours are broken. If we chose the tools, more people could work at the same time. We'd still depend on the city's water, though, and last August it was cut off for nine days.\n\nMr. Amaro has another idea. If we rented one corner of the garden to the school, it would pay for the tools by itself. The teachers would love it, but some members wouldn't. “If I were younger,” he said, “I'd build the tank myself.”",
       q: [
@@ -35,8 +34,7 @@ export const days: DayText[] = [
   },
   {
     d: 69,
-    h: ['O que você prefere e o que aceita perder em troca?', 'A preferência vem com o verbo na forma básica, sem to. Depois, a palavra de concessão introduz o que você aceita.'],
-    ex: 'I’d rather é I would rather, e o verbo seguinte vem sem to: I’d rather walk. Even if apresenta uma desvantagem que não muda a escolha.',
+    h: ['Diga o que prefere e depois o que aceita perder.', 'Depois da preferência, o verbo fica simples, sem to.'],
     a: {
       c: 'comparação de serviços', p: "I tried three ways of getting my groceries. The big supermarket delivers in two hours and charges nothing, but its fruit is often green or bruised, and you can't complain to anyone. The farm box comes only on Wednesdays. You don't choose what's inside, so last week I got four kilos of beets. The street market is cheap and fun, but it takes my whole Saturday morning.\n\nIn the end, I'd rather have the farm box, even if it means eating beets for a week. I'd rather support a family I know than save eleven dollars. My husband doesn't agree: he'd rather choose his own tomatoes, even if he has to wake up at six. So now he goes to the market, and I sleep.",
       q: [
@@ -67,8 +65,7 @@ export const days: DayText[] = [
   },
   {
     d: 70,
-    h: ['O texto prova isso ou só afirma?', 'Diga quem afirma e o que afirma. Depois, em contraste, diga que prova aparece ou falta.'],
-    ex: 'Claims indica que alguém afirma algo, sem garantir que é verdade. Shows indica que há dados. Diga sempre o que falta para acreditar.',
+    h: ['A frase precisa mostrar que é só uma afirmação de alguém.', 'Diga quem afirma e, depois do contraste, que prova falta.'],
     a: {
       c: 'texto de divulgação', p: "SLEEPWELL TEA: Wake up a new person!\n\nMore than 10,000 people have already changed their nights with SleepWell. Our tea is made from five natural plants and contains no caffeine. In a study with 24 adults, those who drank SleepWell for two weeks fell asleep nine minutes faster, on average, than before. “I feel twenty years younger!” says Dirceu, 58. Doctors recommend a good night's sleep for a healthy heart. SleepWell: science in a cup.\n\nSmall print: the study was paid for by SleepWell. Participants also stopped using their phones after nine o'clock. No comparison group was used.",
       q: [
@@ -100,8 +97,7 @@ export const days: DayText[] = [
   },
   {
     d: 71,
-    h: ['Isso é a sua opinião ou é o que a fonte diz?', 'Abra com a fonte, ponha vírgula e conte a ideia principal com as suas palavras.'],
-    ex: 'According to apresenta a fonte. Um resumo fiel traz a ideia principal e o apoio, sem acrescentar a sua opinião nem copiar frases inteiras.',
+    h: ['Diga de onde vem a informação antes de contá-la.', 'A fonte abre a frase, com vírgula. Depois vem a ideia.'],
     a: {
       c: 'artigo curto sobre música', p: "Why old songs stay with us\n\nAsk people over sixty to name their favorite song, and most will choose one from when they were between fifteen and twenty-five. Researchers call this the “reminiscence bump.” Songs from those years are connected to first loves, first jobs and close friends, so the brain stores them with strong emotions.\n\nThe effect can be useful. In some care homes, nurses play music from the patients' youth before meals. According to the staff at one home in Porto Alegre, patients who hear these songs eat better and talk more. The researchers warn, however, that music doesn't cure memory loss. The improvement lasts for minutes, not days. And it doesn't work with just any old song: it has to be one that mattered to that person.",
       q: [
@@ -133,8 +129,7 @@ export const days: DayText[] = [
   },
   {
     d: 72,
-    h: ['Em que as duas fontes concordam e onde elas se separam?', 'Una o ponto em comum em uma frase. Depois contraste as duas em outra, dizendo quem afirma cada coisa.'],
-    ex: 'Both junta duas fontes que concordam. While contrasta as duas na mesma frase. Only mostra que só uma delas cita o ponto.',
+    h: ['Separe o que as duas têm em comum do que só uma diz.', 'O comum leva a palavra que significa “os dois”. A diferença leva uma de contraste.'],
     a: {
       c: 'duas avaliações divergentes', p: "Review by Anita: “Pousada do Vale is a dream. We were given a warm welcome and a homemade cake. The room was small but spotless. Breakfast was so good that we skipped lunch. The river sang us to sleep. The road up is steep, so rent a strong car. Five stars!”\n\nReview by Gérson: “The owners are kind, and the place is very clean. But nobody told us about the noise! The river runs under the bedroom window, and I didn't sleep for two nights. There's no phone signal, either, which was a problem because I was waiting for news from work. The road is dangerous after dark. Good breakfast. Two stars.”",
       q: [

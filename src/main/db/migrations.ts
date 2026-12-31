@@ -245,4 +245,15 @@ DELETE FROM library_texts WHERE sourceId='nasa' AND id NOT IN (SELECT textId FRO
     // 0 = a resposta não prova nada sobre a habilidade do dia. O histórico é reclassificado ao abrir, por grades.reclassify.
     sql: 'ALTER TABLE evidence ADD COLUMN aboutSkill INTEGER NOT NULL DEFAULT 1;',
   },
+  {
+    version: 9,
+    name: 'explicacoes-vistas',
+    // Só registro do que apareceu na tela. Não entra em evidence, cards nem review_events: ver uma explicação não é acertar.
+    sql: `CREATE TABLE explanations(
+  presentationId TEXT NOT NULL REFERENCES presentations(id), conceptId TEXT NOT NULL, version TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK(kind IN ('transform','compare','static')), level INTEGER NOT NULL CHECK(level BETWEEN 0 AND 3),
+  exposureMs INTEGER NOT NULL, replays INTEGER NOT NULL, another INTEGER NOT NULL, asked INTEGER NOT NULL, interrupted INTEGER NOT NULL,
+  shownAt TEXT NOT NULL, PRIMARY KEY(presentationId, conceptId)) STRICT;
+CREATE INDEX explanations_concept ON explanations(conceptId, shownAt);`,
+  },
 ]

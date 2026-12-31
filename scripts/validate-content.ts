@@ -12,6 +12,7 @@ import { dayMarks, longMarks } from '../src/content/evidence.ts'
 import { createContent } from '../src/content/index.ts'
 import { gloss } from '../src/content/gloss.ts'
 import { coverage } from './cobertura-vocabulario.ts'
+import { inventory } from './explicacoes.ts'
 import { skillRows, skillsFrom } from '../src/content/import.ts'
 import { longs, longReads } from '../src/content/long/index.ts'
 import { CHECK_WORDS, CHECKS } from '../src/content/ladders/index.ts'
@@ -39,6 +40,10 @@ export function validateContent(): Report {
   const seen = new Map<string, string>()
   const isolated = new Map<string, boolean>()
   const near = (t: string) => { let v = isolated.get(t); if (v === undefined) isolated.set(t, v = content.nearReserved(t)); return v }
+
+  const explained = inventory()
+  problems.push(...explained.problems)
+  summary.push(...explained.lines)
 
   const schemaOf = (item: Item) => {
     if (!check(item)) for (const e of check.errors ?? []) bad(item.id, e.instancePath || '/', e.message ?? 'esquema')

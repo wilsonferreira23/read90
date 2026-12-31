@@ -19,7 +19,8 @@ export type DayText = {
   d: number
   /** H1 (sentido ou tempo, sem o alvo) e H2 (estrutura). */
   h: [string, string]
-  ex: string
+  /** Pistas de uma questão em que as do dia não servem, pela identidade dela. */
+  own?: Record<string, [string, string, string]>
   /** Substitui o modelo de habilidades.json quando o original esbarra na reserva. */
   model?: string
   /** Idem, para a primeira aplicação guiada: [intenção, forma em inglês]. */

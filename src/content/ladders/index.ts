@@ -1,7 +1,7 @@
 // Escada de Frases e medição semanal (docs/ESCADA.md).
 import type { CatalogItem, Ladder } from '../../domain/types.ts'
 import { make } from '../build.ts'
-import { variants, words } from '../util.ts'
+import { sentences, variants, words } from '../util.ts'
 import checks from './checks.ts'
 import l01 from './l01.ts'
 import l19 from './l19.ts'
@@ -59,12 +59,12 @@ export function laddersOf(day: number, skillId: string, pattern: string): Ladder
   return ladders.filter((l) => l.day === day).map((l) => {
     const family = `escada.${l.key}`, seen: string[] = []
     const item = (name: string, x: Line | Ask, before: string | null, rung: number): CatalogItem => {
-      const en = x.en[0]!, start = en.split(' ').slice(0, 2).join(' ')
+      const en = x.en[0]!, rest = sentences(en).slice(1), start = en.split(' ').slice(0, 2).join(' ')
       const gloss = l.gloss.filter((g) => has('ask' in x ? `${x.ask} ${en}` : en, g.en) && !seen.some((s) => has(s, g.en)))
       seen.push(en)
       const o = {
         id: `esc${l.key}-${name}`, family, day, skillId, seconds: 60 + words(en).length * 4, micro: `escada.${l.key}`,
-        hints: 'ask' in x ? [`Partes do pedido: ${x.facts.map((f) => f[0]!.toLowerCase() + f.slice(1)).join('; ')}.`, `Você pode começar com “${start}…”.`]
+        hints: 'ask' in x ? [`Você pode começar com “${start}…”.`, rest.length ? `Depois: ${rest.map((s) => `“${s.split(' ').slice(0, 2).join(' ')}…”`).join(', ')}.` : `Continue assim: “${en.split(' ').slice(0, 5).join(' ')}…”.`]
           : [`Começa com “${start}…”.`, `Palavras da frase, fora de ordem: ${en.replace(/[.,?!]/g, '').split(' ').sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).join(', ')}.`],
       }
       return { ...('ask' in x ? compose(o, x, pattern) : translate(o, x)), ladder: { rung, before, gloss } }

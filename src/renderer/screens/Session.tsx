@@ -1,9 +1,10 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
-import { MAX_ANSWER, type Cmd, type Commands, type Feedback, type PublicItem, type SessionView, type SpokenPart } from '../../shared/api.ts'
+import { MAX_ANSWER, type Cmd, type Commands, type Feedback, type PublicItem, type Seen, type SessionView, type SpokenPart } from '../../shared/api.ts'
 import { call, drafts, useActivity, useDraft } from '../client.ts'
 import type { Failure } from '../client.ts'
 import { Bar, Button, ErrorNote, Icon, Speak, Title, minutes, onlyOne } from '../ui.tsx'
+import { Explain, Note, useSeen, type SeenLog } from '../explain.tsx'
 import { Break } from './Break.tsx'
 import { Narration, spokenSentences } from '../narration.tsx'
 import { hold, musicOn, musicLevel, playMusic, setMusicOn, setMusicLevel, watchMusic } from '../music.ts'
@@ -40,8 +41,8 @@ export function Session({ tools, view, busy, error, send, rescued, onRescuedClos
   }
   // O motor decide na hora se a reescrita ainda cabe no tempo; se abriu outra coisa, a tela avisa.
   const [postponed, setPostponed] = useState(-1)
-  const rewrite = async (id: string) => {
-    const r = await send('nextItem', {})
+  const rewrite = async (id: string, seen: Seen[]) => {
+    const r = await send('nextItem', { seen })
     if (r && !(r.screen.type === 'item' && (r.screen.item.presentationId === id || r.screen.item.focus))) setPostponed(r.revision)
   }
   const working = screen.type === 'item' || screen.type === 'feedback' || screen.type === 'waiting' || screen.type === 'words' || screen.type === 'game'
@@ -97,7 +98,7 @@ export function Session({ tools, view, busy, error, send, rescued, onRescuedClos
         )}
         {postponed === view.revision && <p className="column postponed" role="status">A reescrita não coube no tempo de hoje.</p>}
         {screen.type === 'item' && <Item key={`${screen.item.presentationId}:${screen.item.attemptNo}`} item={screen.item} busy={busy} error={error} send={send} />}
-        {screen.type === 'feedback' && <Correction key={screen.feedback.attemptId} item={screen.item} feedback={screen.feedback} busy={busy} error={error} send={send} onRewrite={() => void rewrite(screen.item.presentationId)} />}
+        {screen.type === 'feedback' && <Correction key={screen.feedback.attemptId} item={screen.item} feedback={screen.feedback} busy={busy} error={error} send={send} onRewrite={(seen) => void rewrite(screen.item.presentationId, seen)} />}
         {screen.type === 'waiting' && <Waiting item={screen.item} error={error} />}
         {screen.type === 'words' && <Word key={`${screen.word.wordId}:${screen.word.step}`} word={screen.word} position={screen.position} busy={busy} error={error} send={send} />}
         {screen.type === 'game' && <Game key={screen.game.gameId} game={screen.game} busy={busy} error={error} send={send} />}
@@ -132,7 +133,7 @@ export function Session({ tools, view, busy, error, send, rescued, onRescuedClos
         )}
         {screen.type === 'group-unknown' && (
           <Panel title="Essas tarefas ainda estão difíceis" error={error}>
-            <p className="lead">{screen.count === 1 ? 'Falta 1 questão' : `Faltam ${screen.count} questões`} da faixa {screen.band}. Você pode marcar {screen.count === 1 ? 'essa questão' : 'todas'} como “Ainda não sei” de uma vez. Fica registrado que foi uma resposta em grupo.</p>
+            <p className="lead">{screen.count === 1 ? 'Falta 1 questão' : `Faltam ${screen.count} questões`} deste nível. Você pode marcar {screen.count === 1 ? 'essa questão' : 'todas'} como “Ainda não sei” de uma vez.</p>
             <div className="actions">
               <Button kind="primary" disabled={busy} onClick={() => void send('answerGroupUnknown', { accept: true })}>Marcar “Ainda não sei”</Button>
               <Button disabled={busy} onClick={() => void send('answerGroupUnknown', { accept: false })}>Ver uma por uma</Button>
@@ -214,15 +215,20 @@ function FixLine({ id, pieces, lang, onEdit, onKeys }: { id: string; pieces: { t
 type StepProps = { item: PublicItem; busy: boolean; error: Failure | null; send: Send }
 
 /** O que a narração lê: o pedido, a frase a escrever, o exemplo e a explicação. Nos pares, o pedido já repete a explicação no fim. */
-function spoken(item: PublicItem, model: NonNullable<PublicItem['model']>): SpokenPart[][] {
+function spoken(item: PublicItem, model: NonNullable<PublicItem['model']>, at: number): SpokenPart[][] {
+  const scene = model.scenes[at]
+  if (scene) return [[{ text: scene.after, en: true }], scene.note]
   const ask = item.instructionPt.replace(model.note.map((p) => p.text).join(''), '').replace(/\s+/g, ' ')
   return [[{ text: ask, en: false }], ...(item.stimulus ? [[{ text: item.stimulus, en: item.stimulusLocale === 'en-US' }]] : []), [{ text: model.en, en: true }], model.note]
 }
 
-const Model = ({ of: m }: { of: NonNullable<PublicItem['model']> }) => (
+/** Uma ideia por vez; sem cenas, a frase e a explicação do par de método. */
+const Model = ({ of: m, at, log }: { of: NonNullable<PublicItem['model']>; at: number; log: SeenLog }) => m.scenes[at] ? (
+  <div aria-live="polite"><Explain key={at} of={m.scenes[at]} log={log} /></div>
+) : (
   <div className="model">
     <p><span lang="en-US">{m.en}</span> <Speak text={m.en} /></p>
-    <p className="note">{m.note.map((p, i) => (p.en ? <b key={i} lang="en-US">{p.text}</b> : p.text))}</p>
+    <p className="note"><Note parts={m.note} /></p>
   </div>
 )
 
@@ -230,6 +236,8 @@ function Item({ item, busy, error, send }: StepProps) {
   const draft = useDraft(item)
   const [doubt, setDoubt] = useState(false)
   const [empty, setEmpty] = useState(false)
+  const [scene, setScene] = useState(0)
+  const log = useSeen()
   const field = useRef<HTMLTextAreaElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const ownCopy = useRef('')
@@ -315,11 +323,11 @@ function Item({ item, busy, error, send }: StepProps) {
       </div>
       {!first && text}
       <div className="reply">
-        {item.model && <Model of={item.model} />}
+        {item.model && <Model of={item.model} at={scene} log={log} />}
         {answering && (
           <>
             {item.timedReading && item.passageHidden && !item.assessment && (
-              <p className="note">O texto está oculto. <Button disabled={busy} onClick={() => void send('reopenPassage', { presentationId: id })}>Reabrir o texto</Button> Se reabrir, esta leitura não entra na comparação de tempo.</p>
+              <p className="note">Responda de memória. <Button disabled={busy} onClick={() => void send('reopenPassage', { presentationId: id })}>Reabrir o texto</Button> Se reabrir, o tempo desta leitura não conta.</p>
             )}
             {item.options.length > 0 ? (
               <fieldset className="options" onKeyDown={keys}>
@@ -367,17 +375,17 @@ function Item({ item, busy, error, send }: StepProps) {
           </>
         )}
         <div className="actions">
-          {exposure && <Button kind="primary" disabled={busy} onClick={() => void send('nextItem', {})}>Continuar</Button>}
-          {exposure && item.model && <Narration blocks={spoken(item, item.model)} />}
+          {exposure && <Button kind="primary" disabled={busy} onClick={() => { if (scene + 1 < (item.model?.scenes.length ?? 0)) setScene(scene + 1); else void send('nextItem', { seen: log.take() }) }}>Continuar</Button>}
+          {exposure && item.model && <Narration key={scene} blocks={spoken(item, item.model, scene)} />}
           {item.reread === 'listen' && passage && <Narration label="Ouvir o texto" blocks={passage.split('\n').filter(Boolean).map(spokenSentences)} />}
           {exposure && !item.assessment && !item.reread && <Doubt about={{ presentationId: id }} />}
-          {reading && <Button kind="primary" disabled={busy} onClick={() => void send('finishReading', { presentationId: id })}>Terminei de ler</Button>}
+          {reading && <Button kind="primary" disabled={busy} onClick={() => void send('finishReading', { presentationId: id })}>Esconder o texto e responder</Button>}
           {answering && (
             <>
               <Button kind="primary" disabled={busy} onClick={() => submit(false)}>{item.assessment ? 'Enviar resposta' : 'Verificar'}</Button>
               {!item.assessment && item.hintsLeft > 0 && (
                 <Button disabled={busy} onClick={() => void send('requestHint', { presentationId: id, grade: Math.min(item.hints.length + 1, 4) as 1 | 2 | 3 | 4 })}>
-                  {blocks ? 'Ver blocos prontos' : item.attemptNo > 1 || item.hints.length ? 'Ver outra pista' : 'Travei'}
+                  {blocks ? 'Ver blocos prontos' : item.hints.length ? 'Ver outra pista' : 'Ver pista'}
                 </Button>
               )}
               <Button disabled={busy} onClick={() => submit(true)}>Ainda não sei</Button>
@@ -405,34 +413,49 @@ function Marked({ text, quotes }: { text: string; quotes: string[] }) {
   return <>{text.slice(0, hit.at)}<mark>{hit.q}</mark><Marked text={text.slice(end)} quotes={quotes.filter((q) => q !== hit.q)} /></>
 }
 
+/** A cena já mostra esta frase com a lacuna preenchida. */
+const filled = (stimulus: string, after: string) => { const [a, b] = stimulus.split('___'); return b !== undefined && after.startsWith(a!) && after.endsWith(b) }
+
 /** A resposta dada, o que ajustar e a sugestão. */
-function Fixes({ item, feedback: f, title }: { item: PublicItem; feedback: Feedback; title: ReactNode }) {
+function Fixes({ item, feedback: f, title, log, onLost }: { item: PublicItem; feedback: Feedback; title: ReactNode; log: SeenLog; onLost(): void }) {
   const lang = item.responseLocale === 'pt-BR' ? 'pt-BR' : 'en-US'
-  const terms = termsIn([...f.points.map((p) => p.advicePt), f.explanationPt ?? ''].join(' '))
+  const e = f.explain
+  // A cena termina na frase certa e diz o que mudou: repetir a frase e o ajuste embaixo seria ler duas vezes.
+  const said = !!e?.level && e.frames.length > 0 && (f.suggestionEn === e.after || !!item.stimulus && filled(item.stimulus, e.after))
+  const points = e?.covers && f.points.length < 2 ? [] : f.points, suggestion = said ? null : f.suggestionEn
+  const terms = termsIn([...points.map((p) => p.advicePt), f.explanationPt ?? ''].join(' '))
   return (
     <>
-      <h2 className="sr">Sua resposta</h2>
-      {/* A folha é só da resposta; veredito e recado ficam fora dela. */}
-      <div className="ruled">
-        <p className="answer" lang={lang}>{f.answer ? <Marked text={f.answer} quotes={f.points.flatMap((p) => p.quote ?? [])} /> : 'Ainda não sei'}</p>
-      </div>
-      <div className={`reply-note verdict ${f.verdict}`}>
+      {/* A folha é só da resposta; veredito e recado ficam fora dela. Sem resposta, uma folha escrita pareceria um campo a preencher. */}
+      {f.answer && (
+        <>
+          <h2 className="sr">Sua resposta</h2>
+          <div className="ruled">
+            <p className="answer" lang={lang}><Marked text={f.answer} quotes={f.points.flatMap((p) => p.quote ?? [])} /></p>
+          </div>
+        </>
+      )}
+      <div className={`reply-note verdict ${f.answer ? f.verdict : ''}`}>
         {title}
-        {f.points.length > 0 && <Points points={f.points} lang={lang} />}
+        {points.length > 0 && <Points points={points} lang={lang} />}
         {f.explanationPt && <p>{f.explanationPt}</p>}
+        {f.evidence && <p className="sr">Trecho do texto que responde: <span lang="en-US">{f.evidence}</span></p>}
       </div>
+      {e && <Explain of={points.length && !e.concept ? { ...e, note: [] } : e} log={log} onLost={onLost} speak={e.frames.length > 0} />}
       {terms.length > 0 && <ul className="glosses">{terms.map((t) => <li key={t.term}><b>{t.term}</b> {t.meaning}</li>)}</ul>}
-      {f.suggestionEn && <><h2>{f.verdict !== 'pass' ? 'Uma resposta possível' : f.points.length ? 'Fica assim' : 'Outra forma de dizer'}</h2><p className="answer"><span lang="en-US">{f.suggestionEn}</span> <Speak text={f.suggestionEn} /></p></>}
+      {suggestion && <><h2>{f.verdict !== 'pass' ? 'Uma resposta possível' : f.points.length ? 'Fica assim' : 'Outra forma de dizer'}</h2><p className="answer"><span lang="en-US">{suggestion}</span> <Speak text={suggestion} /></p></>}
     </>
   )
 }
 
-function Correction({ item, feedback: f, busy, error, send, onRewrite }: StepProps & { feedback: Feedback; onRewrite(): void }) {
+function Correction({ item, feedback: f, busy, error, send, onRewrite }: StepProps & { feedback: Feedback; onRewrite(seen: Seen[]): void }) {
   const rewriting = f.next === 'retry' && item.modality === 'WRITE' && item.kind === 'compose' && !!f.answer
   // Resposta aberta volta com o texto para completar, mesmo curta quando é sobre um texto; lacuna, escolha e palavra única recomeçam vazias.
   const completing = !item.options.length && item.kind !== 'cloze' && !!f.answer && (words(f.answer) > 1 || (item.responseLocale === 'pt-BR' && !!item.passageEn))
+  const log = useSeen()
+  const [lost, setLost] = useState(0)
   const retry = async () => {
-    const r = await send('nextItem', {})
+    const r = await send('nextItem', { seen: log.take() })
     if (completing || r?.screen.type !== 'item' || r.screen.item.presentationId !== item.presentationId) return
     drafts.open(r.screen.item)
     drafts.edit(item.presentationId, '')
@@ -447,27 +470,28 @@ function Correction({ item, feedback: f, busy, error, send, onRewrite }: StepPro
   }
   const long = longText(item)
   const passage = item.passageHidden ? null : item.passageEn
+  const stimulus = item.stimulus && !(f.explain?.level && filled(item.stimulus, f.explain.after)) ? item.stimulus : null
   const contest = f.canDispute && !dispute?.message && <Button disabled={busy || asking} onClick={() => void review()}>Rever correção</Button>
   return (
     <section className={`column step correction ${long ? 'long' : ''}`}>
-      {(passage || item.stimulus) && (
+      {(passage || stimulus) && (
         <div className="reading">
-          {passage && <Passage text={passage} scroll={long} hint="Selecione uma frase para ouvir." onWord={null} listen />}
-          {item.stimulus && <p className="study" lang={item.stimulusLocale}>{item.stimulus}</p>}
+          {passage && <Passage text={passage} scroll={long} hint="Selecione uma frase para ouvir." onWord={null} listen evidence={f.evidence} />}
+          {stimulus && <p className="study" lang={item.stimulusLocale}>{stimulus}</p>}
           {passage && <Source of={item.source} />}
         </div>
       )}
       <div className="task"><p className="context">{lines(item.instructionPt)[0]}</p></div>
       <div className="reply">
         <div aria-live="polite" className="feedback">
-          <Fixes item={item} feedback={f} title={<Title>{f.title}</Title>} />
+          <Fixes item={item} feedback={f} title={<Title>{f.title}</Title>} log={log} onLost={() => setLost(lost + 1)} />
         </div>
         <div className="actions">
-          <Button kind="primary" disabled={busy} onClick={() => void (rewriting ? onRewrite() : f.next === 'retry' ? retry() : send('nextItem', {}))}>
-            {f.next === 'retry' ? (rewriting ? 'Reescrever' : completing ? 'Completar resposta' : 'Tentar de novo') : f.next === 'reconstruct' ? 'Reconstruir sem o exemplo' : 'Continuar'}
+          <Button kind="primary" disabled={busy} onClick={() => void (rewriting ? onRewrite(log.take()) : f.next === 'retry' ? retry() : send('nextItem', { seen: log.take() }))}>
+            {f.next === 'retry' ? (rewriting ? 'Reescrever' : completing ? 'Completar resposta' : 'Tentar de novo') : f.next === 'reconstruct' ? item.options.length ? 'Agora escolha você' : 'Agora escreva você' : 'Continuar'}
           </Button>
-          {f.canFix && <Button kind="secondary" disabled={busy} onClick={() => void send('nextItem', { fix: true })}>Corrigir agora</Button>}
-          {item.assessment ? contest : <Doubt about={{ presentationId: item.presentationId }}>{contest}</Doubt>}
+          {f.canFix && <Button kind="secondary" disabled={busy} onClick={() => void send('nextItem', { fix: true, seen: log.take() })}>Corrigir agora</Button>}
+          {item.assessment ? contest : <Doubt about={{ presentationId: item.presentationId }} lost={lost}>{contest}</Doubt>}
         </div>
         <ErrorNote error={error ?? dispute?.failure ?? null} />
         {dispute?.message && <p className="note" role="status">{dispute.message}</p>}

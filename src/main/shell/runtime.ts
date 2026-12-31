@@ -160,7 +160,7 @@ export async function startRuntime(options: RuntimeOptions) {
     const evidence = format === 'learning' ? [] : view.days.map(d => progress.getEvidence(d.sessionId)).filter(e => e !== null)
     const { name, timezone } = settings!.get(), readings = format === 'learning' ? [] : app!.engine.readingHistory()
     const content = format === 'html' ? reportHtml(view, evidence, readings, name, now, timezone)
-      : format === 'csv' ? resultsCsv(evidence, view, readings) : learningCsv(view, now, decisionNumbers)
+      : format === 'csv' ? resultsCsv(evidence, view, readings, progress.getExplained()) : learningCsv(view, now, decisionNumbers)
     const path = await host.saveFile({
       title: file.title, defaultName: `${file.name}.${file.extension}`, extension: file.extension,
       message: format === 'learning' ? 'Contém apenas contagens e tempos.' : 'O arquivo contém suas respostas em texto claro.',
@@ -189,8 +189,9 @@ export async function startRuntime(options: RuntimeOptions) {
     async askDoubt(input) {
       const asked = app!.engine.doubt(input)
       if (!asked.ok) return asked
-      const { status, notePt } = await app!.ai.doubt(asked.data)
-      return ok({ status, answerPt: notePt })
+      const r = await app!.ai.doubt(asked.data)
+      // Enquanto cabe outra tentativa, uma frase transformada na tela poderia ser a resposta.
+      return ok({ status: r.status, answerPt: r.notePt, frames: r.status === 'ready' && !asked.data.canRetry ? r.frames : null })
     },
     setNews(input) {
       app!.news.configure(input)

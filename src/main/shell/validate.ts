@@ -1,5 +1,5 @@
 // Validação de forma de cada comando na fronteira IPC. O tipo Commands obriga a cobrir todos.
-import type { CommandName, Commands, DoubtTurn, NewsTopic } from '../../shared/api.ts'
+import type { CommandName, Commands, DoubtTurn, NewsTopic, Seen } from '../../shared/api.ts'
 
 type Check<T> = (value: unknown) => value is T
 type Shape<T> = { [K in keyof T]-?: Check<T[K]> }
@@ -26,6 +26,8 @@ const timezone = (v: unknown): v is string => {
 const interests = list(text(80, 1), 12)
 const name = (v: unknown): v is string => text(60, 1)(v) && v.trim().length > 0
 
+const seen = list(object<Seen>({ concept: text(60, 1), ms: int(0, Number.MAX_SAFE_INTEGER), replays: int(0, 9999), more: bool, asked: bool, cut: bool }), 5)
+
 const cmd = { commandId: id, sessionId: id, expectedRevision: revision }
 
 export const inputs: { [K in CommandName]: Check<Commands[K]['in']> } = {
@@ -40,7 +42,7 @@ export const inputs: { [K in CommandName]: Check<Commands[K]['in']> } = {
   submitAnswer: object({ ...cmd, submissionId: id, presentationId: id, text: answer, unknown: bool, pasted: bool, hesitated: bool }),
   deferGrade: object({ ...cmd, presentationId: id }),
   answerGroupUnknown: object({ ...cmd, accept: bool }),
-  nextItem: object({ ...cmd, fix: optional(bool) }),
+  nextItem: object({ ...cmd, fix: optional(bool), seen: optional(seen) }),
   reportItem: object({ ...cmd, presentationId: id, reason: text(2000) }),
   pause: object({ ...cmd, reason: oneOf('user', 'exit') }),
   resume: object(cmd),

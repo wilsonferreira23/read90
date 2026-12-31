@@ -86,7 +86,7 @@ for (let i = 0; i < openings; i++) {
 
 /** Tempo dentro da página, do clique ao segundo quadro depois da tela nova: a depuração não entra na conta. */
 const timed = (page: Page) => page.evaluate(() => new Promise<number>((resolve, reject) => {
-  const names = /^(Continuar|Tentar de novo|Reconstruir sem o exemplo|Verificar)$/
+  const names = /^(Continuar|Tentar de novo|Agora (?:escreva|escolha) você|Verificar)$/
   const target = [...document.querySelectorAll<HTMLButtonElement>('main .actions button')].find(b => names.test(b.innerText))
   if (!target) return reject(new Error('sem botão de avanço'))
   const old = document.querySelector('main h1')
@@ -115,7 +115,7 @@ async function measure(at: Awaited<ReturnType<typeof seed>>) {
     // Os botões de avançar e de responder são cronometrados; os demais, só acionados.
     press: async target => {
       const name = await target.innerText()
-      if (/^(Continuar|Tentar de novo|Reconstruir sem o exemplo)$/.test(name)) next.push(await timed(page))
+      if (/^(Continuar|Tentar de novo|Agora (?:escreva|escolha) você)$/.test(name)) next.push(await timed(page))
       else if (name === 'Verificar') sent.push(await timed(page))
       else await press(target)
     },

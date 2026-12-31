@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 76,
-    h: ['Que palavra pequena muda a resposta inteira?', 'Escreva primeiro o que vale quase sempre. Depois acrescente a palavra de exceção e o único caso diferente.'],
-    ex: 'Except apresenta o único caso fora da regra: every day except Sunday. Unless apresenta uma condição que muda a regra. Um detalhe desses pode inverter a sua decisão.',
+    h: ['Qual é o único caso diferente?', 'Diga a regra geral e só depois a palavra da exceção.'],
     a: {
       c: 'mensagem com detalhe decisivo', p: "Subject: Your trip on Saturday\n\nDear passengers,\n\nThe night bus to Ouro Verde will leave from Platform 9 on Saturday, May 16, at 11:55 pm. Please arrive thirty minutes early. Each passenger can bring one large suitcase and one small bag. Bicycles travel free, except on this trip, because the storage space will be used by a school orchestra.\n\nThe bus makes two stops. You can get off at both of them, except at Barra Funda after midnight: there, the doors stay closed unless someone has a ticket for that station.\n\nBreakfast is served at six. All our snacks contain nuts except the fruit cup, which has to be requested by Thursday. If you have already asked for one, you'll see a green star on your ticket.\n\nTickets can be changed until Friday at noon, unless you bought them in the May sale.\n\nHave a good trip!\nExpresso Serrano",
       q: [
@@ -36,8 +35,7 @@ export const days: DayText[] = [
   },
   {
     d: 77,
-    h: ['Quando isso aconteceu? A frase inteira precisa concordar com esse tempo.', 'O auxiliar já leva o passado. Verifique se o verbo principal voltou à forma básica e se há um sujeito.'],
-    ex: 'Os erros que mais voltam são três: verbo no passado depois de did, sujeito esquecido e verbo sem to ou com to demais. Releia procurando um de cada vez.',
+    h: ['A frase está no passado. Confira cada verbo.', 'O auxiliar já leva o passado. O verbo principal volta à forma simples.'],
     a: {
       c: 'erro recorrente anonimizado', p: "From a language teacher's notebook\n\nAfter twenty years of correcting notes from Brazilian students, I've stopped looking for a hundred different mistakes. I look for four, because they come back in every class.\n\nThe first is “Did you went?” The student remembers that the action is past and marks it twice. Once is enough. The second is the missing subject: “Is raining,” “Was a good day.” Portuguese allows it; English doesn't. The third is “I have 30 years.” It worries nobody, but it makes people smile. The last one is “people is.” In English, people are always many.\n\nWhat works isn't a longer explanation. One of my students, a nurse I'll call R., wrote each of her mistakes on a card and put it next to the coffee machine. Before sending any message, she read it once for each card: once for “did,” once for the subject, and so on. In March, she made eleven of these mistakes on one page. In June, she made two. She still can't explain the rule, by the way. She just finds the mistakes before I do.",
       q: [
@@ -69,8 +67,7 @@ export const days: DayText[] = [
   },
   {
     d: 78,
-    h: ['Qual é o valor, a cada quanto tempo ele é cobrado e até onde vale?', 'Diga o preço, ligue a unidade de tempo com a palavra certa e acrescente o limite máximo.'],
-    ex: 'Per quer dizer por: ten dollars per month. Up to marca o máximo: up to five people. Leia sempre o que acontece quando o limite é ultrapassado.',
+    h: ['Separe o preço, a unidade e o limite.', 'Entre o preço e a unidade vai a palavra que significa “por”. O limite leva a que significa “até”.'],
     a: {
       c: 'tabela textual de tarifas', p: "Lagoa Bike Share: prices\n\nSingle ride: $2 for up to 30 minutes. Each extra 10 minutes costs $1.\n\nDay pass: $8. You can take as many rides as you want in 24 hours, but each ride can last only up to 45 minutes. After that, the extra minutes are charged as in a single ride.\n\nMonthly plan: $15 per month. It includes up to four rides per day of 45 minutes each. Students pay $9 with a valid card.\n\nElectric bikes: add $0.50 per minute to any price above, except for the monthly plan, which includes 60 electric minutes per month.\n\nHelmets are free. If you leave a bike outside a station, there's a $20 fee, unless the station is full. In that case, send us a photo within ten minutes, and you won't pay anything.\n\nLost bikes: $300. We'll return the money if the bike is found within thirty days.",
       q: [
@@ -102,8 +99,7 @@ export const days: DayText[] = [
   },
   {
     d: 79,
-    h: ['A frase fala de todos, de alguns ou de um só grupo?', 'Ponha a palavra de limite colada ao grupo. Para dizer “nem todos”, a negação vem antes de all.'],
-    ex: 'Not all quer dizer nem todos, ou seja, alguns sim. Only antes do grupo exclui os demais. Mudar only de lugar muda quem fica de fora.',
+    h: ['Vale para todos, para alguns ou para um grupo só?', 'A palavra de limite vem colada ao grupo.'],
     a: {
       c: 'política com restrições', p: "Photo contest “My River”: who can take part?\n\nThe contest is open to anyone who lives in one of the eleven towns along the river. You don't have to be a citizen, but you must have lived there for at least one year. Not all professional photographers are excluded: only those who have sold more than ten photos in the last twelve months can't enter.\n\nYou may send up to three photos, but only one of them can win a prize. Photos taken by drones are accepted only in the category “From Above.” Not all changes to the image are forbidden. You can adjust light and color, but you must not add or remove anything.\n\nEmployees of the city can take part, except those who work in the Department of Culture. Their relatives may enter, but they won't be able to receive money, only a certificate.\n\nPeople under 18 need a signature from an adult. No photo that has already won another contest will be accepted.",
       q: [

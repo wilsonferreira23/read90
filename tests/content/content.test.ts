@@ -1,5 +1,4 @@
 import { named } from '../../src/content/names.ts'
-import { days } from '../../src/content/days/index.ts'
 import { spokenParts } from '../../src/content/spoken.ts'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -210,13 +209,7 @@ describe('fontes, pares e leitura extra', () => {
   })
 })
 
-it('narração: toda explicação volta igual depois de dividida, e o inglês fica marcado', () => {
-  for (const d of days) {
-    const parts = spokenParts(d.ex)
-    assert.equal(parts.map(p => p.text).join(''), d.ex, `dia ${d.d}`)
-    // Só o dia 88 não cita nada em inglês.
-    assert.equal(parts.some(p => p.en), d.d !== 88, `dia ${d.d}`)
-  }
+it('narração: a instrução curta marca o inglês, e o resto fica em português', () => {
   assert.deepEqual(spokenParts('Use if com had e would.').filter(p => p.en).map(p => p.text), ['if', 'had', 'would'])
   assert.deepEqual(spokenParts('Outro texto.'), [{ text: 'Outro texto.', en: false }])
 })

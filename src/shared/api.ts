@@ -1,5 +1,6 @@
 // Contrato IPC (PRD §13.3). Único arquivo que renderer, preload e main compartilham.
 // Nada aqui pode carregar gabarito, rubrica, fatos privados ou método experimental.
+import type { Drawing, Frame, Level } from '../domain/explain.ts'
 import type { ErrorRate, WeeklyMeasure } from '../domain/metrics.ts'
 import type { Cafe } from '../content/games/cafe.ts'
 import type { Detective } from '../content/games/detective.ts'
@@ -65,7 +66,7 @@ export type PublicItem = {
   modality: Modality
   /** exposure: só leitura do exemplo, botão "Continuar". answer: exige resposta. */
   mode: 'exposure' | 'answer'
-  /** true em núcleo, casos, final e reteste: sem dica, sem feedback, sem "Travei". */
+  /** true em núcleo, casos, final e reteste: sem dica, sem feedback, sem "Ver pista". */
   assessment: boolean
   skillLabel: string
   instructionPt: string
@@ -82,13 +83,13 @@ export type PublicItem = {
   /** A resposta anterior com só a parte errada aberta. */
   fix: { note: string; pieces: { text: string; state: 'ok' | 'fix' }[] } | null
   /** Exemplo exibido na exposição guiada; ausente quando já deve estar oculto. */
-  model: { en: string; note: SpokenPart[] } | null
+  model: { en: string; note: SpokenPart[]; scenes: Explanation[] } | null
   /** Texto de um treino anterior: relido com áudio, ou sozinho, sem áudio nem sentido das palavras. */
   reread: 'listen' | 'alone' | null
   /** A situação a ler em voz alta, por parágrafo; null fora da prática e quando há frase, opções ou texto na tela. */
   situation: SpokenPart[][] | null
   source: { label: string; url: string } | null
-  /** Medição de leitura com tempo (§11.2): mostrar "Terminei de ler" e ocultar o texto depois. */
+  /** Medição de leitura com tempo (§11.2): mostrar "Esconder o texto e responder" e ocultar o texto depois. */
   timedReading: boolean
   passageHidden: boolean
   position: { index: number; total: number } | null
@@ -102,6 +103,30 @@ export type PublicItem = {
   draftRevision: number
 }
 
+/** Uma ideia explicada com a frase na tela. `after`: a frase pronta, para a voz e para o leitor de tela. */
+export type Explanation = {
+  /** null: erro sem conceito no catálogo; a explicação sai da própria diferença entre as frases. */
+  concept: string | null
+  level: Level
+  frames: Frame[]
+  /** A resposta montada por partes: o pedido em português que cada quadro cumpre. As mesmas partes estão em `lines`. */
+  asks?: string[]
+  /** A frase com erro de onde a cena parte, quando há uma. Fica só o bastante para se reconhecer e nunca vira exemplo. */
+  before: string | null
+  after: string
+  /** A regra do catálogo já diz tudo o que o único ajuste diria. Sem regra, o conselho de quem corrigiu diz mais. */
+  covers: boolean
+  note: SpokenPart[]
+  /** Exemplos lado a lado. */
+  lines: Example[]
+  draw: Drawing | null
+  /** Outra abordagem, para "Ainda não entendi". */
+  more: { frames: Frame[]; lines: Example[]; note: SpokenPart[]; draw: Drawing | null } | null
+}
+export type Example = { en: Frame; pt: string }
+/** O que aconteceu na tela da explicação. Só registro: não vira acerto nem nota. */
+export type Seen = { concept: string; ms: number; replays: number; more: boolean; asked: boolean; cut: boolean }
+
 export type Feedback = {
   presentationId: string
   attemptId: string
@@ -113,6 +138,9 @@ export type Feedback = {
   /** Só depois de permitido (acerto com alternativa, ou H4). */
   suggestionEn: string | null
   explanationPt: string | null
+  explain: Explanation | null
+  /** Leitura: o trecho que responde, marcado no texto que está na tela. */
+  evidence: string | null
   next: 'retry' | 'reconstruct' | 'advance'
   canDispute: boolean
   canFix: boolean
@@ -368,7 +396,7 @@ export type Commands = {
   saveReadingWord: { in: { readingId: string; word: string }; out: { status: 'saved' | 'known' | 'limit' | 'outside' } }
   explainExcerpt: { in: { readingId: string; text: string }; out: { status: 'ready' | 'unavailable'; notePt: string } }
   /** Pergunta sobre a correção ou o exemplo que está na tela. unavailable: answerPt diz por quê. */
-  askDoubt: { in: DoubtAbout & { question: string; history: DoubtTurn[] }; out: { status: 'ready' | 'unavailable'; answerPt: string } }
+  askDoubt: { in: DoubtAbout & { question: string; history: DoubtTurn[] }; out: { status: 'ready' | 'unavailable'; answerPt: string; frames: Frame[] | null } }
   rateReading: { in: { readingId: string; rating: 'liked' | 'hard' | 'boring' }; out: ReadingView }
   setNews: { in: { enabled: boolean; topics: NewsTopic[]; query?: string }; out: SettingsView }
   readingBeat: { in: { readingId: string }; out: { activeMs: number } }
@@ -380,7 +408,7 @@ export type Commands = {
   deferGrade: { in: Cmd & { presentationId: string }; out: SessionView }
   answerGroupUnknown: { in: Cmd & { accept: boolean }; out: SessionView }
   /** `fix`: reenviar a resposta aprovada que recebeu ajuste (`Feedback.canFix`). */
-  nextItem: { in: Cmd & { fix?: boolean }; out: SessionView }
+  nextItem: { in: Cmd & { fix?: boolean; seen?: Seen[] }; out: SessionView }
   reportItem: { in: Cmd & { presentationId: string; reason: string }; out: SessionView }
   pause: { in: Cmd & { reason: 'user' | 'exit' }; out: SessionView }
   resume: { in: Cmd; out: SessionView }

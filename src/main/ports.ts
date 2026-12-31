@@ -2,9 +2,9 @@
 import type { DatabaseSync } from 'node:sqlite'
 import type { Tutor } from '../ai/tutor.ts'
 import type {
-  AppEvent, Commands, DecisionEvidence, EvidenceDetail, ProgressView, Result, SettingsView, AdaptiveSummary, AiConfig, NewsTopic,
+  AppEvent, Commands, DecisionEvidence, EvidenceDetail, Fraction, ProgressView, Result, SettingsView, AdaptiveSummary, AiConfig, NewsTopic,
 } from '../shared/api.ts'
-import type { AiProvider, CatalogItem, Clock, ContentStore, DoubtRequest, Item, Modality, Outcome, PracticeRequest, Track, Verdict, FoundArticle, NewsSearch } from '../domain/types.ts'
+import type { AiProvider, CatalogItem, Clock, ContentStore, DoubtNote, DoubtRequest, Item, Modality, Outcome, PracticeRequest, Track, Verdict, FoundArticle, NewsSearch } from '../domain/types.ts'
 
 export type Ctx = {
   db: DatabaseSync
@@ -56,7 +56,7 @@ export type AiService = {
   /** Só o trecho pedido e a frase em volta. Nunca lança: falha, limite ou modo local viram 'unavailable'. */
   explain(req: { text: string; context: string }): Promise<Commands['explainExcerpt']['out']>
   /** Dúvida sobre o que está na tela; as mesmas garantias de explain. */
-  doubt(req: DoubtRequest): Promise<Commands['explainExcerpt']['out']>
+  doubt(req: DoubtRequest): Promise<{ status: 'unavailable'; notePt: string } | { status: 'ready' } & DoubtNote>
   /** Versão fácil de uma notícia guardada, abaixo das correções na fila. */
   /** Notícias atuais sobre o que o aluno pediu, escritas em inglês no nível dele. */
   search(req: NewsSearch, signal: AbortSignal): Promise<FoundArticle[] | null>
@@ -106,7 +106,13 @@ export type News = {
 }
 
 /** src/main/data/progress.ts — createProgress(ctx, adaptive) */
-export type Progress = { getProgress(): ProgressView; getEvidence(sessionId: string): EvidenceDetail | null }
+export type Progress = { getProgress(): ProgressView; getEvidence(sessionId: string): EvidenceDetail | null; getExplained(): Explained[] }
+/** O que aconteceu depois de cada explicação vista. Descreve; não prova que a explicação ensinou. */
+export type Explained = {
+  concept: string; version: string; kind: string; shown: number; seconds: number; replays: number; more: number; asked: number; cut: number
+  /** Resposta seguinte na mesma ideia, sem ajuda; em outra situação; e a primeira depois de sete dias. */
+  next: Fraction; other: Fraction; week: Fraction
+}
 
 export type Deps = { engine: Engine; ai: AiService; adaptive: Adaptive; progress: Progress; provider: AiProvider }
 

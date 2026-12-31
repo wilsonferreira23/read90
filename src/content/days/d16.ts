@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 16,
-    h: ['As ações já terminaram. Que marca de tempo mostra isso?', 'Os verbos desta lição são regulares. A mudança fica no fim do verbo.'],
-    ex: 'Verbos regulares ganham -ed no passado, para todas as pessoas: I called, she called. O verbo em -e só recebe -d.',
+    h: ['A ação terminou, e o verbo precisa mostrar isso.', 'Estes verbos são regulares: acrescente -ed no fim.'],
     a: {
       c: 'diário de ontem', p: 'Yesterday was a good day. I finished my report at noon and emailed it to my manager. In the afternoon, I cleaned the garage and talked to my brother on the phone. I cooked dinner at eight. I planned to study too, but I watched a movie instead.',
       q: [
@@ -35,8 +34,7 @@ export const days: DayText[] = [
   },
   {
     d: 17,
-    h: ['A ação já terminou. Pense no que aconteceu, e não no que acontece sempre.', 'Estes três verbos não aceitam -ed. Cada um tem uma forma própria no passado.'],
-    ex: 'Went, saw e had são irregulares e valem para todas as pessoas. Had também aparece em had lunch e had coffee.',
+    h: ['A ação terminou, e estes verbos não aceitam -ed.', 'Go, see e have trocam a palavra inteira no passado.'],
     a: {
       c: 'escritório', p: 'Yesterday, I went to the office to pick up my laptop. The office was closed, so I called Ana. She told me to come back on Friday. On the way home, I saw a new coffee shop and had a sandwich there.',
       q: [

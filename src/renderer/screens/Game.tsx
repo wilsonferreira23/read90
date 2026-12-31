@@ -29,7 +29,7 @@ export function Game({ game, busy, error, send }: { game: PublicGame; busy: bool
   }
   return (
     <section className="column step game" ref={main}>
-      <div className="round"><Title>{game.kind === 'robot' ? 'O robô' : game.kind === 'cafe' ? 'O café' : 'O detetive'}</Title><p className="count">{at + 1} de {total}</p></div>
+      <div className="round"><Title>{game.kind === 'robot' ? 'O robô' : game.kind === 'cafe' ? 'Monte o pedido no balcão' : 'Clique na pessoa certa'}</Title><p className="count">{at + 1} de {total}</p></div>
       {game.kind === 'robot' && <Robot key={at} mission={game.missions[at]!} {...round} />}
       {game.kind === 'cafe' && <Counter key={at} order={game.orders[at]!} labels={game.labels} words={game.words} {...round} />}
       {game.kind === 'detective' && <Square key={at} scene={game.cases[at]!} words={game.words} {...round} />}
@@ -162,7 +162,7 @@ function Counter({ order, labels, words, won, onWin, onMiss, actions }: Round & 
         <Sprite place="cafe" sheet="pessoas" n={personAt(order.person)} x={470} y={548} scale={1.25} className="arrives" />
         <i className="counter" />
         {tray.map((id, i) => (
-          <button key={i} type="button" className="sprite comidas" disabled={won} aria-label={`Tirar ${ITEMS.find(x => x.id === id)!.en} da bandeja`} style={{ ...spot('cafe', 'comidas', 690 + i * gap, 386, 0.45), ...cut('comidas', ITEMS.findIndex(x => x.id === id)) }}
+          <button key={i} type="button" className="sprite comidas" disabled={won} aria-label={`Tirar ${ITEMS.find(x => x.id === id)!.en} do balcão`} style={{ ...spot('cafe', 'comidas', 690 + i * gap, 386, 0.45), ...cut('comidas', ITEMS.findIndex(x => x.id === id)) }}
             onClick={() => { setTray(tray.filter((_, k) => k !== i)); setNote('') }} />
         ))}
       </Scene>
@@ -183,7 +183,7 @@ function Counter({ order, labels, words, won, onWin, onMiss, actions }: Round & 
       <p className={`said ${won ? 'right' : ''}`} role="status">{note}</p>
       <div className="actions">
         {!won && <Button kind="primary" disabled={!tray.length} onClick={serve}>Entregar</Button>}
-        {!won && wrong >= 3 && <Button onClick={() => { onMiss(); setTray(Object.entries(order.tray).flatMap(([id, n]) => Array<Item>(n!).fill(id as Item))); setNote('É esta a bandeja. Compare com o pedido.') }}>Ver a resposta</Button>}
+        {!won && wrong >= 3 && <Button onClick={() => { onMiss(); setTray(Object.entries(order.tray).flatMap(([id, n]) => Array<Item>(n!).fill(id as Item))); setNote('É este o pedido. Compare com a frase.') }}>Ver a resposta</Button>}
         {actions}
       </div>
     </>

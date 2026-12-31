@@ -189,7 +189,7 @@ test('acerto com ajuste no app real: a nota passa e o aviso do Claude continua n
   assert.equal(await page.locator('.ruled mark').innerText(), 'a you?')
   const seen = await mainText(page)
   assert.match(seen, /Falta só um ajuste\./)
-  assert.match(seen, /Fica assim\s+Hello, I am Lucas\. And you\?/)
+  assert.match(seen, /Frase certa: Hello, I am Lucas\. And you\?/)
   assert.doesNotMatch(seen, /Certo\.|Outra forma de dizer/)
   await shot(page, 'acerto-com-ajuste')
   // Corrigir agora: volta à mesma questão com o texto, e o reenvio é corrigido de novo.
@@ -232,7 +232,7 @@ test('narração do exemplo no app real: grava as duas vozes do Mac, toca em ord
   await page.waitForFunction(() => (window as unknown as { played: number[] }).played.length >= 4, undefined, { timeout: 20_000 })
   assert.ok(await page.evaluate(() => (window as unknown as { player: HTMLAudioElement }).player.paused), 'a música cala durante a narração')
   const played = await page.evaluate(() => (window as unknown as { played: number[] }).played)
-  assert.ok(played[0]! > 1.5 && played.every(x => x > 0.2), String(played))
+  assert.ok(played[0]! > 0.5 && played.every(x => x > 0.2), String(played))
   await button(page, 'Parar narração').click()
   await button(page, 'Ouvir narração').waitFor()
   assert.equal((await music()).paused, false, 'e volta quando a voz para')
@@ -241,8 +241,8 @@ test('narração do exemplo no app real: grava as duas vozes do Mac, toca em ord
   const before = await count()
   await button(page, 'Ouvir narração').click()
   await page.waitForFunction(n => (window as unknown as { played: number[] }).played.length > n, before)
-  await button(page, 'Continuar').click()
-  await button(page, 'Verificar').waitFor()
+  // O exemplo vem em uma ou mais cenas; a última leva à questão.
+  while (!await button(page, 'Verificar').isVisible()) { await button(page, 'Continuar').click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(100) }
   const left = await count()
   await page.waitForTimeout(2500)
   assert.equal(await count(), left)

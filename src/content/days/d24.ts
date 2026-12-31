@@ -3,8 +3,7 @@ import type { DayText } from '../authoring.ts'
 export const days: DayText[] = [
   {
     d: 24,
-    h: ['Você decide ajudar agora, enquanto fala.', 'O auxiliar da promessa fica igual para todas as pessoas e vem antes do verbo na forma básica. O prazo entra no fim.'],
-    ex: 'Use I’ll para oferecer ajuda ou assumir uma tarefa na hora. By indica o prazo máximo: by Friday quer dizer até sexta.',
+    h: ['A palavra da promessa é a mesma para todas as pessoas.', 'A palavra da promessa vem antes do verbo simples. O prazo vai no fim.'],
     a: {
       c: 'pedido de um colega', p: "Hi, everyone. Karina is sick, and her presentation is tomorrow at two. I'll give the talk for her, but I need help. Can someone print the handouts? — I'll do it by noon. How many copies? — Thirty, please. I'll also need the small projector. — Sérgio has it. I'll ask him tonight and leave it on your desk. — Perfect. I'll buy you both a coffee!",
       q: [
@@ -35,8 +34,7 @@ export const days: DayText[] = [
   },
   {
     d: 25,
-    h: ['Você está pedindo um favor. A frase precisa soar como pergunta.', 'Comece pelo verbo que indica possibilidade, depois a pessoa e o verbo na forma básica, sem to.'],
-    ex: 'Can you… e could you… fazem pedidos. Could soa mais cuidadoso. Depois deles o verbo vem sem to. Please pode ir no fim.',
+    h: ['Faça o pedido como pergunta.', 'A ordem é auxiliar, you e verbo simples, sem to.'],
     a: {
       c: 'serviço de hospedagem', p: "Dear Hotel Mirante, I have a reservation for two nights, from April 4 to April 6. Could you change it to three nights? Our flight home is now on April 7. Could you also give us a room on a low floor? My father can't climb stairs. We don't need breakfast on the last day because we leave at five. Can you confirm the new price by email? Thank you, Ivone Braga",
       q: [
@@ -67,8 +65,7 @@ export const days: DayText[] = [
   },
   {
     d: 26,
-    h: ['O que é o fato e o que é o motivo?', 'Diga primeiro o que aconteceu. Depois ligue o motivo com uma palavra só, seguida de sujeito e verbo.'],
-    ex: 'Depois de because vem o motivo, com sujeito e verbo: because the train stopped. Para um motivo que é só um nome, existe because of.',
+    h: ['Separe o fato do motivo.', 'Entre o fato e o motivo vai a palavra que significa “porque”.'],
     a: {
       c: 'aviso de atraso', p: "Dear guests, the boat tour will start forty minutes late today because the captain is waiting for a safety check. You don't need to stay at the dock. The café is open, and coffee is free for ticket holders because we value your time. If you can't wait, visit the ticket window. We can only change your ticket before 11, because the office closes for lunch.",
       q: [
@@ -99,8 +96,7 @@ export const days: DayText[] = [
   },
   {
     d: 27,
-    h: ['Separe a causa do que veio por causa dela.', 'Escreva a causa primeiro. Depois da vírgula, use a palavra curta que introduz o resultado.'],
-    ex: 'So apresenta o resultado: It was late, so we left. Because apresenta o motivo. A ordem das ideias se inverte entre os dois.',
+    h: ['Escreva a causa primeiro e o resultado depois.', 'Entre a causa e o resultado vai a palavra que significa “então”.'],
     a: {
       c: 'técnico · nota de manutenção', p: "Maintenance note. We are moving our data to a new building tonight, so the online store will be offline from midnight to 4 am. Customers can't pay during this time, so we will extend today's sale until Sunday. Phone support will stay open. The new building uses less energy, so our costs will go down. We tested everything twice, so we don't expect other problems.",
       q: [
@@ -131,8 +127,7 @@ export const days: DayText[] = [
   },
   {
     d: 28,
-    h: ['Há um lado bom e um lado ruim. Os dois precisam aparecer.', 'Diga um lado, ponha vírgula e abra o outro lado com a palavra que marca oposição.'],
-    ex: 'But liga duas ideias que se opõem. A informação depois de but costuma pesar mais. Too antes do adjetivo quer dizer demais.',
+    h: ['Ponha o lado bom de um lado da vírgula e o ruim do outro.', 'Depois da vírgula vai a palavra que significa “mas”.'],
     a: {
       c: 'duas ofertas', p: "Offer 1: used bike, blue, $80. It's ten years old, but it has new brakes. The seat is a little torn. Pick it up in Lapa. Offer 2: electric bike, $450. It's almost new, but the battery lasts only one hour, and a new one costs $120. It's heavy, but it folds, so it fits in a car. Delivery is free. Both sellers accept bank transfers.",
       q: [
@@ -163,8 +158,7 @@ export const days: DayText[] = [
   },
   {
     d: 29,
-    h: ['Quais são as duas coisas comparadas e em que ponto elas diferem?', 'Palavras curtas mudam no fim. Palavras longas pedem more. A segunda coisa entra depois da palavra de comparação.'],
-    ex: 'Adjetivos curtos ganham -er: cheaper, faster. Os longos usam more. Para quantidades, use more e less com than.',
+    h: ['Palavra curta muda no fim. Palavra longa ganha outra antes.', 'Depois da comparação vai a palavra que significa “do que”.'],
     a: {
       c: 'planos mensais', p: "Gym plans. Basic costs $20 a month and includes the machines only. Plus costs $32 a month and includes classes and the pool. Family includes everything in Plus and costs $50 a month for up to four people, so it's cheaper than Plus if two or more people join. All plans are $5 less if you pay for a full year. Basic has fewer hours: you can't enter after 6 pm.",
       q: [
@@ -195,8 +189,7 @@ export const days: DayText[] = [
   },
   {
     d: 30,
-    h: ['O que já está feito e o que ainda vai acontecer?', 'Separe em duas partes. A primeira pede o passado. A segunda pede uma forma de futuro com o prazo.'],
-    ex: 'Uma boa atualização separa os tempos: o que aconteceu vai no passado, e o próximo passo vai com I’ll ou I’m going to.',
+    h: ['Separe o que já foi feito do que ainda vai acontecer.', 'A primeira parte vai no passado. A segunda vai no futuro, com o prazo.'],
     a: {
       c: 'conversa sobre viagem', p: "— Hi, Dad! We arrived in Bonito last night. The bus broke down on the way, so we had dinner at a gas station. — Oh no! Are you OK? — Yes, we slept well. This morning, we rented bikes and saw a blue lake. Tomorrow we're going to swim in the river with a guide. — Did you buy water shoes? — Not yet. I'll get them tonight. We'll come home on Monday, not Sunday, because the Sunday bus was full.",
       q: [
