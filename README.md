@@ -13,7 +13,7 @@ Por dentro, ele trata o estudo como um problema de engenharia, com três pergunt
 
 ## O projeto em números
 
-Contados no código e no conteúdo da versão 2.12.0.
+Contados no código e no conteúdo da versão 2.14.0.
 
 | O que | Quanto |
 |---|---|
@@ -22,10 +22,11 @@ Contados no código e no conteúdo da versão 2.12.0.
 | Textos corridos para ler / perguntas sobre eles | 291 / 1.150 |
 | Cartões de vocabulário: palavras, expressões e cognatos | 1.948 |
 | Escadas de frases / medições semanais sem ajuda | 96 / 13 |
+| Conceitos explicados em até 15 palavras / com cena animada própria | 215 / 166 |
 | Dias de prova / itens feitos só para prova | 9 / 356 |
-| Linhas de programa / de conteúdo / de teste | 14,6 mil / 30,7 mil / 13,9 mil |
+| Linhas de programa / de conteúdo / de teste | 15,3 mil / 32,1 mil / 14,2 mil |
 
-Há quase uma linha de teste para cada linha de programa. Na 2.12, os 451 testes sem tela passaram, assim como os testes com a tela aberta.
+Há quase uma linha de teste para cada linha de programa. Na 2.14, os 451 testes sem tela passaram, assim como os testes com a tela aberta.
 
 Uma escada é uma frase que cresce. Você vê só o português e escreve a frase inteira de novo a cada degrau: "She is my friend", depois "from work", depois "not my sister". No treino 18, a frase já é "I didn't see your message yesterday because I worked late." Como elas são montadas está em [ESCADA.md](docs/ESCADA.md).
 
@@ -190,7 +191,9 @@ A diferença só conta se passar da margem de erro e de meio ponto. A 2.11 contr
 
 Leitura do quadro: a escrita subiu no dia 30. No dia 90, a diferença cabe na margem e não dá para afirmar ganho. A leitura caiu menos de meio ponto e conta como empate.
 
-A 2.10 trazia uma aula sobre o próprio erro. Ela derrubou a escrita simulada e não foi publicada. Outras ideias descartadas estão no [laboratório](docs/laboratorio/LABORATORIO.md).
+A 2.14 contra a 2.12, com quatro jornadas por perfil em vez de duas, empatou: −0,2 ± 0,5 nas frases do dia 30 e +0,3 ± 0,5 no dia 90. As explicações animadas dela não pioram o resultado simulado, e ainda não há prova de que melhorem o de uma pessoa.
+
+Duas versões foram barradas por essa regra. A 2.10 trazia uma aula sobre o próprio erro e derrubou a escrita simulada. A 2.13 dava o começo da frase em inglês já na primeira pista e perdeu 0,6 ± 0,4 nas frases do dia 30. Outras ideias descartadas estão no [laboratório](docs/laboratorio/LABORATORIO.md).
 
 <details>
 <summary>De onde vem o aluno simulado</summary>
@@ -264,7 +267,7 @@ Você precisa de:
 - Mac com chip Apple (M1 ou mais novo) e macOS 13 ou mais novo.
 - Opcional: uma assinatura do Claude e o [Claude Code](https://code.claude.com/docs/en/setup). É o que corrige os textos livres. Sem isso, os treinos e as questões de marcar funcionam, e os textos livres esperam correção, sem nota.
 
-1. [Baixe o Read90 2.12.0](https://github.com/wilsonferreira23/read90/releases/download/v2.12.0/Read90-2.12.0-arm64.dmg) (128 MB).
+1. [Baixe o Read90 2.14.0](https://github.com/wilsonferreira23/read90/releases/download/v2.14.0/Read90-2.14.0-arm64.dmg) (128 MB).
 2. Abra o arquivo e arraste o Read90 para Aplicativos.
 3. Abra o Read90. O macOS vai avisar que não conseguiu verificar o app. Feche o aviso.
 4. Vá em Ajustes do Sistema › Privacidade e Segurança, desça até o aviso sobre o Read90 e clique em **Abrir Mesmo Assim**. Isso só acontece na primeira vez.
