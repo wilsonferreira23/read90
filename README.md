@@ -13,7 +13,7 @@ Por dentro, ele trata o estudo como um problema de engenharia, com três pergunt
 
 ## O projeto em números
 
-Contados no código e no conteúdo da versão 2.11.0.
+Contados no código e no conteúdo da versão 2.12.0.
 
 | O que | Quanto |
 |---|---|
@@ -25,7 +25,7 @@ Contados no código e no conteúdo da versão 2.11.0.
 | Dias de prova / itens feitos só para prova | 9 / 356 |
 | Linhas de programa / de conteúdo / de teste | 14,6 mil / 30,7 mil / 13,9 mil |
 
-Há quase uma linha de teste para cada linha de programa. O [relatório da 2.11](docs/AUDITORIA-2.11.md) registra 441 testes sem tela e 132 com a tela aberta, todos aprovados.
+Há quase uma linha de teste para cada linha de programa. Na 2.12, os 451 testes sem tela passaram, assim como os testes com a tela aberta.
 
 Uma escada é uma frase que cresce. Você vê só o português e escreve a frase inteira de novo a cada degrau: "She is my friend", depois "from work", depois "not my sister". No treino 18, a frase já é "I didn't see your message yesterday because I worked late." Como elas são montadas está em [ESCADA.md](docs/ESCADA.md).
 
@@ -262,10 +262,22 @@ Mais em [ARQUITETURA.md](docs/ARQUITETURA.md). O porquê de cada decisão está 
 Você precisa de:
 
 - Mac com chip Apple (M1 ou mais novo) e macOS 13 ou mais novo.
-- [Node.js 24](https://nodejs.org) ou mais novo, para montar o app. Ainda não há instalador pronto para baixar.
 - Opcional: uma assinatura do Claude e o [Claude Code](https://code.claude.com/docs/en/setup). É o que corrige os textos livres. Sem isso, os treinos e as questões de marcar funcionam, e os textos livres esperam correção, sem nota.
 
-No Terminal:
+1. [Baixe o Read90 2.12.0](https://github.com/wilsonferreira23/read90/releases/download/v2.12.0/Read90-2.12.0-arm64.dmg) (128 MB).
+2. Abra o arquivo e arraste o Read90 para Aplicativos.
+3. Abra o Read90. O macOS vai avisar que não conseguiu verificar o app. Feche o aviso.
+4. Vá em Ajustes do Sistema › Privacidade e Segurança, desça até o aviso sobre o Read90 e clique em **Abrir Mesmo Assim**. Isso só acontece na primeira vez.
+5. Aperte **Começar diagnóstico**.
+
+**O aviso aparece porque o app não é assinado nem verificado pela Apple.** Baixe só por este link. As versões novas não chegam sozinhas: para atualizar, baixe o instalador novo e substitua o app. Seu progresso fica guardado.
+
+Para ligar a correção, entre no Claude Code com a sua conta e autorize em Preferências. O [manual](docs/MANUAL.md#configurar-o-claude) mostra como. O app não pede senha nem chave de API.
+
+<details>
+<summary>Montar a partir do código</summary>
+
+Precisa do [Node.js 24](https://nodejs.org) ou mais novo. O `.dmg` aparece na pasta `release`.
 
 ```sh
 git clone https://github.com/wilsonferreira23/read90.git
@@ -274,11 +286,7 @@ npm ci
 npm run package:mac
 ```
 
-Abra o `.dmg` que aparece na pasta `release`, arraste o Read90 para Aplicativos e aperte **Começar diagnóstico**.
-
-**O app não é assinado nem verificado pela Apple.** A assinatura é local. Montado no seu próprio Mac, o normal é abrir sem aviso. Se o macOS bloquear e você souber de onde veio o arquivo, vá em Ajustes do Sistema, Privacidade e Segurança, e escolha "Abrir Mesmo Assim".
-
-Para ligar a correção, entre no Claude Code com a sua conta e autorize em Preferências. O [manual](docs/MANUAL.md#configurar-o-claude) mostra como. O app não pede senha nem chave de API.
+</details>
 
 ## Perguntas rápidas
 
