@@ -198,7 +198,7 @@ export function Settings({ section, onReset }: { section: 'ai' | null; onReset()
         <Dialog title="Testar com um envio real?" onClose={() => setDialog(null)}>
           <p>O teste faz uma chamada ao Claude, usa o limite da sua assinatura e conta nos envios de hoje.</p>
           <Footer>
-            <Button kind="primary" disabled={busy} onClick={() => { setDialog(null); void act('advanced', 'testAI', { inference: true }) }}>Fazer o teste</Button>
+            <Button kind="primary" disabled={busy} onClick={() => { setDialog(null); void act('advanced', 'testAI', { inference: true }, line) }}>Fazer o teste</Button>
             <Button onClick={() => setDialog(null)}>Cancelar</Button>
           </Footer>
         </Dialog>

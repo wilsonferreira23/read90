@@ -34,7 +34,7 @@ test('AC40 prova interrompida termina com correção pendente, avisa no resumo e
   assert.equal(count(r, 'SELECT COUNT(*) n FROM sessions'), 1)
 })
 
-test('AC45 orçamento esgotado sem leitura guarda o saldo; na data seguinte só o faltante', async t => {
+test('AC45 orçamento esgotado sem leitura guarda o saldo; na volta, só o faltante', async t => {
   const r = open(t)
   await day(r.app, r.clock)
   tomorrow(r.clock)
@@ -51,7 +51,7 @@ test('AC45 orçamento esgotado sem leitura guarda o saldo; na data seguinte só 
   assert.equal(must(r.app.engine.getToday()).completed, 2)
 })
 
-test('AC12 teto da data com resposta em digitação: o rascunho e a questão continuam no dia seguinte', async t => {
+test('AC12 teto do treino com resposta em digitação: avisa o que falta, e Retomar volta na hora à questão e ao rascunho', async t => {
   const r = open(t)
   await day(r.app, r.clock)
   tomorrow(r.clock)
@@ -59,13 +59,18 @@ test('AC12 teto da data com resposta em digitação: o rascunho e a questão con
   const item = itemOf(v)
   must(r.app.engine.saveDraft({ presentationId: item.presentationId, text: 'Yesterday I wen', draftRevision: item.draftRevision }))
   r.app.ctx.db.prepare('UPDATE activity_segments SET activeMs=activeMs+? WHERE rowid=(SELECT max(rowid) FROM activity_segments)').run(109 * 60_000 - v.activeMs)
+  r.app.ctx.db.prepare('UPDATE sessions SET activeMs=? WHERE id=?').run(109 * 60_000, v.sessionId)
   spend(r.app, r.clock, 90_000, v.sessionId)
   v = must(r.app.engine.getSession({ sessionId: v.sessionId }))
-  assert.equal(v.status, 'PAUSED')
-  assert.equal(must(r.app.engine.getToday()).completed, 1)
-  tomorrow(r.clock)
-  const back = itemOf(begin(r.app))
+  assert.ok(v.screen.type === 'paused')
+  assert.match(v.screen.reason, /ainda falta uma resposta escrita/)
+  v = must(r.app.engine.resume(cmd(v)))
+  const back = itemOf(v)
   assert.deepEqual([back.presentationId, back.draft], [item.presentationId, 'Yesterday I wen'])
+  spend(r.app, r.clock, 90_000, v.sessionId)
+  v = await play(r.app, r.clock, must(r.app.engine.getSession({ sessionId: v.sessionId })))
+  assert.equal(v.screen.type, 'summary')
+  assert.equal(must(r.app.engine.getToday()).completed, 2)
 })
 
 test('AC43 manutenção em dia de prova deixa a prova intacta e nenhum cartão se perde', async t => {

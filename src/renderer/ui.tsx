@@ -125,7 +125,7 @@ export function ErrorNote({ error, onRetry }: { error: Failure | null; onRetry?:
   return (
     <div className="error" role="alert">
       <Icon name="alert" />
-      <p>{error.message} <span className="code">Código {error.errorCode}</span></p>
+      <p>{error.message}{error.errorCode !== 'DAY_CLOSED' && <> <span className="code">Código {error.errorCode}</span></>}</p>
       {onRetry && error.retryable && <Button onClick={onRetry}>Tentar de novo</Button>}
     </div>
   )

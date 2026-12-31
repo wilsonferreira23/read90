@@ -9,11 +9,11 @@ type Weeks = ProgressView['tutor']
 export function TutorWeeks({ weeks, targets }: Weeks) {
   const [last, ...older] = weeks
   const week = (w: Weeks['weeks'][number]) => (
-    <div key={w.lastOrdinal}><h3>Treinos {w.firstOrdinal} a {w.lastOrdinal}</h3><p className="tutor-text">{w.textPt}</p></div>
+    <div key={w.lastOrdinal}><h4>Treinos {w.firstOrdinal} a {w.lastOrdinal}</h4><p className="tutor-text">{w.textPt}</p></div>
   )
   return (
     <section className="block">
-      <h2>Análise da semana</h2>
+      <h3>Análise da semana</h3>
       {last && week(last)}
       {older.length > 0 && <Disclosure title="Semanas anteriores">{older.map(week)}</Disclosure>}
       {targets.length > 0 && (

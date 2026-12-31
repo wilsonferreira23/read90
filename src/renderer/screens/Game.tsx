@@ -128,7 +128,7 @@ function Robot({ mission: m, won, onWin, onMiss, actions }: Round & { mission: M
       <p className="ask" lang={m.lang}>{m.ask}{m.lang === 'en-US' && <> <Speak text={m.ask} /></>}</p>
       {!won && <Hints words={m.words} />}
       <form onSubmit={(e) => void obey(e)}>
-        {!won && <label className="field-label" htmlFor="order">Dê uma ordem ao robô, em inglês</label>}
+        {!won && <label className="field-label" htmlFor="order">Dê uma ou mais ordens ao robô, em inglês. Pode repetir palavras.</label>}
         {!won && <input id="order" className="ruled" ref={field} lang="en-US" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} maxLength={300} value={text} readOnly={moving} onChange={(e) => setText(e.target.value)} />}
         <p className={`said ${won ? 'right' : ''}`} role="status">{note}</p>
         {help && !won && <p className="note" lang="en-US">{m.answer.join(' ')}</p>}

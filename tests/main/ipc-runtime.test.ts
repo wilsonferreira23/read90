@@ -48,7 +48,7 @@ test('AC49 IPC recusa comando fora da lista e forma inválida antes de chegar à
   const bad: [string, unknown][] = [
     ['constructor', undefined], ['__proto__', undefined], ['tick', undefined], ['applyVerdict', {}],
     ['startOrResume', { programId: 'g', ordinal: 91 }], ['startOrResume', { programId: 'g', ordinal: 1, relogio: 1 }],
-    ['saveDraft', { presentationId: 'p', text: 'x'.repeat(50_001), draftRevision: 0 }], ['saveDraft', { presentationId: 'p', text: 1, draftRevision: 0 }],
+    ['saveDraft', { presentationId: 'p', text: 'x'.repeat(1_000_001), draftRevision: 0 }], ['saveDraft', { presentationId: 'p', text: 1, draftRevision: 0 }],
     ['nextItem', { ...cmd, expectedRevision: '1' }], ['requestHint', { ...cmd, presentationId: 'p', grade: 5 }], ['getToday', { x: 1 }],
     ['newProgram', { confirm: 'sim' }], ['updateSettings', { timezone: 'Marte/Base' }], ['updateSettings', { name: '  ' }], ['updateSettings', { dailyLimit: 1.5 }], ['nextItem', [cmd]],
     ['answerReading', { readingId: 'r', answers: [{ id: 'q', option: 'a' }] }], ['answerWord', { ...cmd, wordId: 'w', text: 'x'.repeat(201), unknown: false }],

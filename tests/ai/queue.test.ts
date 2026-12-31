@@ -239,11 +239,24 @@ test('cancelar mata o processo, descarta a resposta tardia e conserva a fila', a
   w.ai.cancelAll()
   await quiet(400)
   assert.equal(f.calls().length, 1, 'nada novo depois do cancelamento')
-  assert.deepEqual(w.log, [])
+  assert.deepEqual(w.log, ['pendente:a1:cancelled'], 'a tela não fica esperando a correção interrompida')
+  assert.equal(w.ai.canGrade('a1'), false)
+  assert.equal(w.ai.canGrade('a2'), true)
   assert.deepEqual(w.rows('SELECT status FROM jobs ORDER BY rowid').map((j) => j.status), ['failed', 'queued'])
   w.db.close()
   await quiet(100)
   assert.doesNotThrow(() => openDb(w.file).close())
+})
+
+test('limite descoberto por outro envio libera a resposta da tela, que ainda estava na fila', async (t) => {
+  const f = fake({ steps: [{ mode: 'limit', delayMs: 200 }] })
+  const w = world(t, f.provider)
+  w.answer('velha', text); w.ai.kick()
+  await until(() => f.calls().length === 1)
+  w.answer('atual', text, 'current'); w.ai.kick()
+  await until(() => w.log.length === 2)
+  assert.deepEqual(w.log.toSorted(), ['pendente:atual:limit', 'pendente:velha:limit'])
+  assert.equal(w.ai.settings().queue, 2)
 })
 
 test('AC57 depois do fim da sessão só seguem as correções autorizadas', async (t) => {

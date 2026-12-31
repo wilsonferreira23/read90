@@ -375,12 +375,12 @@ test('atualização: banco 2.2 com treino pausado abre na 2.3 sem mudar um dado,
   assert.deepEqual([after.screen.type, after.ordinal], ['summary', paused.ordinal + 1])
 })
 
-test('textos que voltam: trocar um texto, reler ouvindo no dia seguinte e sozinho no quarto dia', { timeout: 300_000 }, async t => {
+test('textos que voltam: reler ouvindo no dia seguinte e sozinho no quarto dia', { timeout: 300_000 }, async t => {
   const r = rig({ ai: true, vocab }), slot = (id: string) => (r.app.ctx.db.prepare('SELECT slot FROM presentations WHERE id=?').get(id) as { slot: string }).slot
+  t.after(() => r.dispose())
   const at = (...slots: string[]) => (x: SessionView) => x.screen.type === 'item' && slots.includes(slot(x.screen.item.presentationId))
   await days(r, 4)
   tomorrow(r.clock)
-  // Quinto treino, no texto novo do dia: dá para trocar.
   let v = await play(r.app, r.clock, begin(r.app), { until: at('long') })
   assert.equal(v.screen.type, 'item')
   // Releituras: cada texto volta uma vez com áudio e uma vez sozinho, em datas diferentes, e só a segunda pode ter pergunta.
@@ -393,17 +393,6 @@ test('textos que voltam: trocar um texto, reler ouvindo no dia seguinte e sozinh
   assert.ok(heard.length && alone.length)
   assert.ok(heard.every(x => gap(x) >= 1 && gap(x) < 3 && x.n === 0) && alone.every(x => gap(x) >= 3))
   for (const list of [heard, alone]) assert.equal(new Set(list.map(x => x.f)).size, list.length, 'cada releitura acontece uma vez')
-  const p = profile(), now = plant(p, r)
-  const { page } = await open(t, p.env(now)), press = byMouse(page)
-  await enter(page)
-  const passage = page.locator('.passage'), old = await passage.innerText()
-  await shot(page, '28-trocar-texto')
-  await press(button(page, 'Trocar de texto'))
-  await page.waitForFunction(x => document.querySelector('.passage')?.textContent && (document.querySelector('.passage') as HTMLElement).innerText !== x, old)
-  assert.deepEqual(p.query("SELECT invalidReason, (SELECT count(*) FROM attempts a WHERE a.presentationId=p.id) n FROM presentations p WHERE state='INVALID'"), [{ invalidReason: 'texto trocado pelo aluno', n: 0 }])
-  assert.equal(p.query('SELECT 1 FROM evidence e JOIN presentations p ON p.id=e.presentationId WHERE p.invalidReason IS NOT NULL').length, 0)
-
-
   // Telas das duas releituras.
   const q = rig({ ai: true, vocab })
   const kind = (id: string) => (q.app.ctx.db.prepare('SELECT slot FROM presentations WHERE id=?').get(id) as { slot: string }).slot

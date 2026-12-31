@@ -387,7 +387,7 @@ function read(w: World, s: Student): void {
   const { track, activeMs } = rows(w.app, "SELECT track, activeMs FROM sessions WHERE kind='day' AND ordinal=?", w.day)[0]!
   // A leitura do dia 90 não existe: ele é só prova.
   if (w.day < 90) w.offers.push({ day: w.day, track: String(track), session: Math.round(Number(activeMs) / 6000) / 10, minutes: offer?.minutes ?? 0 })
-  if (!offer) return
+  if (!offer || offer.status === 'full') return
   if (offer.kind === 'daily' && !w.chance(s.reads)) return
   let r = must(engine.startReading())
   const beat = (n: number) => { for (let i = 0; i < n; i++) { w.clock.advance(5000); engine.tick(); must(engine.readingBeat({ readingId: r.readingId })) } }

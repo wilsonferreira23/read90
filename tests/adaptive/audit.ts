@@ -6,7 +6,7 @@ import casos from '../../material/casos-reservados.json' with { type: 'json' }
 import fontes from '../../material/fontes-externas.json' with { type: 'json' }
 import provas from '../../material/provas-reservadas.json' with { type: 'json' }
 import { tasks } from '../../src/content/tasks.ts'
-import { CASE_DAYS, DAILY_CAP, EXAM_DAYS, TASK_DAYS } from '../../src/domain/budget.ts'
+import { CASE_DAYS, EXAM_DAYS, SESSION_CAP, TASK_DAYS } from '../../src/domain/budget.ts'
 import { daysBetween, localDate } from '../../src/domain/calendar.ts'
 import { aboutSkill } from '../../src/domain/evidence.ts'
 import { newCard, ratingFor, replay, review } from '../../src/domain/scheduler.ts'
@@ -143,11 +143,9 @@ export async function audit(w: World, days: number): Promise<Check[]> {
   }))
 
   // Datas e tempo.
-  const perDate = q('SELECT localDate, sum(activeMs) ms FROM (SELECT localDate, activeMs FROM activity_segments UNION ALL SELECT localDate, activeMs FROM readings) GROUP BY localDate')
-  const peak = Math.max(...perDate.map(r => Number(r.ms)))
   const minutes = q('SELECT s.id, s.kind, s.ordinal, s.activeMs, s.breakMs, (SELECT coalesce(sum(g.activeMs),0) FROM activity_segments g WHERE g.sessionId=s.id) seg FROM sessions s')
-  check('teto por data', `maior data com ${Math.round(peak / MIN)} min ativos em ${perDate.length} datas`, [
-    ...perDate.filter(r => Number(r.ms) > DAILY_CAP * MIN).map(r => `${r.localDate}: ${Number(r.ms) / MIN} min`),
+  check('teto por treino', `maior treino com ${Math.round(Math.max(...minutes.map(s => Number(s.activeMs))) / MIN)} min ativos em ${minutes.length} treinos`, [
+    ...minutes.filter(s => Number(s.activeMs) > SESSION_CAP * MIN).map(s => `treino ${s.ordinal ?? s.kind}: ${Number(s.activeMs) / MIN} min`),
     ...minutes.filter(s => s.activeMs !== s.seg).map(s => `treino ${s.ordinal ?? s.kind}: saldo ${s.activeMs} e segmentos ${s.seg}`),
     ...minutes.filter(s => Number(s.breakMs) > 10 * MIN).map(s => `treino ${s.ordinal}: ${Number(s.breakMs) / MIN} min de pausa`),
   ])

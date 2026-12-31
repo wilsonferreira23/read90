@@ -24,7 +24,7 @@ No bloco de leitura, o texto corrido do dia vem primeiro. Um texto só começa s
 
 ## Tempo do treino
 - Revisão e leitura usam todos os seus minutos. A escrita vem por último e segue até a parte dela no plano.
-- Passados os 75% do dia, o treino segue até o orçamento enquanto houver tarefa inteira que caiba: primeiro escrita, até a parte dela no plano do dia, e depois leitura. A saída por cansaço, o teto da data e o botão de concluir continuam iguais.
+- Passados os 75% do dia, o treino segue até o orçamento enquanto houver tarefa inteira que caiba: primeiro escrita, até a parte dela no plano do dia, e depois leitura. A saída por cansaço, o teto do treino e o botão de concluir continuam iguais.
 
 - Texto previsto para 400 segundos ou mais é medido no ritmo da própria pessoa, pelas últimas escritas dela. Se não couber no dia, entra uma tarefa mais curta. Ele recebe uma correção só, com o modelo à vista, e o erro volta em frase curta.
 - Nenhuma escrita livre começa se, no ritmo da pessoa, passar dos 110 min da data; entra uma menor. Nova tentativa, reconstrução e reescrita só começam se couberem no tempo que a pessoa levou na anterior, com 1 min de folga. Se não couberem, aparece o modelo e o treino segue; a reescrita da mensagem fica para o treino seguinte.

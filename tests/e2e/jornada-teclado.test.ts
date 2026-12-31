@@ -106,12 +106,15 @@ test('AC04 encerramento, resumo e Evolução só com teclado, em 200% e 900 × 6
   await press(button(page, 'Voltar para Hoje'))
   await press(button(page, 'Evolução'))
   await page.getByRole('heading', { level: 1, name: 'Evolução' }).waitFor()
-  await page.locator('summary').filter({ hasText: 'Mais detalhes' }).waitFor()
+  await page.locator('summary').filter({ hasText: 'Ver detalhes' }).waitFor()
   await whole(page, 'Evolução')
   await windowShot(app, 'zoom-200-evolucao')
-  await press(page.locator('summary').filter({ hasText: 'Mais detalhes' }))
-  await settle(page)
-  await whole(page, 'Evolução, mais detalhes')
+  for (const name of ['Ver detalhes', 'Provas', 'Semana a semana', 'Habilidades e palavras', 'Como o treino se ajusta a você', 'Todos os treinos']) {
+    await press(page.locator('summary').filter({ hasText: name }))
+    // Enquanto o grupo cresce, o foco seguinte seria empurrado para fora da janela.
+    await settle(page)
+  }
+  await whole(page, 'Evolução, detalhes')
   const wide = []
   for (const table of await page.locator('.table').all()) if (await table.isVisible() && await table.evaluate(el => el.scrollWidth > el.clientWidth)) wide.push(table)
   for (const [i, table] of wide.entries()) {

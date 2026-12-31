@@ -96,7 +96,8 @@ export function Today({ updated, view, busy, error, opener, onStart, onRead, onG
       )}
       {view.state === 'planned' && view.lastSummary && <p className="foot"><Button onClick={() => setSummary(true)}>Ver resumo</Button></p>}
       {view.state === 'first' && <p className="foot"><Button id="configure-ai" onClick={() => onGo('ai')}>Configurar IA</Button></p>}
-      {extra && (
+      {extra?.status === 'full' && <p id="extra-full" className="foot">Sem tempo para a leitura extra hoje. Ela usa só o que sobra de 110 minutos por dia.</p>}
+      {extra && extra.status !== 'full' && (
         <p className="foot"><Button id="extra-reading" disabled={busy} onClick={onRead}>{extra.status === 'open' ? 'Continuar a leitura' : extra.kind === 'check' ? 'Medir a leitura com um texto novo' : 'Ler um texto curto'}</Button>, opcional, até {minutes(extra.minutes)}</p>
       )}
       {(view.notice || (view.pendingCount > 0 && !open)) && (

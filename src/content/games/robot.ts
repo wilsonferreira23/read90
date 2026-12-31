@@ -124,6 +124,12 @@ export function tell(before: House, text: string, said: Noun[] = []): Reply {
     said.push(found)
     return found
   }
+  /** O lugar que falta: quem vem de jogos de encaixar peças acha que não pode repetir o nome. */
+  function place(words: string[], ask: string, prep: string): string[] {
+    const spot = prep === 'to' || (prep.startsWith('in') && !h.chest) ? 'kitchen' : prep.startsWith('in') ? 'chest' : 'bed'
+    if (!words.length) throw english(`${ask}? Diga o lugar, mesmo que já tenha escrito: “${prep} the ${spot}”.`)
+    return words
+  }
   function walk(to: Room): void {
     while (h.robot !== to) {
       const i = ROOMS.indexOf(h.robot), next = ROOMS[i + (ROOMS.indexOf(to) > i ? 1 : -1)]!
@@ -218,7 +224,7 @@ export function tell(before: House, text: string, said: Noun[] = []): Reply {
     for (const x of w) if (!KNOWN.has(x)) throw stranger(x)
     if (verb === 'go' || verb === 'walk' || verb === 'move') {
       if (w[0] !== 'to' && w[0] !== 'into') throw english(`Para dizer o destino, use “to”: “${verb} to the kitchen”.`)
-      const n = noun(w.slice(1), 'Ir para', ['door', 'spot', 'lamp', 'thing'])
+      const n = noun(place(w.slice(1), 'Ir para onde', 'to'), 'Ir para', ['door', 'spot', 'lamp', 'thing'])
       const to = n.kind === 'room' ? n.id : n.kind === 'spot' ? SPOT_ROOM[n.id] : n.kind === 'lamp' ? LAMP_ROOM : n.kind === 'thing' && h.things[n.id] ? roomOf(h.things[n.id]!) : null
       if (n.kind === 'door') return besideDoor(n.id)
       if (!to) throw plan('Não sei onde fica isso.')
@@ -236,13 +242,13 @@ export function tell(before: House, text: string, said: Noun[] = []): Reply {
       }
       const dest = rest.indexOf('to')
       if (dest >= 0) {
-        const what = noun(rest.slice(0, dest), 'Pegar', ['thing']), where = noun(rest.slice(dest + 1), 'Pôr onde', ['spot'])
+        const what = noun(rest.slice(0, dest), 'Pegar', ['thing']), where = noun(place(rest.slice(dest + 1), 'Levar para onde', 'to'), 'Pôr onde', ['spot'])
         return put(what, where.kind === 'floor' || (where.kind === 'spot' && where.id !== 'chest') ? 'on' : 'in', where)
       }
       const cut = rest.findIndex(x => ['from', 'in', 'on', 'under'].includes(x))
       if (cut < 0) return take(noun(rest, 'Pegar', ['thing']), null)
       const what = noun(rest.slice(0, cut), 'Pegar', ['thing']), rel = rest[cut] === 'from' ? null : rest[cut] as Rel
-      const spot = noun(rest.slice(cut + (rel === null && rest[cut + 1] === 'under' ? 2 : 1)), 'Pôr onde', ['spot'])
+      const spot = noun(place(rest.slice(cut + (rel === null && rest[cut + 1] === 'under' ? 2 : 1)), 'Pegar de onde', rest[cut]!), 'Pôr onde', ['spot'])
       return take(what, { rel, spot })
     }
     if (verb === 'put' || verb === 'place' || verb === 'drop') {
@@ -251,7 +257,7 @@ export function tell(before: House, text: string, said: Noun[] = []): Reply {
       const cut = w.findIndex(x => ['in', 'on', 'under', 'into', 'onto', 'to'].includes(x))
       if (cut < 0) throw english('Pôr onde? Use “in”, “on” ou “under” e o lugar.')
       if (w[cut] === 'to') throw english('Com “put”, o lugar vem com “in”, “on” ou “under”, sem “to”.')
-      const what = noun(w.slice(0, cut), 'Pôr', ['thing']), where = noun(w.slice(cut + 1), 'Pôr onde', ['spot'])
+      const what = noun(w.slice(0, cut), 'Pôr', ['thing']), where = noun(place(w.slice(cut + 1), 'Pôr onde', w[cut]!), 'Pôr onde', ['spot'])
       return put(what, w[cut]!.replace('to', '') as Rel, where)
     }
     // turn on the lamp, turn the lamp on, turn it on

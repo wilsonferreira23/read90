@@ -81,8 +81,10 @@ export function createAiService(ctx: Ctx, provider: AiProvider & Partial<TutorPr
     return row ? JSON.parse(row.value) as Suspension : null
   }
   const suspend = (s: Suspension | null) => {
-    if (s) db.prepare('INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(SUSPENDED, JSON.stringify(s))
-    else db.prepare('DELETE FROM meta WHERE key=?').run(SUSPENDED)
+    if (!s) return void db.prepare('DELETE FROM meta WHERE key=?').run(SUSPENDED)
+    db.prepare('INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(SUSPENDED, JSON.stringify(s))
+    // A resposta na tela pode estar na fila quando outro envio descobre o motivo: ela não espera a retomada.
+    for (const j of db.prepare("SELECT inputRef FROM jobs WHERE status='queued' AND priority=?").all(PRIORITY.current) as { inputRef: string }[]) engine().markPending(j.inputRef, s.code)
   }
   const today = (p: Profile) => localDate(ctx.clock.now(), p.timezone)
   const used = (p: Profile) => (db.prepare("SELECT count(*) n FROM usage WHERE localDate=? AND status<>'not-sent'").get(today(p)) as { n: number }).n
@@ -514,7 +516,7 @@ export function createAiService(ctx: Ctx, provider: AiProvider & Partial<TutorPr
       if (!db.isOpen) return no('O app está fechando.')
       if (!r.ok && SUSPENDS.includes(r.code)) suspend({ code: r.code, detail: r.detail })
       await afterCall(r)
-      return r.ok ? { status: 'ready', notePt: r.value.notePt } : no('O Claude não respondeu agora. Tente de novo.')
+      return r.ok ? { status: 'ready', notePt: r.value.notePt } : no(blocked() ?? 'O Claude não respondeu agora. Tente de novo.')
     } catch (e) {
       console.error(`[ia] ${type} interrompido:`, e instanceof Error ? e.name : 'erro')
       return no('O Claude não respondeu agora. Tente de novo.')
@@ -557,9 +559,11 @@ export function createAiService(ctx: Ctx, provider: AiProvider & Partial<TutorPr
     clearTimeout(timer)
     searching?.abort()
     tx(db, () => {
+      const fixes = db.prepare(`SELECT inputRef FROM jobs WHERE status='running' AND ${FIXES}`).all() as { inputRef: string }[]
       db.prepare("UPDATE jobs SET status='cancelled', lastErrorCode='cancelled', updatedAt=? WHERE type='generate' AND status IN ('queued','running')").run(iso())
       db.prepare("UPDATE jobs SET status='failed', lastErrorCode='cancelled', updatedAt=? WHERE status='running'").run(iso())
       if (running) db.prepare("UPDATE usage SET status='uncertain', errorCode='cancelled' WHERE id=?").run(running.usageId)
+      for (const f of fixes) engine().markPending(f.inputRef, 'cancelled')
     })
     running?.abort.abort()
   }
@@ -685,9 +689,10 @@ export function createAiService(ctx: Ctx, provider: AiProvider & Partial<TutorPr
       db.prepare("UPDATE generated_items SET status='discarded', reason='stale' WHERE (status='ready' OR reason=?) AND sessionId=?").run(UNSOLVED, sessionId)
       reviewLater(sessionId)
     },
-    canGrade() {
+    canGrade(attemptId) {
       const p = profile()
       return authorized(p) && !suspension() && used(p) < p.limit
+        && (!attemptId || !!db.prepare("SELECT 1 FROM jobs WHERE inputRef=? AND type IN ('grade','second') AND status IN ('queued','running')").get(attemptId))
     },
     settings,
     configure,

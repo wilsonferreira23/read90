@@ -34,6 +34,67 @@ function Tip({ x, y, width, live, children }: { x: number; y: number; width: num
   return <div className="tip" role={live ? 'status' : undefined} aria-hidden={!live} style={{ left: x, top: y, translate: `${(-x / width) * 100}% calc(-100% - 12px)` }}>{children}</div>
 }
 
+// ---------- O caminho ----------
+type Point = [x: number, y: number]
+/** Curva que passa por todos os pontos. */
+const smooth = (ps: Point[]) => ps.reduce((d, p, i) => {
+  if (!i) return `M${p.map((v) => v.toFixed(1)).join(' ')}`
+  const a = ps[i - 2] ?? ps[i - 1]!, b = ps[i - 1]!, c = ps[i + 1] ?? p
+  return `${d}C${[b[0] + (p[0] - a[0]) / 6, b[1] + (p[1] - a[1]) / 6, p[0] - (c[0] - b[0]) / 6, p[1] - (c[1] - b[1]) / 6, ...p].map((v) => v.toFixed(1)).join(' ')}`
+}, '')
+// Semente fixa: é sempre o mesmo nó, que só perde voltas.
+let seed = 7
+const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+let turn = 0
+const tangle = Array.from({ length: 78 }, (): Point => { turn += 1.5 + 1.5 * random(); const r = 0.4 + 0.6 * Math.sqrt(random()); return [Math.cos(turn) * r, Math.sin(turn) * r] })
+
+/** O fio: liso até onde os treinos chegaram, embolado no que falta. Depende só da contagem de treinos. */
+export function Thread({ done, still }: { done: number; still: boolean }) {
+  const left = 1 - Math.min(done, 90) / 90, W = 680
+  const rx = 200 * Math.sqrt(left), ry = 118 * Math.sqrt(left), mid = Math.max(ry, 16) + 4
+  // O nó começa no meio e vai sendo empurrado para a direita.
+  const x0 = Math.min(W - 40 - rx, W - 340 * left), start = left ? x0 - rx : W - 45, n = Math.ceil(start / 45)
+  const line = Array.from({ length: n + 1 }, (_, i): Point => [(start * i) / n, mid + 7 * Math.sin(i * 0.55)])
+  const knot = tangle.slice(0, Math.round(78 * left)).map(([x, y]): Point => [x0 + x * rx, mid + y * ry])
+  const tail: Point[] = left ? [[x0 + rx * 0.6, mid + ry * 0.2], [(x0 + rx + W) / 2, mid + 4]] : []
+  return (
+    <svg className={`thread ${still ? '' : 'drawn'}`} viewBox={`0 0 ${W} ${2 * mid}`} role="img" aria-label={`Desenho de um fio: ${done} de 90 treinos já lisos${left ? ', o resto ainda em nó' : ''}. Conta treinos, não mede aprendizado.`}>
+      <path pathLength={1} d={smooth([...line, ...(left ? [[x0 - rx * 0.75, mid + ry * 0.35] as Point] : []), ...knot, ...tail, [W, mid]])} />
+    </svg>
+  )
+}
+
+// ---------- Leitura e escrita ----------
+/** Última nota nas provas sem ajuda, na mesma régua de 0 a 100 para as duas, com a marca de onde a pessoa começou. */
+export function Exam({ m, rows }: { m: Modality; rows: ProgressView['assessments'] }) {
+  const own = rows.filter((r) => r.modality === m).sort((a, b) => a.ordinal - b.ordinal), scored = own.filter((r) => r.score !== null)
+  const last = scored.at(-1) ?? own.at(-1)
+  if (!last) return null
+  const when = (o: number) => (o > 90 ? 'no reteste' : `no dia ${o}`)
+  if (last.score === null) return (
+    <section className={m}>
+      <h2>{modalityLabel[m]}</h2>
+      <p className="big">—</p>
+      <p className="note"><i className={`mark ${m} open`} aria-hidden="true" />{last.ordinal > 90 ? 'Reteste' : `Prova do dia ${last.ordinal}`}, {last.waiting ? 'aguardando correção' : 'sem nota'}</p>
+    </section>
+  )
+  const first = scored[0]!, now = Math.round(last.score), start = Math.round(first.score!), more = now - start
+  const said = first === last ? `Seu ponto de partida, ${when(first.ordinal)}.`
+    : `${last.ordinal > 90 ? 'No reteste' : `No dia ${last.ordinal}`}, ${more ? `${Math.abs(more)} a ${more > 0 ? 'mais' : 'menos'} que` : 'a mesma nota que'} ${when(first.ordinal)}.`
+  return (
+    <section className={m}>
+      <h2>{modalityLabel[m]}</h2>
+      <p className="score"><b>{now}</b> de 100</p>
+      <svg className="ruler" height={first === last ? 14 : 34} role="img" aria-label={`${modalityLabel[m]}: ${now} de 100. ${said}`}>
+        <path className="todo" d="M0 2v10" /><line className="todo" x2="100%" y1="7" y2="7" /><line className="todo" x1="100%" x2="100%" y1="2" y2="12" />
+        <line x2={`${now}%`} y1="7" y2="7" />
+        {first !== last && <><line x1={`${start}%`} x2={`${start}%`} y1="1" y2="13" /><text x={`${start}%`} y="31" textAnchor={start < 8 ? 'start' : start > 92 ? 'end' : 'middle'}>{dayLabel(first.ordinal)}</text></>}
+      </svg>
+      <p className="note">{said}</p>
+    </section>
+  )
+}
+
 // ---------- Avaliações ----------
 const TOP = 16, AXIS = 40, TAIL = 104
 type Box = { x: number; y: number; w: number; h: number }
@@ -199,9 +260,15 @@ export function Words({ introduced, consolidated, due }: { introduced: number; c
   return (
     <div className="words">
       <i className="track" aria-hidden="true"><i className="WRITE" style={{ width: `${introduced ? (consolidated / introduced) * 100 : 0}%` }} /></i>
-      <p><span>{plural(consolidated, 'consolidada', 'consolidadas')}</span><span>{due} para revisar</span><span>{plural(introduced, 'apresentada', 'apresentadas')}</span></p>
+      <p><span>{plural(consolidated, 'já fixada', 'já fixadas')}</span><span>{due} para revisar</span><span>{plural(introduced, 'vista', 'vistas')}</span></p>
     </div>
   )
+}
+
+/** Um traço por palavra apresentada; as já fixadas em tinta cheia. */
+export function Strokes({ n, full }: { n: number; full: number }) {
+  const row = 113, d = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => `M${((from + i) % row) * (676 / (row - 1)) + 2} ${Math.floor((from + i) / row) * 20 + 2}v12`).join('')
+  return <svg className="strokes" viewBox={`0 0 680 ${Math.ceil(n / row) * 20 - 4}`} aria-hidden="true"><path className="todo" d={d(full, n)} /><path d={d(0, full)} /></svg>
 }
 
 export function Checks({ checks }: { checks: ProgressView['vocabulary']['checks'] }) {
@@ -211,7 +278,7 @@ export function Checks({ checks }: { checks: ProgressView['vocabulary']['checks'
         const c = checks.find((k) => k.ordinal === o)
         return (
           <li key={o}>
-            <h3>{dayLabel(o)}</h3>
+            <h4>{dayLabel(o)}</h4>
             <p className="six" aria-hidden="true">{Array.from({ length: c?.result.n || 6 }, (_, i) => <i key={i} className={c && i < c.result.hit ? 'mark READ' : `mark READ open${c ? '' : ' todo'}`} />)}</p>
             {c ? <p>{c.result.hit} de {c.result.n}<small>{date(c.date)}</small><small>{c.words} palavras</small></p> : <p className="note">A fazer</p>}
           </li>

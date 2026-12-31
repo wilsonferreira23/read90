@@ -26,7 +26,7 @@ function clean(names: string[], ...checks: string[]) {
 }
 
 test('AC33 conteúdo dos 90 dias disponível para a simulação completa', () => assert.equal(available(), 90, `falta conteúdo a partir do dia ${available() + 1}`))
-test('AC33 AC76 quatro jornadas: ordinais únicos, nove provas, casos, teto', () => clean(NAMES, 'ordinais', 'provas', 'casos', 'teto por data', 'uma conclusão por data', 'invariantes de estado', 'erros internos', 'camada adaptativa'))
+test('AC33 AC76 quatro jornadas: ordinais únicos, nove provas, casos, teto', () => clean(NAMES, 'ordinais', 'provas', 'casos', 'teto por treino', 'uma conclusão por data', 'invariantes de estado', 'erros internos', 'camada adaptativa'))
 test('AC10 AC33 fila nunca vazia antes da cobertura e revisões vencidas atendidas', () => clean(NAMES, 'fila até a cobertura', 'revisões vencidas'))
 test('todo alvo é pedido em dois treinos ou mais, em leitura e em escrita', () => clean(NAMES, 'alvos pedidos'))
 test('AC34 sem dia 91 em datas seguintes e relatório acessível', () => clean(NAMES, 'fim do programa'))
@@ -69,7 +69,7 @@ test('AC33 o exame acusa um banco adulterado', async t => {
   assert.deepEqual(await failing(w), [])
   // Os danos se acumulam; cada um precisa acender a sua verificação.
   for (const [name, sql] of [
-    ['teto por data', 'UPDATE activity_segments SET activeMs=activeMs+6600000 WHERE rowid=(SELECT min(rowid) FROM activity_segments)'],
+    ['teto por treino', 'UPDATE activity_segments SET activeMs=activeMs+6600000 WHERE rowid=(SELECT min(rowid) FROM activity_segments)'],
     ['progresso recalculável', "UPDATE cards SET dueAt='2030-01-01T00:00:00.000Z' WHERE rowid=(SELECT min(rowid) FROM cards)"],
     ['evidência da habilidade', "UPDATE evidence SET aboutSkill=1-aboutSkill WHERE rowid=(SELECT max(rowid) FROM evidence WHERE outcome='pass' AND current=1 AND firstTry=1)"],
     ['sem domínio artificial', "UPDATE evidence SET outcome='pass' WHERE rowid=(SELECT min(rowid) FROM evidence WHERE outcome<>'pass' AND current=1 AND firstTry=1)"],

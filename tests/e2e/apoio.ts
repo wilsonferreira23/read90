@@ -21,12 +21,12 @@ export const START = '2026-03-02T09:00:00-03:00'
 export const pause = (ms: number) => new Promise<void>(resolve => { setTimeout(resolve, ms) })
 
 /** Um tom curto no lugar da música do aluno, em AAC, pela ferramenta do próprio macOS. */
-export function putMusic(dataDir: string, seconds: number): string {
+export function putMusic(dataDir: string, seconds: number, peak = 3000): string {
   const dir = join(dataDir, 'Musica'), wav = join(dataDir, 'tom.wav'), out = join(dir, 'musica.m4a'), n = seconds * 8000
   const data = Buffer.alloc(44 + n * 2)
   data.write('RIFF'); data.writeUInt32LE(36 + n * 2, 4); data.write('WAVEfmt ', 8); data.writeUInt32LE(16, 16); data.writeUInt16LE(1, 20); data.writeUInt16LE(1, 22)
   data.writeUInt32LE(8000, 24); data.writeUInt32LE(16000, 28); data.writeUInt16LE(2, 32); data.writeUInt16LE(16, 34); data.write('data', 36); data.writeUInt32LE(n * 2, 40)
-  for (let i = 0; i < n; i++) data.writeInt16LE(Math.round(3000 * Math.sin(i / 4)), 44 + i * 2)
+  for (let i = 0; i < n; i++) data.writeInt16LE(Math.round(peak * Math.sin(i / 4)), 44 + i * 2)
   writeFileSync(wav, data)
   mkdirSync(dir, { recursive: true })
   execFileSync('/usr/bin/afconvert', ['-f', 'm4af', '-d', 'aac', wav, out])
@@ -93,7 +93,7 @@ export const binary = join(root, 'release/mac-arm64/Read90.app/Contents/MacOS/Re
 export async function launchPackaged(dataDir: string): Promise<{ child: ChildProcess; page: Page; browser: Browser }> {
   const portFile = join(dataDir, 'DevToolsActivePort')
   rmSync(portFile, { force: true })
-  const child = spawn(binary, [`--user-data-dir=${dataDir}`, '--remote-debugging-port=0'], {
+  const child = spawn(binary, ['--oculto', '--use-mock-keychain', `--user-data-dir=${dataDir}`, '--remote-debugging-port=0'], {
     stdio: 'ignore', env: { PATH: '/usr/bin:/bin', HOME: process.env.HOME, TMPDIR: tmpdir(), READ90_TEST: JSON.stringify({ dataDir: join(dataDir, 'desvio'), now: '2030-01-01T09:00:00Z' }) },
   })
   // A primeira abertura depois do empacotamento inclui a verificação do macOS e pode passar de 10 s.

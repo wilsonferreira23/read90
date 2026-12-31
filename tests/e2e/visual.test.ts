@@ -36,7 +36,16 @@ async function show(name: string, width = 1280, height = 800) {
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(200)
 }
-const shot = (name: string, fullPage = false) => page.screenshot({ path: join(shots, `${name}.png`), fullPage })
+/** Abre "Ver detalhes" e os grupos pedidos em Evolução. */
+async function details(...groups: string[]) {
+  for (const name of ['Ver detalhes', ...groups]) await page.locator('.more summary', { hasText: name }).first().click()
+  await page.waitForTimeout(300)
+}
+const shot = async (name: string, fullPage = false) => {
+  // O fio de Evolução leva quase 2 s se desenhando: a captura quer o desenho pronto.
+  await page.evaluate(() => document.querySelector('.thread path')?.getAnimations().forEach((a) => a.finish()))
+  return page.screenshot({ path: join(shots, `${name}.png`), fullPage })
+}
 const calls = (name: string) => page.evaluate((n) => (window as any).calls.filter((c: any) => c.name === n).map((c: any) => c.input), name)
 const noSideScroll = async (what: string) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `rolagem horizontal em ${what}`)
 
@@ -143,7 +152,7 @@ test('acabamento: uma coluna, um topo e só as escalas de texto e espaço, em to
         return {
           center: [...document.querySelectorAll('.column')].map((c) => (box(c).left + box(c).right - innerWidth) / 2),
           edges: [top.left, top.right, top.height], columns: [...document.querySelectorAll('.column:not(.long, .game)')].map((c) => [box(c).left, box(c).right]),
-          fonts: [...new Set(text.map((e) => getComputedStyle(e).fontSize))].filter((f) => !['16px', '18px', '20px', '24px', '40px'].includes(f)),
+          fonts: [...new Set(text.map((e) => getComputedStyle(e).fontSize))].filter((f) => !['16px', '18px', '20px', '24px', '40px', '64px'].includes(f)),
           spaces: [...spaces], overlaps, cut: [
             // No intervalo, só as linhas de enfeite passam da janela, de propósito; o texto é conferido logo abaixo.
             ...visible.filter((e) => getComputedStyle(e).overflowX !== 'visible' && !e.matches('select, main:has(.pause)') && e.scrollWidth > e.clientWidth + 1),
@@ -470,7 +479,7 @@ test('AC50 AC52 AC59 AC74 Evolução mostra marcos, par semanal, amostra e retes
   // Marco com nota ausente ("—"), zero, erro crítico e caso sem evidência, cada um com a sua marca.
   const marks = () => page.locator('.table', { hasText: 'Mensagem cotidiana' }).evaluateAll((all) => all.map((t) => [...t.querySelectorAll('tr')].map((r) => [...r.children].map((c) => (c as HTMLElement).textContent))))
   assert.deepEqual(await marks(), [[['Dia 1', 'Leitura', 'Escrita', 'Resultado'], ['Mensagem cotidiana', '100', '25', 'Parcial'], ['Suporte de software', '50', '0', 'Ainda em prática'], ['Documentação curtaInverteu a condição obrigatória', '33', '0', 'Ainda em prática'], ['Proposta ou artigo', '—', '0', 'Sem evidência']]])
-  await page.click('summary:has-text("Mais detalhes")')
+  await details('Como o treino se ajusta')
   for (const s of await page.locator('summary', { hasText: 'Como foi medido?' }).all()) await s.click()
   await page.waitForSelector('text=I went to the park.')
   const methods = await page.locator('.method').allTextContents()
@@ -492,11 +501,11 @@ test('AC50 AC52 AC59 AC74 Evolução mostra marcos, par semanal, amostra e retes
 test('P1 P4 Evolução separa leitura, escrita e extensão da tarefa, e erros identificados de ajustes exibidos', async () => {
   for (const [w, h] of [[900, 620], [1280, 800]] as const) {
     await show('reteste', w, h)
+    await details('Provas', 'Semana a semana')
     const rows = await page.locator('section', { has: page.getByRole('heading', { name: 'Ler e responder', exact: true }) }).last().locator('tbody tr').evaluateAll((all) => all.map((r) => [...r.children].map((c) => c.textContent)))
     assert.equal(rows.length, 4)
     assert.deepEqual(rows[0], ['Dia 30Leitura: 2 de 3 respostas certas. Escrita: faltou confirmar o lugar.', '2 de 3', '563 de 4 pontos', 'Ainda em práticaExtensão ainda não demonstrada: 24 de 30 palavras.'])
     assert.deepEqual(rows[3], ['Reteste', '3 de 3', '815 de 5 pontos', 'Fez sozinho'])
-    await page.click('summary:has-text("Mais detalhes")')
     await page.click('summary:has-text("Ajustes exibidos por 100 palavras")')
     await noSideScroll(`evolucao-tarefa ${w}`)
     await shot(`evolucao-tarefa-${w}x${h}`, true)
@@ -692,35 +701,21 @@ test('lua e sol no topo: liga o escuro, vale depois de recarregar, existe no tre
   assert.equal(await on(), false)
 })
 
-test('ver anterior: avisa que conta como ajuda, mostra a correção e volta com o texto digitado; na prova não existe', async () => {
-  await show('escrita')
-  const see = page.getByRole('button', { name: 'Ver anterior' }), dialog = page.getByRole('dialog', { name: 'Atividade anterior' }), back = dialog.getByRole('button', { name: 'Voltar à atividade' })
-  assert.equal(await see.count(), 0, 'a primeira atividade não tem anterior')
-  await page.keyboard.type('Yesterday I go.')
-  await page.keyboard.press('Enter')
-  await page.waitForSelector('.verdict')
-  await page.getByRole('button', { name: 'Completar resposta' }).click()
-  await page.locator('#answer').fill('Yesterday I w')
-  await see.click()
-  await dialog.getByText('conta como feita com ajuda').waitFor()
-  assert.equal(await dialog.getByText('Yesterday I go.').count(), 0, 'nada aparece antes da escolha')
-  await shot('anterior-aviso')
-  await back.click()
-  assert.equal((await calls('lookBack')).length, 0)
-  await see.click()
-  await dialog.getByRole('button', { name: 'Ver mesmo assim' }).click()
-  await dialog.getByText('Yesterday I go.').waitFor()
-  await shot('anterior')
-  await page.keyboard.press('Escape')
-  await dialog.waitFor({ state: 'detached' })
-  assert.equal((await calls('pause')).length, 0, 'Esc fecha a janela e não pausa o treino')
-  assert.equal(await page.inputValue('#answer'), 'Yesterday I w')
-  await see.click()
-  await dialog.getByText('Yesterday I go.').waitFor()
-  assert.equal((await calls('lookBack')).length, 1)
-  await back.click()
-  await show('prova')
-  assert.equal(await see.count(), 0)
+test('ações da questão: "Respondi com dúvida" fica na linha dos botões, e o topo não tem mais do que o relógio, a música e a pausa', async () => {
+  for (const name of ['leitura', 'leitura-longa', 'texto-corrido', 'escrita', 'escrita-pistas', 'mensagem', 'mensagem-blocos', 'opcoes', 'prova']) for (const [w, h] of [[1280, 800], [1160, 760], [900, 620], [450, 620]] as const) {
+    await show(name, w, h)
+    const row = await page.evaluate(() => [...document.querySelectorAll('.reply .actions > *, .step .actions:has(.btn.primary) > *')].map((e) => { const r = e.getBoundingClientRect(); return { text: e.textContent, mid: r.top + r.height / 2, left: r.left, right: r.right } }))
+    assert.ok(row.length >= 2, `${name} ${w}: ${JSON.stringify(row)}`)
+    if (w >= 900) assert.ok(row.every((r) => Math.abs(r.mid - row[0]!.mid) <= 1), `${name} ${w}: ${JSON.stringify(row)}`)
+    await noSideScroll(`${name} ${w}`)
+    assert.equal(await page.getByRole('button', { name: /^(Ver anterior|Trocar de texto)$/ }).count(), 0)
+    if (w !== 1160 && ['leitura', 'leitura-longa', 'escrita', 'escrita-pistas', 'mensagem'].includes(name)) for (const night of [false, true]) {
+      await page.evaluate((on) => document.documentElement.classList.toggle('night', on), night)
+      await page.locator('.doubt').scrollIntoViewIfNeeded()
+      await page.waitForTimeout(200)
+      await shot(`acoes-${name}-${w}${night ? '-noite' : ''}`)
+    }
+  }
 })
 
 test('narração do exemplo: começa sozinha, uma voz por língua, e quem para não a ouve na tela seguinte', async () => {
@@ -778,7 +773,6 @@ test('música de fundo: vem ligada, lembra a escolha, cala para qualquer voz e n
       await shot(`musica-${w}x${h}`)
     }
     await volume.fill('0.6')
-    assert.equal(await page.evaluate(() => (window as any).player.volume), 0.6)
     assert.equal(await page.evaluate(() => (window as any).player.loop), true)
     // A tela seguinte lembra o volume.
     await show('acerto')
@@ -810,7 +804,7 @@ test('música de fundo: vem ligada, lembra a escolha, cala para qualquer voz e n
     assert.equal(await start.count() + await stop.count() + await page.getByRole('alert').count(), 0)
   } finally {
     await page.unroute('**/musica.m4a')
-    await page.evaluate(() => { localStorage.removeItem('music-off'); localStorage.removeItem('music-volume'); localStorage.removeItem('music-at') })
+    await page.evaluate(() => { localStorage.removeItem('music-off'); localStorage.removeItem('music-level'); localStorage.removeItem('music-at') })
   }
 })
 
@@ -1005,6 +999,8 @@ test('notícia: fonte completa, guardar palavra e explicar trecho com mouse e te
   // Sem desfazer a seleção, um mouse lento no Mac arrasta o texto já selecionado em vez de selecionar outro.
   await page.keyboard.press('Escape')
   assert.equal(await page.evaluate(() => getSelection()!.isCollapsed), true)
+  // Longe da borda: colado nela, o Chromium rola a página durante o arrasto e a seleção muda de lugar.
+  await page.locator('[data-w="2"]').evaluate((e) => e.scrollIntoView({ block: 'center' }))
   // Mouse: a palavra cortada vai inteira, e a segunda vez não repete o aviso.
   const [a, b] = [(await page.locator('[data-w="2"]').boundingBox())!, (await page.locator('[data-w="5"]').boundingBox())!]
   await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2)
@@ -1053,6 +1049,7 @@ test('leitura extra: ver o original da versão fácil e ler outro texto enquanto
 
 test('palavras reconhecidas pelo português: à parte, e só quando existem', async () => {
   await show('evolucao')
+  await details('Habilidades e palavras')
   await page.getByText('Reconhecidas pelo português: 37.').waitFor()
   await show('evolucao-vazia')
   assert.equal(await page.getByText('pelo português').count(), 0)
@@ -1093,8 +1090,7 @@ test('diálogo: o fundo escurecido vai de borda a borda da janela', async () => 
 test('treino encerrado por falta de atividades aparece em português na faixa e na lista', async () => {
   await show('evolucao-90')
   assert.match((await page.locator('#day-s89').getAttribute('aria-label'))!, /, Atividades esgotadas$/)
-  await page.click('text=Mais detalhes')
-  await page.click('text=Lista de treinos')
+  await details('Todos os treinos')
   const row = page.locator('.days li', { has: page.locator('#list-s89') })
   await row.waitFor()
   assert.match(await row.innerText(), /Atividades esgotadas/)
@@ -1208,29 +1204,32 @@ test('texto corrido: à vista na pergunta e na correção, sem perder a rolagem;
   }
 })
 
-test('gráfico de Evolução: já nasce na largura da coluna', async () => {
+test('gráficos de Evolução: já nascem na largura do lugar deles', async () => {
   await show('hoje-dia17', 640, 410)
   await page.evaluate(() => {
     const w = window as any
     w.widths = []
+    w.which = '.chart:not(.spark) svg'
     // A mensagem enviada no quadro só chega depois da pintura.
     const frame = () => {
       const c = new MessageChannel()
-      c.port1.onmessage = () => { const svg = document.querySelector('.chart svg'); if (svg) w.widths.push(svg.getAttribute('width')) }
+      c.port1.onmessage = () => { const svg = document.querySelector(w.which); if (svg?.checkVisibility()) w.widths.push(svg.getAttribute('width')) }
       c.port2.postMessage(0)
       requestAnimationFrame(frame)
     }
     requestAnimationFrame(frame)
   })
   await page.getByRole('button', { name: 'Evolução' }).click()
-  await page.waitForSelector('.chart svg')
-  await page.waitForTimeout(200)
-  const real = await page.locator('.chart').first().evaluate((e) => e.getBoundingClientRect().width)
-  const widths = (await page.evaluate(() => (window as any).widths)).map(Number)
-  assert.ok(widths.length > 0 && widths.every((n: number) => Math.abs(n - real) < 1), `${widths} e ${real}`)
+  await details('Provas')
+  const whole = async (chart: string) => {
+    const real = await page.locator(chart).first().evaluate((e) => e.getBoundingClientRect().width)
+    const widths = (await page.evaluate(() => (window as any).widths)).map(Number)
+    assert.ok(widths.length > 0 && widths.every((n: number) => Math.abs(n - real) < 1), `${widths} e ${real}`)
+  }
+  await whole('.chart:not(.spark):has(svg)')
 })
 
-test('Notícias reais: desligadas até ligar, temas com pelo menos um marcado, e formatos em Mais detalhes', async () => {
+test('Notícias reais: desligadas até ligar, temas com pelo menos um marcado, e formatos em Ver detalhes', async () => {
   await show('preferencias-noticias')
   assert.equal(await page.locator('.pref:nth-child(3) .value').innerText(), 'Desligadas')
   assert.equal(await page.getByRole('checkbox', { name: 'Viagem' }).count(), 0)
@@ -1243,7 +1242,7 @@ test('Notícias reais: desligadas até ligar, temas com pelo menos um marcado, e
   await page.waitForSelector('.pref:nth-child(3) .value >> text=/^Tecnologia$/')
   assert.ok(await page.getByRole('checkbox', { name: 'Tecnologia' }).isDisabled())
   await show('evolucao')
-  await page.click('text=Mais detalhes')
+  await details('Como o treino se ajusta')
   await page.getByRole('row', { name: 'Traduzir 71% (17 de 24)' }).waitFor()
   await shot('evolucao-formatos-1280x800', true)
   await show('evolucao-vazia')
@@ -1270,12 +1269,55 @@ test('Hoje só oferece a leitura extra depois do treino, e Evolução não prome
   await page.evaluate(() => { const w = window as any; w.state.today = { ...w.state.today, state: 'resume', extraReading: { minutes: 15, kind: 'daily', status: 'available' } }; w.emit({ type: 'today-changed' }) })
   await page.waitForTimeout(100)
   assert.equal(await page.locator('#extra-reading').count(), 0)
+  await show('leitura-extra-oferta-sem-tempo')
+  assert.equal(await page.locator('#extra-reading').count(), 0)
+  assert.equal(await page.textContent('#extra-full'), 'Sem tempo para a leitura extra hoje. Ela usa só o que sobra de 110 minutos por dia.')
   await show('reteste')
-  const block = (await page.textContent('.block:has(h2:text("Palavras e leitura extra"))'))!
+  const block = (await page.textContent('.block:has(h3:text("Palavras e leitura extra"))'))!
   assert.match(block, /2 de 6.*3 de 6.*5 de 6/)
   assert.doesNotMatch(block, /%|vocabulário total/i)
   await show('preferencias')
   assert.match((await page.textContent('main'))!, /Browne.*Culligan.*Phillips.*CC BY-SA 4\.0/)
+})
+
+test('nota da prova se explica: de 100, régua igual para as duas, onde começou e a diferença, no claro e no escuro', async () => {
+  const cases = [
+    ['evolucao-4', [[33, null, 'Seu ponto de partida, no dia 1.'], [11, null, 'Seu ponto de partida, no dia 1.']]],
+    ['evolucao-um-ponto', [[33, null, 'Seu ponto de partida, no dia 1.'], [null, null, 'Prova do dia 1, aguardando correção']]],
+    ['evolucao-queda', [[33, 33, 'No dia 7, a mesma nota que no dia 1.'], [11, 95, 'No dia 7, 84 a menos que no dia 1.']]],
+    ['evolucao', [[70, 33, 'No dia 14, 37 a mais que no dia 1.'], [29, 11, 'No dia 7, 18 a mais que no dia 1.']]],
+    ['evolucao-90', [[81, 34, 'No dia 90, 47 a mais que no dia 1.'], [68, 14, 'No dia 90, 54 a mais que no dia 1.']]],
+  ] as const
+  try {
+    for (const night of [false, true]) for (const [w, h] of [[900, 620], [1280, 800], [1920, 1080]] as const) for (const [name, wanted] of cases) {
+      await page.evaluate((on) => localStorage[on ? 'setItem' : 'removeItem']('night', '1'), night)
+      await show(name, w, h)
+      await noSideScroll(`${name} ${w}`)
+      const seen = await page.locator('.part.pair > section').evaluateAll((all) => all.map((s) => {
+        const svg = s.querySelector('svg.ruler'), box = svg?.getBoundingClientRect(), lines = svg ? [...svg.querySelectorAll('line:not(.todo)')].map((l) => l.getBoundingClientRect()) : []
+        const mark = svg?.querySelector('text')?.getBoundingClientRect(), pct = (x: number) => Math.round(((x - box!.left) / box!.width) * 100)
+        return {
+          big: s.querySelector('.score, .big')!.textContent, note: s.querySelector('.note')!.textContent, label: svg?.getAttribute('aria-label') ?? null, width: box?.width ?? 0,
+          fill: box ? pct(lines[0]!.right) : null, start: lines[1] ? pct(lines[1].left + lines[1].width / 2) : null, inside: !mark || (mark.left >= box!.left - 1 && mark.right <= box!.right + 1), figures: getComputedStyle(s.querySelector('.score b, .big')!).fontVariantNumeric,
+        }
+      }))
+      for (const [i, [now, start, note]] of wanted.entries()) {
+        const s = seen[i]!, where = `${name} ${w} ${i}`
+        assert.deepEqual([s.big, s.note, s.inside, s.figures], [now === null ? '—' : `${now} de 100`, note, true, 'proportional-nums'], where)
+        assert.equal(s.label, now === null ? null : `${i ? 'Escrita' : 'Leitura'}: ${now} de 100. ${note}`, where)
+        assert.ok(now === null ? s.fill === null : Math.abs(s.fill! - now) <= 1, `${where}: preenchida até ${s.fill}`)
+        assert.ok(start === null ? s.start === null : Math.abs(s.start! - start) <= 1, `${where}: começou em ${s.start}`)
+        if (now !== null && seen[0]!.width) assert.ok(Math.abs(s.width - seen[0]!.width) < 1, `${where}: mesma escala`)
+      }
+      if (/-(4|90|queda)$/.test(name) && (night || w === 1920)) await shot(`${name}-${night ? 'escuro-' : ''}${w}x${h}`)
+    }
+  } finally { await page.evaluate(() => localStorage.removeItem('night')) }
+  await show('evolucao-90')
+  assert.match((await page.textContent('main'))!, /402Já fixadas, de 996 vistas/)
+  await show('evolucao-4')
+  assert.match((await page.textContent('main'))!, /38Vistas até agora, nenhuma fixada ainda/)
+  await show('evolucao-90')
+  assert.doesNotMatch((await page.textContent('main'))!, /consolidada|apresentada/i)
 })
 
 test('avaliações: a linha para onde falta nota, o pendente fica vazado e o teclado mostra valor, data e amostra', async () => {
@@ -1290,9 +1332,10 @@ test('avaliações: a linha para onde falta nota, o pendente fica vazado e o tec
   await show('evolucao-sem-nota')
   assert.equal(await page.locator('.chart text', { hasText: 'sem nota' }).count(), 1)
   assert.match((await page.locator('.chart:not(.spark) svg').getAttribute('aria-label'))!, /Leitura: dia 1, 33; dia 7, sem nota/)
+  await details('Provas')
   await page.locator('.chart:not(.spark) .point.open').hover({ force: true })
   assert.match(await page.innerText('.tip'), /Sem nota\s*5 de 6/)
-  assert.doesNotMatch(await page.innerText('.chart:not(.spark)'), /aguardando/i)
+  assert.doesNotMatch(await page.innerText('.chart:not(.spark):has(svg)'), /aguardando/i)
   assert.ok(await page.locator('.tip p').first().evaluate((e) => e.getBoundingClientRect().height < 30), 'dica em uma linha')
   await page.waitForTimeout(200)
   await shot('evolucao-sem-nota-1280x800')
@@ -1301,6 +1344,7 @@ test('avaliações: a linha para onde falta nota, o pendente fica vazado e o tec
   await show('reteste')
   assert.equal(await lines('READ'), 2)
   await show('evolucao-90')
+  await details('Provas')
   const chart = page.locator('.chart:not(.spark) svg')
   await page.keyboard.press('Tab')
   assert.ok(await chart.evaluate((e) => e === document.activeElement))
@@ -1316,6 +1360,7 @@ test('avaliações: a linha para onde falta nota, o pendente fica vazado e o tec
   // A dica nunca sai da coluna, e a tabela traz os mesmos números.
   for (const [w, h] of [[1280, 800], [900, 620], [640, 410]] as const) for (const name of ['evolucao-90', 'evolucao', 'evolucao-um-ponto', 'evolucao-sem-nota']) {
     await show(name, w, h)
+    await details('Provas')
     const n = await page.locator('.chart:not(.spark) .point').count()
     for (let i = 0; i < n; i++) {
       await page.locator('.chart:not(.spark) .point').nth(i).hover({ force: true })
@@ -1338,27 +1383,32 @@ test('90 treinos: uma parada de Tab, setas entre os feitos, Enter abre o dia e o
   await page.keyboard.press('Enter')
   await page.click('text=Voltar para Evolução')
   assert.equal(await page.evaluate(() => document.activeElement!.id), 'day-s2')
-  await page.click('text=Mais detalhes')
-  await page.click('text=Lista de treinos')
+  await details('Todos os treinos')
   await page.click('#list-s5')
   await page.click('text=Voltar para Evolução')
   assert.equal(await page.evaluate(() => document.activeElement!.id), 'list-s5')
   assert.ok(await page.locator('#list-s5').isVisible())
 })
 
-test('Evolução no dia 17 cabe em três janelas e meia, com o gráfico na primeira e nada perdido', async () => {
-  for (const [w, h, max, plot] of [[1280, 800, 2800, 240], [900, 620, 2800, 200]] as const) {
+test('Evolução no dia 17: quatro blocos em até três janelas, o caminho inteiro na primeira, e nada perdido nos detalhes', async () => {
+  for (const [w, h, plot] of [[1280, 800, 240], [900, 620, 200]] as const) {
     await show('evolucao', w, h)
-    const m = await page.evaluate(() => { const g = [...document.querySelectorAll('.chart .grid')].map((e) => e.getBoundingClientRect().top); return { page: document.documentElement.scrollHeight, plot: Math.max(...g) - Math.min(...g), bottom: Math.max(...g) } })
-    assert.ok(m.page <= max, `${w}: ${m.page}`)
+    assert.deepEqual(await page.locator('main :is(h2, h3):visible').allInnerTexts(), ['Leitura', 'Escrita', 'Suas palavras', 'Antes e agora'])
+    assert.ok(await page.evaluate(() => document.documentElement.scrollHeight) <= 1800)
+    const strip = (await page.locator('.strip').boundingBox())!
+    assert.ok(strip.y + strip.height <= h, `${w}: o caminho termina em ${strip.y + strip.height}`)
+    await details('Provas')
+    await page.locator('.more summary', { hasText: 'Provas' }).evaluate((e) => e.scrollIntoView())
+    const m = await page.evaluate(() => { const g = [...document.querySelectorAll('.chart .grid')].map((e) => e.getBoundingClientRect().top); return { plot: Math.max(...g) - Math.min(...g), bottom: Math.max(...g) } })
     assert.equal(Math.round(m.plot), plot)
     assert.ok(m.bottom <= h, `${w}: gráfico termina em ${m.bottom}`)
   }
-  assert.equal(await page.locator('h2:text("Análise da semana")').count(), 0)
-  assert.match(await page.innerText('main'), /17 treinos em 20 dias corridos, 23h04 de treino\s+Correções pendentes: 2 aguardando, 1 em revisão/)
+  assert.equal(await page.locator('h3:text("Análise da semana")').count(), 0)
+  assert.match(await page.innerText('main'), /17 de 90 treinos\s+23h04 em 20 dias corridos\s+Correções pendentes: 2 aguardando, 1 em revisão/)
   const text = (await page.textContent('main'))!
-  for (const t of ['Transferência', 'Retenção observada', 'Habilidades independentes', '248 palavras', 'Notas de cada avaliação', 'Lista de treinos', 'Velocidade com compreensão', 'Consolidada: certa em 2 dias, com 7 ou mais entre eles.']) assert.ok(text.includes(t), t)
+  for (const t of ['Transferência', 'Retenção observada', 'Habilidades independentes', '248 palavras', 'Notas de cada avaliação', 'Todos os treinos', 'Velocidade com compreensão', 'Já fixada: certa em 2 dias, com 7 ou mais entre eles.']) assert.ok(text.includes(t), t)
   await show('evolucao-90')
+  await details('Provas', 'Habilidades e palavras')
   assert.deepEqual(await page.locator('.groups:not(.week) > div').evaluateAll((all) => all.map((g) => g.querySelectorAll(':scope > ul > li').length)), [3, 1, 1])
   await page.click('text=Mais 3')
   await page.getByText('Descrever um problema').waitFor()
@@ -1520,7 +1570,10 @@ test('jogo do robô: ele faz o que foi escrito, explica o que faltou e a fase te
   assert.equal(await page.innerText('.said'), 'Falta “the” antes de “chest”.')
   await order('Open the chest.')
   assert.equal(await page.innerText('.said'), 'Feito. Ainda falta alguma coisa.')
-  await order('Put the book in it and close it.')
+  await order('put the book in')
+  assert.equal(await page.innerText('.said'), 'Pôr onde? Diga o lugar, mesmo que já tenha escrito: “in the chest”.')
+  await shot('jogo-robo-lugar')
+  await order('put the book in the chest. close the chest')
   assert.equal(await page.innerText('.said'), 'Missão cumprida.')
   await shot('jogo-robo-certo')
   await page.keyboard.press('Enter')
@@ -1532,7 +1585,7 @@ test('jogo do robô: ele faz o que foi escrito, explica o que faltou e a fase te
   for (const x of ['Open the chest.', 'Put the key on the floor.', 'Put the cup on the counter.']) await order(x)
   await page.click('text=Continuar')
   const [end] = await calls('endGame')
-  assert.deepEqual([end.gameId, end.solved, end.skipped, end.misses], ['g1', 2, false, 5])
+  assert.deepEqual([end.gameId, end.solved, end.skipped, end.misses], ['g1', 2, false, 6])
 })
 
 test('jogo do café: a bandeja errada diz o que falta, e a certa passa ao próximo cliente', async () => {

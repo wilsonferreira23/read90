@@ -32,7 +32,7 @@ const summary: SummaryView = {
 const item: PublicItem = {
   presentationId: 'q1', seq: 4, kind: 'translate', modality: 'WRITE', mode: 'answer', assessment: false, skillLabel: 'Passado de go',
   instructionPt: 'Escreva em inglês. Use o passado de go.', passageEn: null, stimulus: 'Ontem fui ao escritório.', stimulusLocale: 'pt-BR', responseLocale: 'en-US', options: [],
-  fix: null, model: null, source: null, timedReading: false, passageHidden: false, position: null, assistance: 'H0', hints: [], hintsLeft: 3, attemptNo: 1, focus: null, situation: null, draft: '', reread: null, canSwap: false, draftRevision: 0, check: false, ladder: null,
+  fix: null, model: null, source: null, timedReading: false, passageHidden: false, position: null, assistance: 'H0', hints: [], hintsLeft: 3, attemptNo: 1, focus: null, situation: null, draft: '', reread: null, draftRevision: 0, check: false, ladder: null,
 }
 const short = 'Yesterday, I went to the office to pick up my laptop. The office was closed, so I called Ana. She told me to come back on Friday.'
 const long = `The support team changed the way it handles urgent tickets last month. Before the change, every ticket went to the same queue, and the first person who was free answered it. This was simple, but customers with serious problems often waited behind customers with small questions.
@@ -131,6 +131,20 @@ const full: ProgressView = {
   days: Array.from({ length: 90 }, (_, i) => ({ ordinal: 90 - i, date: new Date(Date.UTC(2026, 3, 28 + Math.round((90 - i) * 1.15))).toISOString().slice(0, 10), activeMinutes: i % 3 ? 78 : 94, reason: i === 1 ? 'exhausted' : i % 19 === 5 ? 'reduced' : i % 4 ? 'budget' : 'complete', sessionId: `s${90 - i}` })),
   vocabulary: { introduced: 996, cognates: 148, consolidated: 402, due: 31, readingMinutes: 1105, textsRead: 81, checks: [[2, '2026-05-01', 248, 2], [32, '2026-06-02', 251, 3], [62, '2026-07-08', 246, 5], [89, '2026-08-10', 253, 5]].map(([ordinal, d, words, hit]) => ({ ordinal: ordinal as number, date: d as string, words: words as number, result: { hit: hit as number, n: 6 } })) },
 }
+/** Evolução com todos os grupos de "Ver detalhes" abertos. */
+const details = ['#nav-progress', '.more > details > summary', ...[1, 2, 3, 4, 5].map((n) => `.more > details > details:nth-of-type(${n}) > summary`)]
+/** Os primeiros treinos de uma jornada, sem par semanal e com uma medição corrigida. */
+const early: ProgressView = {
+  ...emptyProgress, completed: 4, calendarDays: 4, activeMinutes: 269, assessments: [progress.assessments[0]!, progress.assessments[3]!],
+  measures: [{ key: 'read', values: [112], stalled: false }, { key: 'accuracy', values: [68], stalled: false }, { key: 'write', values: [3.1], stalled: false }],
+  practice: [practice('READ', [14, 22, 14, 19, 3, 22, 0, 0, 0]), practice('WRITE', [9, 24, 9, 20, 6, 24, 0, 0, 0])], cases: progress.cases, days: progress.days.slice(13),
+  vocabulary: { ...emptyProgress.vocabulary, introduced: 38, due: 12, readingMinutes: 22, textsRead: 2 },
+  checks: [{ date: '2026-04-30', ordinal: 2, pending: 0, right: 2, total: 5, longest: 6, textWords: 19, textScore: 55, textPass: false, answers: [
+    { pt: 'Eu trabalho em casa.', answer: 'I work at home.', example: 'I work at home.', pass: true }, { pt: 'Ela não gosta de café.', answer: 'She not like coffee.', example: "She doesn't like coffee.", pass: false },
+    { pt: 'Meu irmão mora perto da praia.', answer: 'My brother lives near the beach.', example: 'My brother lives near the beach.', pass: true }, { pt: 'Você pode me ligar amanhã?', answer: '', example: 'Can you call me tomorrow?', pass: false },
+    { pt: 'Preciso de um celular novo.', answer: 'I need a cell new.', example: 'I need a new phone.', pass: false },
+  ] }],
+}
 const evidence: EvidenceDetail = {
   ordinal: 17, date: '2026-05-17', entries: [
     { presentationId: 'q0', attemptId: 'e0', prompt: 'Por que a pessoa telefonou para Ana?', passage: short, answer: 'Porque o escritório estava fechado.', verdict: 'pass', score: 100, assistance: 'H0', explanation: null, modality: 'READ', assessment: false, canDispute: false, disputed: false },
@@ -207,7 +221,7 @@ export const scenarios: Record<string, Scenario> = {
   concluido: { today: finished, progress: { ...progress, completed: 90, calendarDays: 104, followup: { available: true, availableOn: '2026-09-10', status: 'none' }, report: { firstOrdinal: 1, lastOrdinal: 90, lines: ['Leitura: de 33 para 83 pontos.', 'Escrita: de 11 para 71 pontos.', 'Ainda em prática: comparar duas propostas.'] } } },
   exposicao: inSession({ type: 'item', item: { ...item, mode: 'exposure', instructionPt: 'Leia o exemplo com atenção', stimulus: null, model: { en: 'She went home after the meeting.', note: [{ text: 'Went', en: true }, { text: ' é o passado de ', en: false }, { text: 'go', en: true }, { text: '. A forma é a mesma para todas as pessoas.', en: false }] } } }),
   escrita: inSession({ type: 'item', item }),
-  'escrita-pistas': inSession({ type: 'item', item: { ...item, assistance: 'H2', hints: ['A ação já terminou.', 'O passado de go é irregular.'], hintsLeft: 1, attemptNo: 2, draft: 'Yesterday I go to the office.', reread: null, canSwap: false, draftRevision: 3 } }, { activeMs: 52 * 60000 }),
+  'escrita-pistas': inSession({ type: 'item', item: { ...item, assistance: 'H2', hints: ['A ação já terminou.', 'O passado de go é irregular.'], hintsLeft: 1, attemptNo: 2, draft: 'Yesterday I go to the office.', reread: null, draftRevision: 3 } }, { activeMs: 52 * 60000 }),
   leitura: inSession({ type: 'item', item: reading }, { blockLabel: 'Leitura' }),
   situacao: inSession({ type: 'item', item: {
     ...item, presentationId: 's1', kind: 'transfer', skillLabel: 'I am, I’m', stimulus: null,
@@ -248,12 +262,16 @@ export const scenarios: Record<string, Scenario> = {
   'evolucao-vazia': { today: dia17, progress: emptyProgress, open: nav('progress') },
   'evolucao-um-ponto': { today: dia17, open: nav('progress'), progress: { ...emptyProgress, completed: 1, calendarDays: 1, activeMinutes: 88, assessments: [progress.assessments[0]!, score(1, '2026-04-28', 'WRITE', [40, 25, 0, 0, 0, null])], practice: [practice('READ', [3, 6, 3, 5, 1, 6, 0, 0, 0]), practice('WRITE', [1, 4, 1, 4, 2, 4, 0, 0, 0])], days: [{ ordinal: 1, date: '2026-04-28', activeMinutes: 88, reason: 'budget', sessionId: 's1' }], vocabulary: { ...emptyProgress.vocabulary, introduced: 6, due: 6 } } },
   'evolucao-sem-nota': { today: closed, open: nav('progress'), progress: { ...progress, assessments: [score(1, '2026-04-28', 'READ', [100, 50, 50, 0, 0, 0]), score(1, '2026-04-28', 'WRITE', [40, 25, 0, 0, 0, 0]), score(7, '2026-05-05', 'READ', [100, 100, 50, 50, 0]), score(7, '2026-05-05', 'WRITE', [100, 45, 30, 0, 0, 0])] } },
+  'evolucao-queda': { today: closed, open: nav('progress'), progress: { ...progress, assessments: [score(1, '2026-04-28', 'READ', [100, 50, 50, 0, 0, 0]), score(7, '2026-05-05', 'READ', [50, 50, 50, 50, 0, 0]), score(1, '2026-04-28', 'WRITE', [100, 100, 100, 100, 100, 70]), score(7, '2026-05-05', 'WRITE', [40, 25, 0, 0, 0, 0])] } },
+  'evolucao-4': { today: closed, open: nav('progress'), progress: early },
+  'evolucao-30': { today: closed, open: nav('progress'), progress: { ...full, completed: 30, calendarDays: 34, activeMinutes: 2310, tasks: tasks.slice(0, 1), cases: full.cases.filter((c) => c.ordinal <= 30), assessments: full.assessments.filter((a) => a.ordinal <= 30), days: full.days.slice(60), vocabulary: { ...full.vocabulary, introduced: 322, cognates: 61, consolidated: 118, due: 17, readingMinutes: 361, textsRead: 27, checks: full.vocabulary.checks.slice(0, 1) } } },
   'evolucao-90': { today: finished, open: nav('progress'), progress: full },
+  'evolucao-90-detalhes': { today: finished, open: details, progress: full },
   'evolucao-evidencia': { today: closed, open: ['#nav-progress', '#day-s17'] },
   reteste: { today: finished, open: nav('progress'), progress: { ...progress, tasks: [...tasks, task(120, 'Hospedagem para a família', 3, 81.25, [5, 5], 74, [70, 100], null, 'Dia 90: leitura 3 de 3 e pedido cumprido. Reteste: leitura 3 de 3 e pedido cumprido.')], completed: 90, calendarDays: 140, vocabulary: { introduced: 996, cognates: 148, consolidated: 402, due: 31, readingMinutes: 1105, textsRead: 81, checks: [[2, '2026-05-01', 248, 2], [32, '2026-06-02', 251, 3], [62, '2026-07-08', 246, 5], [89, '2026-08-10', 253, 5]].map(([ordinal, d, words, hit]) => ({ ordinal: ordinal as number, date: d as string, words: words as number, result: { hit: hit as number, n: 6 } })) }, followup: { available: true, availableOn: '2026-09-10', status: 'done' }, cases: [...progress.cases, ...cases(120, [[100, 80, 'Fez sozinho', null], [100, 60, 'Parcial', null], [67, 55, 'Parcial', null], [100, 75, 'Fez sozinho', null]])], assessments: [...progress.assessments, score(90, '2026-08-11', 'READ', [100, 100, 100, 100, 67, 33]), score(120, '2026-09-12', 'READ', [100, 100, 100, 67, 67, 67])], adaptive: [...progress.adaptive, { ...progress.adaptive[0]!, modality: 'WRITE', protocolId: 'w2' }] } },
   'professor-hoje': { today: { ...dia17, tutorMessage }, open: ['button.focus'] },
   'professor-encerrado': { today: { ...closed, tutorMessage } },
-  'professor-evolucao': { today: closed, progress: { ...progress, tutor: tutorWeeks }, open: nav('progress') },
+  'professor-evolucao': { today: closed, progress: { ...progress, tutor: tutorWeeks }, open: details },
   'professor-preferencias': { today: dia17, settings: { ai: connected, tutor: tutorOn }, open: nav('settings') },
   'professor-desligado': { today: dia17, settings: { ai: connected, tutor: tutorOff }, open: nav('settings') },
   'palavra-nova': inSession({ type: 'words', word: present, position: at }, { blockLabel: 'Revisão' }),
@@ -263,6 +281,7 @@ export const scenarios: Record<string, Scenario> = {
   'palavra-familia': inSession({ type: 'words', word: { ...meaning, lemma: 'improve', sentenceEn: 'I want to improve my English this year.', sentencePt: null, feedback: { correct: true, answer: 'melhorar', meaningPt: 'melhorar', family: [{ form: 'improvement', meaningPt: 'melhoria' }, { form: 'improved', meaningPt: 'melhorado' }] } }, position: at }, { blockLabel: 'Revisão' }),
   'palavra-errada': inSession({ type: 'words', word: { ...recall, lemma: 'enough', form: 'enough', feedback: { correct: false, answer: 'enough', meaningPt: 'suficiente, o bastante' } }, position: at }, { blockLabel: 'Revisão' }),
   'leitura-extra-oferta': { today: { ...closed, extraReading: { minutes: 15, kind: 'daily', status: 'available' } } },
+  'leitura-extra-oferta-sem-tempo': { today: { ...closed, extraReading: { minutes: 0, kind: 'daily', status: 'full' } } },
   'leitura-extra': { today: { ...closed, extraReading: { minutes: 12, kind: 'daily', status: 'open' } }, reading: daily, open: ['#extra-reading'] },
   'leitura-extra-fim': { today: { ...closed, extraReading: { minutes: 12, kind: 'daily', status: 'open' } }, reading: { ...daily, status: 'done' }, open: ['#extra-reading'] },
   'leitura-escolha': { today: offer, open: ['#extra-reading'] },
@@ -304,10 +323,9 @@ export function install(s: Scenario) {
   const handlers: Partial<Record<CommandName, Handler>> = {
     getToday: () => state.today,
     startOrResume: () => (state.session = base),
-    saveDraft: () => ({ reread: null, canSwap: false, draftRevision: ++revision, savedAt: new Date().toISOString() }),
+    saveDraft: () => ({ reread: null, draftRevision: ++revision, savedAt: new Date().toISOString() }),
     heartbeat: () => ({ activeMs: state.session!.activeMs }),
     requestHint: (i) => next({ type: 'item', item: { ...now(), assistance: `H${i.grade}` as 'H1', hints: ['A ação já terminou.', 'O passado de go é irregular.', 'Outro exemplo: “She went home.”'].slice(0, i.grade), hintsLeft: 3 - i.grade } }),
-    lookBack: () => next({ type: 'item', item: { ...now(), assistance: 'H3' } }),
     lookupWord: (i) => ({ word: i.word, notePt: 'significado no contexto da frase', view: next({ type: 'item', item: { ...now(), assistance: 'H1' } }) }),
     finishReading: () => next({ type: 'item', item: { ...now(), passageHidden: true, instructionPt: 'Por que a pessoa telefonou para Ana?' } }),
     reopenPassage: () => next({ type: 'item', item: { ...now(), passageHidden: false } }),

@@ -1,6 +1,6 @@
 // Escolha e apresentação da próxima atividade (§8.2). O domínio decide a ordem; aqui ficam quotas, material e persistência.
 import { evidenceOf } from '../../content/evidence.ts'
-import { budgetFor, DAILY_CAP, isExam } from '../../domain/budget.ts'
+import { budgetFor, isExam, SESSION_CAP } from '../../domain/budget.ts'
 import { daysBetween, localDate } from '../../domain/calendar.ts'
 import { withWords } from '../../content/needs.ts'
 import { RUBRIC_VERSION } from '../../domain/grading.ts'
@@ -50,8 +50,9 @@ const EARLY_LADDERS = 18
 /** Uma escada inteira, até haver medida da pessoa. */
 const CLIMB_MS = 4 * MIN
 const CHECK_DAYS = 7
+/** Cabe a escrita mais longa no ritmo mais lento que o app considera. */
+const OVERTIME_MS = 40 * MIN
 const SAME_PASSAGE = 'mesma passagem'
-export const SWAPPED = 'texto trocado pelo aluno'
 const OWED = 'alvo de um dia anterior, ainda não pedido em dois treinos'
 const wordsIn = (s: string | null) => s?.split(/\s+/).length ?? 0
 /** Molde de uma variação gerada; null para o que foi escrito à mão. */
@@ -196,8 +197,8 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   }
 
   // ---------- Treino ----------
-  /** Milissegundos até o teto da data. */
-  const capLeft = (s: Session) => DAILY_CAP * MIN - st.activeOn(s.programId, st.today(s))
+  /** Milissegundos até o teto do treino. Quem retomou só para o que falta sempre tem tempo para uma tarefa inteira. */
+  const capLeft = (s: Session) => Math.max(SESSION_CAP * MIN - s.activeMs, s.state.overtime ? OVERTIME_MS : 0)
   /** Nova tentativa, reconstrução ou reescrita: só começa se couber até o teto no tempo que a pessoa levou na anterior, com um minuto para a correção. Desistência rápida não mede nada: vale o previsto, no ritmo dela. */
   function againFits(s: Session, p: Presentation): boolean {
     const { kind, spentMs } = st.attempts(p.id).at(-1)!, c = catalogOf(p)
@@ -246,7 +247,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     if (s.kind !== 'day' || isExam(s.track) || s.state.overtime) return null
     const rows = st.all<{ id: string; slot: string; familyId: string; day: number; at: string; sessionId: string }>(
       `SELECT p.itemId id, p.slot, p.familyId, json_extract(p.content,'$.item.day') day, p.presentedAt at, p.sessionId FROM presentations p JOIN sessions s ON s.id=p.sessionId
-       WHERE s.programId=? AND (p.slot='check' OR p.slot LIKE 'ladder%') AND p.state<>'INVALID' ORDER BY p.presentedAt`, s.programId)
+       WHERE s.programId=? AND (p.slot='check' OR p.slot LIKE 'ladder%' AND p.state<>'INVALID') ORDER BY p.presentedAt`, s.programId)
     const daysSince = (at: string) => daysBetween(localDate(Date.parse(at), s.timezone), st.today(s)), total = (xs: CatalogItem[]) => xs.reduce((n, c) => n + c.seconds, 0)
     const checks = rows.filter(r => r.slot === 'check')
     if (!checks.length || daysSince(checks.at(-1)!.at) >= CHECK_DAYS) {
@@ -310,15 +311,11 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
     const run = runOf(p), all = run.length ? run : splitText(textOf(p)).now, at = all.findIndex(c => c.item.id === p.itemId)
     return at < 0 ? null : { index: at + 1, total: all.length }
   }
-  /** Texto que ainda não começou a ser respondido pode ser trocado por outro do mesmo nível, até duas vezes por treino. */
-  function canSwap(s: Session, p: Presentation): boolean {
-    return p.slot === 'long' && p.state === 'OPEN' && textPosition(p)?.index === 1 && !st.attempts(p.id).length
-      && st.get<{ n: number }>('SELECT COUNT(*) n FROM presentations WHERE sessionId=? AND invalidReason=?', s.id, SWAPPED)!.n < SAME
-  }
   /** Próxima pergunta do texto aberto, seja qual for o bloco: um texto começado vai até o fim. A escada e a medição também. */
   function openText(s: Session): CatalogItem | null {
     const h = history(s), previous = h.session.at(-1), left = secondsLeft(s)
-    const run = previous && previous.state !== 'INVALID' ? runOf(previous) : []
+    // Questão relatada não interrompe a medição: vem a seguinte da mesma forma.
+    const run = previous && (previous.state !== 'INVALID' || previous.slot === 'check') ? runOf(previous) : []
     if (run.length) { const next = run[run.findIndex(c => c.item.id === previous!.itemId) + 1]; const support = catalogOf(previous!).ladder?.support; return next && !h.ids.has(next.item.id) && Math.max(LEAST_S, next.seconds) <= left ? support === undefined ? next : supported(next, support) : null }
     return previous && previous.state !== 'INVALID' ? splitText(textOf(previous)).now.find(c => unseen(h, c) && Math.max(LEAST_S, c.seconds) <= left) ?? null : null
   }
@@ -358,11 +355,6 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       return 'served'
     }
     if (pickPartner(s)) return 'served'
-    const other = history(s).session.at(-1)?.invalidReason === SWAPPED ? wholeTask(s, history(s), 'READ', secondsLeft(s), []) : null
-    if (other) {
-      present(s, other.cat, { slot: other.slot, origin: 'local', reason: SWAPPED })
-      return 'served'
-    }
     const rest = s.state.fatigue.stage === 'controls' ? null : leftover(s)
     if (rest) {
       // A escrita vem por último e cai quase toda aqui: sem isto, o alvo atrasado perdia a vaga de novo.
@@ -396,7 +388,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   const writingPace = (s: Session) => once(s, 'pace', () => paceOf(latest(s, 20, id => st.all<Timing>(
     `SELECT a.kind, a.spentMs ms, json_extract(p.content,'$.seconds') seconds FROM presentations p JOIN attempts a ON a.presentationId=p.id AND a.attemptNo=1
      WHERE p.sessionId=? AND p.usage='practice' AND p.state='DONE' AND p.modality='WRITE' AND json_extract(p.content,'$.item.kind') IN ('compose','transfer') ORDER BY p.presentedAt DESC`, id).filter(tellsPace))))
-  /** Escrita que, no ritmo da pessoa, passaria do teto da data; entra uma menor no lugar. */
+  /** Escrita que, no ritmo da pessoa, passaria do teto do treino; entra uma menor no lugar. */
   const overCap = (s: Session, c: CatalogItem) => FREE.includes(c.item.kind) && c.seconds * writingPace(s) * 1000 + MIN > capLeft(s)
   /** Texto longo é medido no ritmo da pessoa: começado sem caber, ele estoura o dia. */
   const paced = (s: Session, c: CatalogItem) => FREE.includes(c.item.kind) && c.seconds >= LONG_WRITING ? c.seconds * writingPace(s) : c.seconds
@@ -624,9 +616,9 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
       const texts = (d: number, easy = weak) => { const x = content.longReads?.(d); return (x ? easy ? [...x.easy, ...x.main] : x.main : []).filter(t => t.every(c => unseen(h, c)) && t.reduce((a, c) => a + c.seconds, 0) <= left).map(t => t[0]).filter(fits) }
       const first = texts(day)[0]
       if (first && !h.session.some(p => p.slot === 'long')) return { cat: first, slot: 'long', reason: 'texto corrido do dia' }
-      const swapped = h.session.at(-1)?.invalidReason === SWAPPED, again = swapped ? null : reread(s, h, left)
+      const again = reread(s, h, left)
       if (again) return again
-      if (!swapped && !more && !behind(h, mode, at)) return null
+      if (!more && !behind(h, mode, at)) return null
       let next = first
       for (const d of before) { if (next) break; next = texts(d)[0] }
       for (const d of [day, ...before]) { if (next) break; next = texts(d, true)[0] }
@@ -897,7 +889,7 @@ export function createPicker(st: Store, grades: Grades, adaptive: Adaptive, ai: 
   }
 
   return {
-    blocks, focusOf, dayOf, examItems, examLeft, swapExam, isCore, insertPresentation, secondsLeft, againFits, canSwap, ladderLog, leftover, openText, textPosition,
+    blocks, focusOf, dayOf, examItems, examLeft, swapExam, isCore, insertPresentation, secondsLeft, againFits, ladderLog, leftover, openText, textPosition,
     /** No meio de um texto com mais perguntas, ou entre o exemplo e a primeira aplicação: não é hora de interromper. */
     capLeft,
     midway(s: Session): boolean {

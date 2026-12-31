@@ -62,6 +62,8 @@ test('treino 2: medição sem ajuda, escada com conserto, fechar no meio, volta 
   // Evolução mostra a medição com a frase que faltou.
   await press(page)(button(page, 'Concluir'))
   await button(page, 'Evolução').or(page.getByRole('link', { name: 'Evolução' })).first().click()
+  await page.locator('summary', { hasText: 'Ver detalhes' }).click()
+  await page.locator('summary', { hasText: 'Semana a semana' }).click()
   const section = page.locator('section.block').filter({ has: page.getByRole('heading', { name: 'Medição da semana' }) })
   await section.waitFor()
   assert.match(await section.innerText(), /4 de 5/)

@@ -220,20 +220,6 @@ test('AC13 português serve para interpretar e não como solução de escrita; n
   assert.equal(feedbackOf(v).verdict, 'pass')
 })
 
-test('AC14 rever a atividade anterior com a questão aberta conta como ajuda só nela', async t => {
-  const r = open(t)
-  let v = await reach(r, begin(r.app), x => writes(x) && itemOf(x).assistance === 'H0')
-  const p = itemOf(v), c = { ...cmd(v), presentationId: p.presentationId }
-  v = must(r.app.engine.lookBack(c))
-  assert.equal(itemOf(v).assistance, 'H3')
-  assert.equal(must(r.app.engine.lookBack(c)).revision, v.revision, 'comando repetido não conta de novo')
-  must(submit(r.app, v, { text: right(r.app, p) }))
-  const rows = r.app.ctx.db.prepare('SELECT independent FROM evidence WHERE presentationId=? AND current=1').all(p.presentationId)
-  assert.ok(rows.length > 0 && rows.every(x => x.independent === 0))
-  const others = r.app.ctx.db.prepare("SELECT COUNT(*) n FROM presentations WHERE assistance='H3' AND id<>?").get(p.presentationId) as { n: number }
-  assert.equal(others.n, 0)
-})
-
 test('AC14 pista, colagem, modelo e reescrita não viram acerto independente', async t => {
   const r = open(t, { ai: true })
   // A mensagem do dia tem a própria regra de reescrita (session-message.test.ts).
@@ -321,7 +307,7 @@ test('AC40 prova interrompida continua em outra data, sem novo ordinal, sem pist
   assert.equal(count(r, 'SELECT COUNT(*) n FROM sessions'), 1)
 })
 
-test('AC45 AC12 orçamento esgotado sem escrita guarda o saldo; na data seguinte só o faltante', async t => {
+test('AC45 AC12 orçamento esgotado sem escrita avisa e deixa retomar na hora, só o faltante', async t => {
   const r = open(t)
   await day(r.app, r.clock)
   tomorrow(r.clock)
@@ -329,13 +315,10 @@ test('AC45 AC12 orçamento esgotado sem escrita guarda o saldo; na data seguinte
   let v = await day(r.app, r.clock, lazy)
   assert.equal(v.screen.type, 'paused')
   assert.match((v.screen as { reason: string }).reason, /resposta escrita em inglês/)
-  assert.equal(must(r.app.engine.getToday()).state, 'closed')
-  assert.equal(must(r.app.engine.getToday()).completed, 1)
-  const early = r.app.engine.resume(cmd(v))
-  assert.equal(!early.ok && early.errorCode, 'DAY_CLOSED')
-  tomorrow(r.clock)
+  assert.doesNotMatch((v.screen as { reason: string }).reason, /amanhã/)
+  assert.deepEqual([must(r.app.engine.getToday()).state, must(r.app.engine.getToday()).completed], ['resume', 1])
   const n = count(r, 'SELECT COUNT(*) n FROM presentations')
-  v = await play(r.app, r.clock, begin(r.app))
+  v = await play(r.app, r.clock, must(r.app.engine.resume(cmd(v))))
   assert.equal(v.screen.type, 'summary')
   assert.ok(count(r, 'SELECT COUNT(*) n FROM presentations') - n <= 2, 'só o que faltava')
   assert.equal(must(r.app.engine.getToday()).completed, 2)
@@ -361,7 +344,7 @@ test('AC43 manutenção de 20 minutos não avança ordinal e fecha a data', asyn
   assert.deepEqual([next.state, next.ordinal, next.completed], ['planned', 2, 1])
 })
 
-test('AC44 sessão dividida soma os períodos, não reaplica item e respeita o teto da data', async t => {
+test('AC44 sessão dividida soma os períodos, não reaplica item, e o que se fez em outro treino da data não impede retomar', async t => {
   const r = open(t)
   let v = begin(r.app)
   v = await play(r.app, r.clock, v, { until: x => x.activeMs >= 20 * 60_000 })
@@ -370,14 +353,14 @@ test('AC44 sessão dividida soma os períodos, não reaplica item e respeita o t
   r.clock.advance(5 * 3_600_000)
   v = begin(r.app)
   assert.equal(v.activeMs, before.activeMs)
-  // Teto: a data já tem 109 minutos.
+  // A data já tem 109 minutos.
   r.app.ctx.db.prepare('UPDATE activity_segments SET activeMs=activeMs+? WHERE seq=1').run(109 * 60_000 - before.activeMs)
   spend(r.app, r.clock, 90_000, v.sessionId)
   v = again(r, v)
-  assert.equal(v.status, 'PAUSED')
-  assert.equal(count(r, 'SELECT SUM(activeMs) n FROM activity_segments'), 110 * 60_000)
-  const more = r.app.engine.resume(cmd(v))
-  assert.equal(!more.ok && more.errorCode, 'DAY_CLOSED')
+  assert.deepEqual([v.status, v.activeMs], ['ACTIVE', before.activeMs + 90_000])
+  must(r.app.engine.pause({ ...cmd(v), reason: 'user' }))
+  v = again(r, v)
+  assert.equal(must(r.app.engine.resume(cmd(v))).status, 'ACTIVE')
   assert.equal(count(r, 'SELECT COUNT(*) n FROM presentations'), count(r, 'SELECT COUNT(DISTINCT itemId) n FROM presentations'))
 })
 

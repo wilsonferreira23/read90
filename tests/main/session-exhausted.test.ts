@@ -1,6 +1,7 @@
 // Conteúdo do dia esgotado antes do tempo: o treino encerra e o registro diz a verdade (PRD §4.4).
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { createVocab } from '../../src/content/vocab/index.ts'
 import type { SessionView } from '../../src/shared/api.ts'
 import { type Rig, rig } from '../fixtures/app.ts'
 import { begin, cmd, day, must, play, right, step, submit, tomorrow } from '../fixtures/student.ts'
@@ -67,4 +68,17 @@ test('treino que já estava preso nesse ponto encerra ao retomar', async t => {
   v = await play(r.app, r.clock, must(r.app.engine.resume(cmd(must(r.app.engine.getSession({ sessionId: v.sessionId }))))))
   assert.equal(v.screen.type, 'summary')
   assert.equal(all(r, 'SELECT stopReason FROM sessions WHERE ordinal=2')[0]!.stopReason, 'exhausted')
+})
+
+test('quem só marca “Ainda não sei”: quando o material acaba, o treino encerra e o seguinte abre', async t => {
+  const r = rig({ ai: true, vocab: createVocab() })
+  t.after(() => r.dispose())
+  for (let i = 0; i < 12; i++) {
+    const v = await play(r.app, r.clock, begin(r.app), { answer: () => ({ text: '', unknown: true }), seconds: () => 40 })
+    // Sem nenhuma escrita, o dia ainda pede uma no dia seguinte; o que não pode é ficar sem saída.
+    assert.doesNotMatch(JSON.stringify(v.screen), /Não encontramos/)
+    tomorrow(r.clock)
+  }
+  assert.deepEqual(all(r, 'SELECT status, stopReason FROM sessions WHERE ordinal=2'), [{ status: 'COMPLETED', stopReason: 'exhausted' }])
+  assert.equal(all(r, "SELECT 1 FROM change_log WHERE type='content-missing'").length, 0)
 })

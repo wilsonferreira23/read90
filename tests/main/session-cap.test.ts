@@ -1,4 +1,4 @@
-// Teto da data: uma escrita, nova tentativa ou reconstrução só começa se couber no tempo real da pessoa.
+// Teto do treino: uma escrita, nova tentativa ou reconstrução só começa se couber no tempo real da pessoa.
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
 import type { PublicItem, SessionView } from '../../src/shared/api.ts'
@@ -10,10 +10,11 @@ import { begin, cmd, day, must, play, right, submit, tomorrow, wrong } from '../
 const all = (r: Rig, sql: string, ...p: string[]) => r.app.ctx.db.prepare(sql).all(...p) as Record<string, string | number>[]
 const FREE = ['compose', 'transfer']
 const row = (r: Rig, i: PublicItem) => all(r, 'SELECT slot, content FROM presentations WHERE id=?', i.presentationId)[0]!
-/** Deixa `seconds` até os 110 minutos da data, sem mexer no orçamento do treino. */
+/** Deixa `seconds` até os 110 minutos do treino. */
 function leave(r: Rig, v: SessionView, seconds: number): void {
-  const used = Number(all(r, 'SELECT SUM(activeMs) n FROM activity_segments WHERE sessionId=? AND localDate=(SELECT MAX(localDate) FROM activity_segments)', v.sessionId)[0]!.n)
-  r.app.ctx.db.prepare('UPDATE activity_segments SET activeMs=activeMs+? WHERE rowid=(SELECT MAX(rowid) FROM activity_segments WHERE sessionId=?)').run(110 * 60_000 - used - seconds * 1000, v.sessionId)
+  const add = 110 * 60_000 - v.activeMs - seconds * 1000
+  r.app.ctx.db.prepare('UPDATE activity_segments SET activeMs=activeMs+? WHERE rowid=(SELECT MAX(rowid) FROM activity_segments WHERE sessionId=?)').run(add, v.sessionId)
+  r.app.ctx.db.prepare('UPDATE sessions SET activeMs=activeMs+? WHERE id=?').run(add, v.sessionId)
 }
 async function toFree(t: TestContext, message: boolean): Promise<{ r: Rig; v: SessionView; item: PublicItem }> {
   const r = rig({ ai: true })
@@ -32,7 +33,7 @@ async function answer(r: Rig, v: SessionView, a: { text: string; unknown?: boole
 const feedback = (v: SessionView) => { assert.ok(v.screen.type === 'feedback', v.screen.type); return v.screen.feedback }
 
 for (const [name, blank, full] of [['errada', false, 'retry'], ['em branco', true, 'reconstruct']] as const) {
-  test(`escrita livre ${name}, feita em 5 min: com 9 min na data depois dela, tenta de novo; com 3, mostra o modelo e o dia fecha`, async t => {
+  test(`escrita livre ${name}, feita em 5 min: com 9 min no treino depois dela, tenta de novo; com 3, mostra o modelo e o dia fecha`, async t => {
     for (const [left, next] of [[840, full], [480, 'advance']] as const) {
       const { r, v: open, item } = await toFree(t, false)
       leave(r, open, left)
@@ -47,7 +48,7 @@ for (const [name, blank, full] of [['errada', false, 'retry'], ['em branco', tru
   })
 }
 
-test('mensagem certa em 5 min: com 3 min na data, a reescrita fica para o treino seguinte', async t => {
+test('mensagem certa em 5 min: com 3 min no treino, a reescrita fica para o treino seguinte', async t => {
   const { r, v: open, item } = await toFree(t, true)
   leave(r, open, 480)
   const text = right(r.app, item), v = await answer(r, open, { text })
@@ -79,14 +80,14 @@ test('ritmo da escrita: em branco antes do tempo previsto não mede nada; em bra
   assert.equal(paceOf([t('answer', 100_000), t('answer', 100_000)].filter(tellsPace)), 1, 'nunca abaixo do previsto')
 })
 
-test('pessoa três vezes mais lenta na escrita, com o dia quase cheio: nenhuma escrita passa para outra data', async t => {
+test('pessoa três vezes mais lenta na escrita, com o treino já adiantado: nenhuma escrita passa para outra data', async t => {
   const r = rig({ ai: true })
   t.after(() => r.dispose())
   let n = 0
   const secs = (i: PublicItem) => { const s = (JSON.parse(String(row(r, i).content)) as { seconds: number }).seconds; return FREE.includes(i.kind) ? s * 3 : 60 }
   for (let d = 0; d < 12; d++) {
     let seen = 0
-    // Tempo já gasto na data fora deste treino, de 30 a 63 min.
+    // Treino que já gastou de 30 a 63 min.
     const v = await play(r.app, r.clock, begin(r.app), { until: x => x.screen.type === 'item' && ++seen > 1 })
     if (d) leave(r, v, (80 - d * 3) * 60)
     await play(r.app, r.clock, v, { seconds: d ? secs : () => 30, answer: i => FREE.includes(i.kind) ? (++n % 2 ? { text: '', unknown: true } : { text: wrong(r.app, i) }) : { text: right(r.app, i) } })

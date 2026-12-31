@@ -25,6 +25,10 @@ test('limpeza: só texto puro, sem script, imagem, legenda ou marcação escondi
   assert.deepEqual(text, ['Prices rose 17% last year & fell…', 'What’s next?', 'alert(1) Then 3 < 5.'])
 })
 
+test('letra com acento e pontuação escritas pelo nome chegam prontas; nome desconhecido fica como veio', () => {
+  assert.deepEqual(fromHtml('<p>&uuml;ber &Eacute;lan, cr&egrave;me br&ucirc;l&eacute;e, S&atilde;o Paulo, fa&ccedil;ade, smorg&aring;sbord, &Scaron;koda, stra&szlig;e.</p><p>&laquo;Yes&raquo; &bull; 5 &times; 3 &frac12; &copy; 2026&trade; na&iuml;ve&ensp;end &amp;uuml; &foobar;</p>'),
+    ['über Élan, crème brûlée, São Paulo, façade, smorgåsbord, Škoda, straße.', '«Yes» • 5 × 3 ½ © 2026™ naïve end &uuml; &foobar;'])
+})
 test('lista anunciada por dois-pontos fica no texto; lista de links solta não', () => {
   assert.deepEqual(fromHtml('<p>Data must meet two criteria:</p><ul><li>It is <b>open</b>.</li><li><p>It is new.</p></li></ul><p>That is all.</p><ul><li><a href="/x">Another story</a></li></ul>'),
     ['Data must meet two criteria:', '• It is open.', '• It is new.', 'That is all.'])

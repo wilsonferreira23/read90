@@ -23,7 +23,7 @@ const SELF_CHECK = ['Cada parte do pedido está na mensagem?', 'Toda frase diz q
 /** Pistas H1–H3 disponíveis no item; H4 é a resposta-modelo. */
 export const hintsOf = (item: Item) => item.private.hints.slice(0, 3)
 
-/** `fits`: outra passada cabe até o teto da data, no tempo da pessoa. */
+/** `fits`: outra passada cabe até o teto do treino, no tempo da pessoa. */
 export function nextStep(p: Presentation, attempts: Attempt[], g: Grade, fits = true): Feedback['next'] {
   const last = attempts.at(-1)!
   // A mensagem do dia é reescrita uma vez, mesmo quando passou. Com H4 nela, a reescrita vem depois, por message.ts.
@@ -96,7 +96,7 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
       instructionPt: s.state.reconstructing && s.state.pid === p.id ? `Agora sem o exemplo: ${it.public.instructionPt}` : it.public.instructionPt,
       passageEn: hidden ? null : it.public.passageEn, stimulus: it.public.stimulus,
       stimulusLocale: it.kind === 'translate' || looksPortuguese(it.public.stimulus ?? '') === 'pt' ? 'pt-BR' : 'en-US', responseLocale: it.public.responseLocale, options: [...it.public.options],
-      reread: alone ? 'alone' : p.slot === 'reread' ? 'listen' : null, canSwap: !exam && picker.canSwap(s, p),
+      reread: alone ? 'alone' : p.slot === 'reread' ? 'listen' : null,
       model: exposing && cat?.model ? { en: cat.model.en, note: spokenParts(cat.model.notePt) } : null,
       situation: exam || exposing || before || it.public.responseLocale !== 'en-US' || it.public.passageEn || it.public.stimulus || it.public.options.length ? null : situation(it.public.instructionPt, w => content.gloss(w, it)),
       source: exam ? sourceOf(examOf(p).source) : sourceOf(cat!.source), timedReading: timed, passageHidden: hidden, position,
@@ -153,7 +153,7 @@ export function createViews(st: Store, picker: Picker, summaries: Summaries, wor
     if (s.status === 'COMPLETED') return { type: 'summary', summary: summaries.read(s.id)! }
     const remainingMinutes = Math.max(0, Math.ceil((s.budgetMs - s.activeMs) / MIN))
     if (s.status === 'BREAK') return { type: 'break', minutes: x.breakMinutes, startedAt: x.breakAt!, kind: s.breaksTaken >= breakPoints(s.track).length ? 'calm' : 'move' }
-    if (s.status !== 'ACTIVE') return { type: 'paused', reason: s.status === 'CLOSING' ? 'Falta gravar o encerramento de hoje. Tente de novo.' : x.pauseReason, remainingMinutes }
+    if (s.status !== 'ACTIVE') return { type: 'paused', reason: s.status === 'CLOSING' ? 'Falta gravar o encerramento de hoje. Tente de novo.' : x.blockedDate !== null && !st.clockBack(s) ? 'Treino pausado. Sua resposta está salva.' : x.pauseReason, remainingMinutes }
     if (x.idle) return { type: 'idle-check' }
     if (x.screen === 'fatigue') return { type: 'fatigue-check' }
     if (x.screen === 'group') { const o = groupOffer(s)!; return { type: 'group-unknown', band: o.band, count: o.ids.length } }

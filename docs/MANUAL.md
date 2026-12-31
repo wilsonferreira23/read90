@@ -40,7 +40,7 @@ O app toca, em repetição, o arquivo `Musica/musica.m4a` da pasta de dados (`~/
 2. Clique no botão principal e siga até "Por hoje é só". O app escolhe tudo.
 3. Feche a janela. Amanhã o próximo treino estará pronto.
 
-- Terminou o treino e quer seguir? O próximo pode ser feito no mesmo dia, até 110 minutos por data. Dias sem uso não contam como falta.
+- Terminou o treino e quer seguir? O próximo pode ser feito no mesmo dia. O teto de 110 minutos vale para cada treino. Dias sem uso não contam como falta.
 - Fechar, pausar, dormir ou perder energia preserva a questão, as pistas e o rascunho. O rascunho é gravado meio segundo depois que você para de digitar e também ao sair.
 - O tempo só conta com atividade. Pausa, tela minimizada, sono e espera do Claude ficam fora.
 - ⌘ Enter envia. Esc pausa.

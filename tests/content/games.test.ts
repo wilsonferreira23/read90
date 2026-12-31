@@ -29,6 +29,23 @@ test('robô: erro de inglês é explicado e não muda a casa; negação não vir
   for (const text of ["Don't open the chest.", 'do not open the chest']) assert.deepEqual(tell(start, text).steps, [])
 })
 
+test('robô: ordem sem o lugar pede o lugar, diz que ele pode ser repetido e não muda a casa', () => {
+  const r06 = MISSIONS.find(m => m.id === 'r06')!
+  const opened = tell(r06.start, 'open the chest')
+  assert.equal(opened.note, null)
+  for (const [text, note] of [
+    ['put the book in', 'Pôr onde? Diga o lugar, mesmo que já tenha escrito: “in the chest”.'], ['put the book on', 'Pôr onde? Diga o lugar, mesmo que já tenha escrito: “on the bed”.'],
+    ['put the book under', 'Pôr onde? Diga o lugar, mesmo que já tenha escrito: “under the bed”.'], ['take the book from', 'Pegar de onde? Diga o lugar, mesmo que já tenha escrito: “from the bed”.'],
+    ['take the book to', 'Levar para onde? Diga o lugar, mesmo que já tenha escrito: “to the kitchen”.'], ['go to', 'Ir para onde? Diga o lugar, mesmo que já tenha escrito: “to the kitchen”.'],
+    ['put in the chest', 'Pôr o quê? Diga a coisa depois do verbo.'],
+  ] as const) {
+    const r = tell(opened.house, text)
+    assert.deepEqual([r.note, r.miss, r.house], [note, 'english', opened.house], text)
+  }
+  assert.ok(solved(tell(opened.house, 'put the book in the chest. close the chest').house, r06.goal))
+  for (const all of ['Open the chest, put the book in it and close it.', 'Open the chest. Put the book in the chest. Close the chest.']) assert.ok(solved(tell(r06.start, all).house, r06.goal), all)
+})
+
 test('café e detetive: nos 90 dias, uma resposta só, que o jogo aceita, e a errada é explicada', () => {
   for (let day = 1; day <= 90; day++) for (let n = 0; n < 4; n++) {
     for (const o of makeCafe(`t${n}`, day).orders) {

@@ -390,6 +390,7 @@ test('teto de 110 min atingido numa palavra encerra o dia de prova em vez de adi
   const v = await day(r.app, r.clock, { until: x => x.screen.type === 'words' })
   assert.equal(v.screen.type, 'words')
   r.app.ctx.db.prepare('UPDATE activity_segments SET activeMs=activeMs+? WHERE rowid=(SELECT MIN(rowid) FROM activity_segments)').run(110 * MIN - 20_000 - v.activeMs)
+  r.app.ctx.db.prepare('UPDATE sessions SET activeMs=?').run(110 * MIN - 20_000)
   spend(r.app, r.clock, 60_000, v.sessionId)
   assert.equal(must(r.app.engine.getSession({ sessionId: v.sessionId })).screen.type, 'summary')
   assert.equal(today(r).completed, 30)
@@ -494,7 +495,7 @@ test('leitura respeita o que resta dos 110 minutos e soma no teto da data', asyn
   assert.equal(count(r, 'SELECT activeMs n FROM readings'), 8 * 60_000)
   db.prepare('DELETE FROM readings').run()
   add(7 * 60_000)
-  assert.equal(today(r).extraReading, null)
+  assert.deepEqual(today(r).extraReading, { minutes: 0, kind: 'daily', status: 'full' })
   assert.equal(r.app.engine.startReading().ok, false)
 })
 

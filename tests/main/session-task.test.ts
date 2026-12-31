@@ -96,23 +96,23 @@ test('P1 fechar com rascunho entre a leitura e a escrita: mesma questão, mesmo 
   assert.equal(count(r, "SELECT COUNT(*) n FROM presentations WHERE slot LIKE 'task-%'"), 4)
 })
 
-test('P1 tempo do dia no fim durante a tarefa: guarda e retoma o mesmo ordinal, sem repetir resposta nem passar do teto', async t => {
-  // Pessoa lenta: 680 s por parte acabam com o tempo entre a leitura e a escrita; 900 s batem no teto da data com a questão aberta.
-  for (const [seconds, why, answered] of [[680, /as questões que faltam/, 3], [900, /limite de 110 minutos/, 2]] as const) {
+test('P1 tempo do dia no fim durante a tarefa: avisa uma vez e retoma na hora o mesmo ordinal, sem repetir resposta', async t => {
+  // Pessoa lenta: 680 s por parte acabam com o tempo entre a leitura e a escrita; 900 s batem no teto do treino com a questão aberta.
+  for (const [seconds, answered] of [[680, 3], [900, 2]] as const) {
     const r = open(t)
     at(r, 90)
     const slow = await play(r.app, r.clock, begin(r.app), { seconds: i => i.passageEn === tasks[90][0].passage ? seconds : 200 })
     assert.equal(slow.screen.type, 'paused', JSON.stringify(slow.screen))
-    assert.match((slow.screen as { reason: string }).reason, why)
+    assert.match((slow.screen as { reason: string }).reason, /ainda falta responder algumas questões/)
     assert.equal(count(r, "SELECT COUNT(*) n FROM presentations WHERE slot LIKE 'task-%' AND state='DONE'"), answered)
     const done = () => all(r, "SELECT id, itemId FROM presentations WHERE usage='assessment' AND state='DONE' ORDER BY seq")
     const before = done()
-    assert.ok(slow.activeMs <= 110 * 60_000)
+    if (seconds === 900) assert.equal(slow.activeMs, 110 * 60_000)
     assert.equal(must(r.app.engine.getToday()).completed, 89)
-    tomorrow(r.clock)
-    const v = await play(r.app, r.clock, begin(r.app))
-    assert.equal(v.screen.type, 'summary', JSON.stringify(v.screen))
+    const v = await play(r.app, r.clock, must(r.app.engine.resume(cmd(slow))))
+    assert.equal(v.screen.type, 'summary', 'uma pausa só')
     assert.equal(v.ordinal, 90)
+    assert.ok(v.activeMs > slow.activeMs && v.activeMs === count(r, `SELECT SUM(activeMs) n FROM activity_segments WHERE sessionId='${v.sessionId}'`), 'o tempo depois do teto conta')
     assert.deepEqual(done().slice(0, before.length), before)
     assert.equal(count(r, "SELECT COUNT(*) n FROM presentations WHERE usage='assessment'"), 26)
     assert.equal(count(r, "SELECT COUNT(DISTINCT itemId) n FROM presentations WHERE usage='assessment'"), 26)

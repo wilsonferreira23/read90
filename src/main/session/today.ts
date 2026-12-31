@@ -1,5 +1,5 @@
 // Jornada, plano do dia e a tela Hoje (§§2.1–2.2, 4.1, 8.1).
-import { budgetFor, CASE_DAYS, DAILY_CAP, isExam, TASK_DAYS, trackFor } from '../../domain/budget.ts'
+import { budgetFor, CASE_DAYS, isExam, TASK_DAYS, trackFor } from '../../domain/budget.ts'
 import { addDays, daysBetween, localDate } from '../../domain/calendar.ts'
 import { buildPlan, type Plan, POLICY_VERSION } from '../../domain/plan.ts'
 import type { PlanBlock, TodayView } from '../../shared/api.ts'
@@ -100,7 +100,7 @@ export function createToday(st: Store, grades: Grades, summaries: Summaries, ai:
       const day = open?.kind === 'day' || open?.kind === 'maintenance' ? open : null
       const { closed, clockBack } = closedOn(p, today)
       const ordinal = Math.min(90, day?.ordinal ?? completed + 1)
-      const blocked = !!day && day.state.blockedDate !== null && localDate(st.now(), day.timezone) <= day.state.blockedDate
+      const blocked = !!day && st.clockBack(day)
       const state: TodayView['state'] = p.status === 'FINISHED' ? 'finished' : blocked ? 'closed' : day ? 'resume' : closed ? 'closed' : completed === 0 ? 'first' : 'planned'
       const built = day?.planId
         ? (() => {
@@ -123,7 +123,7 @@ export function createToday(st: Store, grades: Grades, summaries: Summaries, ai:
         state, programId: p.id, profileName: profile.name, ordinal, completed, calendarDays: first ? Math.max(1, daysBetween(first, today) + 1) : 0, track: built.track,
         title: ordinal === 1 && state !== 'closed' ? 'Seu ponto de partida' : state === 'finished' ? 'Programa concluído' : state === 'closed' ? `Por hoje é só, ${profile.name}.` : exam ? 'Avaliação de hoje' : 'Treino de hoje',
         focusLine: state === 'finished' ? 'Os 90 treinos foram concluídos. Seu relatório está em Evolução.'
-          : state === 'closed' ? (day ? `O treino ${ordinal} continua a partir de amanhã.` : `O treino ${ordinal} abre em outra data.`)
+          : state === 'closed' ? (day ? `O treino ${ordinal} continua quando a data do Mac estiver certa.` : `O treino ${ordinal} abre em outra data.`)
           : ordinal === 1 ? 'Vamos descobrir o que você já lê e escreve sem ajuda.'
           : exam ? `Hoje você vai fazer doze questões${TASK_DAYS.includes(ordinal) ? ', quatro situações práticas e uma resposta a um texto maior' : CASE_DAYS.includes(ordinal) ? ' e quatro situações práticas' : ''}, sem ajuda.` : `Hoje você vai ${focus}.`,
         reason: built.reason, blocks: withWords(practiceBlocks(built.blocks, built.track, extra), extra, built.track), activeMinutes: active, breakMinutes: b.pause, durationLabel: `${duration(active + b.pause)} com pausas`,
@@ -133,7 +133,7 @@ export function createToday(st: Store, grades: Grades, summaries: Summaries, ai:
         remainingMinutes: remaining, pendingCount,
         notice: clockBack ? 'A data do Mac está antes do seu último treino. Confira o relógio ou o fuso em Preferências.'
           : !ai.canGrade() ? 'Modo local · correções de texto aguardando conexão' : pendingCount ? `${pendingCount} ${pendingCount === 1 ? 'correção em andamento' : 'correções em andamento'}` : null,
-        canMaintain: state === 'planned' && st.activeOn(p.id, today) + budgetFor('maintenance').active * MIN <= DAILY_CAP * MIN,
+        canMaintain: state === 'planned',
         lastSummary: last ? summaries.read(last.id) : null, tutorMessage: tutor?.message(p.id) ?? null, extraReading: reading.today(p.id), recoveryMessage: null,
       }
     },

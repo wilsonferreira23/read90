@@ -32,7 +32,7 @@ Decisões iguais na repetição: 10/10. Alvo: 9 de 10.
 
 ## Latência
 
-Mediana 0.14 s, p95 0.16 s, pelo posto mais próximo, em 90 chamadas de correção. Sem resposta no prazo: 0.
+Mediana 0.10 s, p95 0.27 s, pelo posto mais próximo, em 90 chamadas de correção. Sem resposta no prazo: 0.
 
 ## Critério provisório
 

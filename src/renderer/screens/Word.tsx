@@ -102,7 +102,7 @@ export function Word({ word: w, position, busy, error, send }: { word: PublicWor
           else { setEmpty(true); field.current?.focus() }
         }}>
           <label className="field-label" htmlFor="word">Palavra em inglês</label>
-          <input id="word" className="ruled" ref={field} value={text} lang="en-US" spellCheck={false} autoCorrect="off" autoCapitalize="off" autoComplete="off" aria-invalid={empty} aria-describedby="word-sentence word-note"
+          <input id="word" className="ruled" ref={field} value={text} lang="en-US" spellCheck={false} autoCorrect="off" autoCapitalize="off" autoComplete="off" maxLength={200} aria-invalid={empty} aria-describedby="word-sentence word-note"
             onChange={(e) => { setEmpty(false); setText(e.target.value) }} onKeyDown={(e) => { if (e.key === 'Enter' && (e.repeat || composing(e))) e.preventDefault() }} />
           <div id="word-note" className="field-note">{empty && <p className="problem" role="alert"><Icon name="alert" />Escreva a palavra ou marque “Ainda não sei”.</p>}</div>
         </form>

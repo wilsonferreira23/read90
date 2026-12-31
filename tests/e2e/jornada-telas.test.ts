@@ -222,7 +222,7 @@ test('AC39 escrita com correção pelo Claude e por fim o encerramento, o resumo
   await press(button(page, 'Evolução'))
   await page.getByRole('heading', { level: 1, name: 'Evolução' }).waitFor()
   await look(page, 'evolucao')
-  // Abre tudo, inclusive o que fica dentro de "Mais detalhes".
+  // Abre tudo, inclusive o que fica dentro de "Ver detalhes".
   const closed = page.locator('details:not([open]) > summary:visible')
   for (let n = 0; await closed.count() > 0; n++) {
     assert.ok(n < 30, 'os itens não ficam abertos')
@@ -291,7 +291,7 @@ test('AC39 AC34 dia 90: a última questão conclui o programa, sem dia 91, e o r
   await press(button(page, 'Voltar para Hoje'))
   await press(button(page, 'Ver evolução'))
   await look(page, 'final-evolucao')
-  await press(page.locator('summary').filter({ hasText: 'Dias anteriores' }))
+  for (const name of ['Ver detalhes', 'Provas', 'Dias anteriores']) await press(page.locator('summary').filter({ hasText: name }))
   assert.deepEqual(p.query("SELECT count(*) n, max(ordinal) last FROM sessions WHERE kind='day'"), [{ n: 90, last: 90 }])
   assert.equal(await page.locator('#start').count(), 0)
 })

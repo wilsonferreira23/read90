@@ -1,5 +1,4 @@
 // Tempo ativo (§4.3): relógio monotônico, checkpoint, foco, suspensão e ociosidade.
-import { DAILY_CAP } from '../../domain/budget.ts'
 import type { Adaptive } from '../ports.ts'
 import { iso, MIN, type Presentation, type Session, type Store } from './store.ts'
 
@@ -36,7 +35,7 @@ export function createTimer(st: Store, adaptive: Adaptive) {
 
   function credit(s: Session, delta: number): void {
     const date = st.today(s)
-    const ms = Math.min(Math.round(delta), Math.max(0, DAILY_CAP * MIN - st.activeOn(s.programId, date)))
+    const ms = Math.round(delta)
     if (ms <= 0) return
     const pid = s.state.pid
     const type = segmentType(s, pid ? st.presentation(pid) : undefined)

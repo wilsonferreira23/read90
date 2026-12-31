@@ -5,6 +5,8 @@ import type { Cafe } from '../content/games/cafe.ts'
 import type { Detective } from '../content/games/detective.ts'
 import type { Mission } from '../content/games/robot.ts'
 
+/** Caracteres de uma resposta enviada. */
+export const MAX_ANSWER = 20_000
 export type Modality = 'READ' | 'WRITE'
 export type Track = 'normal' | 'intensive' | 'diagnostic' | 'intermediate' | 'milestone' | 'final' | 'maintenance' | 'followup'
 export type SessionStatus = 'PLANNED' | 'ACTIVE' | 'BREAK' | 'PAUSED' | 'CLOSING' | 'COMPLETED'
@@ -49,8 +51,8 @@ export type TodayView = {
   canMaintain: boolean
   lastSummary: SummaryView | null
   recoveryMessage: string | null
-  /** Leitura extra opcional, depois do treino do dia. null quando não cabe no teto da data. */
-  extraReading: { minutes: number; kind: 'daily' | 'check'; status: 'available' | 'open' | 'done' } | null
+  /** Leitura extra opcional, depois do treino do dia. `full`: não sobrou tempo dos 110 min da data. null quando não há leitura a oferecer. */
+  extraReading: { minutes: number; kind: 'daily' | 'check'; status: 'available' | 'open' | 'done' | 'full' } | null
   /** Recado do professor; null sem recado, desligado ou ainda em análise. */
   tutorMessage: string | null
 }
@@ -83,8 +85,6 @@ export type PublicItem = {
   model: { en: string; note: SpokenPart[] } | null
   /** Texto de um treino anterior: relido com áudio, ou sozinho, sem áudio nem sentido das palavras. */
   reread: 'listen' | 'alone' | null
-  /** O texto ainda pode ser trocado por outro do mesmo nível. */
-  canSwap: boolean
   /** A situação a ler em voz alta, por parágrafo; null fora da prática e quando há frase, opções ou texto na tela. */
   situation: SpokenPart[][] | null
   source: { label: string; url: string } | null
@@ -351,11 +351,8 @@ export type Commands = {
   getSession: { in: { sessionId: string }; out: SessionView }
   saveDraft: { in: { presentationId: string; text: string; draftRevision: number }; out: { draftRevision: number; savedAt: string } }
   requestHint: { in: Cmd & { presentationId: string; grade: 1 | 2 | 3 | 4 }; out: SessionView }
-  /** Rever a atividade anterior com esta questão aberta: conta como exemplo à vista (H3). */
-  lookBack: { in: Cmd & { presentationId: string }; out: SessionView }
   /** Explicação contextual de palavra da passagem: conta como assistência. */
   lookupWord: { in: Cmd & { presentationId: string; word: string }; out: { word: string; notePt: string; view: SessionView } }
-  swapText: { in: Cmd & { presentationId: string }; out: SessionView }
   finishReading: { in: Cmd & { presentationId: string }; out: SessionView }
   reopenPassage: { in: Cmd & { presentationId: string }; out: SessionView }
   submitAnswer: { in: Cmd & { submissionId: string; presentationId: string; text: string; unknown: boolean; pasted: boolean; hesitated: boolean }; out: SessionView }

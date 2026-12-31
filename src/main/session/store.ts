@@ -165,12 +165,15 @@ export function createStore(ctx: Ctx) {
   const presentation = (id: string) => get<Presentation>('SELECT * FROM presentations WHERE id=?', id)
   const attempts = (pid: string) => all<Attempt>('SELECT * FROM attempts WHERE presentationId=? ORDER BY attemptNo', pid)
   const grade = (aid: string) => get<Grade>('SELECT * FROM grades WHERE attemptId=? AND current=1', aid)
+  /** Treinos e leituras da data. Só a leitura extra depende disto. */
   const activeOn = (programId: string, date: string) =>
     get<{ n: number }>(`SELECT (SELECT COALESCE(SUM(g.activeMs),0) FROM activity_segments g JOIN sessions s ON s.id=g.sessionId WHERE s.programId=? AND g.localDate=?)
       + (SELECT COALESCE(SUM(activeMs),0) FROM readings WHERE programId=? AND localDate=?) n`, programId, date, programId, date)!.n
   const today = (s: { timezone: string }) => localDate(now(), s.timezone)
   const lastCompletion = (programId: string) =>
     get<{ d: string | null }>("SELECT MAX(localCompletionDate) d FROM sessions WHERE programId=? AND kind='day'", programId)!.d
+  /** Encerramento que esbarrou no relógio atrasado: o único bloqueio por data. `blockedDate` de versões antigas, por tempo, não vale mais. */
+  const clockBack = (s: Session) => s.state.blockedDate !== null && today(s) < (lastCompletion(s.programId) ?? '')
   const completed = (programId: string) =>
     get<{ n: number }>("SELECT COUNT(*) n FROM sessions WHERE programId=? AND kind='day' AND status='COMPLETED'", programId)!.n
   const log = (sessionId: string | null, type: string, reason: string, detail: unknown = {}) =>
@@ -254,7 +257,7 @@ export function createStore(ctx: Ctx) {
   }
 
   return {
-    ctx, db, get, all, run, insert, now, session, openSession, save, program, profile, presentation, attempts, grade, activeOn, today, lastCompletion, completed, log,
+    ctx, db, get, all, run, insert, now, session, openSession, save, program, profile, presentation, attempts, grade, activeOn, clockBack, today, lastCompletion, completed, log,
     evidenceOf, firstTries, skillStatus, difficulty, costs,
   }
 }

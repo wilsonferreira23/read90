@@ -108,7 +108,7 @@ O validador classificou 4.547 pontos de medição. Só 2.080 são específicos, 
 
 ## Como o próximo exercício é escolhido
 
-Um treino comum tem 70 minutos de estudo, ou 95 na versão intensa, com teto de 110 por data. Provas têm tempo próprio. A cada passo, o app desce por uma ordem fixa e para no primeiro exercício que couber. Em resumo:
+Um treino comum tem 70 minutos de estudo, ou 95 na versão intensa, com teto de 110 por treino. Provas têm tempo próprio. A cada passo, o app desce por uma ordem fixa e para no primeiro exercício que couber. Em resumo:
 
 ```mermaid
 flowchart TD

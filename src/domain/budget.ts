@@ -5,8 +5,8 @@ export const EXAM_DAYS = [1, 7, 14, 21, 30, 45, 60, 75, 90]
 export const CASE_DAYS = [1, 30, 60, 90]
 /** Marcos com a tarefa integrada. O reteste também tem a dele. */
 export const TASK_DAYS = [30, 60, 90]
-/** Teto de trabalho ativo por data civil, em minutos. */
-export const DAILY_CAP = 110
+/** Teto de trabalho ativo por treino, em minutos. Vale para a sessão, não para a data. */
+export const SESSION_CAP = 110
 
 const table: Record<Track, [review: number, read: number, write: number, pause: number]> = {
   maintenance: [6, 6, 8, 0], normal: [15, 22, 33, 5], intensive: [15, 35, 45, 10], diagnostic: [30, 25, 35, 10],
@@ -55,7 +55,7 @@ export type FinishState = {
 export type FinishDecision = 'continue' | 'resume' | 'budget' | 'complete' | 'reduced' | 'maintained'
 
 export function finish(s: FinishState): FinishDecision {
-  if (s.budget <= 0 || s.budget > DAILY_CAP || s.active < 0 || !Number.isFinite(s.active + s.budget)) throw new Error('time')
+  if (s.budget <= 0 || s.budget > SESSION_CAP || s.active < 0 || !Number.isFinite(s.active + s.budget)) throw new Error('time')
   const exam = s.track === 'exam' || isExam(s.track)
   const limit = s.active >= s.budget
   if (s.track === 'maintenance') return limit ? 'maintained' : 'continue'

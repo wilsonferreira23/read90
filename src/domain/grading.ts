@@ -230,19 +230,23 @@ export function gradeVerdict(item: Item, v: Verdict, against?: { attemptId: stri
 // ---------- Idioma provável ----------
 const ptWords = new Set(('eu voce voces nos ele ela eles elas nao sim que para pra com uma um os da das dos na nas nos foi fui era sou esta estou estao sao tem tenho temos ontem hoje amanha '
   + 'preciso precisa quero quer posso pode vou vai vamos meu minha seu sua isso esse essa este isto aqui onde quando porque por mais muito tambem mas como obrigado obrigada ola bom boa dia '
-  + 'moro trabalho gosto reuniao escritorio casa enviei enviar ja ainda depois antes ao pelo pela se ou e fiz fazer favor cliente ajuda sei').split(' '))
+  + 'moro trabalho gosto reuniao escritorio casa enviei enviar ja ainda depois antes ao pelo pela se ou e fiz fazer favor cliente ajuda sei o faz toda todo todos gosta gosto mora trabalha estuda').split(' '))
 const enWords = new Set(('i you he she it we they the is are was were am not and to of in on at my your his her our their this that these those do does did have has had will would can could should '
   + "didn't don't doesn't isn't can't won't i'm it's go went going with from what where when who how please yes there here be been or if but an by get need want").split(' '))
 const loan = new Set(['café', 'cafés', 'résumé', 'naïve', 'fiancé', 'fiancée', 'cliché', 'exposé'])
+/** Começam frase em português e não são nome de ninguém. */
+const openers = new Set(['até', 'só', 'três', 'lê', 'vão', 'às', 'há', 'água', 'ninguém', 'alguém', 'último', 'última', 'sábado', 'terça'])
 
 /** Sinal, não veredito sobre qualidade. Nomes próprios no meio da frase, siglas e código não contam. */
 export function looksPortuguese(text: string): 'pt' | 'mixed' | 'en' | 'unknown' {
   let ptHits = 0, enHits = 0
-  for (const [i, raw] of (text.normalize('NFC').replace(/[‘’]/g, "'").match(/[\p{L}']+/gu) ?? []).entries()) {
-    if (i > 0 && raw !== 'I' && /^\p{Lu}/u.test(raw)) continue
+  for (const [i, raw] of (text.normalize('NFC').replace(/[‘’]/g, "'").match(/[\p{L}']+(?:-[\p{L}']+)*/gu) ?? []).entries()) {
+    const capital = /^\p{Lu}/u.test(raw)
+    if (i > 0 && raw !== 'I' && capital) continue
     const w = raw.toLowerCase()
     if (enWords.has(w)) enHits++
-    else if (ptWords.has(fold(w)) || (/[ãõçáâêéíóôú]/.test(w) && !loan.has(w))) ptHits++
+    // Acento na primeira palavra pode ser só um nome: “Flávio studies math.”
+    else if (ptWords.has(fold(w)) || (/[ãõçáâêéíóôú]/.test(w) && (capital ? openers.has(w) : !loan.has(w)))) ptHits++
   }
   if (ptHits && enHits) return 'mixed'
   return enHits ? 'en' : ptHits ? 'pt' : 'unknown'

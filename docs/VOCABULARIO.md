@@ -1,6 +1,6 @@
 # Palavras frequentes e leitura extra · extensão pedida pelo proprietário (2026-12-28)
 
-Objetivo: aumentar a compreensão de textos comuns. Limite de sempre: 110 min ativos por data.
+Objetivo: aumentar a compreensão de textos comuns. Limite de sempre: 110 min ativos por treino; a leitura extra só usa o que sobra de 110 min na data.
 
 ## Palavras (dentro do treino, até 18 min, além do bloco de revisão)
 - Fonte: NGSL 1.2 (Browne, Culligan, Phillips), CC BY-SA 4.0, `src/content/data/ngsl-1.2-stats.csv`. Crédito em docs/LICENCAS.md e em Preferências → sobre os dados. Os dados derivados levam a mesma licença.
@@ -16,7 +16,7 @@ Objetivo: aumentar a compreensão de textos comuns. Limite de sempre: 110 min at
 - Não gera evidência, domínio, nota, par experimental nem métrica de autonomia.
 
 ## Leitura extra (depois do treino, opcional)
-- Até 30 min, limitada pelo que sobra do teto da data (nos treinos 1 a 14, a sugestão é de 15; medição, 15). Um texto principal por dia de prática, do muito fácil (dia 1, ~80 palavras) ao artigo (~450), e depois os textos curtos da leitura fácil (`easyReads`). Priorizar palavras já apresentadas; poucas novas. Clique na palavra mostra o sentido. Sem nota, sem ordinal, sem cobrança por não fazer.
+- Até 30 min por data, só no que sobra de 110 min com o treino (nos treinos 1 a 14, a sugestão é de 15; medição, 15). Um texto principal por dia de prática, do muito fácil (dia 1, ~80 palavras) ao artigo (~450), e depois os textos curtos da leitura fácil (`easyReads`). Priorizar palavras já apresentadas; poucas novas. Clique na palavra mostra o sentido. Sem nota, sem ordinal, sem cobrança por não fazer.
 - A tela "Por hoje é só" oferece uma linha discreta. Hoje aprovada não muda.
 - Medição (`check`) nos dias 2, 32, 62 e 89: artigo novo, ~250 palavras, mesma dificuldade nos quatro, texto oculto, seis perguntas fechadas em português, uma crítica, sem glossário. Evolução mostra acertos lado a lado, com a amostra e sem inventar percentual de fluência.
 - Textos originais escritos por IA, identificados assim. Nada parecido com o material reservado.

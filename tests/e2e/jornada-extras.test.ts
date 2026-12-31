@@ -221,7 +221,7 @@ test('narração do exemplo no app real: grava as duas vozes do Mac, toca em ord
     const w = window as unknown as { played: number[] }
     w.played = []
     const start = AudioBufferSourceNode.prototype.start
-    AudioNode.prototype.connect = function (to: unknown) { return to as AudioNode } as typeof AudioNode.prototype.connect
+    AudioBufferSourceNode.prototype.connect = function (to: unknown) { return to as AudioNode } as typeof AudioNode.prototype.connect
     AudioBufferSourceNode.prototype.start = function (...a: Parameters<typeof start>) { w.played.push(this.buffer!.duration); start.apply(this, a) }
   })
   const music = () => page.evaluate(() => { const p = (window as unknown as { player: HTMLAudioElement }).player; return { at: p.currentTime, paused: p.paused, long: p.duration } })

@@ -1,16 +1,15 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
-import type { Cmd, Commands, Feedback, PublicItem, SessionView, SpokenPart } from '../../shared/api.ts'
+import { MAX_ANSWER, type Cmd, type Commands, type Feedback, type PublicItem, type SessionView, type SpokenPart } from '../../shared/api.ts'
 import { call, drafts, useActivity, useDraft } from '../client.ts'
 import type { Failure } from '../client.ts'
 import { Bar, Button, ErrorNote, Icon, Speak, Title, minutes, onlyOne } from '../ui.tsx'
 import { Break } from './Break.tsx'
 import { Narration, spokenSentences } from '../narration.tsx'
-import { hold, musicOn, musicVolume, playMusic, setMusicOn, setMusicVolume, watchMusic } from '../music.ts'
+import { hold, musicOn, musicLevel, playMusic, setMusicOn, setMusicLevel, watchMusic } from '../music.ts'
 import { termsIn } from '../../content/terms.ts'
 import { Doubt } from './Doubt.tsx'
 import { Passage, composing } from './Passage.tsx'
-import { Previous, canLookBack, usePrevious } from './Previous.tsx'
 import { SummaryPanel } from './Summary.tsx'
 import { Game } from './Game.tsx'
 import { Word } from './Word.tsx'
@@ -29,8 +28,6 @@ const words = (text: string | null) => text?.split(/\s+/).filter(Boolean).length
 
 export function Session({ tools, view, busy, error, send, rescued, onRescuedClose, onLeave, onShort }: Props) {
   const { screen } = view
-  const previous = usePrevious(screen)
-  const [looking, setLooking] = useState(false)
   const [active, setActive] = useState(view.activeMs)
   useEffect(() => setActive(view.activeMs), [view])
 
@@ -56,7 +53,13 @@ export function Session({ tools, view, busy, error, send, rescued, onRescuedClos
         e.preventDefault()
         void pause('user')
       }
-      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) document.querySelector<HTMLButtonElement>('main .btn.primary:not(:disabled)')?.click()
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault()
+        // Dentro de um formulário, como o da dúvida, o atalho envia o que está nele.
+        const form = (e.target as HTMLElement).closest('form')
+        if (form) form.requestSubmit()
+        else document.querySelector<HTMLButtonElement>('main .btn.primary:not(:disabled)')?.click()
+      }
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
@@ -80,7 +83,6 @@ export function Session({ tools, view, busy, error, send, rescued, onRescuedClos
         )}
         <span className="grow" />
         {working && !('item' in screen && screen.item.assessment) && <Music />}
-        {working && previous && canLookBack(screen) && <Button disabled={busy} onClick={() => setLooking(true)}>Ver anterior</Button>}
         {working && active * 2 >= view.budgetMs && <Button className="later" disabled={busy} onClick={() => void pause('exit')}>Continuar mais tarde</Button>}
         {working && <Button disabled={busy} onClick={() => void pause('user')}>Pausar</Button>}
         {tools}
@@ -93,7 +95,6 @@ export function Session({ tools, view, busy, error, send, rescued, onRescuedClos
             <CopyButton text={rescued} /><Button onClick={onRescuedClose}>Dispensar</Button>
           </section>
         )}
-        {looking && previous && working && <Previous previous={previous} screen={screen} busy={busy} error={error} send={send} onClose={() => setLooking(false)} />}
         {postponed === view.revision && <p className="column postponed" role="status">A reescrita não coube no tempo de hoje.</p>}
         {screen.type === 'item' && <Item key={`${screen.item.presentationId}:${screen.item.attemptNo}`} item={screen.item} busy={busy} error={error} send={send} />}
         {screen.type === 'feedback' && <Correction key={screen.feedback.attemptId} item={screen.item} feedback={screen.feedback} busy={busy} error={error} send={send} onRewrite={() => void rewrite(screen.item.presentationId)} />}
@@ -104,7 +105,7 @@ export function Session({ tools, view, busy, error, send, rescued, onRescuedClos
         {screen.type === 'paused' && (
           <Panel title="Treino pausado" error={error}>
             <p className="lead">{screen.reason}</p>
-            <p>Faltam {minutes(screen.remainingMinutes)} de treino. Seu texto e sua posição estão guardados.</p>
+            <p>{screen.remainingMinutes > 0 && `Faltam ${minutes(screen.remainingMinutes)} de treino. `}Seu texto e sua posição estão guardados.</p>
             {leave}
             <p className="foot"><Button disabled={busy} onClick={onShort}>Hoje tenho pouco tempo</Button></p>
           </Panel>
@@ -178,14 +179,14 @@ const singleLine = new Set(['cloze', 'read_fact', 'transform', 'correct', 'trans
 function Music() {
   const [on, setOn] = useState(musicOn)
   const [there, setThere] = useState(false)
-  const [volume, setVolume] = useState(musicVolume)
+  const [level, setLevel] = useState(musicLevel)
   useEffect(() => watchMusic(setThere), [])
   useEffect(() => { if (on) return playMusic() }, [on])
   if (!there) return null
   return (
     <div className="music">
       <Button onClick={() => { setMusicOn(!on); setOn(!on) }}><Icon name="music" />{on ? 'Parar música' : 'Música de fundo'}</Button>
-      {on && <input type="range" min="0.05" max="1" step="0.05" value={volume} aria-label="Volume da música" onChange={(e) => { setVolume(+e.target.value); setMusicVolume(+e.target.value) }} />}
+      {on && <input type="range" min="0" max="1" step="0.01" value={level} aria-label="Volume da música" aria-valuetext={`${Math.round(level * 100)}%`} onChange={(e) => { setLevel(+e.target.value); setMusicLevel(+e.target.value) }} />}
     </div>
   )
 }
@@ -218,7 +219,7 @@ function spoken(item: PublicItem, model: NonNullable<PublicItem['model']>): Spok
   return [[{ text: ask, en: false }], ...(item.stimulus ? [[{ text: item.stimulus, en: item.stimulusLocale === 'en-US' }]] : []), [{ text: model.en, en: true }], model.note]
 }
 
-export const Model = ({ of: m }: { of: NonNullable<PublicItem['model']> }) => (
+const Model = ({ of: m }: { of: NonNullable<PublicItem['model']> }) => (
   <div className="model">
     <p><span lang="en-US">{m.en}</span> <Speak text={m.en} /></p>
     <p className="note">{m.note.map((p, i) => (p.en ? <b key={i} lang="en-US">{p.text}</b> : p.text))}</p>
@@ -258,8 +259,10 @@ function Item({ item, busy, error, send }: StepProps) {
     return () => void drafts.flush(id)
   }, [id, answering])
 
+  const over = draft.text.length > MAX_ANSWER
   const submit = (unknown: boolean) => {
     if (busy) return
+    if (over) return field.current?.focus()
     if (!unknown && !draft.text.trim()) {
       setEmpty(true)
       field.current?.focus()
@@ -339,7 +342,7 @@ function Item({ item, busy, error, send }: StepProps) {
                   {lang === 'pt-BR' && <Button className="dictate" disabled={busy} onMouseDown={(e) => e.preventDefault()} onClick={dictate}><Icon name="mic" />Responder falando</Button>}
                 </div>
                 <textarea id="answer" className="ruled" ref={field} value={draft.text} lang={lang} rows={singleLine.has(item.kind) || item.responseLocale === 'value' ? 1 : range && !item.focus ? 8 : 4}
-                  spellCheck={false} autoCorrect="off" autoCapitalize="off" autoComplete="off" aria-invalid={empty} aria-describedby={`${item.focus ? 'revise ' : ''}field-note`}
+                  spellCheck={false} autoCorrect="off" autoCapitalize="off" autoComplete="off" aria-invalid={empty || over} aria-describedby={`${item.focus ? 'revise ' : ''}field-note`}
                   onChange={(e) => { setEmpty(false); drafts.edit(id, e.target.value) }} onKeyDown={keys} onBlur={() => listening.current()}
                   onCopy={() => { ownCopy.current = String(getSelection()) }} onCut={() => { ownCopy.current = String(getSelection()) }}
                   onPaste={(e) => paste(e.clipboardData.getData('text'))} onDrop={(e) => paste(e.dataTransfer.getData('text'))} />
@@ -347,6 +350,7 @@ function Item({ item, busy, error, send }: StepProps) {
             )}
             <div id="field-note" className="field-note">
               {empty && <p className="problem" role="alert"><Icon name="alert" />{item.options.length ? 'Escolha uma opção' : 'Escreva uma resposta'} ou marque “Ainda não sei”.</p>}
+              {over && <p className="problem" role="alert"><Icon name="alert" />O texto tem {draft.text.length.toLocaleString('pt-BR')} caracteres e o limite é {MAX_ANSWER.toLocaleString('pt-BR')}. Encurte para enviar.</p>}
               {draft.pasted && <p role="status">Você colou texto. A resposta será corrigida, mas não conta como feita sem ajuda. Para contar, apague tudo e escreva.</p>}
               {range && <p className="count">{words(draft.text)} de {range[1]} a {range[2]} palavras</p>}
               {draft.status === 'saving' && <p>Salvando rascunho</p>}
@@ -377,7 +381,6 @@ function Item({ item, busy, error, send }: StepProps) {
                 </Button>
               )}
               <Button disabled={busy} onClick={() => submit(true)}>Ainda não sei</Button>
-              {item.canSwap && <Button disabled={busy} onClick={() => void send('swapText', { presentationId: id })}>Trocar de texto</Button>}
               {!item.assessment && <label className="doubt"><input type="checkbox" checked={doubt} onChange={(e) => setDoubt(e.target.checked)} />Respondi com dúvida</label>}
             </>
           )}
@@ -403,24 +406,21 @@ function Marked({ text, quotes }: { text: string; quotes: string[] }) {
 }
 
 /** A resposta dada, o que ajustar e a sugestão. */
-export function Fixes({ item, feedback: f, title, stimulus = true }: { item: PublicItem; feedback: Feedback; title?: ReactNode; stimulus?: boolean }) {
+function Fixes({ item, feedback: f, title }: { item: PublicItem; feedback: Feedback; title: ReactNode }) {
   const lang = item.responseLocale === 'pt-BR' ? 'pt-BR' : 'en-US'
   const terms = termsIn([...f.points.map((p) => p.advicePt), f.explanationPt ?? ''].join(' '))
   return (
     <>
-      {stimulus && item.stimulus && <p className="note" lang={item.stimulusLocale}>{item.stimulus}</p>}
       <h2 className="sr">Sua resposta</h2>
       {/* A folha é só da resposta; veredito e recado ficam fora dela. */}
       <div className="ruled">
         <p className="answer" lang={lang}>{f.answer ? <Marked text={f.answer} quotes={f.points.flatMap((p) => p.quote ?? [])} /> : 'Ainda não sei'}</p>
       </div>
-      {(title || f.points.length > 0 || f.explanationPt) && (
-        <div className={`reply-note ${title ? 'verdict' : ''} ${f.verdict}`}>
-          {title}
-          {f.points.length > 0 && <Points points={f.points} lang={lang} />}
-          {f.explanationPt && <p>{f.explanationPt}</p>}
-        </div>
-      )}
+      <div className={`reply-note verdict ${f.verdict}`}>
+        {title}
+        {f.points.length > 0 && <Points points={f.points} lang={lang} />}
+        {f.explanationPt && <p>{f.explanationPt}</p>}
+      </div>
       {terms.length > 0 && <ul className="glosses">{terms.map((t) => <li key={t.term}><b>{t.term}</b> {t.meaning}</li>)}</ul>}
       {f.suggestionEn && <><h2>{f.verdict !== 'pass' ? 'Uma resposta possível' : f.points.length ? 'Fica assim' : 'Outra forma de dizer'}</h2><p className="answer"><span lang="en-US">{f.suggestionEn}</span> <Speak text={f.suggestionEn} /></p></>}
     </>
@@ -460,7 +460,7 @@ function Correction({ item, feedback: f, busy, error, send, onRewrite }: StepPro
       <div className="task"><p className="context">{lines(item.instructionPt)[0]}</p></div>
       <div className="reply">
         <div aria-live="polite" className="feedback">
-          <Fixes item={item} feedback={f} title={<Title>{f.title}</Title>} stimulus={false} />
+          <Fixes item={item} feedback={f} title={<Title>{f.title}</Title>} />
         </div>
         <div className="actions">
           <Button kind="primary" disabled={busy} onClick={() => void (rewriting ? onRewrite() : f.next === 'retry' ? retry() : send('nextItem', {}))}>

@@ -1,5 +1,5 @@
 // Leitura extra depois do treino (docs/VOCABULARIO.md). Tabela própria; conta no teto da data e não toca em sessions.
-import { DAILY_CAP } from '../../domain/budget.ts'
+import { SESSION_CAP } from '../../domain/budget.ts'
 import { daysBetween, localDate } from '../../domain/calendar.ts'
 import { named } from '../../content/names.ts'
 import { EASY_BELOW } from '../../content/vocab/known.ts'
@@ -82,13 +82,15 @@ export function createReading(st: Store, vocab: VocabStore | null, news?: Pick<N
 
   /** `text` null: a série do app acabou por hoje, e só valem as outras opções. */
   type Offer = { ordinal: number; text: ReadingText | null; again: boolean; budgetMs: number }
+  /** Treino concluído hoje, o que abre a leitura. */
+  const trained = (programId: string) => st.get<{ ordinal: number }>("SELECT ordinal FROM sessions WHERE programId=? AND kind='day' AND status='COMPLETED' AND localCompletionDate=? ORDER BY ordinal DESC LIMIT 1", programId, date())
   /** Próximo texto do app no dia do treino concluído hoje, se ainda houver tempo de leitura e teto. */
   function offer(programId: string): Offer | null {
-    const done = st.get<{ ordinal: number }>("SELECT ordinal FROM sessions WHERE programId=? AND kind='day' AND status='COMPLETED' AND localCompletionDate=? ORDER BY ordinal DESC LIMIT 1", programId, date())
+    const done = trained(programId)
     const first = done && vocab?.reading(done.ordinal)
     if (!first) return null
     const today = onDate(programId)
-    const budgetMs = Math.min((first.kind === 'check' ? CHECK_MS : MAX_MS) - today.reduce((n, r) => n + r.activeMs, 0), DAILY_CAP * MIN - st.activeOn(programId, date()))
+    const budgetMs = Math.min((first.kind === 'check' ? CHECK_MS : MAX_MS) - today.reduce((n, r) => n + r.activeMs, 0), SESSION_CAP * MIN - st.activeOn(programId, date()))
     if (budgetMs < (today.length ? NEXT_MS : MIN_MS)) return null
     const { ordinal } = done
     if (first.kind === 'check') return { ordinal, text: first, again: false, budgetMs }
@@ -212,7 +214,7 @@ export function createReading(st: Store, vocab: VocabStore | null, news?: Pick<N
     if (hidden || delta <= 0 || delta > GAP_MS || now - live.beat > BEAT_MS) return
     const r = st.get<Row>("SELECT * FROM readings WHERE id=? AND status<>'done'", live.id)
     if (!r) { live = null; return }
-    const ms = Math.min(Math.round(delta), r.budgetMs - r.activeMs, DAILY_CAP * MIN - st.activeOn(r.programId, r.localDate))
+    const ms = Math.min(Math.round(delta), r.budgetMs - r.activeMs, SESSION_CAP * MIN - st.activeOn(r.programId, r.localDate))
     if (ms > 0) st.run('UPDATE readings SET activeMs=activeMs+? WHERE id=?', ms, r.id)
   }
   function beat(id: string): void {
@@ -227,7 +229,9 @@ export function createReading(st: Store, vocab: VocabStore | null, news?: Pick<N
       if (r) return { minutes: Math.round(suggested(r.ordinal, r.budgetMs, read) / MIN), kind: r.kind, status: r.status === 'done' ? 'done' : 'open' }
       const o = offer(programId)
       if (o && (o.text || options(programId, o).length)) return { minutes: Math.floor(suggested(o.ordinal, o.budgetMs, read) / MIN), kind: o.text?.kind ?? 'daily', status: 'available' }
-      return done.length ? { minutes: Math.round(read / MIN), kind: 'daily', status: 'done' } : null
+      if (done.length) return { minutes: Math.round(read / MIN), kind: 'daily', status: 'done' }
+      const last = trained(programId)
+      return !o && last && vocab?.reading(last.ordinal) ? { minutes: 0, kind: 'daily', status: 'full' } : null
     },
     choices: (): ReadingChoice[] => choices(st.program()!.id),
     /** Em dia de medição, ela vem no lugar de qualquer escolha. Sem escolha e sem tempo, volta o último texto lido. */

@@ -179,7 +179,9 @@ test('Evolução do aluno do dia 17: “Sua semana” bate com o banco', { timeo
   })
 
   await button(page, 'Evolução').click()
-  const block = page.locator('.block').filter({ has: page.getByRole('heading', { name: 'Sua semana' }) })
+  const block = page.locator('.block').filter({ has: page.getByRole('heading', { name: 'Sua semana', exact: true }) })
+  await page.locator('summary', { hasText: 'Ver detalhes' }).click()
+  await page.locator('summary', { hasText: 'Semana a semana' }).click()
   await block.waitFor()
   for (const [i, unit] of ['', '%', ''].entries()) {
     const values = weeks.map(w => w[i]!)

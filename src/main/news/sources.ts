@@ -59,10 +59,17 @@ export async function download(source: Source, get: typeof fetch, signal: AbortS
 
 // ---------- Texto puro ----------
 const ENTITIES: Record<string, string> = {
-  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', mdash: '—', ndash: '–', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', eacute: 'é', aacute: 'á', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', ccedil: 'ç', deg: '°', pound: '£', euro: '€',
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ensp: ' ', emsp: ' ', thinsp: ' ', shy: '',
+  hellip: '…', mdash: '—', ndash: '–', minus: '−', lsquo: '‘', rsquo: '’', sbquo: '‚', ldquo: '“', rdquo: '”', bdquo: '„', lsaquo: '‹', rsaquo: '›', laquo: '«', raquo: '»',
+  bull: '•', middot: '·', iexcl: '¡', iquest: '¿', prime: '′', Prime: '″', sect: '§', para: '¶', copy: '©', reg: '®', trade: '™', ordf: 'ª', ordm: 'º',
+  deg: '°', plusmn: '±', times: '×', divide: '÷', micro: 'µ', sup2: '²', sup3: '³', frac12: '½', frac14: '¼', frac34: '¾', cent: '¢', pound: '£', yen: '¥', euro: '€',
+  szlig: 'ß', aelig: 'æ', AElig: 'Æ', oelig: 'œ', OElig: 'Œ', oslash: 'ø', Oslash: 'Ø', eth: 'ð', ETH: 'Ð', thorn: 'þ', THORN: 'Þ',
 }
+/** &eacute;, &Uuml;: a letra e o nome do acento, para todas as letras. */
+const MARKS: Record<string, string> = { grave: '\u0300', acute: '\u0301', circ: '\u0302', tilde: '\u0303', uml: '\u0308', ring: '\u030a', caron: '\u030c', cedil: '\u0327' }
+const named = (name: string) => ENTITIES[name] ?? (MARKS[name.slice(1)] ? (name[0] + MARKS[name.slice(1)]!).normalize('NFC') : undefined)
 const decode = (s: string) => s.replace(/&(?:#x([\da-f]{1,6})|#(\d{1,7})|(\w{2,8}));/gi, (all, hex?: string, dec?: string, name?: string) => {
-  if (name) return ENTITIES[name] ?? all
+  if (name) return named(name) ?? all
   const code = hex ? parseInt(hex, 16) : Number(dec)
   return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ''
 })

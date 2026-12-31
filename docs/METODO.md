@@ -100,9 +100,8 @@ Vale o plano de `PLANO-APRENDIZADO.md`. O teto continua 110 min por treino e as 
 6. **O seu erro volta** (`own-error`): no dia seguinte a pessoa conserta a própria frase; uma semana depois usa a mesma ideia em outra frase. Só vale para ajuste com trecho e versão corrigida.
 7. **Inglês que não existe não passa** (`read90-prompts.4`).
 8. **Programação e IA** em ao menos um quarto dos textos, conferido por `scripts/validate-content.ts`. O passado aparece como palavra pronta (was, went, did, had) desde a primeira semana; a aula continua no dia 16.
-9. **Trocar de texto** antes de responder, até duas vezes por treino. O texto trocado não conta como erro.
-10. **Sua semana**, em Evolução: palavras por minuto, acerto nos textos e erros identificados a cada 100 palavras, tirados do que já foi feito, sem tempo extra.
-11. **Contar em inglês** (`retell`): a partir do dia 8, logo depois de reler um texto sozinho, a pessoa conta em inglês o que leu, sem ele na tela. O corretor recebe o texto. Quem está abaixo do nível na escrita não recebe este pedido.
+9. **Sua semana**, em Evolução: palavras por minuto, acerto nos textos e erros identificados a cada 100 palavras, tirados do que já foi feito, sem tempo extra.
+10. **Contar em inglês** (`retell`): a partir do dia 8, logo depois de reler um texto sozinho, a pessoa conta em inglês o que leu, sem ele na tela. O corretor recebe o texto. Quem está abaixo do nível na escrita não recebe este pedido.
 
 **A escrita decide a dosagem.** A primeira versão lia quase o dobro, mas a nota de escrita nas provas simuladas caiu de 39,6% para 35,8% e foi descartada. A escolhida lê menos que a meta do plano e escreve mais. `scripts/cerebro/simular.ts` agora mede `writing`: chance de acertar, sem ajuda e sem sorteio, todas as frases de escrita do currículo. Comparação com a 2.7.4 em 16 pares, com os 10 tipos de aluno simulado: 63,1 contra 59,9 no dia 90, maior nos 16 pares. Provas a partir do dia 14: escrita 38,8% nas duas versões, leitura 49,1% contra 45,7%. Palavras lembradas 30 dias depois: 1.397 contra 1.365 reconhecidas e 647 contra 629 escritas.
 
@@ -124,7 +123,7 @@ Regras em [ESCADA.md](ESCADA.md).
 | 60 | 150 a 200 | 45 a 70 | 16,5 min |
 | 90 e reteste | 200 a 260 | 70 a 100 | 21 min |
 
-O tempo sai do saldo que a prova já deixava dentro dos 110 minutos da data. Leitura e escrita têm resultados separados e ficam fora da média do núcleo e dos quatro casos. "Fez sozinho" exige as três leituras certas e o pedido cumprido, sem ajuda nem colagem. O tamanho não reprova: texto próprio abaixo da faixa aparece como "Extensão ainda não demonstrada".
+O tempo sai do saldo que a prova já deixava dentro dos 110 minutos do treino. Leitura e escrita têm resultados separados e ficam fora da média do núcleo e dos quatro casos. "Fez sozinho" exige as três leituras certas e o pedido cumprido, sem ajuda nem colagem. O tamanho não reprova: texto próprio abaixo da faixa aparece como "Extensão ainda não demonstrada".
 
 **Piloto.** `qa/piloto.csv` é o modelo, sem dados. Copie para fora do repositório antes de preencher. Uma linha por momento, só com a primeira tentativa de cada tarefa inédita.
 

@@ -1,18 +1,18 @@
 // Máquina de estados da sessão (§4). Cada comando é uma transação curta; nada espera a rede com ela aberta.
-import { budgetFor, breakPoints, DAILY_CAP, finish, isExam } from '../../domain/budget.ts'
+import { budgetFor, breakPoints, finish, isExam, SESSION_CAP } from '../../domain/budget.ts'
 import { addDays, localDate } from '../../domain/calendar.ts'
-import { gradeClosed, looksPortuguese, unknownScore } from '../../domain/grading.ts'
+import { gradeClosed, looksPortuguese, normalize, unknownScore } from '../../domain/grading.ts'
 import { diff, sureMiss } from '../../domain/words-diff.ts'
 import { POLICY_VERSION } from '../../domain/plan.ts'
 import { named } from '../../content/names.ts'
 import type { Tutor } from '../../ai/tutor.ts'
 import type { DoubtRequest, Item, Score, VocabStore } from '../../domain/types.ts'
-import type { Commands, Result, SessionView } from '../../shared/api.ts'
+import { MAX_ANSWER, type Commands, type Result, type SessionView } from '../../shared/api.ts'
 import { tx } from '../db/open.ts'
 import type { Adaptive, AiService, Ctx, Engine, News } from '../ports.ts'
 import { createGrades, localVerdict } from './grades.ts'
 import { createRewrite } from './message.ts'
-import { createPicker, TURN, SWAPPED } from './pick.ts'
+import { createPicker, TURN } from './pick.ts'
 import { createReading, type ReadingRecord } from './reading.ts'
 import { createSummaries } from './summary.ts'
 import { type Attempt, catalogOf, createStore, Fail, freshState, iso, itemOf, MIN, practiceTime, isLadder, sealed, wordsInside, type Presentation, type Session, sha } from './store.ts'
@@ -23,7 +23,8 @@ import { createGames } from './games.ts'
 import { createWords } from './words.ts'
 
 const PROTOCOL = 'parallel.2'
-const MAX_TEXT = 20_000
+/** O rascunho aceita mais que o envio: quem passou do limite pausa e volta sem perder o texto. */
+const MAX_DRAFT = 1_000_000
 const OPEN_COLLECTION = "SELECT 1 FROM assessments WHERE sessionId=? AND status='open'"
 type Cmd = { commandId: string; sessionId: string; expectedRevision: number }
 
@@ -143,10 +144,6 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
     s.state.idle = false
     timer.closeSegment(s)
   }
-  function pauseUntilTomorrow(s: Session, reason: string): void {
-    pause(s, reason)
-    s.state.blockedDate = st.today(s)
-  }
   /** Só o intervalo planejado conta como pausa; o resto é ausência. */
   function endBreak(s: Session): void {
     if (s.state.breakAt) s.breakMs += Math.max(0, Math.min(st.now() - Date.parse(s.state.breakAt), s.state.breakMinutes * MIN))
@@ -172,13 +169,13 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
 
   /** early: a própria pessoa pediu para concluir, e a cobertura basta. */
   function decide(s: Session, exhausted = false, early = false) {
-    const capped = st.activeOn(s.programId, st.today(s)) >= DAILY_CAP * MIN
+    const capped = s.activeMs >= SESSION_CAP * MIN
     const practice = practiceTime(s), budget = practice.budget / MIN, active = practice.active / MIN
     const decision = finish({
       track: s.track, active: exhausted || capped ? Math.max(budget, active) : active, budget, read: s.state.did.READ, write: s.state.did.WRITE,
       examDone: !examPending(s), covered: covered(s, early), fatigueConfirmed: s.state.fatigue.confirmed,
     })
-    return decision === 'resume' && s.state.overtime && !capped && !exhausted ? 'continue' : decision
+    return decision === 'resume' && s.state.overtime && !exhausted ? 'continue' : decision
   }
 
   const partnerAnswered = (p: Presentation) => !!st.get(
@@ -232,15 +229,15 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
     const result = picker.next(s)
     if (result === 'served') return
     if (result === 'no-time') {
-      // O resto do saldo não comporta mais nada. Se ainda falta leitura ou escrita, a volta serve só isso; sem esta marca, o treino adiaria todo dia.
-      const { active, budget } = practiceTime(s)
-      if (budget - active <= picker.capLeft(s)) s.state.overtime ||= !s.state.words || s.state.words.done
+      // O resto do saldo não comporta mais nada. Se ainda falta leitura ou escrita, a volta serve só isso; sem esta marca, o treino pausaria a cada retomada.
+      s.state.overtime ||= !s.state.words || s.state.words.done
       if (ends(s, decide(s, true))) return
     }
-    // Fila vazia: na manutenção o que havia foi visto; no treino com leitura e escrita entregues, ele encerra e o motivo fica registrado. Sem elas, é erro recuperável, nunca conclusão.
-    if (s.kind === 'maintenance' && (s.state.did.READ || s.state.did.WRITE)) { ends(s, 'maintained'); return }
+    // Fila vazia: na manutenção o que havia foi visto; no treino com leitura e escrita respondidas, mesmo com “Ainda não sei”, ele encerra e o motivo fica registrado. Sem elas, é erro recuperável, nunca conclusão.
+    const tried = st.get<{ n: number }>('SELECT COUNT(DISTINCT p.modality) n FROM attempts a JOIN presentations p ON p.id=a.presentationId WHERE p.sessionId=?', s.id)!.n
+    if (s.kind === 'maintenance' && tried) { ends(s, 'maintained'); return }
     if (s.state.phase === 'practice' && s.track !== 'normal' && s.track !== 'intensive' && s.state.did.READ && s.state.did.WRITE) { ends(s, 'complete'); return }
-    if ((s.track === 'normal' || s.track === 'intensive') && s.state.did.READ && s.state.did.WRITE) {
+    if ((s.track === 'normal' || s.track === 'intensive') && tried === 2) {
       st.log(s.id, 'content-exhausted', 'As atividades do dia acabaram antes do tempo.')
       ends(s, 'exhausted')
       return
@@ -253,8 +250,8 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
     if (d === 'continue') return false
     timer.closeSegment(s)
     if (d === 'resume') {
-      const missing = examPending(s) ? 'as questões que faltam' : !s.state.did.WRITE ? 'uma resposta escrita em inglês' : 'uma leitura'
-      pauseUntilTomorrow(s, `O tempo de hoje acabou. A partir de amanhã você conclui ${missing}, sem repetir o que já fez.`)
+      const missing = examPending(s) ? 'responder algumas questões' : !s.state.did.WRITE ? 'uma resposta escrita em inglês' : 'uma leitura'
+      pause(s, `O tempo deste treino acabou e ainda falta ${missing}. Ao retomar, você faz só isso.`)
       return true
     }
     s.status = 'CLOSING'
@@ -272,7 +269,6 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
       if (s.kind === 'day' && last !== null && date < last) {
         // Relógio atrasado: espera voltar à data do último treino.
         pause(s, 'A data do Mac está antes do seu último treino concluído. Confira o relógio ou o fuso em Preferências.')
-        // Libera a partir da data do último treino: retomar exige uma data depois desta.
         s.state.blockedDate = addDays(last, -1)
         s.stopReason = null
         commit(s)
@@ -303,20 +299,17 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
 
   // ---------- Início e retomada ----------
   function resumeSession(s: Session): void {
-    if (s.state.blockedDate !== null) {
-      if (st.today(s) <= s.state.blockedDate) throw new Fail('DAY_CLOSED', 'O tempo de treino desta data já foi usado. Continue a partir de amanhã.', false, views.session(s))
-      s.state.blockedDate = null
-    }
-    if (st.activeOn(s.programId, st.today(s)) >= DAILY_CAP * MIN) throw new Fail('DAY_CLOSED', 'Você já chegou ao limite de 110 minutos desta data. Continue a partir de amanhã.', false, views.session(s))
+    if (st.clockBack(s)) throw new Fail('DAY_CLOSED', 'A data do Mac está antes do seu último treino. Confira o relógio ou o fuso em Preferências.', false, views.session(s))
+    s.state.blockedDate = null
     if (s.status === 'BREAK') endBreak(s)
     s.status = 'ACTIVE'
     const { active, budget } = practiceTime(s)
-    s.state.overtime ||= active >= budget && (!s.state.words || s.state.words.done)
+    s.state.overtime ||= (active >= budget || s.activeMs >= SESSION_CAP * MIN) && (!s.state.words || s.state.words.done)
     // Descanso feito: o sinal de cansaço precisa aparecer de novo para encurtar o dia.
     s.state.fatigue.confirmed = false
     timer.stop()
     timer.flush(s)
-    if (s.state.screen === 'waiting' && !ai.canGrade()) showPending(s, st.presentation(s.state.pid!)!)
+    if (s.state.screen === 'waiting' && !ai.canGrade(s.state.aid!)) showPending(s, st.presentation(s.state.pid!)!)
     if (s.state.screen === 'next') advance(s, true)
   }
 
@@ -391,10 +384,13 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
   }
   const answerHash = (i: Commands['submitAnswer']['in']) => sha([i.presentationId, i.text, i.unknown, i.pasted, i.hesitated])
 
+  /** Resposta igual à do gabarito nunca é português, tenha o acento que tiver. */
+  const inPortuguese = (item: Item, text: string) => looksPortuguese(text) === 'pt' && !item.private.examples.some(e => normalize(e, 'en-US') === normalize(text, 'en-US'))
+
   /** Corrige aqui o que é decidível; o resto fica pendente e entra na fila na mesma transação. Devolve se foi decidido. */
   function gradeNow(a: Attempt, p: Presentation, priority: 'current' | 'pending'): boolean {
     const item = itemOf(p)
-    const portuguese = p.usage === 'practice' && p.modality === 'WRITE' && a.kind !== 'unknown' && looksPortuguese(a.text) === 'pt'
+    const portuguese = p.usage === 'practice' && p.modality === 'WRITE' && a.kind !== 'unknown' && inPortuguese(item, a.text)
     const known = a.kind === 'unknown' || a.kind === 'group-unknown' || portuguese ? unknownScore() : gradeClosed(item, a.text)
     const step = known || !isLadder(p.slot) || item.kind !== 'translate' ? null : gradeStep(item, a.text)
     const score = known ?? step?.score ?? null
@@ -519,8 +515,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
 
     startOrResume: input => guard(() => {
       if (!input || !isId(input.programId) || !Number.isInteger(input.ordinal) || input.ordinal < 1 || input.ordinal > 90) throw invalid()
-      const kind = input.kind ?? 'day'
-      if (!['day', 'maintenance', 'followup'].includes(kind)) throw invalid()
+      if (![undefined, 'day', 'maintenance', 'followup'].includes(input.kind)) throw invalid()
       const p = st.program()
       if (!p || p.id !== input.programId) throw new Fail('NOT_FOUND', 'Jornada não encontrada.')
       const pending = st.openSession(p.id)
@@ -528,6 +523,8 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
       dropStaleVisit(p.id)
       const id = tx(ctx.db, () => {
         const open = st.openSession(p.id)
+        // Sem tipo, retoma o que estiver aberto.
+        const kind = input.kind ?? open?.kind ?? 'day'
         if (open) {
           if (open.kind !== kind) throw new Fail('NOT_ALLOWED', open.kind === 'maintenance' ? 'Conclua a revisão curta que está aberta.' : 'Há um treino em andamento. Retome-o antes.', false, views.session(open))
           if (kind === 'day' && open.ordinal !== input.ordinal) throw new Fail('CONFLICT', `O treino em andamento é o ${open.ordinal}.`, false, views.session(open))
@@ -568,7 +565,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
     }),
 
     saveDraft: input => guard(() => {
-      if (!input || !isId(input.presentationId) || typeof input.text !== 'string' || input.text.length > MAX_TEXT || !Number.isInteger(input.draftRevision)) throw invalid()
+      if (!input || !isId(input.presentationId) || typeof input.text !== 'string' || input.text.length > MAX_DRAFT || !Number.isInteger(input.draftRevision)) throw invalid()
       return tx(ctx.db, () => {
         const p = st.presentation(input.presentationId)
         if (!p) throw new Fail('NOT_FOUND', 'Questão não encontrada.')
@@ -605,13 +602,6 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
       if (s.state.screen === 'feedback') reopen(s, p, false)
     }),
 
-    lookBack: input => command('lookBack', input, (s, i) => {
-      const p = openItem(s, i.presentationId)
-      if (sealed(p)) throw new Fail('NOT_ALLOWED', 'Na avaliação não se volta a outra atividade.')
-      // Só esta questão: as outras do mesmo texto não foram ajudadas.
-      if (p.assistance < 'H3') st.run("UPDATE presentations SET assistance='H3' WHERE id=?", p.id)
-    }),
-
     lookupWord: input => {
       let note = ''
       const r = command('lookupWord', input, (s, i) => {
@@ -630,14 +620,6 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
       return { ok: true, data: { word: input.word.trim(), notePt: note, view: r.data } }
     },
 
-    swapText: input => command('swapText', input, (s, i) => {
-      const p = openItem(s, i.presentationId)
-      if (!picker.canSwap(s, p)) throw new Fail('NOT_ALLOWED', 'Este texto não pode mais ser trocado.')
-      st.run("UPDATE presentations SET state='INVALID', invalidReason=? WHERE id=?", SWAPPED, p.id)
-      st.log(s.id, 'text-swapped', SWAPPED, { presentationId: p.id, itemId: p.itemId })
-      advance(s)
-    }),
-
     finishReading: input => command('finishReading', input, (s, i) => {
       const p = openItem(s, i.presentationId)
       const cat = catalogOf(p)
@@ -655,8 +637,9 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
 
     submitAnswer: input => {
       const early = guard(() => {
-        if (!input || !isId(input.submissionId) || !isId(input.presentationId) || typeof input.text !== 'string' || input.text.length > MAX_TEXT
+        if (!input || !isId(input.submissionId) || !isId(input.presentationId) || typeof input.text !== 'string'
           || [input.unknown, input.pasted, input.hesitated].some(v => typeof v !== 'boolean')) throw invalid()
+        if (input.text.length > MAX_ANSWER) throw invalid(`A resposta passa de ${MAX_ANSWER.toLocaleString('pt-BR')} caracteres. Encurte para enviar.`)
         const prior = st.get<{ payloadHash: string; sessionId: string }>('SELECT a.payloadHash, p.sessionId FROM attempts a JOIN presentations p ON p.id=a.presentationId WHERE a.submissionId=?', input.submissionId)
         if (!prior) {
           if (!input.unknown && !input.text.trim()) throw invalid('Escreva uma resposta ou marque “Ainda não sei”.')
@@ -683,7 +666,7 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
           return advance(s)
         }
         // Participação: interpretação entregue e tentativa própria em inglês, mesmo imperfeita.
-        if (kind === 'answer' && (p.modality === 'READ' || looksPortuguese(i.text) !== 'pt')) s.state.did[p.modality] = true
+        if (kind === 'answer' && (p.modality === 'READ' || !inPortuguese(itemOf(p), i.text))) s.state.did[p.modality] = true
         const decided = gradeNow(a, submitted, p.slot === 'check' ? 'pending' : 'current')
         // Medição: segue sem mostrar a correção, que fica em Evolução.
         if (p.slot === 'check') { markDone(st.presentation(p.id)!); return advance(s) }
@@ -926,8 +909,9 @@ export function createEngine(ctx: Ctx, deps: { adaptive: Adaptive; ai: AiService
           if (!steady || timer.awayMs() >= 3 * MIN) pause(s, 'Pausamos enquanto você estava fora. Esse tempo não conta como treino.')
           else if (idle === 'ask') s.state.idle = true
           else if (idle === 'pause') pause(s, 'Pausamos porque não houve atividade. Esse tempo não conta como treino.')
-          else if (st.activeOn(s.programId, st.today(s)) >= DAILY_CAP * MIN && s.state.screen === 'words' && !examPending(s)) { words.close(s); advance(s, true) }
-          else if (st.activeOn(s.programId, st.today(s)) >= DAILY_CAP * MIN) pauseUntilTomorrow(s, 'Você chegou ao limite de 110 minutos desta data. Seu rascunho está salvo para amanhã.')
+          else if (s.activeMs >= SESSION_CAP * MIN && s.state.screen === 'words') { words.close(s); advance(s, true) }
+          // No teto, a questão aberta termina e encerra o treino. Se falta algo obrigatório, avisa uma vez; retomado, segue até concluir.
+          else if (s.activeMs >= SESSION_CAP * MIN && s.state.screen === 'item' && !s.state.overtime && decide(s) === 'resume') ends(s, 'resume')
           else return st.save(s)
           changed = true
           commit(s)

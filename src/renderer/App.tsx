@@ -85,9 +85,9 @@ export function App() {
     window.scrollTo(0, 0)
   }
 
-  const start = async (kind: 'day' | 'maintenance' | 'followup' = 'day', short?: boolean) => {
+  const start = async (kind?: 'day' | 'maintenance' | 'followup', short?: boolean) => {
     if (!today) return
-    const view = await starter.run('startOrResume', { programId: today.programId, ordinal: today.ordinal, kind, ...(short ? { short } : {}) })
+    const view = await starter.run('startOrResume', { programId: today.programId, ordinal: today.ordinal, ...(kind ? { kind } : {}), ...(short ? { short } : {}) })
     if (!view) return
     current.current = null
     apply(view)
@@ -155,7 +155,7 @@ export function App() {
   if (route === 'session' && session) {
     return (
       <Session tools={tools} view={session} busy={busy} error={error} send={send} rescued={rescued} onRescuedClose={() => setRescued(null)}
-        onLeave={() => void home()} onShort={() => void start(session.track === 'maintenance' ? 'maintenance' : 'day', true)} />
+        onLeave={() => void home()} onShort={() => void start(undefined, true)} />
     )
   }
   if (route === 'reading' && reading) return <Reading tools={tools} view={reading} onChange={setReading} onNext={() => go('choices')} onLeave={() => void home()} />

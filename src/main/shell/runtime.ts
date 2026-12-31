@@ -176,7 +176,7 @@ export async function startRuntime(options: RuntimeOptions) {
 
   const handlers: { [K in CommandName]: (input: Commands[K]['in']) => Result<Commands[K]['out']> | Promise<Result<Commands[K]['out']>> } = {
     getToday: engine('getToday'), startOrResume: engine('startOrResume'), getSession: engine('getSession'), saveDraft: engine('saveDraft'),
-    requestHint: engine('requestHint'), lookBack: engine('lookBack'), lookupWord: engine('lookupWord'), finishReading: engine('finishReading'), swapText: engine('swapText'), reopenPassage: engine('reopenPassage'),
+    requestHint: engine('requestHint'), lookupWord: engine('lookupWord'), finishReading: engine('finishReading'), reopenPassage: engine('reopenPassage'),
     submitAnswer: engine('submitAnswer'), deferGrade: engine('deferGrade'), answerGroupUnknown: engine('answerGroupUnknown'), nextItem: engine('nextItem'),
     reportItem: engine('reportItem'), pause: engine('pause'), resume: engine('resume'), confirmActivity: engine('confirmActivity'),
     answerFatigue: engine('answerFatigue'), finish: engine('finish'), answerWord: engine('answerWord'), endGame: engine('endGame'),

@@ -1,6 +1,6 @@
 // Palavras frequentes (docs/VOCABULARIO.md): fila, passos e agenda próprios, sem evidência nem domínio.
 import type { DatabaseSync } from 'node:sqlite'
-import { DAILY_CAP } from '../../domain/budget.ts'
+import { SESSION_CAP } from '../../domain/budget.ts'
 import { daysBetween, localDate } from '../../domain/calendar.ts'
 import { normalize } from '../../domain/grading.ts'
 import { newCard, review, SCHEDULER_VERSION } from '../../domain/scheduler.ts'
@@ -117,7 +117,7 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
   function reserve(s: Session, ms: number): void {
     if (wordsInside(s.track)) { s.state.wordsMs = ms; return }
     const { budget } = practiceTime(s)
-    s.state.wordsMs = Math.max(0, Math.min(ms, DAILY_CAP * MIN - budget))
+    s.state.wordsMs = Math.max(0, Math.min(ms, SESSION_CAP * MIN - budget))
     s.budgetMs = budget + s.state.wordsMs
   }
 
@@ -149,7 +149,7 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
     estimate(programId: string, ordinal: number, practiceMs: number, short: boolean): number {
       if (!vocab) return 0
       const seconds = build(programId, ordinal).reduce((n, q) => n + SECONDS[q.step], 0)
-      return Math.min(Math.ceil(seconds / 60) * MIN, limitOf(programId, short), DAILY_CAP * MIN - practiceMs)
+      return Math.min(Math.ceil(seconds / 60) * MIN, limitOf(programId, short), SESSION_CAP * MIN - practiceMs)
     },
     close,
     /**
@@ -161,8 +161,8 @@ export function createWords(st: Store, vocab: VocabStore | null, blocks: (s: Ses
       if (!vocab || x.words === undefined || x.words?.done || (x.phase !== 'practice' && !examDone) || (x.overtime && !examDone) || x.held || s.kind === 'followup') return false
       if (!x.words) {
         const { active, budget } = practiceTime(s)
-        // O que resta da prática tem prioridade no teto da data.
-        const room = DAILY_CAP * MIN - st.activeOn(s.programId, st.today(s)) - Math.max(0, budget - active)
+        // O que resta da prática tem prioridade no teto do treino.
+        const room = SESSION_CAP * MIN - s.activeMs - Math.max(0, budget - active)
         x.words = { queue: build(s.programId, s.kind === 'day' ? s.ordinal : null), at: 0, startMs: s.activeMs, answer: null, done: false, limitMs: s.kind === 'day' ? Math.min(limitOf(s.programId, false), room) : SHORT_MS }
         if (s.kind === 'day') st.log(s.id, 'words', 'Fila de palavras do treino.', funnel(s.programId, s.ordinal!, x.words.queue))
       }

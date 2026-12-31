@@ -20,7 +20,7 @@ export type Ctx = {
 /** src/main/session/engine.ts — createEngine(ctx, deps) */
 export type Engine = Pick<
   { [K in keyof Commands]: (input: Commands[K]['in']) => Result<Commands[K]['out']> },
-  | 'getToday' | 'startOrResume' | 'getSession' | 'saveDraft' | 'requestHint' | 'lookBack' | 'lookupWord' | 'finishReading' | 'swapText' | 'reopenPassage'
+  | 'getToday' | 'startOrResume' | 'getSession' | 'saveDraft' | 'requestHint' | 'lookupWord' | 'finishReading' | 'reopenPassage'
   | 'submitAnswer' | 'deferGrade' | 'answerGroupUnknown' | 'nextItem' | 'reportItem' | 'pause' | 'resume' | 'confirmActivity'
   | 'answerFatigue' | 'finish' | 'heartbeat' | 'newProgram' | 'reviewGrade'
 > & {
@@ -47,7 +47,8 @@ export type AiService = {
   /** Item gerado, validado, elegível para esta sessão/plano/alvo; null = use o banco local. */
   takeGenerated(req: { sessionId: string; planId: string; skillId: string; modality: Modality }): Item | null
   sessionEnded(sessionId: string): void
-  canGrade(): boolean
+  /** Com a tentativa: só se a correção dela ainda está na fila ou em curso. */
+  canGrade(attemptId?: string): boolean
   settings(): SettingsView['ai']
   configure(input: AiConfig): Promise<void>
   test(inference: boolean): Promise<void>
